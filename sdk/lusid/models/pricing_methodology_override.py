@@ -22,17 +22,19 @@ from typing import List, Dict, Optional, Any, Union, TYPE_CHECKING
 from typing_extensions import Annotated
 from pydantic.v1 import BaseModel, StrictStr, StrictInt, StrictBool, StrictFloat, StrictBytes, Field, validator, ValidationError, conlist, constr
 from datetime import datetime
+from lusid.models.pricing_methodology_override_tier import PricingMethodologyOverrideTier
 
 class PricingMethodologyOverride(BaseModel):
     """
     The fund manager's override a share class's dealing price follows instead of the pricing methodology's proposal,  and who made it when.  # noqa: E501
     """
-    decision:  StrictStr = Field(...,alias="decision", description="The basis the dealing price is published on: Mid, Bid or Offer. Under a Stored spread source the spread for Bid or Offer is the stored tier the net cashflow matches in that direction, or that direction's first tier when the flow is below every tier. Under a Market spread source Bid or Offer reads that side's price including notional dealing costs, which every active NAV type's valuation recipe must publish.") 
+    decision:  StrictStr = Field(...,alias="decision", description="The basis the dealing price is published on: Mid, Bid or Offer. Under a Stored spread source the spread for Bid or Offer is the stored tier the override chooses or, for an approval, the tier the engine's proposal to that side matched, whatever the net cashflow is afterwards. Under a Market spread source Bid or Offer reads that side's price including notional dealing costs, which every active NAV type's valuation recipe must publish.") 
     reason:  StrictStr = Field(...,alias="reason", description="Why the fund manager overrode the methodology's decision.") 
     user:  Optional[StrictStr] = Field(None,alias="user", description="The user who made the override.") 
     timestamp: datetime = Field(description="When the override was made.")
     net_cashflow: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The fund's net dealing cashflow the decision was taken on, in the fund currency, read as at the override's timestamp. An inflow is positive and an outflow negative. A net that moves within its swing tier leaves the decision standing, so this can differ from the audit's current netCashflow, and both are kept on the final valuation point. Null when the swing policy approves automatically, or the decision was taken before the net was recorded.", alias="netCashflow")
-    __properties = ["decision", "reason", "user", "timestamp", "netCashflow"]
+    tier: Optional[PricingMethodologyOverrideTier] = None
+    __properties = ["decision", "reason", "user", "timestamp", "netCashflow", "tier"]
 
     class Config:
         """Pydantic configuration"""
@@ -66,6 +68,9 @@ class PricingMethodologyOverride(BaseModel):
                           exclude={
                           },
                           exclude_none=True)
+        # override the default output from pydantic by calling `to_dict()` of tier
+        if self.tier:
+            _dict['tier'] = self.tier.to_dict()
         # set to None if user (nullable) is None
         # and __fields_set__ contains the field
         if self.user is None and "user" in self.__fields_set__:
@@ -92,7 +97,8 @@ class PricingMethodologyOverride(BaseModel):
             "reason": obj.get("reason"),
             "user": obj.get("user"),
             "timestamp": obj.get("timestamp"),
-            "net_cashflow": obj.get("netCashflow")
+            "net_cashflow": obj.get("netCashflow"),
+            "tier": PricingMethodologyOverrideTier.from_dict(obj.get("tier")) if obj.get("tier") is not None else None
         })
         return _obj
 

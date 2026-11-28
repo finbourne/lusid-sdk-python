@@ -14,6 +14,7 @@ Method | HTTP request | Description
 [**list_withholding_tax_configurations**](WithholdingTaxApi.md#list_withholding_tax_configurations) | **GET** /api/withholdingtax/configurations | [EARLY ACCESS] ListWithholdingTaxConfigurations: List Withholding Tax Configurations.
 [**list_withholding_tax_dataset_definitions**](WithholdingTaxApi.md#list_withholding_tax_dataset_definitions) | **GET** /api/withholdingtax/datasetdefinitions | [EARLY ACCESS] ListWithholdingTaxDatasetDefinitions: List Withholding Tax dataset definitions.
 [**patch_withholding_tax_dataset_definition**](WithholdingTaxApi.md#patch_withholding_tax_dataset_definition) | **PATCH** /api/withholdingtax/datasetdefinitions/{scope}/{code} | [EARLY ACCESS] PatchWithholdingTaxDatasetDefinition: Patch a Withholding Tax dataset definition.
+[**query_withholding_tax_claims**](WithholdingTaxApi.md#query_withholding_tax_claims) | **POST** /api/withholdingtax/claims/$query | [EARLY ACCESS] QueryWithholdingTaxClaims: Query the Withholding Tax reclaim claims of portfolios.
 [**resolve_withholding_tax**](WithholdingTaxApi.md#resolve_withholding_tax) | **POST** /api/withholdingtax/$resolve | [EARLY ACCESS] ResolveWithholdingTax: Resolve the Withholding Tax rate that booking would apply.
 [**upsert_withholding_tax_configuration**](WithholdingTaxApi.md#upsert_withholding_tax_configuration) | **POST** /api/withholdingtax/configurations/{scope}/{code} | [EARLY ACCESS] UpsertWithholdingTaxConfiguration: Upsert a Withholding Tax Configuration.
 
@@ -986,6 +987,109 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | The amended Withholding Tax dataset. |  -  |
+**400** | The details of the input related failure |  -  |
+**0** | Error response |  -  |
+
+[Back to top](#) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to README](../README.md)
+
+# **query_withholding_tax_claims**
+> ResourceListOfWithholdingTaxClaim query_withholding_tax_claims(query_withholding_tax_claims_request, as_at=as_at, limit=limit, page=page)
+
+[EARLY ACCESS] QueryWithholdingTaxClaims: Query the Withholding Tax reclaim claims of portfolios.
+
+Lists the reclaim claims of the dividends that trade in the given portfolios and portfolio groups, one row per  claim: the amount to reclaim, what was received and written off, what is still owed, and the status and age of  the claim. Each claim is shown as it stands at the effective datetime. The claims are in the order of the  portfolios in the request, then by trade date and claim id.                The request is refused if the caller may not read one of the portfolios. To read the next page, send the same  request body with the page token of the previous response. The token keeps the effective datetime and the asAt  datetime of the first page, so every page reads the same claims.
+
+### Example
+
+```python
+from lusid.exceptions import ApiException
+from lusid.extensions.configuration_options import ConfigurationOptions
+from lusid.models import *
+from pprint import pprint
+from lusid import (
+    SyncApiClientFactory,
+    WithholdingTaxApi
+)
+
+def main():
+
+    with open("secrets.json", "w") as file:
+        file.write('''
+    {
+        "api":
+        {
+            "tokenUrl":"<your-token-url>",
+            "lusidUrl":"https://<your-domain>.lusid.com/api",
+            "username":"<your-username>",
+            "password":"<your-password>",
+            "clientId":"<your-client-id>",
+            "clientSecret":"<your-client-secret>"
+        }
+    }''')
+
+    # Use the lusid SyncApiClientFactory to build Api instances with a configured api client
+    # By default this will read config from environment variables
+    # Then from a secrets.json file found in the current working directory
+
+    # uncomment the below to use configuration overrides
+    # opts = ConfigurationOptions();
+    # opts.total_timeout_ms = 30_000
+
+    # uncomment the below to use an api client factory with overrides
+    # api_client_factory = SyncApiClientFactory(opts=opts)
+
+    api_client_factory = SyncApiClientFactory()
+
+    # Enter a context with an instance of the SyncApiClientFactory to ensure the connection pool is closed after use
+    
+    # Create an instance of the API class
+    api_instance = api_client_factory.build(WithholdingTaxApi)
+
+    # Objects can be created either via the class constructor, or using the 'from_dict' or 'from_json' methods
+    # Change the lines below to switch approach
+    # query_withholding_tax_claims_request = QueryWithholdingTaxClaimsRequest.from_json("")
+    # query_withholding_tax_claims_request = QueryWithholdingTaxClaimsRequest.from_dict({})
+    query_withholding_tax_claims_request = QueryWithholdingTaxClaimsRequest()
+    as_at = '2013-10-20T19:20:30+01:00' # datetime | The asAt datetime at which to list the claims. Defaults to the latest version if not specified. (optional)
+    limit = 56 # int | When paginating, limit the number of returned claims to this many. Defaults to 100 if not specified. (optional)
+    page = 'page_example' # str | The pagination token to use to continue listing claims; this value is returned from the               previous call. If a pagination token is provided, the request body, limit and asAt fields must not have changed               since the original request. (optional)
+
+    try:
+        # uncomment the below to set overrides at the request level
+        # api_response =  api_instance.query_withholding_tax_claims(query_withholding_tax_claims_request, as_at=as_at, limit=limit, page=page, opts=opts)
+
+        # [EARLY ACCESS] QueryWithholdingTaxClaims: Query the Withholding Tax reclaim claims of portfolios.
+        api_response = api_instance.query_withholding_tax_claims(query_withholding_tax_claims_request, as_at=as_at, limit=limit, page=page)
+        pprint(api_response)
+
+    except ApiException as e:
+        print("Exception when calling WithholdingTaxApi->query_withholding_tax_claims: %s\n" % e)
+
+main()
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **query_withholding_tax_claims_request** | [**QueryWithholdingTaxClaimsRequest**](QueryWithholdingTaxClaimsRequest.md)| The portfolios and portfolio groups, the trade dates of the dividends, and the effective datetime of the list. | 
+ **as_at** | **datetime**| The asAt datetime at which to list the claims. Defaults to the latest version if not specified. | [optional] 
+ **limit** | **int**| When paginating, limit the number of returned claims to this many. Defaults to 100 if not specified. | [optional] 
+ **page** | **str**| The pagination token to use to continue listing claims; this value is returned from the               previous call. If a pagination token is provided, the request body, limit and asAt fields must not have changed               since the original request. | [optional] 
+
+### Return type
+
+[**ResourceListOfWithholdingTaxClaim**](ResourceListOfWithholdingTaxClaim.md)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json-patch+json, application/json, text/json, application/*+json
+ - **Accept**: text/plain, application/json, text/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | The Withholding Tax reclaim claims of the portfolios. |  -  |
 **400** | The details of the input related failure |  -  |
 **0** | Error response |  -  |
 

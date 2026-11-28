@@ -31,7 +31,10 @@ class RecResultReview(BaseModel):
     status:  StrictStr = Field(...,alias="status", description="The review workflow state: NotRequired, Required or Reviewed. The review configuration sets it. A run sets it to Required when a Force Match no longer holds. Available values: NotRequired, Required, Reviewed.") 
     decision:  Optional[StrictStr] = Field(None,alias="decision", description="The recorded review decision. Null until a decision is made. Available values: Acknowledge, FixAtSource, FixAsGroup, Accept, ForceMatch, Tolerate.") 
     decision_group: Optional[RecResultDecisionGroup] = Field(default=None, alias="decisionGroup")
-    __properties = ["status", "decision", "decisionGroup"]
+    as_at_decided: Optional[datetime] = Field(default=None, description="When the decision was last recorded or affirmed. Null while there is no decision, and on results decided before this field was introduced until they are next decided or affirmed.", alias="asAtDecided")
+    propagate_until: Optional[datetime] = Field(default=None, description="The propagation date given with the decision, or null if none was given.", alias="propagateUntil")
+    propagated: StrictBool = Field(description="Whether the decision was propagated from the previous instance rather than recorded by a person.")
+    __properties = ["status", "decision", "decisionGroup", "asAtDecided", "propagateUntil", "propagated"]
 
     class Config:
         """Pydantic configuration"""
@@ -73,6 +76,16 @@ class RecResultReview(BaseModel):
         if self.decision is None and "decision" in self.__fields_set__:
             _dict['decision'] = None
 
+        # set to None if as_at_decided (nullable) is None
+        # and __fields_set__ contains the field
+        if self.as_at_decided is None and "as_at_decided" in self.__fields_set__:
+            _dict['asAtDecided'] = None
+
+        # set to None if propagate_until (nullable) is None
+        # and __fields_set__ contains the field
+        if self.propagate_until is None and "propagate_until" in self.__fields_set__:
+            _dict['propagateUntil'] = None
+
         return _dict
 
     @classmethod
@@ -87,7 +100,10 @@ class RecResultReview(BaseModel):
         _obj = RecResultReview.parse_obj({
             "status": obj.get("status"),
             "decision": obj.get("decision"),
-            "decision_group": RecResultDecisionGroup.from_dict(obj.get("decisionGroup")) if obj.get("decisionGroup") is not None else None
+            "decision_group": RecResultDecisionGroup.from_dict(obj.get("decisionGroup")) if obj.get("decisionGroup") is not None else None,
+            "as_at_decided": obj.get("asAtDecided"),
+            "propagate_until": obj.get("propagateUntil"),
+            "propagated": obj.get("propagated")
         })
         return _obj
 

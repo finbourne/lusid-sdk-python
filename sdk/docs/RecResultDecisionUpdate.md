@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 **value** | **str** | The decision value. Null nullifies the decision. Available values: Acknowledge, FixAtSource, FixAsGroup, Accept, ForceMatch, Tolerate. | [optional] 
 **affirm** | **bool** | Whether to affirm an existing decision (e.g. after revisions were requested). | [optional] 
 **core_rules_excused** | **List[str]** | The ruleNames of the core rules excused by a ForceMatch. Identical on every group member; non-null only for ForceMatch. | [optional] 
+**propagate_until** | **str** | A date-time or cut label up to which the decision propagates to later instances. Exclusive: an instance instantiated on it does not receive the decision. Allowed with any decision value, not with affirm or without a value. Must be later than the asAtInstantiated of the result&#39;s instance. Identical on every member of a group decision. Recording a decision again replaces it; omitting it leaves none. | [optional] 
 ## Example
 
 ```python
@@ -20,7 +21,8 @@ value: Optional[StrictStr] = "example_value"
 affirm: Optional[StrictBool] = # Replace with your value
 affirm:Optional[StrictBool] = None
 core_rules_excused: Optional[List[StrictStr]] = # Replace with your value
-rec_result_decision_update_instance = RecResultDecisionUpdate(value=value, affirm=affirm, core_rules_excused=core_rules_excused)
+propagate_until: Optional[StrictStr] = "example_propagate_until"
+rec_result_decision_update_instance = RecResultDecisionUpdate(value=value, affirm=affirm, core_rules_excused=core_rules_excused, propagate_until=propagate_until)
 
 ```
 

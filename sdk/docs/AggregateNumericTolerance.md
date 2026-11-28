@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **offset** | **str** | How the threshold should be applied to the reference side value. Defaults to Either. Available values: Above, Below, Either. | [optional] 
 **tolerance_type** | **str** | Polymorphic discriminator. Supported types: CoreStringCross, CoreAttributeOptionality, CoreDateTolerance, Numeric, CoreMatchingSet. Available values: CoreStringCross, CoreAttributeOptionality, CoreDateTolerance, Numeric, CoreMatchingSet. | 
 **rule_name** | **str** | The reference name of the rule that this tolerance relaxes. | 
+**condition** | **str** | A condition over the core rule values of a pair, e.g. CoreRules[Currency].leftValue eq &#39;JPY&#39;. CoreRules[&lt;rule&gt;] without a side holds if it holds on either side. For each pair, the first numeric tolerance of the rule whose condition holds is the only one that applies. If its threshold rejects the difference, a later tolerance cannot accept it. If no condition holds, the values must agree exactly. Omit the condition to apply the tolerance to every pair. A rule can have at most one tolerance without a condition, and no two tolerances with the same condition. | [optional] 
 ## Example
 
 ```python
@@ -26,7 +27,8 @@ threshold_priority: Optional[StrictStr] = "example_threshold_priority"
 offset: Optional[StrictStr] = "example_offset"
 tolerance_type: StrictStr = "example_tolerance_type"
 rule_name: StrictStr = "example_rule_name"
-aggregate_numeric_tolerance_instance = AggregateNumericTolerance(reference_side=reference_side, absolute_threshold=absolute_threshold, relative_threshold=relative_threshold, threshold_priority=threshold_priority, offset=offset, tolerance_type=tolerance_type, rule_name=rule_name)
+condition: Optional[StrictStr] = "example_condition"
+aggregate_numeric_tolerance_instance = AggregateNumericTolerance(reference_side=reference_side, absolute_threshold=absolute_threshold, relative_threshold=relative_threshold, threshold_priority=threshold_priority, offset=offset, tolerance_type=tolerance_type, rule_name=rule_name, condition=condition)
 
 ```
 

@@ -168,6 +168,11 @@ class RecResultItem(BaseModel):
             instance.actual_instance = RecResultExternalIdentifiersItem.from_json(json_str)
             return instance
 
+        # check if data type is `RecResultExternalIdentifiersItem`
+        if _data_type == "Person":
+            instance.actual_instance = RecResultExternalIdentifiersItem.from_json(json_str)
+            return instance
+
         # check if data type is `RecResultResourceIdItem`
         if _data_type == "Portfolio":
             instance.actual_instance = RecResultResourceIdItem.from_json(json_str)

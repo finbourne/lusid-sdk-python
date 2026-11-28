@@ -163,6 +163,8 @@ class InstrumentEventType(str, Enum):
     INTERESTPAYMENTWITHPRINCIPALEVENT = 'InterestPaymentWithPrincipalEvent'
     INCREASEINVALUEEVENT = 'IncreaseInValueEvent'
     FLEXIBLEREPOCOLLATERALSUBSTITUTIONEVENT = 'FlexibleRepoCollateralSubstitutionEvent'
+    DECREASEINVALUEEVENT = 'DecreaseInValueEvent'
+    ODDLOTSALEPURCHASEEVENT = 'OddLotSalePurchaseEvent'
 
     @classmethod
     def from_json(cls, json_str: str) -> InstrumentEventType:

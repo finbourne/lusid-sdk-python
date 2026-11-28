@@ -1,6 +1,6 @@
 # IndicativeAmountMetric
 
-The amount a seed amount has grown to by the end of each period of the grid: the seed amount multiplied by  one plus the return since the start of the requested range, geometrically linking the period returns, or  by one plus the return over a window looking back from each period when one is given.
+The amount a seed amount grows to: the seed amount multiplied by one plus the return over the metric's  window. Without a window that is the return of each period, as for the lookback 'PERIODRETURN', so every  period starts again from the seed amount.
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------

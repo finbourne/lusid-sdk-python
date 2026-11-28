@@ -17,7 +17,7 @@ Name | Type | Description | Notes
 **cost_portfolio_ccy** | [**CurrencyAndAmount**](CurrencyAndAmount.md) |  | 
 **currency** | **str** | The commitment currency of the line. | [optional] 
 **holding_id** | **int** | A single identifier for the line within the portfolio, constructed from the LusidInstrumentId, sub-holding keys and currency. | [optional] 
-**investor_record_id** | **str** | The identifier of the investor record the line belongs to, as the register shows it. | 
+**investor_record_id** | **str** | The identifier of the investor record the line belongs to, as the partners register serves it: the value of its Instrument/default/FundEntityId property when it has one, otherwise the InvestorEntityId its CapitalInterest declares when that is a single value, otherwise its LUSID instrument id. An InvestorEntityId in the &#39;idTypeScope/idTypeCode/value&#39; form is served as the LUSID instrument id until the partner routes accept that form. | 
 **commitment_line_id** | **str** | The identifier of the commitment (register) line, as its capital-interest instrument declares it. | 
 **committed** | **float** | The committed capital, in the commitment currency. | 
 **uncalled_commitment** | **float** | The commitment not yet called, in the commitment currency. | 

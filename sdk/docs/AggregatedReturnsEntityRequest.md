@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **to_effective_at** | **str** |  | [optional] 
 **as_at** | **datetime** |  | [optional] 
 **currency** | **str** |  | [optional] 
+**output_frequency** | **str** | Available values: Daily, Weekly, Monthly, Quarterly, HalfYearly, Yearly. | [optional] 
 ## Example
 
 ```python
@@ -29,7 +30,8 @@ from_effective_at: Optional[StrictStr] = "example_from_effective_at"
 to_effective_at: Optional[StrictStr] = "example_to_effective_at"
 as_at: Optional[datetime] = # Replace with your value
 currency: Optional[StrictStr] = "example_currency"
-aggregated_returns_entity_request_instance = AggregatedReturnsEntityRequest(entity=entity, returns_id=returns_id, metrics=metrics, period=period, from_effective_at=from_effective_at, to_effective_at=to_effective_at, as_at=as_at, currency=currency)
+output_frequency: Optional[StrictStr] = "example_output_frequency"
+aggregated_returns_entity_request_instance = AggregatedReturnsEntityRequest(entity=entity, returns_id=returns_id, metrics=metrics, period=period, from_effective_at=from_effective_at, to_effective_at=to_effective_at, as_at=as_at, currency=currency, output_frequency=output_frequency)
 
 ```
 

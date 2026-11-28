@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **user_id** | **str** | The user who submitted the review. | 
 **comment_text** | **str** | An optional comment from the submitter. | [optional] 
-**as_at_submitted** | **datetime** | The asAt datetime at which the submission was made. | 
+**as_at_submitted** | **datetime** | The asAt the submission used. For a manual submission, this is the latest asAt when it was requested. For an automatic submission, this is the asAt of the review that triggered it. | 
 **as_at_superseded** | **datetime** | The asAt datetime at which this entry was superseded. Null when it is the current standing entry. | [optional] 
 ## Example
 

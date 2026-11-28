@@ -22,6 +22,7 @@ from typing import List, Dict, Optional, Any, Union, TYPE_CHECKING
 from typing_extensions import Annotated
 from pydantic.v1 import BaseModel, StrictStr, StrictInt, StrictBool, StrictFloat, StrictBytes, Field, validator, ValidationError, conlist, constr
 from datetime import datetime
+from lusid.models.management_fee_currency_totals import ManagementFeeCurrencyTotals
 from lusid.models.management_fee_line import ManagementFeeLine
 from lusid.models.management_fee_totals import ManagementFeeTotals
 from lusid.models.resource_id import ResourceId
@@ -35,11 +36,12 @@ class ManagementFeeResult(BaseModel):
     period_end: datetime = Field(description="The end of the fee period, inclusive.", alias="periodEnd")
     basis:  StrictStr = Field(...,alias="basis", description="The capital base the fee is charged on. Available values: Auto, CommittedCapital, InvestedCapital. Auto charges on committed capital until the investment period ends and on invested capital after.") 
     lines: List[ManagementFeeLine] = Field(description="The fee per partner.")
-    totals: ManagementFeeTotals
+    totals: Optional[ManagementFeeTotals] = None
     booked_transaction_ids: List[StrictStr] = Field(description="The identifiers of the transactions booked, if any.", alias="bookedTransactionIds")
     fund_transaction_ids: Optional[List[StrictStr]] = Field(default=None, description="The identifiers of the fee transactions the run holds in the fund's own books, one per partner and fee component, when the run was booked.", alias="fundTransactionIds")
     warnings: Optional[List[StrictStr]] = Field(default=None, description="What booking the run noticed but did not refuse, each starting with its code, for example a payment to the manager on the fee payable in a currency other than the fee's, which settles none of the payable an offset is set against (FeePaymentCurrencyIgnored), or a prepaid period in the year to the run's period end whose split between the fee payable and the receivable from the manager is out of date, because a payment to the manager was booked, amended or cancelled since it was derived (FeePrepaidSplitStale): its balances are provisional until the period is re-split. Absent when there is nothing to warn of.")
-    __properties = ["fundId", "periodStart", "periodEnd", "basis", "lines", "totals", "bookedTransactionIds", "fundTransactionIds", "warnings"]
+    totals_by_currency: Optional[List[ManagementFeeCurrencyTotals]] = Field(default=None, description="The totals per currency the partners are charged the fee in, on every run, whether they are charged in one currency or several.", alias="totalsByCurrency")
+    __properties = ["fundId", "periodStart", "periodEnd", "basis", "lines", "totals", "bookedTransactionIds", "fundTransactionIds", "warnings", "totalsByCurrency"]
 
     class Config:
         """Pydantic configuration"""
@@ -86,6 +88,13 @@ class ManagementFeeResult(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of totals
         if self.totals:
             _dict['totals'] = self.totals.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of each item in totals_by_currency (list)
+        _items = []
+        if self.totals_by_currency:
+            for _item in self.totals_by_currency:
+                if _item:
+                    _items.append(_item.to_dict())
+            _dict['totalsByCurrency'] = _items
         # set to None if fund_transaction_ids (nullable) is None
         # and __fields_set__ contains the field
         if self.fund_transaction_ids is None and "fund_transaction_ids" in self.__fields_set__:
@@ -95,6 +104,11 @@ class ManagementFeeResult(BaseModel):
         # and __fields_set__ contains the field
         if self.warnings is None and "warnings" in self.__fields_set__:
             _dict['warnings'] = None
+
+        # set to None if totals_by_currency (nullable) is None
+        # and __fields_set__ contains the field
+        if self.totals_by_currency is None and "totals_by_currency" in self.__fields_set__:
+            _dict['totalsByCurrency'] = None
 
         return _dict
 
@@ -116,7 +130,8 @@ class ManagementFeeResult(BaseModel):
             "totals": ManagementFeeTotals.from_dict(obj.get("totals")) if obj.get("totals") is not None else None,
             "booked_transaction_ids": obj.get("bookedTransactionIds"),
             "fund_transaction_ids": obj.get("fundTransactionIds"),
-            "warnings": obj.get("warnings")
+            "warnings": obj.get("warnings"),
+            "totals_by_currency": [ManagementFeeCurrencyTotals.from_dict(_item) for _item in obj.get("totalsByCurrency")] if obj.get("totalsByCurrency") is not None else None
         })
         return _obj
 

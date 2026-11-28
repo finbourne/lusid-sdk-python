@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 **run_id** | [**ResourceId**](ResourceId.md) |  | 
 **portfolio_entity_ids** | [**List[PortfolioEntityId]**](PortfolioEntityId.md) |  | [optional] 
 **property_keys** | **List[str]** |  | [optional] 
+**include_portfolio_results** | **bool** |  | [optional] 
 ## Example
 
 ```python
@@ -19,7 +20,9 @@ from datetime import datetime
 run_id: ResourceId = # Replace with your value
 portfolio_entity_ids: Optional[List[PortfolioEntityId]] = # Replace with your value
 property_keys: Optional[List[StrictStr]] = # Replace with your value
-decorated_compliance_run_summary_request_instance = DecoratedComplianceRunSummaryRequest(run_id=run_id, portfolio_entity_ids=portfolio_entity_ids, property_keys=property_keys)
+include_portfolio_results: Optional[StrictBool] = # Replace with your value
+include_portfolio_results:Optional[StrictBool] = None
+decorated_compliance_run_summary_request_instance = DecoratedComplianceRunSummaryRequest(run_id=run_id, portfolio_entity_ids=portfolio_entity_ids, property_keys=property_keys, include_portfolio_results=include_portfolio_results)
 
 ```
 

@@ -29,7 +29,7 @@ class RecSubmission(BaseModel):
     """
     user_id:  StrictStr = Field(...,alias="userId", description="The user who submitted the review.") 
     comment_text:  Optional[StrictStr] = Field(None,alias="commentText", description="An optional comment from the submitter.") 
-    as_at_submitted: datetime = Field(description="The asAt datetime at which the submission was made.", alias="asAtSubmitted")
+    as_at_submitted: datetime = Field(description="The asAt the submission used. For a manual submission, this is the latest asAt when it was requested. For an automatic submission, this is the asAt of the review that triggered it.", alias="asAtSubmitted")
     as_at_superseded: Optional[datetime] = Field(default=None, description="The asAt datetime at which this entry was superseded. Null when it is the current standing entry.", alias="asAtSuperseded")
     __properties = ["userId", "commentText", "asAtSubmitted", "asAtSuperseded"]
 

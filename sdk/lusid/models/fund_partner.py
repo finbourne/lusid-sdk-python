@@ -30,7 +30,7 @@ class FundPartner(BaseModel):
     """
     A register line of a partnership fund: one partner's commitment and its capital balances at an effective date.  # noqa: E501
     """
-    investor_record_id:  StrictStr = Field(...,alias="investorRecordId", description="The identifier of the investor record this register line belongs to.") 
+    investor_record_id:  StrictStr = Field(...,alias="investorRecordId", description="The identifier of the investor record this register line belongs to: the value of its Instrument/default/FundEntityId property when it has one, otherwise the InvestorEntityId its CapitalInterest declares when that is a single value, otherwise its LUSID instrument id. An InvestorEntityId in the 'idTypeScope/idTypeCode/value' form is served as the LUSID instrument id until the partner routes accept that form.") 
     display_name:  Optional[StrictStr] = Field(None,alias="displayName", description="The display name of the partner.") 
     commitment_line_id:  StrictStr = Field(...,alias="commitmentLineId", description="The identifier of the commitment (register) line.") 
     lusid_instrument_id:  StrictStr = Field(...,alias="lusidInstrumentId", description="The LUSID instrument identifier of the register line's capital-interest instrument.") 

@@ -30,7 +30,8 @@ class NavType(BaseModel):
     """
     NavType
     """
-    status:  StrictStr = Field(...,alias="status", description="The Status of the Nav Type. Available values: Active, Inactive.") 
+    status:  StrictStr = Field(...,alias="status", description="The Status of the Nav Type: Active, Inactive or InFlux. A follower added to a leader that already has finalised valuation points is InFlux until those points have been back-filled for it; it cannot be reported on while InFlux. Available values: Active, Inactive, InFlux.") 
+    reporting_from_valuation_point_code:  Optional[StrictStr] = Field(None,alias="reportingFromValuationPointCode", description="The code of the earliest of the leader's finalised valuation points a back-filled follower Nav Type can be reported from. That point carries the true-up of every earlier period the back-fill could not value and is reported with the status Initialising. Read-only; not set on a leader, on a follower that needed no back-fill, or while the follower is InFlux.") 
     code:  Optional[StrictStr] = Field(None,alias="code", description="The Code for the Nav Type. Must be unique within the Fund.") 
     display_name:  Optional[StrictStr] = Field(None,alias="displayName", description="The Display Name for the Nav Type. Must be unique within the Fund.") 
     description:  Optional[StrictStr] = Field(None,alias="description", description="The Description for the Nav Type.") 
@@ -55,7 +56,7 @@ class NavType(BaseModel):
     valuation_template_id: Optional[ResourceId] = Field(default=None, alias="valuationTemplateId")
     chargeable_gains_regime:  Optional[StrictStr] = Field(None,alias="chargeableGainsRegime", description="The chargeable gains regime the Nav Type's derived portfolio is elected into. This can be: Default or UkChargeableGains. Omit it, or supply Default, to leave the derived portfolio inheriting its parent portfolio's regime. Under UkChargeableGains, in-scope holdings in the derived portfolio are depleted under the UK chargeable gains rules regardless of the Nav Type's accounting method; it requires the Fund's base currency to be GBP. Available values: Default, UkChargeableGains.") 
     cash_cost_relief_method:  Optional[StrictStr] = Field(None,alias="cashCostReliefMethod", description="How this Nav Type relieves base cost when a cash position's local balance reduces towards zero. This can be: AverageCost or SettlementAmount. Omit it, or supply AverageCost, and a cash disposal releases the position's average base cost and posts the difference to the contra leg as realised FX on the settlement date. Under SettlementAmount, a cash disposal releases the base amount at which the contra leg of the same transaction is posted, so the settlement nets to nil in base currency and no realised FX is posted on the cash leg; the cash position then carries the unrecognised FX in its base cost until the deemed exposure event recognises it. It cannot be combined with calculateTradeDateToSettlementFxPnL, whether set on the Nav Type's settlement configuration or inherited from a portfolio's; a valuation point on the Nav Type fails while a transaction type in its scope turns calculateTradeDateToSettlementFxPnL on for a movement; and it can be changed on an existing Nav Type only while the Nav Type has no positions. Available values: AverageCost, SettlementAmount.") 
-    __properties = ["status", "code", "displayName", "description", "chartOfAccountsId", "postingModuleCodes", "cleardownModuleCodes", "settlementConfiguration", "valuationRecipeId", "holdingRecipeId", "accountingMethod", "subHoldingKeys", "amortisationMethod", "transactionTypeScope", "cashGainLossCalculationDate", "amortisationRuleSetId", "leaderNavTypeCode", "transactionTemplateScope", "transactionExclusionFilter", "pricingBasis", "swingPricing", "notionalDealingCostTableId", "valuationTemplateId", "chargeableGainsRegime", "cashCostReliefMethod"]
+    __properties = ["status", "reportingFromValuationPointCode", "code", "displayName", "description", "chartOfAccountsId", "postingModuleCodes", "cleardownModuleCodes", "settlementConfiguration", "valuationRecipeId", "holdingRecipeId", "accountingMethod", "subHoldingKeys", "amortisationMethod", "transactionTypeScope", "cashGainLossCalculationDate", "amortisationRuleSetId", "leaderNavTypeCode", "transactionTemplateScope", "transactionExclusionFilter", "pricingBasis", "swingPricing", "notionalDealingCostTableId", "valuationTemplateId", "chargeableGainsRegime", "cashCostReliefMethod"]
 
     class Config:
         """Pydantic configuration"""
@@ -113,6 +114,11 @@ class NavType(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of valuation_template_id
         if self.valuation_template_id:
             _dict['valuationTemplateId'] = self.valuation_template_id.to_dict()
+        # set to None if reporting_from_valuation_point_code (nullable) is None
+        # and __fields_set__ contains the field
+        if self.reporting_from_valuation_point_code is None and "reporting_from_valuation_point_code" in self.__fields_set__:
+            _dict['reportingFromValuationPointCode'] = None
+
         # set to None if code (nullable) is None
         # and __fields_set__ contains the field
         if self.code is None and "code" in self.__fields_set__:
@@ -181,6 +187,7 @@ class NavType(BaseModel):
 
         _obj = NavType.parse_obj({
             "status": obj.get("status"),
+            "reporting_from_valuation_point_code": obj.get("reportingFromValuationPointCode"),
             "code": obj.get("code"),
             "display_name": obj.get("displayName"),
             "description": obj.get("description"),

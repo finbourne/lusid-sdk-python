@@ -3,7 +3,8 @@
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**status** | **str** | The Status of the Nav Type. Available values: Active, Inactive. | 
+**status** | **str** | The Status of the Nav Type: Active, Inactive or InFlux. A follower added to a leader that already has finalised valuation points is InFlux until those points have been back-filled for it; it cannot be reported on while InFlux. Available values: Active, Inactive, InFlux. | 
+**reporting_from_valuation_point_code** | **str** | The code of the earliest of the leader&#39;s finalised valuation points a back-filled follower Nav Type can be reported from. That point carries the true-up of every earlier period the back-fill could not value and is reported with the status Initialising. Read-only; not set on a leader, on a follower that needed no back-fill, or while the follower is InFlux. | [optional] 
 **code** | **str** | The Code for the Nav Type. Must be unique within the Fund. | [optional] 
 **display_name** | **str** | The Display Name for the Nav Type. Must be unique within the Fund. | [optional] 
 **description** | **str** | The Description for the Nav Type. | [optional] 
@@ -38,6 +39,7 @@ from pydantic.v1 import BaseModel, StrictStr, StrictInt, StrictBool, StrictFloat
 from datetime import datetime
 
 status: StrictStr = "example_status"
+reporting_from_valuation_point_code: Optional[StrictStr] = "example_reporting_from_valuation_point_code"
 code: Optional[StrictStr] = "example_code"
 display_name: Optional[StrictStr] = "example_display_name"
 description: Optional[StrictStr] = "example_description"
@@ -62,7 +64,7 @@ notional_dealing_cost_table_id: Optional[ResourceId] = # Replace with your value
 valuation_template_id: Optional[ResourceId] = # Replace with your value
 chargeable_gains_regime: Optional[StrictStr] = "example_chargeable_gains_regime"
 cash_cost_relief_method: Optional[StrictStr] = "example_cash_cost_relief_method"
-nav_type_instance = NavType(status=status, code=code, display_name=display_name, description=description, chart_of_accounts_id=chart_of_accounts_id, posting_module_codes=posting_module_codes, cleardown_module_codes=cleardown_module_codes, settlement_configuration=settlement_configuration, valuation_recipe_id=valuation_recipe_id, holding_recipe_id=holding_recipe_id, accounting_method=accounting_method, sub_holding_keys=sub_holding_keys, amortisation_method=amortisation_method, transaction_type_scope=transaction_type_scope, cash_gain_loss_calculation_date=cash_gain_loss_calculation_date, amortisation_rule_set_id=amortisation_rule_set_id, leader_nav_type_code=leader_nav_type_code, transaction_template_scope=transaction_template_scope, transaction_exclusion_filter=transaction_exclusion_filter, pricing_basis=pricing_basis, swing_pricing=swing_pricing, notional_dealing_cost_table_id=notional_dealing_cost_table_id, valuation_template_id=valuation_template_id, chargeable_gains_regime=chargeable_gains_regime, cash_cost_relief_method=cash_cost_relief_method)
+nav_type_instance = NavType(status=status, reporting_from_valuation_point_code=reporting_from_valuation_point_code, code=code, display_name=display_name, description=description, chart_of_accounts_id=chart_of_accounts_id, posting_module_codes=posting_module_codes, cleardown_module_codes=cleardown_module_codes, settlement_configuration=settlement_configuration, valuation_recipe_id=valuation_recipe_id, holding_recipe_id=holding_recipe_id, accounting_method=accounting_method, sub_holding_keys=sub_holding_keys, amortisation_method=amortisation_method, transaction_type_scope=transaction_type_scope, cash_gain_loss_calculation_date=cash_gain_loss_calculation_date, amortisation_rule_set_id=amortisation_rule_set_id, leader_nav_type_code=leader_nav_type_code, transaction_template_scope=transaction_template_scope, transaction_exclusion_filter=transaction_exclusion_filter, pricing_basis=pricing_basis, swing_pricing=swing_pricing, notional_dealing_cost_table_id=notional_dealing_cost_table_id, valuation_template_id=valuation_template_id, chargeable_gains_regime=chargeable_gains_regime, cash_cost_relief_method=cash_cost_relief_method)
 
 ```
 

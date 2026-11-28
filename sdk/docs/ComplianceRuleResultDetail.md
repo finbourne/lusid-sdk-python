@@ -14,6 +14,8 @@ Name | Type | Description | Notes
 **rule_description** | **str** |  | 
 **outcome** | **str** |  | 
 **properties** | [**Dict[str, PerpetualProperty]**](PerpetualProperty.md) |  | [optional] 
+**portfolio_results** | [**List[ComplianceRulePortfolioResult]**](ComplianceRulePortfolioResult.md) |  | [optional] 
+**portfolio_results_available** | **bool** |  | 
 ## Example
 
 ```python
@@ -34,7 +36,10 @@ rule_name: StrictStr = "example_rule_name"
 rule_description: StrictStr = "example_rule_description"
 outcome: StrictStr = "example_outcome"
 properties: Optional[Dict[str, PerpetualProperty]] = None
-compliance_rule_result_detail_instance = ComplianceRuleResultDetail(rule_id=rule_id, affected_portfolios_details=affected_portfolios_details, affected_orders=affected_orders, template_id=template_id, template_description=template_description, template_variation=template_variation, status=status, rule_name=rule_name, rule_description=rule_description, outcome=outcome, properties=properties)
+portfolio_results: Optional[List[ComplianceRulePortfolioResult]] = # Replace with your value
+portfolio_results_available: StrictBool = # Replace with your value
+portfolio_results_available:StrictBool = True
+compliance_rule_result_detail_instance = ComplianceRuleResultDetail(rule_id=rule_id, affected_portfolios_details=affected_portfolios_details, affected_orders=affected_orders, template_id=template_id, template_description=template_description, template_variation=template_variation, status=status, rule_name=rule_name, rule_description=rule_description, outcome=outcome, properties=properties, portfolio_results=portfolio_results, portfolio_results_available=portfolio_results_available)
 
 ```
 

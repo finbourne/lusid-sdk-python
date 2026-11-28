@@ -30,7 +30,8 @@ class RecResultDecisionUpdate(BaseModel):
     value:  Optional[StrictStr] = Field(None,alias="value", description="The decision value. Null nullifies the decision. Available values: Acknowledge, FixAtSource, FixAsGroup, Accept, ForceMatch, Tolerate.") 
     affirm: Optional[StrictBool] = Field(default=None, description="Whether to affirm an existing decision (e.g. after revisions were requested).")
     core_rules_excused: Optional[List[StrictStr]] = Field(default=None, description="The ruleNames of the core rules excused by a ForceMatch. Identical on every group member; non-null only for ForceMatch.", alias="coreRulesExcused")
-    __properties = ["value", "affirm", "coreRulesExcused"]
+    propagate_until:  Optional[StrictStr] = Field(None,alias="propagateUntil", description="A date-time or cut label up to which the decision propagates to later instances. Exclusive: an instance instantiated on it does not receive the decision. Allowed with any decision value, not with affirm or without a value. Must be later than the asAtInstantiated of the result's instance. Identical on every member of a group decision. Recording a decision again replaces it; omitting it leaves none.") 
+    __properties = ["value", "affirm", "coreRulesExcused", "propagateUntil"]
 
     class Config:
         """Pydantic configuration"""
@@ -74,6 +75,11 @@ class RecResultDecisionUpdate(BaseModel):
         if self.core_rules_excused is None and "core_rules_excused" in self.__fields_set__:
             _dict['coreRulesExcused'] = None
 
+        # set to None if propagate_until (nullable) is None
+        # and __fields_set__ contains the field
+        if self.propagate_until is None and "propagate_until" in self.__fields_set__:
+            _dict['propagateUntil'] = None
+
         return _dict
 
     @classmethod
@@ -88,7 +94,8 @@ class RecResultDecisionUpdate(BaseModel):
         _obj = RecResultDecisionUpdate.parse_obj({
             "value": obj.get("value"),
             "affirm": obj.get("affirm"),
-            "core_rules_excused": obj.get("coreRulesExcused")
+            "core_rules_excused": obj.get("coreRulesExcused"),
+            "propagate_until": obj.get("propagateUntil")
         })
         return _obj
 

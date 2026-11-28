@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **decision** | **str** | The decision made. Available values: Approve, RequestRevisions. | 
 **reason** | **str** | Rationale for the decision. | [optional] 
 **user_id** | **str** | The approver who made the decision. | 
-**as_at_decided** | **datetime** | The asAt datetime at which the decision was made. | 
+**as_at_decided** | **datetime** | The asAt the decision used. This is the latest asAt when it was requested. | 
 **as_at_superseded** | **datetime** | The asAt datetime at which this entry was superseded. Null when it is the current standing entry. | [optional] 
 ## Example
 

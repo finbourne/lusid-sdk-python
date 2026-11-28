@@ -22,6 +22,7 @@ from typing import List, Dict, Optional, Any, Union, TYPE_CHECKING
 from typing_extensions import Annotated
 from pydantic.v1 import BaseModel, StrictStr, StrictInt, StrictBool, StrictFloat, StrictBytes, Field, validator, ValidationError, conlist, constr
 from datetime import datetime
+from lusid.models.compliance_rule_portfolio_result import ComplianceRulePortfolioResult
 from lusid.models.compliance_rule_result_portfolio_detail import ComplianceRuleResultPortfolioDetail
 from lusid.models.perpetual_property import PerpetualProperty
 from lusid.models.resource_id import ResourceId
@@ -41,7 +42,9 @@ class ComplianceRuleResultDetail(BaseModel):
     rule_description:  StrictStr = Field(...,alias="ruleDescription") 
     outcome:  StrictStr = Field(...,alias="outcome") 
     properties: Optional[Dict[str, PerpetualProperty]] = None
-    __properties = ["ruleId", "affectedPortfoliosDetails", "affectedOrders", "templateId", "templateDescription", "templateVariation", "status", "ruleName", "ruleDescription", "outcome", "properties"]
+    portfolio_results: Optional[List[ComplianceRulePortfolioResult]] = Field(default=None, alias="portfolioResults")
+    portfolio_results_available: StrictBool = Field(alias="portfolioResultsAvailable")
+    __properties = ["ruleId", "affectedPortfoliosDetails", "affectedOrders", "templateId", "templateDescription", "templateVariation", "status", "ruleName", "ruleDescription", "outcome", "properties", "portfolioResults", "portfolioResultsAvailable"]
 
     class Config:
         """Pydantic configuration"""
@@ -102,10 +105,22 @@ class ComplianceRuleResultDetail(BaseModel):
                 if self.properties[_key]:
                     _field_dict[_key] = self.properties[_key].to_dict()
             _dict['properties'] = _field_dict
+        # override the default output from pydantic by calling `to_dict()` of each item in portfolio_results (list)
+        _items = []
+        if self.portfolio_results:
+            for _item in self.portfolio_results:
+                if _item:
+                    _items.append(_item.to_dict())
+            _dict['portfolioResults'] = _items
         # set to None if properties (nullable) is None
         # and __fields_set__ contains the field
         if self.properties is None and "properties" in self.__fields_set__:
             _dict['properties'] = None
+
+        # set to None if portfolio_results (nullable) is None
+        # and __fields_set__ contains the field
+        if self.portfolio_results is None and "portfolio_results" in self.__fields_set__:
+            _dict['portfolioResults'] = None
 
         return _dict
 
@@ -134,7 +149,9 @@ class ComplianceRuleResultDetail(BaseModel):
                 for _k, _v in obj.get("properties").items()
             )
             if obj.get("properties") is not None
-            else None
+            else None,
+            "portfolio_results": [ComplianceRulePortfolioResult.from_dict(_item) for _item in obj.get("portfolioResults")] if obj.get("portfolioResults") is not None else None,
+            "portfolio_results_available": obj.get("portfolioResultsAvailable")
         })
         return _obj
 

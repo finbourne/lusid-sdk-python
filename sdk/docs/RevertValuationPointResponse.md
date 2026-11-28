@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **href** | **str** | The specific Uniform Resource Identifier (URI) for this resource at the requested effective and asAt datetime. | [optional] 
 **valuation_point_code** | **str** | The code of the Valuation Point. | [optional] 
 **nav_type_code** | **str** | The navTypeCode of the Fund Calendar Entry. This is the code of the NAV type that this Calendar Entry is associated with. | [optional] 
-**status** | **str** | The status of the Valuation Point. Available values: Undefined, Estimate, Final, Candidate, Rejected, Unofficial. | 
+**status** | **str** | The status of the Valuation Point. Available values: Undefined, Estimate, Final, Candidate, Rejected, Initialising, Unofficial. | 
 **apply_clear_down** | **bool** | Indicates whether a clear down was applied when the Valuation Point was created. | [optional] 
 **effective_at** | **datetime** | The effective time of the Valuation Point. | 
 **previous** | [**PreviousValuationPoint**](PreviousValuationPoint.md) |  | [optional] 

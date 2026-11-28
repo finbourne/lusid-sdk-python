@@ -38,7 +38,8 @@ class AggregatedReturnsEntityRequest(BaseModel):
     to_effective_at:  Optional[StrictStr] = Field(None,alias="toEffectiveAt") 
     as_at: Optional[datetime] = Field(default=None, alias="asAt")
     currency:  Optional[StrictStr] = Field(None,alias="currency") 
-    __properties = ["entity", "returnsId", "metrics", "period", "fromEffectiveAt", "toEffectiveAt", "asAt", "currency"]
+    output_frequency:  Optional[StrictStr] = Field(None,alias="outputFrequency", description="Available values: Daily, Weekly, Monthly, Quarterly, HalfYearly, Yearly.") 
+    __properties = ["entity", "returnsId", "metrics", "period", "fromEffectiveAt", "toEffectiveAt", "asAt", "currency", "outputFrequency"]
 
     class Config:
         """Pydantic configuration"""
@@ -110,6 +111,11 @@ class AggregatedReturnsEntityRequest(BaseModel):
         if self.currency is None and "currency" in self.__fields_set__:
             _dict['currency'] = None
 
+        # set to None if output_frequency (nullable) is None
+        # and __fields_set__ contains the field
+        if self.output_frequency is None and "output_frequency" in self.__fields_set__:
+            _dict['outputFrequency'] = None
+
         return _dict
 
     @classmethod
@@ -129,7 +135,8 @@ class AggregatedReturnsEntityRequest(BaseModel):
             "from_effective_at": obj.get("fromEffectiveAt"),
             "to_effective_at": obj.get("toEffectiveAt"),
             "as_at": obj.get("asAt"),
-            "currency": obj.get("currency")
+            "currency": obj.get("currency"),
+            "output_frequency": obj.get("outputFrequency")
         })
         return _obj
 

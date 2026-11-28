@@ -1,0 +1,28 @@
+# QueryWithholdingTaxClaimsRequest
+
+## Properties
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**portfolio_entity_ids** | [**List[PortfolioEntityId]**](PortfolioEntityId.md) | The portfolios and portfolio groups to list claims for. The request is refused if the caller may not read one of them, or one of their sub-holding keys. | 
+**trade_date_from** | **str** | The earliest dividend trade date to list claims for, as a datetime or cut label. Defaults to the claims of every dividend up to tradeDateTo. | [optional] 
+**trade_date_to** | **str** | The latest dividend trade date to list claims for, as a datetime or cut label. Defaults to the effective datetime, and a later date also lists up to the effective datetime. | [optional] 
+**effective_at** | **str** | The effective datetime or cut label of the list. Each claim shows what was received and written off up to this datetime, and its age at this datetime. Defaults to the current LUSID system datetime. | [optional] 
+## Example
+
+```python
+from lusid.models.query_withholding_tax_claims_request import QueryWithholdingTaxClaimsRequest
+from typing import List, Dict, Optional, Any, Union, TYPE_CHECKING
+from typing_extensions import Annotated
+from pydantic.v1 import BaseModel, StrictStr, StrictInt, StrictBool, StrictFloat, StrictBytes, Field, validator, ValidationError, conlist, constr
+from datetime import datetime
+
+portfolio_entity_ids: List[PortfolioEntityId] = # Replace with your value
+trade_date_from: Optional[StrictStr] = "example_trade_date_from"
+trade_date_to: Optional[StrictStr] = "example_trade_date_to"
+effective_at: Optional[StrictStr] = "example_effective_at"
+query_withholding_tax_claims_request_instance = QueryWithholdingTaxClaimsRequest(portfolio_entity_ids=portfolio_entity_ids, trade_date_from=trade_date_from, trade_date_to=trade_date_to, effective_at=effective_at)
+
+```
+
+[Back to Model list](../README.md#documentation-for-models) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to README](../README.md)
+

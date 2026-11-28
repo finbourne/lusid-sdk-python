@@ -31,12 +31,13 @@ class ManagementFeeLine(BaseModel):
     basis_amount: Union[StrictFloat, StrictInt] = Field(description="The capital the fee was charged on.", alias="basisAmount")
     rate: Union[StrictFloat, StrictInt] = Field(description="The annual fee rate applied.")
     day_count_fraction: Union[StrictFloat, StrictInt] = Field(description="The fraction of a year the period covers, on an ACT/365 basis.", alias="dayCountFraction")
-    gross: Union[StrictFloat, StrictInt] = Field(description="The fee before offsets.")
+    gross: Union[StrictFloat, StrictInt] = Field(description="The fee before offsets, rounded to the minor unit of the currency the fee is charged in.")
     offset: Union[StrictFloat, StrictInt] = Field(description="The offset applied to the fee.")
     net: Union[StrictFloat, StrictInt] = Field(description="The fee after offsets.")
     carried_forward: Union[StrictFloat, StrictInt] = Field(description="Offset in excess of the fee, carried forward to the next period.", alias="carriedForward")
     waived: StrictBool = Field(description="Whether the partner is fee-exempt and the fee was waived.")
-    __properties = ["investorRecordId", "basisAmount", "rate", "dayCountFraction", "gross", "offset", "net", "carriedForward", "waived"]
+    currency:  Optional[StrictStr] = Field(None,alias="currency", description="The currency the fee is charged in and rounded to: the partner's commitment currency, or the fund's base currency when the partner names none.") 
+    __properties = ["investorRecordId", "basisAmount", "rate", "dayCountFraction", "gross", "offset", "net", "carriedForward", "waived", "currency"]
 
     class Config:
         """Pydantic configuration"""
@@ -70,6 +71,11 @@ class ManagementFeeLine(BaseModel):
                           exclude={
                           },
                           exclude_none=True)
+        # set to None if currency (nullable) is None
+        # and __fields_set__ contains the field
+        if self.currency is None and "currency" in self.__fields_set__:
+            _dict['currency'] = None
+
         return _dict
 
     @classmethod
@@ -90,7 +96,8 @@ class ManagementFeeLine(BaseModel):
             "offset": obj.get("offset"),
             "net": obj.get("net"),
             "carried_forward": obj.get("carriedForward"),
-            "waived": obj.get("waived")
+            "waived": obj.get("waived"),
+            "currency": obj.get("currency")
         })
         return _obj
 

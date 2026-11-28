@@ -34,7 +34,8 @@ class AggregateNumericTolerance(BaseModel):
     offset:  Optional[StrictStr] = Field(None,alias="offset", description="How the threshold should be applied to the reference side value. Defaults to Either. Available values: Above, Below, Either.") 
     tolerance_type:  StrictStr = Field(...,alias="toleranceType", description="Polymorphic discriminator. Supported types: CoreStringCross, CoreAttributeOptionality, CoreDateTolerance, Numeric, CoreMatchingSet. Available values: CoreStringCross, CoreAttributeOptionality, CoreDateTolerance, Numeric, CoreMatchingSet.") 
     rule_name:  StrictStr = Field(...,alias="ruleName", description="The reference name of the rule that this tolerance relaxes.") 
-    __properties = ["referenceSide", "absoluteThreshold", "relativeThreshold", "thresholdPriority", "offset", "toleranceType", "ruleName"]
+    condition:  Optional[StrictStr] = Field(None,alias="condition", description="A condition over the core rule values of a pair, e.g. CoreRules[Currency].leftValue eq 'JPY'. CoreRules[<rule>] without a side holds if it holds on either side. For each pair, the first numeric tolerance of the rule whose condition holds is the only one that applies. If its threshold rejects the difference, a later tolerance cannot accept it. If no condition holds, the values must agree exactly. Omit the condition to apply the tolerance to every pair. A rule can have at most one tolerance without a condition, and no two tolerances with the same condition.") 
+    __properties = ["referenceSide", "absoluteThreshold", "relativeThreshold", "thresholdPriority", "offset", "toleranceType", "ruleName", "condition"]
 
     class Config:
         """Pydantic configuration"""
@@ -88,6 +89,11 @@ class AggregateNumericTolerance(BaseModel):
         if self.offset is None and "offset" in self.__fields_set__:
             _dict['offset'] = None
 
+        # set to None if condition (nullable) is None
+        # and __fields_set__ contains the field
+        if self.condition is None and "condition" in self.__fields_set__:
+            _dict['condition'] = None
+
         return _dict
 
     @classmethod
@@ -106,7 +112,8 @@ class AggregateNumericTolerance(BaseModel):
             "threshold_priority": obj.get("thresholdPriority"),
             "offset": obj.get("offset"),
             "tolerance_type": obj.get("toleranceType"),
-            "rule_name": obj.get("ruleName")
+            "rule_name": obj.get("ruleName"),
+            "condition": obj.get("condition")
         })
         return _obj
 

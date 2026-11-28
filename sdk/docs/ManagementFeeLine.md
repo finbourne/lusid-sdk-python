@@ -8,11 +8,12 @@ Name | Type | Description | Notes
 **basis_amount** | **float** | The capital the fee was charged on. | 
 **rate** | **float** | The annual fee rate applied. | 
 **day_count_fraction** | **float** | The fraction of a year the period covers, on an ACT/365 basis. | 
-**gross** | **float** | The fee before offsets. | 
+**gross** | **float** | The fee before offsets, rounded to the minor unit of the currency the fee is charged in. | 
 **offset** | **float** | The offset applied to the fee. | 
 **net** | **float** | The fee after offsets. | 
 **carried_forward** | **float** | Offset in excess of the fee, carried forward to the next period. | 
 **waived** | **bool** | Whether the partner is fee-exempt and the fee was waived. | 
+**currency** | **str** | The currency the fee is charged in and rounded to: the partner&#39;s commitment currency, or the fund&#39;s base currency when the partner names none. | [optional] 
 ## Example
 
 ```python
@@ -32,7 +33,8 @@ net: Union[StrictFloat, StrictInt] = # Replace with your value
 carried_forward: Union[StrictFloat, StrictInt] = # Replace with your value
 waived: StrictBool = # Replace with your value
 waived:StrictBool = True
-management_fee_line_instance = ManagementFeeLine(investor_record_id=investor_record_id, basis_amount=basis_amount, rate=rate, day_count_fraction=day_count_fraction, gross=gross, offset=offset, net=net, carried_forward=carried_forward, waived=waived)
+currency: Optional[StrictStr] = "example_currency"
+management_fee_line_instance = ManagementFeeLine(investor_record_id=investor_record_id, basis_amount=basis_amount, rate=rate, day_count_fraction=day_count_fraction, gross=gross, offset=offset, net=net, carried_forward=carried_forward, waived=waived, currency=currency)
 
 ```
 

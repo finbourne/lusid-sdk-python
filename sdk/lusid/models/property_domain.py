@@ -88,6 +88,7 @@ class PropertyDomain(str, Enum):
     COMPLEXMARKETDATA = 'ComplexMarketData'
     COMPLIANCERUNSUMMARY = 'ComplianceRunSummary'
     COMPLIANCERULE = 'ComplianceRule'
+    COMPLIANCERULEGROUPV3 = 'ComplianceRuleGroupV3'
     COMPLIANCERUNINFO = 'ComplianceRunInfo'
     CORPORATEACTIONSOURCE = 'CorporateActionSource'
     COUNTERPARTYAGREEMENT = 'CounterpartyAgreement'
@@ -131,6 +132,7 @@ class PropertyDomain(str, Enum):
     COLLATERALAGREEMENT = 'CollateralAgreement'
     ELIGIBLECOLLATERALSCHEDULE = 'EligibleCollateralSchedule'
     RELATIONALDATASETDEFINITION = 'RelationalDatasetDefinition'
+    COMPLIANCERULEV3 = 'ComplianceRuleV3'
 
     @classmethod
     def from_json(cls, json_str: str) -> PropertyDomain:

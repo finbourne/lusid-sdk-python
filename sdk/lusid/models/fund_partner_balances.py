@@ -25,7 +25,7 @@ from datetime import datetime
 
 class FundPartnerBalances(BaseModel):
     """
-    The capital balances of one register line, in the commitment currency.  # noqa: E501
+    The capital balances of one register line, in the commitment currency, with what it paid outside the commitment in both currencies.  # noqa: E501
     """
     committed: Union[StrictFloat, StrictInt] = Field(description="The committed capital.")
     uncalled_commitment: Union[StrictFloat, StrictInt] = Field(description="The commitment not yet called.", alias="uncalledCommitment")
@@ -36,7 +36,9 @@ class FundPartnerBalances(BaseModel):
     funded: Union[StrictFloat, StrictInt] = Field(description="The funded capital.")
     outstanding_calls: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Capital called but not yet paid in, counting capital that was returned as recallable and has since been recalled. Omitted while a line that has had returned capital marked recallable has not been rebuilt with recalled capital as a balance, since the figure could then miss an unpaid recall.", alias="outstandingCalls")
     call_credit: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The credit an equalisation kept against the line's future calls, less what later calls have drawn on it: a liability to the partner, not capital, until a call applies it. Zero when the line holds none.", alias="callCredit")
-    __properties = ["committed", "uncalledCommitment", "paidIn", "returned", "recallable", "unfunded", "funded", "outstandingCalls", "callCredit"]
+    calls_outside_commitment: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The cumulative capital the partner has paid outside the commitment, in the commitment currency: the call components named outside it (by default equalisation interest and late-payment interest), counted when they are received. One total across every such component. It is neither paid-in capital nor a draw on the uncalled commitment, so it moves no other balance. Zero when the line has paid none.", alias="callsOutsideCommitment")
+    calls_outside_commitment_portfolio_ccy: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The capital the partner has paid outside the commitment, in the base currency of the portfolio that holds the register line: each receipt at the rate it was booked at, never re-translated at a later rate. Zero when the line has paid none.", alias="callsOutsideCommitmentPortfolioCcy")
+    __properties = ["committed", "uncalledCommitment", "paidIn", "returned", "recallable", "unfunded", "funded", "outstandingCalls", "callCredit", "callsOutsideCommitment", "callsOutsideCommitmentPortfolioCcy"]
 
     class Config:
         """Pydantic configuration"""
@@ -95,7 +97,9 @@ class FundPartnerBalances(BaseModel):
             "unfunded": obj.get("unfunded"),
             "funded": obj.get("funded"),
             "outstanding_calls": obj.get("outstandingCalls"),
-            "call_credit": obj.get("callCredit")
+            "call_credit": obj.get("callCredit"),
+            "calls_outside_commitment": obj.get("callsOutsideCommitment"),
+            "calls_outside_commitment_portfolio_ccy": obj.get("callsOutsideCommitmentPortfolioCcy")
         })
         return _obj
 

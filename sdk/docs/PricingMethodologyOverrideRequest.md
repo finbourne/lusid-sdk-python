@@ -4,8 +4,9 @@ A fund manager's choice of basis for a valuation point's dealing price, in place
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**decision** | **str** | The basis the dealing price is published on: Mid, Bid or Offer. Under a Stored spread source the spread for Bid or Offer is the stored tier the net cashflow matches in that direction, or that direction&#39;s first tier when the flow is below every tier. Under a Market spread source Bid or Offer reads that side&#39;s price including notional dealing costs, which every active NAV type&#39;s valuation recipe must publish. Available values: Mid, Bid, Offer. | 
+**decision** | **str** | The basis the dealing price is published on: Mid, Bid or Offer. Under a Stored spread source the spread for Bid or Offer is the stored tier the override chooses or, for an approval, the tier the engine&#39;s proposal to that side matched, whatever the net cashflow is afterwards. Under a Market spread source Bid or Offer reads that side&#39;s price including notional dealing costs, which every active NAV type&#39;s valuation recipe must publish. Available values: Mid, Bid, Offer. | 
 **reason** | **str** | Why the fund manager overrode the methodology&#39;s decision. | 
+**tier_index** | **int** | Defaults to null. The position, counted from zero, of the stored spread tier to swing by, for a Bid or Offer decision under a Stored spread source: among the methodology&#39;s outflow tiers for Bid and its inflow tiers for Offer, whatever the net cashflow. Null approves the engine&#39;s proposal to that side and records the tier it matched, so it is refused unless the engine proposes a swing to it, including when the proposal was withheld. Must be null for a Mid decision and under a Market spread source. | [optional] 
 ## Example
 
 ```python
@@ -17,7 +18,9 @@ from datetime import datetime
 
 decision: StrictStr = "example_decision"
 reason: StrictStr = "example_reason"
-pricing_methodology_override_request_instance = PricingMethodologyOverrideRequest(decision=decision, reason=reason)
+tier_index: Optional[StrictInt] = # Replace with your value
+tier_index: Optional[StrictInt] = None
+pricing_methodology_override_request_instance = PricingMethodologyOverrideRequest(decision=decision, reason=reason, tier_index=tier_index)
 
 ```
 

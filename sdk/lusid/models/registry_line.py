@@ -44,7 +44,7 @@ class RegistryLine(BaseModel):
     cost_portfolio_ccy: CurrencyAndAmount = Field(alias="costPortfolioCcy")
     currency:  Optional[StrictStr] = Field(None,alias="currency", description="The commitment currency of the line.") 
     holding_id: Optional[StrictInt] = Field(default=None, description="A single identifier for the line within the portfolio, constructed from the LusidInstrumentId, sub-holding keys and currency.", alias="holdingId")
-    investor_record_id:  StrictStr = Field(...,alias="investorRecordId", description="The identifier of the investor record the line belongs to, as the register shows it.") 
+    investor_record_id:  StrictStr = Field(...,alias="investorRecordId", description="The identifier of the investor record the line belongs to, as the partners register serves it: the value of its Instrument/default/FundEntityId property when it has one, otherwise the InvestorEntityId its CapitalInterest declares when that is a single value, otherwise its LUSID instrument id. An InvestorEntityId in the 'idTypeScope/idTypeCode/value' form is served as the LUSID instrument id until the partner routes accept that form.") 
     commitment_line_id:  StrictStr = Field(...,alias="commitmentLineId", description="The identifier of the commitment (register) line, as its capital-interest instrument declares it.") 
     committed: Union[StrictFloat, StrictInt] = Field(description="The committed capital, in the commitment currency.")
     uncalled_commitment: Union[StrictFloat, StrictInt] = Field(description="The commitment not yet called, in the commitment currency.", alias="uncalledCommitment")

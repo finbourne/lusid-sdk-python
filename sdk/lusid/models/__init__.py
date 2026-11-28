@@ -377,6 +377,7 @@ from lusid.models.complex_market_data_activity import ComplexMarketDataActivity
 from lusid.models.complex_market_data_activity_adjustment import ComplexMarketDataActivityAdjustment
 from lusid.models.complex_market_data_id import ComplexMarketDataId
 from lusid.models.compliance_breached_order_info import ComplianceBreachedOrderInfo
+from lusid.models.compliance_breakdown_group_counts import ComplianceBreakdownGroupCounts
 from lusid.models.compliance_comparison import ComplianceComparison
 from lusid.models.compliance_comparison_operand import ComplianceComparisonOperand
 from lusid.models.compliance_group_key import ComplianceGroupKey
@@ -389,6 +390,8 @@ from lusid.models.compliance_rule_breakdown_request import ComplianceRuleBreakdo
 from lusid.models.compliance_rule_breakdown_with_contributions import ComplianceRuleBreakdownWithContributions
 from lusid.models.compliance_rule_contribution import ComplianceRuleContribution
 from lusid.models.compliance_rule_entity import ComplianceRuleEntity
+from lusid.models.compliance_rule_group_v3_response import ComplianceRuleGroupV3Response
+from lusid.models.compliance_rule_portfolio_result import ComplianceRulePortfolioResult
 from lusid.models.compliance_rule_response import ComplianceRuleResponse
 from lusid.models.compliance_rule_result import ComplianceRuleResult
 from lusid.models.compliance_rule_result_detail import ComplianceRuleResultDetail
@@ -582,6 +585,7 @@ from lusid.models.decimal_list import DecimalList
 from lusid.models.decimal_list_compliance_parameter import DecimalListComplianceParameter
 from lusid.models.decorated_compliance_run_summary import DecoratedComplianceRunSummary
 from lusid.models.decorated_compliance_run_summary_request import DecoratedComplianceRunSummaryRequest
+from lusid.models.decrease_in_value_event import DecreaseInValueEvent
 from lusid.models.deemed_disposal_definition import DeemedDisposalDefinition
 from lusid.models.deemed_disposal_definition_request import DeemedDisposalDefinitionRequest
 from lusid.models.delete_accounts_response import DeleteAccountsResponse
@@ -614,6 +618,7 @@ from lusid.models.dialect_id import DialectId
 from lusid.models.dialect_schema import DialectSchema
 from lusid.models.diary_entry import DiaryEntry
 from lusid.models.diary_entry_request import DiaryEntryRequest
+from lusid.models.dilution_of_nav_measurement import DilutionOfNavMeasurement
 from lusid.models.direction_spreads import DirectionSpreads
 from lusid.models.discount_factor_curve_data import DiscountFactorCurveData
 from lusid.models.discounting_dependency import DiscountingDependency
@@ -1026,6 +1031,7 @@ from lusid.models.lusid_problem_details import LusidProblemDetails
 from lusid.models.lusid_trade_ticket import LusidTradeTicket
 from lusid.models.lusid_unique_id import LusidUniqueId
 from lusid.models.lusid_validation_problem_details import LusidValidationProblemDetails
+from lusid.models.management_fee_currency_totals import ManagementFeeCurrencyTotals
 from lusid.models.management_fee_line import ManagementFeeLine
 from lusid.models.management_fee_offset import ManagementFeeOffset
 from lusid.models.management_fee_prepaid_split import ManagementFeePrepaidSplit
@@ -1119,6 +1125,7 @@ from lusid.models.new_instrument import NewInstrument
 from lusid.models.next_value_in_sequence_response import NextValueInSequenceResponse
 from lusid.models.notice_convention import NoticeConvention
 from lusid.models.numeric_comparison_type import NumericComparisonType
+from lusid.models.odd_lot_sale_purchase_event import OddLotSalePurchaseEvent
 from lusid.models.opaque_dependency import OpaqueDependency
 from lusid.models.opaque_market_data import OpaqueMarketData
 from lusid.models.opaque_model_options import OpaqueModelOptions
@@ -1420,6 +1427,7 @@ from lusid.models.pricing_methodology_audit import PricingMethodologyAudit
 from lusid.models.pricing_methodology_engine_proposal import PricingMethodologyEngineProposal
 from lusid.models.pricing_methodology_override import PricingMethodologyOverride
 from lusid.models.pricing_methodology_override_request import PricingMethodologyOverrideRequest
+from lusid.models.pricing_methodology_override_tier import PricingMethodologyOverrideTier
 from lusid.models.pricing_methodology_result import PricingMethodologyResult
 from lusid.models.pricing_model import PricingModel
 from lusid.models.pricing_options import PricingOptions
@@ -1466,6 +1474,7 @@ from lusid.models.query_fund_cash_statement_parameters import QueryFundCashState
 from lusid.models.query_instrument_events_request import QueryInstrumentEventsRequest
 from lusid.models.query_relational_dataset_request import QueryRelationalDatasetRequest
 from lusid.models.query_trade_tickets_request import QueryTradeTicketsRequest
+from lusid.models.query_withholding_tax_claims_request import QueryWithholdingTaxClaimsRequest
 from lusid.models.queryable_key import QueryableKey
 from lusid.models.queryable_keys_for_metrics_request import QueryableKeysForMetricsRequest
 from lusid.models.queryable_keys_for_metrics_response import QueryableKeysForMetricsResponse
@@ -1714,6 +1723,7 @@ from lusid.models.resource_list_of_transaction_type import ResourceListOfTransac
 from lusid.models.resource_list_of_transfer import ResourceListOfTransfer
 from lusid.models.resource_list_of_value_type import ResourceListOfValueType
 from lusid.models.resource_list_of_virtual_transaction_override_record import ResourceListOfVirtualTransactionOverrideRecord
+from lusid.models.resource_list_of_withholding_tax_claim import ResourceListOfWithholdingTaxClaim
 from lusid.models.resource_list_with_post_bodies_of_settlement_activity_to_settlement_activity_query import ResourceListWithPostBodiesOfSettlementActivityToSettlementActivityQuery
 from lusid.models.resource_list_with_warnings_of_fund_partner import ResourceListWithWarningsOfFundPartner
 from lusid.models.resource_list_with_warnings_of_partner_capital_account import ResourceListWithWarningsOfPartnerCapitalAccount
@@ -1860,6 +1870,8 @@ from lusid.models.string_comparison_type import StringComparisonType
 from lusid.models.string_compliance_parameter import StringComplianceParameter
 from lusid.models.string_list import StringList
 from lusid.models.string_list_compliance_parameter import StringListComplianceParameter
+from lusid.models.string_map_list import StringMapList
+from lusid.models.string_map_pair import StringMapPair
 from lusid.models.strip_bond import StripBond
 from lusid.models.strip_bond_cashflow_event import StripBondCashflowEvent
 from lusid.models.strip_bond_model_options import StripBondModelOptions
@@ -2076,6 +2088,7 @@ from lusid.models.upsert_address_key_alias_request import UpsertAddressKeyAliasR
 from lusid.models.upsert_cds_flow_conventions_request import UpsertCdsFlowConventionsRequest
 from lusid.models.upsert_collateral_agreement_request import UpsertCollateralAgreementRequest
 from lusid.models.upsert_complex_market_data_request import UpsertComplexMarketDataRequest
+from lusid.models.upsert_compliance_rule_group_v3_request import UpsertComplianceRuleGroupV3Request
 from lusid.models.upsert_compliance_rule_request import UpsertComplianceRuleRequest
 from lusid.models.upsert_compliance_rule_v3_request import UpsertComplianceRuleV3Request
 from lusid.models.upsert_compliance_run_summary_request import UpsertComplianceRunSummaryRequest
@@ -2209,6 +2222,7 @@ from lusid.models.weighted_instruments import WeightedInstruments
 from lusid.models.whole_loan_facility import WholeLoanFacility
 from lusid.models.wht_parameters import WhtParameters
 from lusid.models.withholding_tax_alternative_match import WithholdingTaxAlternativeMatch
+from lusid.models.withholding_tax_claim import WithholdingTaxClaim
 from lusid.models.withholding_tax_configuration import WithholdingTaxConfiguration
 from lusid.models.withholding_tax_dataset import WithholdingTaxDataset
 from lusid.models.withholding_tax_dataset_definitions import WithholdingTaxDatasetDefinitions
@@ -2601,6 +2615,7 @@ __all__ = [
     "ComplexMarketDataActivityAdjustment",
     "ComplexMarketDataId",
     "ComplianceBreachedOrderInfo",
+    "ComplianceBreakdownGroupCounts",
     "ComplianceComparison",
     "ComplianceComparisonOperand",
     "ComplianceGroupKey",
@@ -2613,6 +2628,8 @@ __all__ = [
     "ComplianceRuleBreakdownWithContributions",
     "ComplianceRuleContribution",
     "ComplianceRuleEntity",
+    "ComplianceRuleGroupV3Response",
+    "ComplianceRulePortfolioResult",
     "ComplianceRuleResponse",
     "ComplianceRuleResult",
     "ComplianceRuleResultDetail",
@@ -2806,6 +2823,7 @@ __all__ = [
     "DecimalListComplianceParameter",
     "DecoratedComplianceRunSummary",
     "DecoratedComplianceRunSummaryRequest",
+    "DecreaseInValueEvent",
     "DeemedDisposalDefinition",
     "DeemedDisposalDefinitionRequest",
     "DeleteAccountsResponse",
@@ -2838,6 +2856,7 @@ __all__ = [
     "DialectSchema",
     "DiaryEntry",
     "DiaryEntryRequest",
+    "DilutionOfNavMeasurement",
     "DirectionSpreads",
     "DiscountFactorCurveData",
     "DiscountingDependency",
@@ -3250,6 +3269,7 @@ __all__ = [
     "LusidTradeTicket",
     "LusidUniqueId",
     "LusidValidationProblemDetails",
+    "ManagementFeeCurrencyTotals",
     "ManagementFeeLine",
     "ManagementFeeOffset",
     "ManagementFeePrepaidSplit",
@@ -3343,6 +3363,7 @@ __all__ = [
     "NextValueInSequenceResponse",
     "NoticeConvention",
     "NumericComparisonType",
+    "OddLotSalePurchaseEvent",
     "OpaqueDependency",
     "OpaqueMarketData",
     "OpaqueModelOptions",
@@ -3644,6 +3665,7 @@ __all__ = [
     "PricingMethodologyEngineProposal",
     "PricingMethodologyOverride",
     "PricingMethodologyOverrideRequest",
+    "PricingMethodologyOverrideTier",
     "PricingMethodologyResult",
     "PricingModel",
     "PricingOptions",
@@ -3690,6 +3712,7 @@ __all__ = [
     "QueryInstrumentEventsRequest",
     "QueryRelationalDatasetRequest",
     "QueryTradeTicketsRequest",
+    "QueryWithholdingTaxClaimsRequest",
     "QueryableKey",
     "QueryableKeysForMetricsRequest",
     "QueryableKeysForMetricsResponse",
@@ -3938,6 +3961,7 @@ __all__ = [
     "ResourceListOfTransfer",
     "ResourceListOfValueType",
     "ResourceListOfVirtualTransactionOverrideRecord",
+    "ResourceListOfWithholdingTaxClaim",
     "ResourceListWithPostBodiesOfSettlementActivityToSettlementActivityQuery",
     "ResourceListWithWarningsOfFundPartner",
     "ResourceListWithWarningsOfPartnerCapitalAccount",
@@ -4084,6 +4108,8 @@ __all__ = [
     "StringComplianceParameter",
     "StringList",
     "StringListComplianceParameter",
+    "StringMapList",
+    "StringMapPair",
     "StripBond",
     "StripBondCashflowEvent",
     "StripBondModelOptions",
@@ -4300,6 +4326,7 @@ __all__ = [
     "UpsertCdsFlowConventionsRequest",
     "UpsertCollateralAgreementRequest",
     "UpsertComplexMarketDataRequest",
+    "UpsertComplianceRuleGroupV3Request",
     "UpsertComplianceRuleRequest",
     "UpsertComplianceRuleV3Request",
     "UpsertComplianceRunSummaryRequest",
@@ -4433,6 +4460,7 @@ __all__ = [
     "WholeLoanFacility",
     "WhtParameters",
     "WithholdingTaxAlternativeMatch",
+    "WithholdingTaxClaim",
     "WithholdingTaxConfiguration",
     "WithholdingTaxDataset",
     "WithholdingTaxDatasetDefinitions",

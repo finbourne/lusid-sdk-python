@@ -31,7 +31,7 @@ class RecApprovalDecision(BaseModel):
     decision:  StrictStr = Field(...,alias="decision", description="The decision made. Available values: Approve, RequestRevisions.") 
     reason:  Optional[StrictStr] = Field(None,alias="reason", description="Rationale for the decision.") 
     user_id:  StrictStr = Field(...,alias="userId", description="The approver who made the decision.") 
-    as_at_decided: datetime = Field(description="The asAt datetime at which the decision was made.", alias="asAtDecided")
+    as_at_decided: datetime = Field(description="The asAt the decision used. This is the latest asAt when it was requested.", alias="asAtDecided")
     as_at_superseded: Optional[datetime] = Field(default=None, description="The asAt datetime at which this entry was superseded. Null when it is the current standing entry.", alias="asAtSuperseded")
     __properties = ["approvalCode", "decision", "reason", "userId", "asAtDecided", "asAtSuperseded"]
 

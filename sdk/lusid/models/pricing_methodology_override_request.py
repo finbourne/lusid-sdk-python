@@ -27,9 +27,10 @@ class PricingMethodologyOverrideRequest(BaseModel):
     """
     A fund manager's choice of basis for a valuation point's dealing price, in place of the pricing methodology's  decision. The spread still comes from the methodology.  # noqa: E501
     """
-    decision:  StrictStr = Field(...,alias="decision", description="The basis the dealing price is published on: Mid, Bid or Offer. Under a Stored spread source the spread for Bid or Offer is the stored tier the net cashflow matches in that direction, or that direction's first tier when the flow is below every tier. Under a Market spread source Bid or Offer reads that side's price including notional dealing costs, which every active NAV type's valuation recipe must publish. Available values: Mid, Bid, Offer.") 
+    decision:  StrictStr = Field(...,alias="decision", description="The basis the dealing price is published on: Mid, Bid or Offer. Under a Stored spread source the spread for Bid or Offer is the stored tier the override chooses or, for an approval, the tier the engine's proposal to that side matched, whatever the net cashflow is afterwards. Under a Market spread source Bid or Offer reads that side's price including notional dealing costs, which every active NAV type's valuation recipe must publish. Available values: Mid, Bid, Offer.") 
     reason:  StrictStr = Field(...,alias="reason", description="Why the fund manager overrode the methodology's decision.") 
-    __properties = ["decision", "reason"]
+    tier_index: Optional[StrictInt] = Field(default=None, description="Defaults to null. The position, counted from zero, of the stored spread tier to swing by, for a Bid or Offer decision under a Stored spread source: among the methodology's outflow tiers for Bid and its inflow tiers for Offer, whatever the net cashflow. Null approves the engine's proposal to that side and records the tier it matched, so it is refused unless the engine proposes a swing to it, including when the proposal was withheld. Must be null for a Mid decision and under a Market spread source.", alias="tierIndex")
+    __properties = ["decision", "reason", "tierIndex"]
 
     class Config:
         """Pydantic configuration"""
@@ -63,6 +64,11 @@ class PricingMethodologyOverrideRequest(BaseModel):
                           exclude={
                           },
                           exclude_none=True)
+        # set to None if tier_index (nullable) is None
+        # and __fields_set__ contains the field
+        if self.tier_index is None and "tier_index" in self.__fields_set__:
+            _dict['tierIndex'] = None
+
         return _dict
 
     @classmethod
@@ -76,7 +82,8 @@ class PricingMethodologyOverrideRequest(BaseModel):
 
         _obj = PricingMethodologyOverrideRequest.parse_obj({
             "decision": obj.get("decision"),
-            "reason": obj.get("reason")
+            "reason": obj.get("reason"),
+            "tier_index": obj.get("tierIndex")
         })
         return _obj
 

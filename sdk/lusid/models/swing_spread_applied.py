@@ -30,7 +30,8 @@ class SwingSpreadApplied(BaseModel):
     """
     bps: Union[StrictFloat, StrictInt] = Field(description="The spread applied, in basis points.")
     tier_matched: SwingSpreadTierBounds = Field(alias="tierMatched")
-    __properties = ["bps", "tierMatched"]
+    measure: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="For a DilutionOfNav basis, the dilution of NAV the tier was matched on, as a percentage of the previous valuation point's NAV. Absent for the other bases, whose measure is the audit's netCashflow or netCashflowPctOfNav, and under an override that chose its tier.")
+    __properties = ["bps", "tierMatched", "measure"]
 
     class Config:
         """Pydantic configuration"""
@@ -67,6 +68,11 @@ class SwingSpreadApplied(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of tier_matched
         if self.tier_matched:
             _dict['tierMatched'] = self.tier_matched.to_dict()
+        # set to None if measure (nullable) is None
+        # and __fields_set__ contains the field
+        if self.measure is None and "measure" in self.__fields_set__:
+            _dict['measure'] = None
+
         return _dict
 
     @classmethod
@@ -80,7 +86,8 @@ class SwingSpreadApplied(BaseModel):
 
         _obj = SwingSpreadApplied.parse_obj({
             "bps": obj.get("bps"),
-            "tier_matched": SwingSpreadTierBounds.from_dict(obj.get("tierMatched")) if obj.get("tierMatched") is not None else None
+            "tier_matched": SwingSpreadTierBounds.from_dict(obj.get("tierMatched")) if obj.get("tierMatched") is not None else None,
+            "measure": obj.get("measure")
         })
         return _obj
 

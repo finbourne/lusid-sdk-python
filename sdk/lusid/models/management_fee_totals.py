@@ -25,9 +25,9 @@ from datetime import datetime
 
 class ManagementFeeTotals(BaseModel):
     """
-    The management fee totals over every partner.  # noqa: E501
+    The management fee totals over every partner, when the fee-bearing partners are all charged in one currency.  # noqa: E501
     """
-    gross: Union[StrictFloat, StrictInt] = Field(description="The fee before offsets.")
+    gross: Union[StrictFloat, StrictInt] = Field(description="The fee before offsets, rounded to the minor unit of the currency the fee is charged in.")
     offset: Union[StrictFloat, StrictInt] = Field(description="The offset applied to the fee.")
     net: Union[StrictFloat, StrictInt] = Field(description="The fee after offsets.")
     carried_forward: Union[StrictFloat, StrictInt] = Field(description="Offset in excess of the fee, carried forward to the next period.", alias="carriedForward")

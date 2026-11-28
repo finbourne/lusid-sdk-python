@@ -34,7 +34,7 @@ class RevertValuationPointResponse(BaseModel):
     href:  Optional[StrictStr] = Field(None,alias="href", description="The specific Uniform Resource Identifier (URI) for this resource at the requested effective and asAt datetime.") 
     valuation_point_code:  Optional[StrictStr] = Field(None,alias="valuationPointCode", description="The code of the Valuation Point.") 
     nav_type_code:  Optional[StrictStr] = Field(None,alias="navTypeCode", description="The navTypeCode of the Fund Calendar Entry. This is the code of the NAV type that this Calendar Entry is associated with.") 
-    status:  StrictStr = Field(...,alias="status", description="The status of the Valuation Point. Available values: Undefined, Estimate, Final, Candidate, Rejected, Unofficial.") 
+    status:  StrictStr = Field(...,alias="status", description="The status of the Valuation Point. Available values: Undefined, Estimate, Final, Candidate, Rejected, Initialising, Unofficial.") 
     apply_clear_down: Optional[StrictBool] = Field(default=None, description="Indicates whether a clear down was applied when the Valuation Point was created.", alias="applyClearDown")
     effective_at: datetime = Field(description="The effective time of the Valuation Point.", alias="effectiveAt")
     previous: Optional[PreviousValuationPoint] = None
