@@ -35,9 +35,10 @@ class ValuationSchedule(BaseModel):
     holiday_calendars: Optional[List[StrictStr]] = Field(default=None, description="The holiday calendar(s) that should be used in determining the date schedule.  Holiday calendar(s) are supplied by their names, for example, \"CoppClark\".   Note that when the calendars are not available (e.g. when the user has insufficient permissions),   a recipe setting will be used to determine whether the whole batch should then fail or whether the calendar not being available should simply be ignored.", alias="holidayCalendars")
     valuation_date_times: Optional[List[StrictStr]] = Field(default=None, description="If given, this is the exact set of dates on which to perform a valuation. This will replace/override all other specified values if given.", alias="valuationDateTimes")
     business_day_convention:  Optional[StrictStr] = Field(None,alias="businessDayConvention", description="When Tenor is given and is not equal to \"1D\", there may be cases where \"date + tenor\" land on non-business days around month end.  In that case, the BusinessDayConvention, e.g. modified following \"MF\" would be applied to determine the next GBD.") 
+    time_zone:  Optional[StrictStr] = Field(None,alias="timeZone", description="The IANA timezone identifier (e.g. \"America/New_York\", \"Asia/Hong_Kong\") to use when flooring  day-based lookback windows to local midnight. When not set, the time zone of the portfolios being  valued is used: they must all resolve to the same time zone, where a portfolio with no time zone  conventions counts as UTC, as does a reference portfolio, otherwise the request is rejected.  A portfolio group is valued in UTC unless this is set.") 
     timeline_id: Optional[ResourceId] = Field(default=None, alias="timelineId")
     closed_period_id:  Optional[StrictStr] = Field(None,alias="closedPeriodId", description="Unique identifier for a closed period within a given timeline. If this field is specified, the TimelineId  field must also be specified. If given, this field defines the effective date of the request as the  EffectiveEnd of the given closed period.") 
-    __properties = ["effectiveFrom", "effectiveAt", "tenor", "rollConvention", "holidayCalendars", "valuationDateTimes", "businessDayConvention", "timelineId", "closedPeriodId"]
+    __properties = ["effectiveFrom", "effectiveAt", "tenor", "rollConvention", "holidayCalendars", "valuationDateTimes", "businessDayConvention", "timeZone", "timelineId", "closedPeriodId"]
 
     class Config:
         """Pydantic configuration"""
@@ -109,6 +110,11 @@ class ValuationSchedule(BaseModel):
         if self.business_day_convention is None and "business_day_convention" in self.__fields_set__:
             _dict['businessDayConvention'] = None
 
+        # set to None if time_zone (nullable) is None
+        # and __fields_set__ contains the field
+        if self.time_zone is None and "time_zone" in self.__fields_set__:
+            _dict['timeZone'] = None
+
         # set to None if closed_period_id (nullable) is None
         # and __fields_set__ contains the field
         if self.closed_period_id is None and "closed_period_id" in self.__fields_set__:
@@ -133,6 +139,7 @@ class ValuationSchedule(BaseModel):
             "holiday_calendars": obj.get("holidayCalendars"),
             "valuation_date_times": obj.get("valuationDateTimes"),
             "business_day_convention": obj.get("businessDayConvention"),
+            "time_zone": obj.get("timeZone"),
             "timeline_id": ResourceId.from_dict(obj.get("timelineId")) if obj.get("timelineId") is not None else None,
             "closed_period_id": obj.get("closedPeriodId")
         })

@@ -22,6 +22,7 @@ from typing import List, Dict, Optional, Any, Union, TYPE_CHECKING
 from typing_extensions import Annotated
 from pydantic.v1 import BaseModel, StrictStr, StrictInt, StrictBool, StrictFloat, StrictBytes, Field, validator, ValidationError, conlist, constr
 from datetime import datetime
+from lusid.models.fee_calculation_details import FeeCalculationDetails
 from lusid.models.link import Link
 
 class FeeAccrual(BaseModel):
@@ -44,8 +45,9 @@ class FeeAccrual(BaseModel):
     payable_amount: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The accrued balance that became payable at this valuation point: the previous valuation point's AccruedBalance plus the accrual through the end of the PayableDate, less what the fund's own transactions tagged with the fee's code in a Transaction/<fund scope>/FeeCode property deemed payable on or before it. Several payable dates in one window give one combined payable. Never negative: zero when the window holds no payable date, or when the balance due is not positive, as when tagged transactions already deemed more than was due. A share class's PayableAmount is its share of the fund's, apportioned by each class's balance due before deems, so the classes' add up to the fund's.", alias="payableAmount")
     accrued_balance: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The amount accrued and not yet payable. It resets on a payable date, unlike TotalAccrual, and the total consideration of each of the fund's transactions in the valuation point's window tagged with the fee's code in a Transaction/<fund scope>/FeeCode property comes off it. A negative balance, from deeming more than was due, nets off later accruals before anything is payable again, as a prepaid fee does.", alias="accruedBalance")
     previous_accrued_balance: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The previous valuation point's AccruedBalance.", alias="previousAccruedBalance")
+    calculation_details: Optional[FeeCalculationDetails] = Field(default=None, alias="calculationDetails")
     links: Optional[List[Link]] = None
-    __properties = ["effectiveAt", "code", "name", "calculationBase", "amount", "previousAccrual", "previousTotalAccrual", "totalAccrual", "capPeriodAccrual", "feeCapApplied", "feeFloorApplied", "isPayableDate", "payableDate", "payableAmount", "accruedBalance", "previousAccruedBalance", "links"]
+    __properties = ["effectiveAt", "code", "name", "calculationBase", "amount", "previousAccrual", "previousTotalAccrual", "totalAccrual", "capPeriodAccrual", "feeCapApplied", "feeFloorApplied", "isPayableDate", "payableDate", "payableAmount", "accruedBalance", "previousAccruedBalance", "calculationDetails", "links"]
 
     class Config:
         """Pydantic configuration"""
@@ -79,6 +81,9 @@ class FeeAccrual(BaseModel):
                           exclude={
                           },
                           exclude_none=True)
+        # override the default output from pydantic by calling `to_dict()` of calculation_details
+        if self.calculation_details:
+            _dict['calculationDetails'] = self.calculation_details.to_dict()
         # override the default output from pydantic by calling `to_dict()` of each item in links (list)
         _items = []
         if self.links:
@@ -124,6 +129,7 @@ class FeeAccrual(BaseModel):
             "payable_amount": obj.get("payableAmount"),
             "accrued_balance": obj.get("accruedBalance"),
             "previous_accrued_balance": obj.get("previousAccruedBalance"),
+            "calculation_details": FeeCalculationDetails.from_dict(obj.get("calculationDetails")) if obj.get("calculationDetails") is not None else None,
             "links": [Link.from_dict(_item) for _item in obj.get("links")] if obj.get("links") is not None else None
         })
         return _obj

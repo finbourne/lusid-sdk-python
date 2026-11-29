@@ -28,6 +28,7 @@ from lusid.models.instrument_event_configuration import InstrumentEventConfigura
 from lusid.models.link import Link
 from lusid.models.model_property import ModelProperty
 from lusid.models.portfolio_settlement_configuration import PortfolioSettlementConfiguration
+from lusid.models.portfolio_time_zone_conventions import PortfolioTimeZoneConventions
 from lusid.models.relationship import Relationship
 from lusid.models.resource_id import ResourceId
 from lusid.models.staged_modifications_info import StagedModificationsInfo
@@ -68,8 +69,9 @@ class PortfolioWithoutHref(BaseModel):
     chargeable_gains_regime:  Optional[StrictStr] = Field(None,alias="chargeableGainsRegime", description="The chargeable gains regime the portfolio is elected into. This can be: Default or UkChargeableGains. Defaults to Default if not specified, which means no chargeable gains pooling is applied. Under UkChargeableGains, in-scope holdings (equities, preferred shares, fund share classes and simple instruments) are depleted under the UK chargeable gains rules regardless of the accounting method on the portfolio, transaction or custodian account; other holdings use the portfolio's accounting method. Supply Default to explicitly reset it; a reset or never-configured regime reads back as absent. Available values: Default, UkChargeableGains.") 
     amortisation_horizon: Optional[AmortisationHorizon] = Field(default=None, alias="amortisationHorizon")
     wht_parameters: Optional[WhtParameters] = Field(default=None, alias="whtParameters")
+    time_zone_conventions: Optional[PortfolioTimeZoneConventions] = Field(default=None, alias="timeZoneConventions")
     links: Optional[List[Link]] = None
-    __properties = ["id", "type", "displayName", "description", "created", "enablementDate", "parentPortfolioId", "parentPortfolioIds", "version", "stagedModifications", "isDerived", "baseCurrency", "properties", "relationships", "instrumentScopes", "accountingMethod", "amortisationMethod", "transactionTypeScope", "cashGainLossCalculationDate", "instrumentEventConfiguration", "amortisationRuleSetId", "taxRuleSetScope", "settlementConfiguration", "transactionExclusionFilter", "taxLotSelectionCostBasis", "fractionalUnitsTrueUpConfiguration", "holdingsFungibility", "chargeableGainsRegime", "amortisationHorizon", "whtParameters", "links"]
+    __properties = ["id", "type", "displayName", "description", "created", "enablementDate", "parentPortfolioId", "parentPortfolioIds", "version", "stagedModifications", "isDerived", "baseCurrency", "properties", "relationships", "instrumentScopes", "accountingMethod", "amortisationMethod", "transactionTypeScope", "cashGainLossCalculationDate", "instrumentEventConfiguration", "amortisationRuleSetId", "taxRuleSetScope", "settlementConfiguration", "transactionExclusionFilter", "taxLotSelectionCostBasis", "fractionalUnitsTrueUpConfiguration", "holdingsFungibility", "chargeableGainsRegime", "amortisationHorizon", "whtParameters", "timeZoneConventions", "links"]
 
     @validator('type')
     def type_validate_enum(cls, value):
@@ -193,6 +195,9 @@ class PortfolioWithoutHref(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of wht_parameters
         if self.wht_parameters:
             _dict['whtParameters'] = self.wht_parameters.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of time_zone_conventions
+        if self.time_zone_conventions:
+            _dict['timeZoneConventions'] = self.time_zone_conventions.to_dict()
         # override the default output from pydantic by calling `to_dict()` of each item in links (list)
         _items = []
         if self.links:
@@ -327,6 +332,7 @@ class PortfolioWithoutHref(BaseModel):
             "chargeable_gains_regime": obj.get("chargeableGainsRegime"),
             "amortisation_horizon": AmortisationHorizon.from_dict(obj.get("amortisationHorizon")) if obj.get("amortisationHorizon") is not None else None,
             "wht_parameters": WhtParameters.from_dict(obj.get("whtParameters")) if obj.get("whtParameters") is not None else None,
+            "time_zone_conventions": PortfolioTimeZoneConventions.from_dict(obj.get("timeZoneConventions")) if obj.get("timeZoneConventions") is not None else None,
             "links": [Link.from_dict(_item) for _item in obj.get("links")] if obj.get("links") is not None else None
         })
         return _obj

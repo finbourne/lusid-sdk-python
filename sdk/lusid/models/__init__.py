@@ -709,8 +709,10 @@ from lusid.models.facility_reseed_flow import FacilityReseedFlow
 from lusid.models.facility_reseed_result import FacilityReseedResult
 from lusid.models.fee import Fee
 from lusid.models.fee_accrual import FeeAccrual
+from lusid.models.fee_calculation_details import FeeCalculationDetails
 from lusid.models.fee_calculation_request import FeeCalculationRequest
 from lusid.models.fee_definition import FeeDefinition
+from lusid.models.fee_holding_contribution import FeeHoldingContribution
 from lusid.models.fee_properties import FeeProperties
 from lusid.models.fee_rate_tier import FeeRateTier
 from lusid.models.fee_request import FeeRequest
@@ -1390,6 +1392,7 @@ from lusid.models.portfolio_search_result import PortfolioSearchResult
 from lusid.models.portfolio_settlement_configuration import PortfolioSettlementConfiguration
 from lusid.models.portfolio_settlement_instruction import PortfolioSettlementInstruction
 from lusid.models.portfolio_settlement_instruction_adjustment import PortfolioSettlementInstructionAdjustment
+from lusid.models.portfolio_time_zone_conventions import PortfolioTimeZoneConventions
 from lusid.models.portfolio_trade_ticket import PortfolioTradeTicket
 from lusid.models.portfolio_transaction import PortfolioTransaction
 from lusid.models.portfolio_transaction_adjustment import PortfolioTransactionAdjustment
@@ -2947,8 +2950,10 @@ __all__ = [
     "FacilityReseedResult",
     "Fee",
     "FeeAccrual",
+    "FeeCalculationDetails",
     "FeeCalculationRequest",
     "FeeDefinition",
+    "FeeHoldingContribution",
     "FeeProperties",
     "FeeRateTier",
     "FeeRequest",
@@ -3628,6 +3633,7 @@ __all__ = [
     "PortfolioSettlementConfiguration",
     "PortfolioSettlementInstruction",
     "PortfolioSettlementInstructionAdjustment",
+    "PortfolioTimeZoneConventions",
     "PortfolioTradeTicket",
     "PortfolioTransaction",
     "PortfolioTransactionAdjustment",

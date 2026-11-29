@@ -36,7 +36,8 @@ class FundValuationSchedule(BaseModel):
     holiday_calendars: Optional[List[StrictStr]] = Field(default=None, description="The holiday calendar(s) that should be used in determining the date schedule.  Holiday calendar(s) are supplied by their names, for example, \"CoppClark\".  Note that when the calendars are not available (e.g. when the user has insufficient permissions),  a recipe setting will be used to determine whether the whole batch should then fail or whether the calendar not being available should simply be ignored.", alias="holidayCalendars")
     valuation_date_times: Optional[List[StrictStr]] = Field(default=None, description="If given, this is the exact set of dates on which to perform a valuation. This will replace/override all other specified values if given.", alias="valuationDateTimes")
     business_day_convention:  Optional[StrictStr] = Field(None,alias="businessDayConvention", description="When Tenor is given and is not equal to \"1D\", there may be cases where \"date + tenor\" land on non-business days around month end.  In that case, the BusinessDayConvention, e.g. modified following \"MF\" would be applied to determine the next GBD.") 
-    __properties = ["effectiveFrom", "effectiveAt", "diaryEntry", "variant", "tenor", "rollConvention", "holidayCalendars", "valuationDateTimes", "businessDayConvention"]
+    time_zone:  Optional[StrictStr] = Field(None,alias="timeZone", description="The IANA timezone identifier (e.g. \"America/New_York\", \"Asia/Hong_Kong\") to use when flooring  day-based lookback windows to local midnight. When not set, day-boundary flooring uses UTC.") 
+    __properties = ["effectiveFrom", "effectiveAt", "diaryEntry", "variant", "tenor", "rollConvention", "holidayCalendars", "valuationDateTimes", "businessDayConvention", "timeZone"]
 
     class Config:
         """Pydantic configuration"""
@@ -115,6 +116,11 @@ class FundValuationSchedule(BaseModel):
         if self.business_day_convention is None and "business_day_convention" in self.__fields_set__:
             _dict['businessDayConvention'] = None
 
+        # set to None if time_zone (nullable) is None
+        # and __fields_set__ contains the field
+        if self.time_zone is None and "time_zone" in self.__fields_set__:
+            _dict['timeZone'] = None
+
         return _dict
 
     @classmethod
@@ -135,7 +141,8 @@ class FundValuationSchedule(BaseModel):
             "roll_convention": obj.get("rollConvention"),
             "holiday_calendars": obj.get("holidayCalendars"),
             "valuation_date_times": obj.get("valuationDateTimes"),
-            "business_day_convention": obj.get("businessDayConvention")
+            "business_day_convention": obj.get("businessDayConvention"),
+            "time_zone": obj.get("timeZone")
         })
         return _obj
 

@@ -11110,22 +11110,22 @@ class FundsApi:
 
 
     @overload
-    async def get_valuation_point_quotes(self, scope : Annotated[StrictStr, Field(..., description="The scope of the Fund.")], code : Annotated[StrictStr, Field(..., description="The code of the Fund. Together with the scope this uniquely identifies the Fund.")], valuation_point_data_query_parameters : Annotated[ValuationPointDataQueryParameters, Field(description="The arguments to use for querying the quotes.")], as_at : Annotated[Optional[datetime], Field(description="The asAt datetime at which to retrieve quotes. Defaults to returning the latest version              of each quote if not specified.")] = None, limit : Annotated[Optional[StrictInt], Field(description="When paginating, limit the number of returned results to this many. Defaults to 100 if not specified.")] = None, page : Annotated[Optional[StrictStr], Field( description="The pagination token to use to continue listing quotes from a previous call to GetValuationPointQuotes.")] = None, nav_type_code : Annotated[Optional[StrictStr], Field( description="When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used.")] = None, **kwargs) -> ValuationPointResourceListOfAccountedQuote:  # noqa: E501
+    async def get_valuation_point_quotes(self, scope : Annotated[StrictStr, Field(..., description="The scope of the Fund.")], code : Annotated[StrictStr, Field(..., description="The code of the Fund. Together with the scope this uniquely identifies the Fund.")], valuation_point_data_query_parameters : Annotated[ValuationPointDataQueryParameters, Field(description="The arguments to use for querying the quotes.")], as_at : Annotated[Optional[datetime], Field(description="The asAt datetime at which to retrieve quotes. Defaults to returning the latest version              of each quote if not specified.")] = None, limit : Annotated[Optional[StrictInt], Field(description="When paginating, limit the number of returned results to this many. Defaults to 100 if not specified.")] = None, page : Annotated[Optional[StrictStr], Field( description="The pagination token to use to continue listing quotes from a previous call to GetValuationPointQuotes.")] = None, nav_type_code : Annotated[Optional[StrictStr], Field( description="When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used.")] = None, time_zone : Annotated[Optional[StrictStr], Field( description="The IANA time zone identifier (e.g. \"Asia/Hong_Kong\") the valuation runs in.              Defaults to UTC. The time zones of the portfolios of the Fund are not used.")] = None, **kwargs) -> ValuationPointResourceListOfAccountedQuote:  # noqa: E501
         ...
 
     @overload
-    def get_valuation_point_quotes(self, scope : Annotated[StrictStr, Field(..., description="The scope of the Fund.")], code : Annotated[StrictStr, Field(..., description="The code of the Fund. Together with the scope this uniquely identifies the Fund.")], valuation_point_data_query_parameters : Annotated[ValuationPointDataQueryParameters, Field(description="The arguments to use for querying the quotes.")], as_at : Annotated[Optional[datetime], Field(description="The asAt datetime at which to retrieve quotes. Defaults to returning the latest version              of each quote if not specified.")] = None, limit : Annotated[Optional[StrictInt], Field(description="When paginating, limit the number of returned results to this many. Defaults to 100 if not specified.")] = None, page : Annotated[Optional[StrictStr], Field( description="The pagination token to use to continue listing quotes from a previous call to GetValuationPointQuotes.")] = None, nav_type_code : Annotated[Optional[StrictStr], Field( description="When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used.")] = None, async_req: Optional[bool]=True, **kwargs) -> ValuationPointResourceListOfAccountedQuote:  # noqa: E501
+    def get_valuation_point_quotes(self, scope : Annotated[StrictStr, Field(..., description="The scope of the Fund.")], code : Annotated[StrictStr, Field(..., description="The code of the Fund. Together with the scope this uniquely identifies the Fund.")], valuation_point_data_query_parameters : Annotated[ValuationPointDataQueryParameters, Field(description="The arguments to use for querying the quotes.")], as_at : Annotated[Optional[datetime], Field(description="The asAt datetime at which to retrieve quotes. Defaults to returning the latest version              of each quote if not specified.")] = None, limit : Annotated[Optional[StrictInt], Field(description="When paginating, limit the number of returned results to this many. Defaults to 100 if not specified.")] = None, page : Annotated[Optional[StrictStr], Field( description="The pagination token to use to continue listing quotes from a previous call to GetValuationPointQuotes.")] = None, nav_type_code : Annotated[Optional[StrictStr], Field( description="When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used.")] = None, time_zone : Annotated[Optional[StrictStr], Field( description="The IANA time zone identifier (e.g. \"Asia/Hong_Kong\") the valuation runs in.              Defaults to UTC. The time zones of the portfolios of the Fund are not used.")] = None, async_req: Optional[bool]=True, **kwargs) -> ValuationPointResourceListOfAccountedQuote:  # noqa: E501
         ...
 
     @validate_arguments
-    def get_valuation_point_quotes(self, scope : Annotated[StrictStr, Field(..., description="The scope of the Fund.")], code : Annotated[StrictStr, Field(..., description="The code of the Fund. Together with the scope this uniquely identifies the Fund.")], valuation_point_data_query_parameters : Annotated[ValuationPointDataQueryParameters, Field(description="The arguments to use for querying the quotes.")], as_at : Annotated[Optional[datetime], Field(description="The asAt datetime at which to retrieve quotes. Defaults to returning the latest version              of each quote if not specified.")] = None, limit : Annotated[Optional[StrictInt], Field(description="When paginating, limit the number of returned results to this many. Defaults to 100 if not specified.")] = None, page : Annotated[Optional[StrictStr], Field( description="The pagination token to use to continue listing quotes from a previous call to GetValuationPointQuotes.")] = None, nav_type_code : Annotated[Optional[StrictStr], Field( description="When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used.")] = None, async_req: Optional[bool]=None, **kwargs) -> Union[ValuationPointResourceListOfAccountedQuote, Awaitable[ValuationPointResourceListOfAccountedQuote]]:  # noqa: E501
+    def get_valuation_point_quotes(self, scope : Annotated[StrictStr, Field(..., description="The scope of the Fund.")], code : Annotated[StrictStr, Field(..., description="The code of the Fund. Together with the scope this uniquely identifies the Fund.")], valuation_point_data_query_parameters : Annotated[ValuationPointDataQueryParameters, Field(description="The arguments to use for querying the quotes.")], as_at : Annotated[Optional[datetime], Field(description="The asAt datetime at which to retrieve quotes. Defaults to returning the latest version              of each quote if not specified.")] = None, limit : Annotated[Optional[StrictInt], Field(description="When paginating, limit the number of returned results to this many. Defaults to 100 if not specified.")] = None, page : Annotated[Optional[StrictStr], Field( description="The pagination token to use to continue listing quotes from a previous call to GetValuationPointQuotes.")] = None, nav_type_code : Annotated[Optional[StrictStr], Field( description="When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used.")] = None, time_zone : Annotated[Optional[StrictStr], Field( description="The IANA time zone identifier (e.g. \"Asia/Hong_Kong\") the valuation runs in.              Defaults to UTC. The time zones of the portfolios of the Fund are not used.")] = None, async_req: Optional[bool]=None, **kwargs) -> Union[ValuationPointResourceListOfAccountedQuote, Awaitable[ValuationPointResourceListOfAccountedQuote]]:  # noqa: E501
         """[EARLY ACCESS] GetValuationPointQuotes: Get the Quotes for the given Fund and Valuation Point.  # noqa: E501
 
         Gets all quotes within the effective date range of the specified Valuation Point for a Fund,  including any quotes added via a Complex Close (Post-Close Activity).  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.get_valuation_point_quotes(scope, code, valuation_point_data_query_parameters, as_at, limit, page, nav_type_code, async_req=True)
+        >>> thread = api.get_valuation_point_quotes(scope, code, valuation_point_data_query_parameters, as_at, limit, page, nav_type_code, time_zone, async_req=True)
         >>> result = thread.get()
 
         :param scope: The scope of the Fund. (required)
@@ -11142,6 +11142,8 @@ class FundsApi:
         :type page: str
         :param nav_type_code: When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used.
         :type nav_type_code: str
+        :param time_zone: The IANA time zone identifier (e.g. \"Asia/Hong_Kong\") the valuation runs in.              Defaults to UTC. The time zones of the portfolios of the Fund are not used.
+        :type time_zone: str
         :param async_req: Whether to execute the request asynchronously.
         :type async_req: bool, optional
         :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
@@ -11158,17 +11160,17 @@ class FundsApi:
             raise ValueError(message)
         if async_req is not None:
             kwargs['async_req'] = async_req
-        return self.get_valuation_point_quotes_with_http_info(scope, code, valuation_point_data_query_parameters, as_at, limit, page, nav_type_code, **kwargs)  # noqa: E501
+        return self.get_valuation_point_quotes_with_http_info(scope, code, valuation_point_data_query_parameters, as_at, limit, page, nav_type_code, time_zone, **kwargs)  # noqa: E501
 
     @validate_arguments
-    def get_valuation_point_quotes_with_http_info(self, scope : Annotated[StrictStr, Field(..., description="The scope of the Fund.")], code : Annotated[StrictStr, Field(..., description="The code of the Fund. Together with the scope this uniquely identifies the Fund.")], valuation_point_data_query_parameters : Annotated[ValuationPointDataQueryParameters, Field(description="The arguments to use for querying the quotes.")], as_at : Annotated[Optional[datetime], Field(description="The asAt datetime at which to retrieve quotes. Defaults to returning the latest version              of each quote if not specified.")] = None, limit : Annotated[Optional[StrictInt], Field(description="When paginating, limit the number of returned results to this many. Defaults to 100 if not specified.")] = None, page : Annotated[Optional[StrictStr], Field( description="The pagination token to use to continue listing quotes from a previous call to GetValuationPointQuotes.")] = None, nav_type_code : Annotated[Optional[StrictStr], Field( description="When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used.")] = None, **kwargs) -> ApiResponse:  # noqa: E501
+    def get_valuation_point_quotes_with_http_info(self, scope : Annotated[StrictStr, Field(..., description="The scope of the Fund.")], code : Annotated[StrictStr, Field(..., description="The code of the Fund. Together with the scope this uniquely identifies the Fund.")], valuation_point_data_query_parameters : Annotated[ValuationPointDataQueryParameters, Field(description="The arguments to use for querying the quotes.")], as_at : Annotated[Optional[datetime], Field(description="The asAt datetime at which to retrieve quotes. Defaults to returning the latest version              of each quote if not specified.")] = None, limit : Annotated[Optional[StrictInt], Field(description="When paginating, limit the number of returned results to this many. Defaults to 100 if not specified.")] = None, page : Annotated[Optional[StrictStr], Field( description="The pagination token to use to continue listing quotes from a previous call to GetValuationPointQuotes.")] = None, nav_type_code : Annotated[Optional[StrictStr], Field( description="When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used.")] = None, time_zone : Annotated[Optional[StrictStr], Field( description="The IANA time zone identifier (e.g. \"Asia/Hong_Kong\") the valuation runs in.              Defaults to UTC. The time zones of the portfolios of the Fund are not used.")] = None, **kwargs) -> ApiResponse:  # noqa: E501
         """[EARLY ACCESS] GetValuationPointQuotes: Get the Quotes for the given Fund and Valuation Point.  # noqa: E501
 
         Gets all quotes within the effective date range of the specified Valuation Point for a Fund,  including any quotes added via a Complex Close (Post-Close Activity).  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.get_valuation_point_quotes_with_http_info(scope, code, valuation_point_data_query_parameters, as_at, limit, page, nav_type_code, async_req=True)
+        >>> thread = api.get_valuation_point_quotes_with_http_info(scope, code, valuation_point_data_query_parameters, as_at, limit, page, nav_type_code, time_zone, async_req=True)
         >>> result = thread.get()
 
         :param scope: The scope of the Fund. (required)
@@ -11185,6 +11187,8 @@ class FundsApi:
         :type page: str
         :param nav_type_code: When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used.
         :type nav_type_code: str
+        :param time_zone: The IANA time zone identifier (e.g. \"Asia/Hong_Kong\") the valuation runs in.              Defaults to UTC. The time zones of the portfolios of the Fund are not used.
+        :type time_zone: str
         :param async_req: Whether to execute the request asynchronously.
         :type async_req: bool, optional
         :param _preload_content: if False, the ApiResponse.data will
@@ -11218,7 +11222,8 @@ class FundsApi:
             'as_at',
             'limit',
             'page',
-            'nav_type_code'
+            'nav_type_code',
+            'time_zone'
         ]
         _all_params.extend(
             [
@@ -11270,6 +11275,9 @@ class FundsApi:
 
         if _params.get('nav_type_code') is not None:  # noqa: E501
             _query_params.append(('navTypeCode', _params['nav_type_code']))
+
+        if _params.get('time_zone') is not None:  # noqa: E501
+            _query_params.append(('timeZone', _params['time_zone']))
 
         # process the header parameters
         _header_params = dict(_params.get('_headers', {}))
@@ -14488,22 +14496,22 @@ class FundsApi:
 
 
     @overload
-    async def list_valuation_point_complex_market_data(self, scope : Annotated[StrictStr, Field(..., description="The scope of the Fund.")], code : Annotated[StrictStr, Field(..., description="The code of the Fund. Together with the scope this uniquely identifies the Fund.")], valuation_point_data_query_parameters : Annotated[ValuationPointDataQueryParameters, Field(description="The arguments to use for querying the complex market data.")], as_at : Annotated[Optional[datetime], Field(description="The asAt datetime at which to retrieve complex market data. Defaults to returning the latest version               of each item if not specified.")] = None, limit : Annotated[Optional[StrictInt], Field(description="When paginating, limit the number of returned results to this many. Defaults to 100 if not specified.")] = None, page : Annotated[Optional[StrictStr], Field( description="The pagination token to use to continue listing complex market data from a previous call to ListValuationPointComplexMarketData.")] = None, nav_type_code : Annotated[Optional[StrictStr], Field( description="When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used.")] = None, **kwargs) -> ValuationPointResourceListOfAccountedComplexMarketData:  # noqa: E501
+    async def list_valuation_point_complex_market_data(self, scope : Annotated[StrictStr, Field(..., description="The scope of the Fund.")], code : Annotated[StrictStr, Field(..., description="The code of the Fund. Together with the scope this uniquely identifies the Fund.")], valuation_point_data_query_parameters : Annotated[ValuationPointDataQueryParameters, Field(description="The arguments to use for querying the complex market data.")], as_at : Annotated[Optional[datetime], Field(description="The asAt datetime at which to retrieve complex market data. Defaults to returning the latest version               of each item if not specified.")] = None, limit : Annotated[Optional[StrictInt], Field(description="When paginating, limit the number of returned results to this many. Defaults to 100 if not specified.")] = None, page : Annotated[Optional[StrictStr], Field( description="The pagination token to use to continue listing complex market data from a previous call to ListValuationPointComplexMarketData.")] = None, nav_type_code : Annotated[Optional[StrictStr], Field( description="When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used.")] = None, time_zone : Annotated[Optional[StrictStr], Field( description="The IANA time zone identifier (e.g. \"Asia/Hong_Kong\") the valuation runs in.               Defaults to UTC. The time zones of the portfolios of the Fund are not used.")] = None, **kwargs) -> ValuationPointResourceListOfAccountedComplexMarketData:  # noqa: E501
         ...
 
     @overload
-    def list_valuation_point_complex_market_data(self, scope : Annotated[StrictStr, Field(..., description="The scope of the Fund.")], code : Annotated[StrictStr, Field(..., description="The code of the Fund. Together with the scope this uniquely identifies the Fund.")], valuation_point_data_query_parameters : Annotated[ValuationPointDataQueryParameters, Field(description="The arguments to use for querying the complex market data.")], as_at : Annotated[Optional[datetime], Field(description="The asAt datetime at which to retrieve complex market data. Defaults to returning the latest version               of each item if not specified.")] = None, limit : Annotated[Optional[StrictInt], Field(description="When paginating, limit the number of returned results to this many. Defaults to 100 if not specified.")] = None, page : Annotated[Optional[StrictStr], Field( description="The pagination token to use to continue listing complex market data from a previous call to ListValuationPointComplexMarketData.")] = None, nav_type_code : Annotated[Optional[StrictStr], Field( description="When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used.")] = None, async_req: Optional[bool]=True, **kwargs) -> ValuationPointResourceListOfAccountedComplexMarketData:  # noqa: E501
+    def list_valuation_point_complex_market_data(self, scope : Annotated[StrictStr, Field(..., description="The scope of the Fund.")], code : Annotated[StrictStr, Field(..., description="The code of the Fund. Together with the scope this uniquely identifies the Fund.")], valuation_point_data_query_parameters : Annotated[ValuationPointDataQueryParameters, Field(description="The arguments to use for querying the complex market data.")], as_at : Annotated[Optional[datetime], Field(description="The asAt datetime at which to retrieve complex market data. Defaults to returning the latest version               of each item if not specified.")] = None, limit : Annotated[Optional[StrictInt], Field(description="When paginating, limit the number of returned results to this many. Defaults to 100 if not specified.")] = None, page : Annotated[Optional[StrictStr], Field( description="The pagination token to use to continue listing complex market data from a previous call to ListValuationPointComplexMarketData.")] = None, nav_type_code : Annotated[Optional[StrictStr], Field( description="When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used.")] = None, time_zone : Annotated[Optional[StrictStr], Field( description="The IANA time zone identifier (e.g. \"Asia/Hong_Kong\") the valuation runs in.               Defaults to UTC. The time zones of the portfolios of the Fund are not used.")] = None, async_req: Optional[bool]=True, **kwargs) -> ValuationPointResourceListOfAccountedComplexMarketData:  # noqa: E501
         ...
 
     @validate_arguments
-    def list_valuation_point_complex_market_data(self, scope : Annotated[StrictStr, Field(..., description="The scope of the Fund.")], code : Annotated[StrictStr, Field(..., description="The code of the Fund. Together with the scope this uniquely identifies the Fund.")], valuation_point_data_query_parameters : Annotated[ValuationPointDataQueryParameters, Field(description="The arguments to use for querying the complex market data.")], as_at : Annotated[Optional[datetime], Field(description="The asAt datetime at which to retrieve complex market data. Defaults to returning the latest version               of each item if not specified.")] = None, limit : Annotated[Optional[StrictInt], Field(description="When paginating, limit the number of returned results to this many. Defaults to 100 if not specified.")] = None, page : Annotated[Optional[StrictStr], Field( description="The pagination token to use to continue listing complex market data from a previous call to ListValuationPointComplexMarketData.")] = None, nav_type_code : Annotated[Optional[StrictStr], Field( description="When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used.")] = None, async_req: Optional[bool]=None, **kwargs) -> Union[ValuationPointResourceListOfAccountedComplexMarketData, Awaitable[ValuationPointResourceListOfAccountedComplexMarketData]]:  # noqa: E501
+    def list_valuation_point_complex_market_data(self, scope : Annotated[StrictStr, Field(..., description="The scope of the Fund.")], code : Annotated[StrictStr, Field(..., description="The code of the Fund. Together with the scope this uniquely identifies the Fund.")], valuation_point_data_query_parameters : Annotated[ValuationPointDataQueryParameters, Field(description="The arguments to use for querying the complex market data.")], as_at : Annotated[Optional[datetime], Field(description="The asAt datetime at which to retrieve complex market data. Defaults to returning the latest version               of each item if not specified.")] = None, limit : Annotated[Optional[StrictInt], Field(description="When paginating, limit the number of returned results to this many. Defaults to 100 if not specified.")] = None, page : Annotated[Optional[StrictStr], Field( description="The pagination token to use to continue listing complex market data from a previous call to ListValuationPointComplexMarketData.")] = None, nav_type_code : Annotated[Optional[StrictStr], Field( description="When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used.")] = None, time_zone : Annotated[Optional[StrictStr], Field( description="The IANA time zone identifier (e.g. \"Asia/Hong_Kong\") the valuation runs in.               Defaults to UTC. The time zones of the portfolios of the Fund are not used.")] = None, async_req: Optional[bool]=None, **kwargs) -> Union[ValuationPointResourceListOfAccountedComplexMarketData, Awaitable[ValuationPointResourceListOfAccountedComplexMarketData]]:  # noqa: E501
         """[EARLY ACCESS] ListValuationPointComplexMarketData: List the Complex Market Data for the given Fund and Valuation Point.  # noqa: E501
 
         Lists the complex market data that the valuation of the specified Valuation Point consumed for a Fund,  including any items added via a Complex Close (Post-Close Activity).                Complex market data that is available but that the valuation did not consume is not listed, so a Fund whose holdings are all priced from quotes returns no rows.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.list_valuation_point_complex_market_data(scope, code, valuation_point_data_query_parameters, as_at, limit, page, nav_type_code, async_req=True)
+        >>> thread = api.list_valuation_point_complex_market_data(scope, code, valuation_point_data_query_parameters, as_at, limit, page, nav_type_code, time_zone, async_req=True)
         >>> result = thread.get()
 
         :param scope: The scope of the Fund. (required)
@@ -14520,6 +14528,8 @@ class FundsApi:
         :type page: str
         :param nav_type_code: When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used.
         :type nav_type_code: str
+        :param time_zone: The IANA time zone identifier (e.g. \"Asia/Hong_Kong\") the valuation runs in.               Defaults to UTC. The time zones of the portfolios of the Fund are not used.
+        :type time_zone: str
         :param async_req: Whether to execute the request asynchronously.
         :type async_req: bool, optional
         :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
@@ -14536,17 +14546,17 @@ class FundsApi:
             raise ValueError(message)
         if async_req is not None:
             kwargs['async_req'] = async_req
-        return self.list_valuation_point_complex_market_data_with_http_info(scope, code, valuation_point_data_query_parameters, as_at, limit, page, nav_type_code, **kwargs)  # noqa: E501
+        return self.list_valuation_point_complex_market_data_with_http_info(scope, code, valuation_point_data_query_parameters, as_at, limit, page, nav_type_code, time_zone, **kwargs)  # noqa: E501
 
     @validate_arguments
-    def list_valuation_point_complex_market_data_with_http_info(self, scope : Annotated[StrictStr, Field(..., description="The scope of the Fund.")], code : Annotated[StrictStr, Field(..., description="The code of the Fund. Together with the scope this uniquely identifies the Fund.")], valuation_point_data_query_parameters : Annotated[ValuationPointDataQueryParameters, Field(description="The arguments to use for querying the complex market data.")], as_at : Annotated[Optional[datetime], Field(description="The asAt datetime at which to retrieve complex market data. Defaults to returning the latest version               of each item if not specified.")] = None, limit : Annotated[Optional[StrictInt], Field(description="When paginating, limit the number of returned results to this many. Defaults to 100 if not specified.")] = None, page : Annotated[Optional[StrictStr], Field( description="The pagination token to use to continue listing complex market data from a previous call to ListValuationPointComplexMarketData.")] = None, nav_type_code : Annotated[Optional[StrictStr], Field( description="When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used.")] = None, **kwargs) -> ApiResponse:  # noqa: E501
+    def list_valuation_point_complex_market_data_with_http_info(self, scope : Annotated[StrictStr, Field(..., description="The scope of the Fund.")], code : Annotated[StrictStr, Field(..., description="The code of the Fund. Together with the scope this uniquely identifies the Fund.")], valuation_point_data_query_parameters : Annotated[ValuationPointDataQueryParameters, Field(description="The arguments to use for querying the complex market data.")], as_at : Annotated[Optional[datetime], Field(description="The asAt datetime at which to retrieve complex market data. Defaults to returning the latest version               of each item if not specified.")] = None, limit : Annotated[Optional[StrictInt], Field(description="When paginating, limit the number of returned results to this many. Defaults to 100 if not specified.")] = None, page : Annotated[Optional[StrictStr], Field( description="The pagination token to use to continue listing complex market data from a previous call to ListValuationPointComplexMarketData.")] = None, nav_type_code : Annotated[Optional[StrictStr], Field( description="When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used.")] = None, time_zone : Annotated[Optional[StrictStr], Field( description="The IANA time zone identifier (e.g. \"Asia/Hong_Kong\") the valuation runs in.               Defaults to UTC. The time zones of the portfolios of the Fund are not used.")] = None, **kwargs) -> ApiResponse:  # noqa: E501
         """[EARLY ACCESS] ListValuationPointComplexMarketData: List the Complex Market Data for the given Fund and Valuation Point.  # noqa: E501
 
         Lists the complex market data that the valuation of the specified Valuation Point consumed for a Fund,  including any items added via a Complex Close (Post-Close Activity).                Complex market data that is available but that the valuation did not consume is not listed, so a Fund whose holdings are all priced from quotes returns no rows.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.list_valuation_point_complex_market_data_with_http_info(scope, code, valuation_point_data_query_parameters, as_at, limit, page, nav_type_code, async_req=True)
+        >>> thread = api.list_valuation_point_complex_market_data_with_http_info(scope, code, valuation_point_data_query_parameters, as_at, limit, page, nav_type_code, time_zone, async_req=True)
         >>> result = thread.get()
 
         :param scope: The scope of the Fund. (required)
@@ -14563,6 +14573,8 @@ class FundsApi:
         :type page: str
         :param nav_type_code: When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used.
         :type nav_type_code: str
+        :param time_zone: The IANA time zone identifier (e.g. \"Asia/Hong_Kong\") the valuation runs in.               Defaults to UTC. The time zones of the portfolios of the Fund are not used.
+        :type time_zone: str
         :param async_req: Whether to execute the request asynchronously.
         :type async_req: bool, optional
         :param _preload_content: if False, the ApiResponse.data will
@@ -14596,7 +14608,8 @@ class FundsApi:
             'as_at',
             'limit',
             'page',
-            'nav_type_code'
+            'nav_type_code',
+            'time_zone'
         ]
         _all_params.extend(
             [
@@ -14648,6 +14661,9 @@ class FundsApi:
 
         if _params.get('nav_type_code') is not None:  # noqa: E501
             _query_params.append(('navTypeCode', _params['nav_type_code']))
+
+        if _params.get('time_zone') is not None:  # noqa: E501
+            _query_params.append(('timeZone', _params['time_zone']))
 
         # process the header parameters
         _header_params = dict(_params.get('_headers', {}))
