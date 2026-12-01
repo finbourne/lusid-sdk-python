@@ -29,8 +29,8 @@ class FacilityCommitmentFeeEvent(InstrumentEvent):
     The commitment fee accrued on the undrawn limit of a fund-level credit facility for a period, at the  commitment-fee rate on the given day-count basis: undrawn x rate x days / basis. A partnership expense that  is allocated to partners like other fund expenses; it never moves a partner's capital balances.  # noqa: E501
     """
     facility_id:  StrictStr = Field(...,alias="facilityId", description="The code of the facility on the fund that the event relates to.") 
-    period_start: Optional[datetime] = Field(default=None, description="The first day of the accrual period.", alias="periodStart")
-    var_date: Optional[datetime] = Field(default=None, description="The last day of the accrual period; the date the fee is booked.", alias="date")
+    period_start: Optional[datetime] = Field(default=None, description="The first day of the accrual period.  This is a required field, unless otherwise supplied via \"EventDateStamps\" in  the instrument event upsert request.", alias="periodStart")
+    var_date: Optional[datetime] = Field(default=None, description="The last day of the accrual period; the date the fee is booked.  This is a required field, unless otherwise supplied via \"EventDateStamps\" in  the instrument event upsert request.", alias="date")
     undrawn_amount: Union[StrictFloat, StrictInt] = Field(description="The undrawn limit the fee accrues on, in the facility currency. Must be positive.", alias="undrawnAmount")
     rate: Union[StrictFloat, StrictInt] = Field(description="The annual commitment-fee rate of the facility as a decimal fraction, e.g. 0.005 for 50bp.")
     day_count_convention:  StrictStr = Field(...,alias="dayCountConvention", description="The day-count convention the accrual is calculated on, e.g. Act360, Act365 or Thirty360.") 

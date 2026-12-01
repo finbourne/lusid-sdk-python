@@ -4,7 +4,7 @@ Cash settlement of a cash-delivery CommodityForward at maturity. The cash flow p
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**maturity_date** | **datetime** | The single settlement / maturity date of the forward. Required. | [optional] 
+**maturity_date** | **datetime** | The single settlement / maturity date of the forward.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] 
 **dom_ccy** | **str** | Settlement currency of the forward. Required. | 
 **cash_flow_per_unit** | **float** | The pre-netted settlement amount per unit (current forward price minus strike), supplied  externally via the quote store, after the instrument price scale factor. Optional — absent until the  settlement price has been loaded.  Negative when the position is out of the money. | [optional] 
 **cash_flow_amount** | **float** | The realised cash amount, calculated as CashFlowPerUnit multiplied by the eligible balance.  Optional — it needs holdings-level data so it is never populated by the instrument layer.  Carries the sign of CashFlowPerUnit. | [optional] 

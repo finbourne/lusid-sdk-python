@@ -4,8 +4,8 @@ A scheduled exchange of a TotalReturnSwap: a funding-leg coupon or notional exch
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ex_date** | **datetime** | The date the holding must be held on to be entitled to the flow. Required. | [optional] 
-**payment_date** | **datetime** | The date the flow pays. Required. | [optional] 
+**ex_date** | **datetime** | The date the holding must be held on to be entitled to the flow.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] 
+**payment_date** | **datetime** | The date the flow pays.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] 
 **currency** | **str** | The currency the flow pays in. Required. | 
 **component** | **str** | Which exchange of the swap the flow settles. Required.                Supported string (enumeration) values are: [FundingPayment, FundingNotional, AssetIncome, AssetPrincipal, PriceReturn]. | 
 **flow_type** | **str** | The type of the underlying cash flow the event settles. A component can gather several flow types  paying on one date (an asset-backed bond&#39;s coupon, interest deferral and interest shortfall are all  asset income), so the flow type is what tells them apart. Required.                Supported string (enumeration) values are: [Coupon, Notional, Premium, Principal, Protection, Cash, Dividend, Interest, PrincipalWriteOff, InterestDeferred, InterestShortfall, MarkToMarket, InterestInKind]. | 

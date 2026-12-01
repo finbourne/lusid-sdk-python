@@ -65,7 +65,7 @@ class ExecutionsApi:
 
     @validate_arguments
     def delete_execution(self, scope : Annotated[StrictStr, Field(..., description="The execution scope.")], code : Annotated[StrictStr, Field(..., description="The execution's code. This, together with the scope uniquely identifies the execution to delete.")], async_req: Optional[bool]=None, **kwargs) -> Union[DeletedEntityResponse, Awaitable[DeletedEntityResponse]]:  # noqa: E501
-        """[EARLY ACCESS] DeleteExecution: Delete execution  # noqa: E501
+        """DeleteExecution: Delete execution  # noqa: E501
 
         Delete an execution. Deletion will be valid from the execution's creation datetime.  This means that the execution will no longer exist at any effective datetime from the asAt datetime of deletion.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
@@ -98,7 +98,7 @@ class ExecutionsApi:
 
     @validate_arguments
     def delete_execution_with_http_info(self, scope : Annotated[StrictStr, Field(..., description="The execution scope.")], code : Annotated[StrictStr, Field(..., description="The execution's code. This, together with the scope uniquely identifies the execution to delete.")], **kwargs) -> ApiResponse:  # noqa: E501
-        """[EARLY ACCESS] DeleteExecution: Delete execution  # noqa: E501
+        """DeleteExecution: Delete execution  # noqa: E501
 
         Delete an execution. Deletion will be valid from the execution's creation datetime.  This means that the execution will no longer exist at any effective datetime from the asAt datetime of deletion.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
@@ -225,7 +225,7 @@ class ExecutionsApi:
 
     @validate_arguments
     def get_execution(self, scope : Annotated[StrictStr, Field(..., description="The scope to which the execution belongs.")], code : Annotated[StrictStr, Field(..., description="The execution's unique identifier.")], as_at : Annotated[Optional[datetime], Field(description="The asAt datetime at which to retrieve the execution. Defaults to return the latest version of the execution if not specified.")] = None, property_keys : Annotated[Optional[List[StrictStr]], Field(description="A list of property keys from the \"Execution\" domain to decorate onto the execution.              These take the format {domain}/{scope}/{code} e.g. \"Execution/system/Name\".")] = None, async_req: Optional[bool]=None, **kwargs) -> Union[Execution, Awaitable[Execution]]:  # noqa: E501
-        """[EARLY ACCESS] GetExecution: Get Execution  # noqa: E501
+        """GetExecution: Get Execution  # noqa: E501
 
         Fetch a Execution that matches the specified identifier  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
@@ -262,7 +262,7 @@ class ExecutionsApi:
 
     @validate_arguments
     def get_execution_with_http_info(self, scope : Annotated[StrictStr, Field(..., description="The scope to which the execution belongs.")], code : Annotated[StrictStr, Field(..., description="The execution's unique identifier.")], as_at : Annotated[Optional[datetime], Field(description="The asAt datetime at which to retrieve the execution. Defaults to return the latest version of the execution if not specified.")] = None, property_keys : Annotated[Optional[List[StrictStr]], Field(description="A list of property keys from the \"Execution\" domain to decorate onto the execution.              These take the format {domain}/{scope}/{code} e.g. \"Execution/system/Name\".")] = None, **kwargs) -> ApiResponse:  # noqa: E501
-        """[EARLY ACCESS] GetExecution: Get Execution  # noqa: E501
+        """GetExecution: Get Execution  # noqa: E501
 
         Fetch a Execution that matches the specified identifier  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an

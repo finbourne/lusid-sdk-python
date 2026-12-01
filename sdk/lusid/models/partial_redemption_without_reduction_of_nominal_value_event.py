@@ -28,10 +28,10 @@ class PartialRedemptionWithoutReductionOfNominalValueEvent(InstrumentEvent):
     """
     Partial Redemption Without Reduction of Nominal Value (PRED, AMI-SeCo SCoRE section 4.47): securities are  redeemed in part before their scheduled final maturity date, the redemption is reflected in a pool factor  reduction and no movement of securities occurs. A notified PRED on an asset-backed ComplexBond. The holder  keeps its original face (units), the pool factor falls from previousFactor to nextFactor and the current face  falls with it; principalPerUnit of original face is repaid at pricePerUnit, par when omitted. Mandatory  participation only.  # noqa: E501
     """
-    ex_date: Optional[datetime] = Field(default=None, description="The entitlement date of the paydown. A PRED notification carries a record date (:98A::RDTE) and no ex-date;  the record date goes here. Required.", alias="exDate")
-    payment_date: Optional[datetime] = Field(default=None, description="The date the principal is paid and the date the next factor takes effect (:98A::PAYD). Required; on or  after exDate.", alias="paymentDate")
+    ex_date: Optional[datetime] = Field(default=None, description="The entitlement date of the paydown. A PRED notification carries a record date (:98A::RDTE) and no ex-date;  the record date goes here.  This is a required field, unless otherwise supplied via \"EventDateStamps\" in  the instrument event upsert request.", alias="exDate")
+    payment_date: Optional[datetime] = Field(default=None, description="The date the principal is paid and the date the next factor takes effect (:98A::PAYD). Required; on or  after exDate.  This is a required field, unless otherwise supplied via \"EventDateStamps\" in  the instrument event upsert request.", alias="paymentDate")
     currency:  StrictStr = Field(...,alias="currency", description="The ISO 4217 code of the currency in which the principal is paid (:11A::OPTN). Required.") 
-    principal_per_unit: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The principal repaid per unit of original face (AMI-SeCo RATE, per 1 of original face; a percentage is  divided by 100). Required and strictly positive. It may differ from previousFactor minus nextFactor,  because a write-off or an interest deferral in the same period moves the factor too.", alias="principalPerUnit")
+    principal_per_unit: Union[StrictFloat, StrictInt] = Field(description="The principal repaid per unit of original face (AMI-SeCo RATE, per 1 of original face; a percentage is  divided by 100). Required and strictly positive. It may differ from previousFactor minus nextFactor,  because a write-off or an interest deferral in the same period moves the factor too.", alias="principalPerUnit")
     previous_factor: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The pool factor in force until paymentDate (:92A::PRFC). Required, together with nextFactor, so the  notified pool factor reduction can be reconciled against the custodian's factor file.", alias="previousFactor")
     next_factor: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The pool factor in force from paymentDate (:92A::NWFC). Required, together with previousFactor; strictly  positive and below previousFactor.", alias="nextFactor")
     price_per_unit: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The price per 1 of principal repaid (:90A::OFFR or :90B::OFFR), with 1 representing par; PRCT/98 is sent as  0.98. Optional; a null is read as 1, so an omitted price is par.", alias="pricePerUnit")
@@ -94,11 +94,6 @@ class PartialRedemptionWithoutReductionOfNominalValueEvent(InstrumentEvent):
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
                 _dict[_key] = _value
-
-        # set to None if principal_per_unit (nullable) is None
-        # and __fields_set__ contains the field
-        if self.principal_per_unit is None and "principal_per_unit" in self.__fields_set__:
-            _dict['principalPerUnit'] = None
 
         # set to None if previous_factor (nullable) is None
         # and __fields_set__ contains the field

@@ -5,8 +5,8 @@ Partial Defeasance event (PDEF). A mandatory notification that a bond issuer has
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **refunded_fraction** | **float** | The issue-level fraction allocated to the refunded (pre-refunded / escrowed) portion. Strictly  in the half-open interval (0, 1]; the non-refunded fraction is the derived complement. This is a  required field. | 
-**effective_date** | **datetime** | The date the defeasance status takes effect on the position. This is a required field. | [optional] 
-**actual_pay_date** | **datetime** | The future call date when the bond will actually be retired, used to update the position&#39;s  effective maturity in analytics. Must be on or after EffectiveDate. This is a  required field. | [optional] 
+**effective_date** | **datetime** | The date the defeasance status takes effect on the position.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] 
+**actual_pay_date** | **datetime** | The future call date when the bond will actually be retired, used to update the position&#39;s  effective maturity in analytics. Must be on or after EffectiveDate. This is a  required field.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] 
 **refunded_instrument** | [**NewInstrument**](NewInstrument.md) |  | [optional] 
 **new_securities_indicator** | **str** | Optional audit field preserving the wire-side codeword used for the refunded portion.  Supported string (enumeration) values are: [REFU, DEFE]. Both encodings carry identical semantics. Available values: REFU, DEFE. | [optional] 
 **additional_business_process** | **str** | Optional variant indicator. Supported string (enumeration) values are: [PPRE]. Absence (null)  encodes the default Partial Defeasance variant. Available values: PPRE. | [optional] 

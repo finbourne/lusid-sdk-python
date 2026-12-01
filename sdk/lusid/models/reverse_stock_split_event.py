@@ -29,8 +29,8 @@ class ReverseStockSplitEvent(InstrumentEvent):
     """
     A reverse split in the company's shares. Shareholders have their number of shares reduced based on the terms of the stock split.  # noqa: E501
     """
-    payment_date: Optional[datetime] = Field(default=None, description="Date on which the stock split takes effect.", alias="paymentDate")
-    ex_date: Optional[datetime] = Field(default=None, description="The first date on which the shares will trade at the post-split price.", alias="exDate")
+    payment_date: Optional[datetime] = Field(default=None, description="Date on which the stock split takes effect.  This is a required field, unless otherwise supplied via \"EventDateStamps\" in  the instrument event upsert request.", alias="paymentDate")
+    ex_date: Optional[datetime] = Field(default=None, description="The first date on which the shares will trade at the post-split price.  This is a required field, unless otherwise supplied via \"EventDateStamps\" in  the instrument event upsert request.", alias="exDate")
     units_ratio: UnitsRatio = Field(alias="unitsRatio")
     record_date: Optional[datetime] = Field(default=None, description="Date you have to be the holder of record in order to have their shares merged.", alias="recordDate")
     announcement_date: Optional[datetime] = Field(default=None, description="Date the reverse stock split was announced.", alias="announcementDate")

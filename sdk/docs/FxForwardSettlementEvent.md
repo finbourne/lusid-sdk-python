@@ -4,13 +4,13 @@ Settlement for FX Forward, including NDF and deliverable.
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**maturity_date** | **datetime** | Maturity date of the forward | [optional] 
+**maturity_date** | **datetime** | Maturity date of the forward  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] 
 **dom_amount_per_unit** | **float** | Amount per unit in the DomCcy (domestic currency) | 
 **dom_ccy** | **str** | The domestic currency of the forward | 
 **fgn_amount_per_unit** | **float** | Amount per unit in the FgnCcy (foreign currency) | 
 **fgn_ccy** | **str** | The foreign currency of the forward. | 
 **is_ndf** | **bool** | Is this settlement corresponding to a deliverable forward, or an NDF | 
-**fixing_date** | **datetime** | Optional.  Required if the event is an NDF (i.e. if IsNdf &#x3D; true).  Date of the FxRate fixings. | [optional] 
+**fixing_date** | **datetime** | Optional. Required if the event is an NDF (i.e. if IsNdf &#x3D; true). For an NDF it must be strictly earlier  than MaturityDate; a FixingDate equal to MaturityDate is rejected.  Date of the FxRate fixings. | [optional] 
 **settlement_ccy** | **str** | Optional.  If omitted, the domestic currency (DomCcy) is used.  May be set to either DomCcy or FgnCcy, or a third currency. | [optional] 
 **cash_flow_per_unit** | **float** | Optional.  Required if the event is an NDF (i.e. if IsNdf &#x3D; true).  CashFlow per unit.  Paid in the SettlementCcy. | [optional] 
 **domestic_to_foreign_rate** | **float** | Domestic currency to foreign currency FX rate.  Not required, only used to override quotes. | [optional] 

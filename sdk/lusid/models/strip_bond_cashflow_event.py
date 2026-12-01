@@ -28,8 +28,8 @@ class StripBondCashflowEvent(InstrumentEvent):
     """
     A StripBond's receipt of one (payment date, ex date) pair of its parent's flows: the coupons of an  interest-only strip, the principal paydowns of a principal-only one. The cash per unit of original face is the  parent's amount over its initial notional. The booking splits that cash into income and return of capital by  the strip's effective yield. The three outputs the split needs, effectiveYield, accountingChoice and isFinal,  are filled from the recipe's StripBondModelOptions and the market when omitted, and a supplied value wins for  each. A posted event under the generated id replaces the generated one.  # noqa: E501
     """
-    ex_date: Optional[datetime] = Field(default=None, description="The parent flow's ex-date, the record-date boundary: a lot settled on or after it is not entitled. Required.", alias="exDate")
-    payment_date: Optional[datetime] = Field(default=None, description="The payment date. Required.", alias="paymentDate")
+    ex_date: Optional[datetime] = Field(default=None, description="The parent flow's ex-date, the record-date boundary: a lot settled on or after it is not entitled.  This is a required field, unless otherwise supplied via \"EventDateStamps\" in  the instrument event upsert request.", alias="exDate")
+    payment_date: Optional[datetime] = Field(default=None, description="The payment date.  This is a required field, unless otherwise supplied via \"EventDateStamps\" in  the instrument event upsert request.", alias="paymentDate")
     currency:  StrictStr = Field(...,alias="currency", description="The parent's payment currency. Required.") 
     cash_flow_per_unit: Union[StrictFloat, StrictInt] = Field(description="The strip's cash per unit of original face on this date: the summed parent amount divided by the parent's  initial notional. Required.", alias="cashFlowPerUnit")
     payments_per_year: StrictInt = Field(description="The parent's payments per year, 12 for a monthly parent. The nominal annual yield over this is the  periodic yield a receipt is split on. Required.", alias="paymentsPerYear")

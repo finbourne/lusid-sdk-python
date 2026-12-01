@@ -35,20 +35,21 @@ class CallOnIntermediateSecuritiesEvent(InstrumentEvent):
     """
     CallOnIntermediateSecuritiesEvent event (EXRI), representing an exercise on intermediate securities resulting from an intermediate securities distribution.  # noqa: E501
     """
-    expiry_date: Optional[datetime] = Field(default=None, description="The date on which the issue ends.", alias="expiryDate")
-    payment_date: Optional[datetime] = Field(default=None, description="The payment date of the event.", alias="paymentDate")
+    expiry_date: Optional[datetime] = Field(default=None, description="The date on which the issue ends.  This is a required field, unless otherwise supplied via \"EventDateStamps\" in  the instrument event upsert request.", alias="expiryDate")
+    payment_date: Optional[datetime] = Field(default=None, description="The payment date of the event.  This is a required field, unless otherwise supplied via \"EventDateStamps\" in  the instrument event upsert request.", alias="paymentDate")
     new_instrument: NewInstrument = Field(alias="newInstrument")
     units_ratio: UnitsRatio = Field(alias="unitsRatio")
     price: Union[StrictFloat, StrictInt] = Field(description="The price at which new units are purchased.")
     exercise_currency:  StrictStr = Field(...,alias="exerciseCurrency", description="The currency of the exercise.") 
-    option_exercise_elections: Optional[List[OptionExerciseElection]] = Field(default=None, description="Option exercise election for this event.", alias="optionExerciseElections")
-    lapse_elections: Optional[List[LapseElection]] = Field(default=None, description="Lapse election for this event.", alias="lapseElections")
+    option_exercise_elections: List[OptionExerciseElection] = Field(description="Option exercise election for this event.", alias="optionExerciseElections")
+    lapse_elections: List[LapseElection] = Field(description="Lapse election for this event.", alias="lapseElections")
     oversubscribe_elections: Optional[List[OversubscribeElection]] = Field(default=None, description="List of possible oversubscribe elections for this event (OVER) — subscribe for more than the entitled amount.", alias="oversubscribeElections")
     sell_entitlement_elections: Optional[List[SellEntitlementElection]] = Field(default=None, description="List of possible sell-entitlement elections for this event (SLLE) — sell the intermediate securities rather than exercise.", alias="sellEntitlementElections")
     unknown_proceeds_elections: Optional[List[UnknownProceedsElection]] = Field(default=None, description="List of possible unknown-proceeds elections for this event (UNKNOWN) — the outturn is not yet known.", alias="unknownProceedsElections")
+    proration_rate: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The proportion of the oversubscription (OVER) that the issuer accepted, from 0 to 1. Leave it empty until  the issuer announces it. While it is empty, only the exercise books. When it is supplied, the  oversubscription books the units instructed on the oversubscribe election multiplied by the units ratio and  this rate, rounded down. Only valid when the event has an oversubscribe election.", alias="prorationRate")
     instrument_event_type:  StrictStr = Field(...,alias="instrumentEventType", description="The Type of Event. Available values: TransitionEvent, InformationalEvent, OpenEvent, CloseEvent, StockSplitEvent, BondDefaultEvent, CashDividendEvent, AmortisationEvent, CashFlowEvent, ExerciseEvent, ResetEvent, TriggerEvent, RawVendorEvent, InformationalErrorEvent, BondCouponEvent, DividendReinvestmentEvent, AccumulationEvent, BondPrincipalEvent, DividendOptionEvent, MaturityEvent, FxForwardSettlementEvent, ExpiryEvent, ScripDividendEvent, StockDividendEvent, ReverseStockSplitEvent, CapitalDistributionEvent, SpinOffEvent, MergerEvent, FutureExpiryEvent, SwapCashFlowEvent, SwapPrincipalEvent, CreditPremiumCashFlowEvent, CdsCreditEvent, CdxCreditEvent, MbsCouponEvent, MbsPrincipalEvent, BonusIssueEvent, MbsPrincipalWriteOffEvent, MbsInterestDeferralEvent, MbsInterestShortfallEvent, TenderEvent, CallOnIntermediateSecuritiesEvent, IntermediateSecuritiesDistributionEvent, OptionExercisePhysicalEvent, OptionExerciseCashEvent, ProtectionPayoutCashFlowEvent, TermDepositInterestEvent, TermDepositPrincipalEvent, EarlyRedemptionEvent, FutureMarkToMarketEvent, AdjustGlobalCommitmentEvent, ContractInitialisationEvent, DrawdownEvent, LoanInterestRepaymentEvent, UpdateDepositAmountEvent, LoanPrincipalRepaymentEvent, DepositInterestPaymentEvent, DepositCloseEvent, LoanFacilityContractRolloverEvent, RepurchaseOfferEvent, RepoPartialClosureEvent, RepoCashFlowEvent, FlexibleRepoInterestPaymentEvent, FlexibleRepoCashFlowEvent, FlexibleRepoCollateralEvent, ConversionEvent, FlexibleRepoPartialClosureEvent, FlexibleRepoFullClosureEvent, CapletFloorletCashFlowEvent, EarlyCloseOutEvent, DepositRollEvent, ConsentEvent, DrawingEvent, CapitalGainsDistributionEvent, ExchangeOfferEvent, DutchAuctionEvent, WorthlessEvent, PutRedemptionEvent, LoanFacilityDelayedCompensationPaymentEvent, InterestPaymentEvent, PriorityIssueEvent, ClassActionEvent, BankruptcyEvent, LiquidationPaymentEvent, PartialDefeasanceEvent, SecurityWriteOffEvent, WarrantsExerciseEvent, PariPassuEvent, ChangeEvent, PikBondCouponEvent, PikBondCashCouponEvent, PikBondInterestCapitalisationEvent, PikBondPrincipalEvent, DelistingEvent, PikBondInterestEvent, CommodityForwardCashSettlementEvent, PaymentInKindEvent, CommodityForwardPhysicalSettlementEvent, CancelSwapEvent, BondOptionTerminationEvent, TerminationEvent, CommodityCalendarSwapCashFlowEvent, DepositSweepEvent, BondForwardCashSettlementEvent, BondForwardTerminationEvent, AmendCommitmentEvent, CapitalCallEvent, FundDistributionEvent, NavReportEvent, DividendSuspensionEvent, LoanInterestCapitalisationEvent, TotalReturnSwapCashFlowEvent, GlobalLoanFacilityReinitialisationEvent, InvestorLoanFacilityReinitialisationEvent, CapitalCallReceiptEvent, RecallableCapitalExpiryEvent, CapitalInterestTransferEvent, FacilityDrawEvent, FacilityRepaymentEvent, FacilityInterestEvent, FacilityCommitmentFeeEvent, InstalmentCallEvent, DepositInterestCapitalisationEvent, PartialRedemptionWithoutReductionOfNominalValueEvent, StripBondCashflowEvent, CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent, InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent, FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent.") 
     additional_properties: Dict[str, Any] = {}
-    __properties = ["instrumentEventType", "expiryDate", "paymentDate", "newInstrument", "unitsRatio", "price", "exerciseCurrency", "optionExerciseElections", "lapseElections", "oversubscribeElections", "sellEntitlementElections", "unknownProceedsElections"]
+    __properties = ["instrumentEventType", "expiryDate", "paymentDate", "newInstrument", "unitsRatio", "price", "exerciseCurrency", "optionExerciseElections", "lapseElections", "oversubscribeElections", "sellEntitlementElections", "unknownProceedsElections", "prorationRate"]
 
     @validator('instrument_event_type')
     def instrument_event_type_validate_enum(cls, value):
@@ -147,16 +148,6 @@ class CallOnIntermediateSecuritiesEvent(InstrumentEvent):
             for _key, _value in self.additional_properties.items():
                 _dict[_key] = _value
 
-        # set to None if option_exercise_elections (nullable) is None
-        # and __fields_set__ contains the field
-        if self.option_exercise_elections is None and "option_exercise_elections" in self.__fields_set__:
-            _dict['optionExerciseElections'] = None
-
-        # set to None if lapse_elections (nullable) is None
-        # and __fields_set__ contains the field
-        if self.lapse_elections is None and "lapse_elections" in self.__fields_set__:
-            _dict['lapseElections'] = None
-
         # set to None if oversubscribe_elections (nullable) is None
         # and __fields_set__ contains the field
         if self.oversubscribe_elections is None and "oversubscribe_elections" in self.__fields_set__:
@@ -171,6 +162,11 @@ class CallOnIntermediateSecuritiesEvent(InstrumentEvent):
         # and __fields_set__ contains the field
         if self.unknown_proceeds_elections is None and "unknown_proceeds_elections" in self.__fields_set__:
             _dict['unknownProceedsElections'] = None
+
+        # set to None if proration_rate (nullable) is None
+        # and __fields_set__ contains the field
+        if self.proration_rate is None and "proration_rate" in self.__fields_set__:
+            _dict['prorationRate'] = None
 
         return _dict
 
@@ -195,7 +191,8 @@ class CallOnIntermediateSecuritiesEvent(InstrumentEvent):
             "lapse_elections": [LapseElection.from_dict(_item) for _item in obj.get("lapseElections")] if obj.get("lapseElections") is not None else None,
             "oversubscribe_elections": [OversubscribeElection.from_dict(_item) for _item in obj.get("oversubscribeElections")] if obj.get("oversubscribeElections") is not None else None,
             "sell_entitlement_elections": [SellEntitlementElection.from_dict(_item) for _item in obj.get("sellEntitlementElections")] if obj.get("sellEntitlementElections") is not None else None,
-            "unknown_proceeds_elections": [UnknownProceedsElection.from_dict(_item) for _item in obj.get("unknownProceedsElections")] if obj.get("unknownProceedsElections") is not None else None
+            "unknown_proceeds_elections": [UnknownProceedsElection.from_dict(_item) for _item in obj.get("unknownProceedsElections")] if obj.get("unknownProceedsElections") is not None else None,
+            "proration_rate": obj.get("prorationRate")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

@@ -31,7 +31,7 @@ class BankruptcyEvent(InstrumentEvent):
     """
     A Bankruptcy (BRUP) event recording the legal status of a company unable to meet its financial  obligations. With no elections it is a pure informational marker, generating no transactions and  having no position impact. It may also carry a ballot: one CashOfferElection per option that pays  cash, one LapseElection per option that pays nothing, and one MixedLotConstituentsElection per option that  delivers new securities, cash, or both and removes the original position.  # noqa: E501
     """
-    effective_date: Optional[datetime] = Field(default=None, description="Date of the bankruptcy filing or court ruling.", alias="effectiveDate")
+    effective_date: Optional[datetime] = Field(default=None, description="Date of the bankruptcy filing or court ruling.  This is a required field, unless otherwise supplied via \"EventDateStamps\" in  the instrument event upsert request.", alias="effectiveDate")
     notification_type:  StrictStr = Field(...,alias="notificationType", description="Notification type: NEWM (new announcement), REPL (replacement/correction), or CANC (proceedings dismissed). Available values: NEWM, REPL, CANC.") 
     claim_filing_deadline: Optional[datetime] = Field(default=None, description="Date by which creditors must file a proof of claim. Optional — null when not applicable.  If provided, overrides EffectiveDate as the settle date of the resulting virtual transactions.", alias="claimFilingDeadline")
     narrative:  Optional[StrictStr] = Field(None,alias="narrative", description="Free-text detail: court, jurisdiction, trustee, plan reference. Optional.") 

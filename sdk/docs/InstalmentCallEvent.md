@@ -4,7 +4,7 @@ Instalment Call Event (PPMT) — the issuer calls the next instalment due on a p
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**payment_date** | **datetime** | The date on which the call cash and the replacement units settle. | [optional] 
+**payment_date** | **datetime** | The date on which the call cash and the replacement units settle.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] 
 **record_date** | **datetime** | The date on which entitlement is struck. Optional; when absent, entitlement strikes on the payment date. | [optional] 
 **response_deadline_date** | **datetime** | The deadline by which the holder must instruct. Required when the participation type is  MandatoryWithChoices; must be null when it is Mandatory. | [optional] 
 **market_deadline_date** | **datetime** | The deadline by which the custodian must forward instructions to the market. Required when the  participation type is MandatoryWithChoices; must be null when it is Mandatory. | [optional] 

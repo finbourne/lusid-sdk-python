@@ -5,8 +5,8 @@ Interest accrued on the drawn balance of a fund-level credit facility for a peri
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **facility_id** | **str** | The code of the facility on the fund that the event relates to. | 
-**period_start** | **datetime** | The first day of the accrual period. | [optional] 
-**var_date** | **datetime** | The last day of the accrual period; the date the interest is booked. | [optional] 
+**period_start** | **datetime** | The first day of the accrual period.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] 
+**var_date** | **datetime** | The last day of the accrual period; the date the interest is booked.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] 
 **outstanding** | **float** | The drawn balance the interest accrues on, in the facility currency. Must be positive. | 
 **rate** | **float** | The annual interest rate of the facility (reference rate plus margin) as a decimal fraction, e.g. 0.06 for 6%. | 
 **day_count_convention** | **str** | The day-count convention the accrual is calculated on, e.g. Act360, Act365 or Thirty360. | 

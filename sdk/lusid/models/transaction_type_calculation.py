@@ -30,11 +30,12 @@ class TransactionTypeCalculation(BaseModel):
     TransactionTypeCalculation
     """
     type:  StrictStr = Field(...,alias="type", description="The type of calculation to perform") 
-    side:  Optional[StrictStr] = Field(None,alias="side", description="The side to which the calculation is applied") 
+    side:  Optional[StrictStr] = Field(None,alias="side", description="The side to which the calculation is applied. For a PriceComponents calculation, the optional gross side: the residual is that side's amount less the total of the price components. Omit it when the type has no residual, such as a distribution.") 
     formula:  Optional[StrictStr] = Field(None,alias="formula", description="The formula used to derive the total consideration amount when it is not provided on the transaction") 
     transaction_fee_id: Optional[ResourceId] = Field(default=None, alias="transactionFeeId")
     transaction_fee_capitalisation: Optional[TransactionFeeCapitalisation] = Field(default=None, alias="transactionFeeCapitalisation")
-    __properties = ["type", "side", "formula", "transactionFeeId", "transactionFeeCapitalisation"]
+    units:  Optional[StrictStr] = Field(None,alias="units", description="The units the per-unit price component rates are multiplied by. Only valid on PriceComponents calculations. Available values: Transaction (the transaction's units, the default) or UnitsInIssue (the share class's units in issue at the valuation point). Available values: Transaction, UnitsInIssue.") 
+    __properties = ["type", "side", "formula", "transactionFeeId", "transactionFeeCapitalisation", "units"]
 
     class Config:
         """Pydantic configuration"""
@@ -84,6 +85,11 @@ class TransactionTypeCalculation(BaseModel):
         if self.formula is None and "formula" in self.__fields_set__:
             _dict['formula'] = None
 
+        # set to None if units (nullable) is None
+        # and __fields_set__ contains the field
+        if self.units is None and "units" in self.__fields_set__:
+            _dict['units'] = None
+
         return _dict
 
     @classmethod
@@ -100,7 +106,8 @@ class TransactionTypeCalculation(BaseModel):
             "side": obj.get("side"),
             "formula": obj.get("formula"),
             "transaction_fee_id": ResourceId.from_dict(obj.get("transactionFeeId")) if obj.get("transactionFeeId") is not None else None,
-            "transaction_fee_capitalisation": TransactionFeeCapitalisation.from_dict(obj.get("transactionFeeCapitalisation")) if obj.get("transactionFeeCapitalisation") is not None else None
+            "transaction_fee_capitalisation": TransactionFeeCapitalisation.from_dict(obj.get("transactionFeeCapitalisation")) if obj.get("transactionFeeCapitalisation") is not None else None,
+            "units": obj.get("units")
         })
         return _obj
 

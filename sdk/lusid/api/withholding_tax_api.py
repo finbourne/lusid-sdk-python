@@ -24,8 +24,11 @@ from pydantic.v1 import Field, StrictInt, StrictStr
 from typing import Dict, List, Optional
 from typing_extensions import Annotated
 from lusid.models.batch_delete_relational_data_response import BatchDeleteRelationalDataResponse
+from lusid.models.batch_upsert_withholding_tax_de_minimis_cut_offs_response import BatchUpsertWithholdingTaxDeMinimisCutOffsResponse
 from lusid.models.batch_upsert_withholding_tax_rates_response import BatchUpsertWithholdingTaxRatesResponse
 from lusid.models.create_withholding_tax_dataset_definitions_request import CreateWithholdingTaxDatasetDefinitionsRequest
+from lusid.models.create_withholding_tax_de_minimis_cut_off_dataset_request import CreateWithholdingTaxDeMinimisCutOffDatasetRequest
+from lusid.models.delete_withholding_tax_de_minimis_cut_off_request import DeleteWithholdingTaxDeMinimisCutOffRequest
 from lusid.models.delete_withholding_tax_rate_request import DeleteWithholdingTaxRateRequest
 from lusid.models.deleted_entity_response import DeletedEntityResponse
 from lusid.models.operation import Operation
@@ -35,6 +38,7 @@ from lusid.models.query_withholding_tax_claims_request import QueryWithholdingTa
 from lusid.models.resolve_withholding_tax_request import ResolveWithholdingTaxRequest
 from lusid.models.resource_list_of_withholding_tax_claim import ResourceListOfWithholdingTaxClaim
 from lusid.models.upsert_withholding_tax_configuration_request import UpsertWithholdingTaxConfigurationRequest
+from lusid.models.upsert_withholding_tax_de_minimis_cut_off_request import UpsertWithholdingTaxDeMinimisCutOffRequest
 from lusid.models.upsert_withholding_tax_rate_request import UpsertWithholdingTaxRateRequest
 from lusid.models.withholding_tax_configuration import WithholdingTaxConfiguration
 from lusid.models.withholding_tax_dataset import WithholdingTaxDataset
@@ -65,6 +69,189 @@ class WithholdingTaxApi:
         if api_client is None:
             api_client = ApiClient.get_default()
         self.api_client = api_client
+
+
+    @overload
+    async def batch_delete_withholding_tax_de_minimis_cut_offs(self, scope : Annotated[StrictStr, Field(..., description="The Scope of the cut-off dataset's relational dataset definition.")], code : Annotated[StrictStr, Field(..., description="The Code of the cut-off dataset's relational dataset definition.")], request_body : Annotated[Dict[str, DeleteWithholdingTaxDeMinimisCutOffRequest], Field(description="The cut-offs to delete, keyed by a correlation id echoed back in the response. A               cut-off is named by its fund, its tax market, its instrument type and its effectiveAt.")], success_mode : Annotated[Optional[StrictStr], Field( description="Atomic or Partial; defaults to Atomic. In Partial mode failures are returned               in the response body with a 200 status.")] = None, **kwargs) -> BatchDeleteRelationalDataResponse:  # noqa: E501
+        ...
+
+    @overload
+    def batch_delete_withholding_tax_de_minimis_cut_offs(self, scope : Annotated[StrictStr, Field(..., description="The Scope of the cut-off dataset's relational dataset definition.")], code : Annotated[StrictStr, Field(..., description="The Code of the cut-off dataset's relational dataset definition.")], request_body : Annotated[Dict[str, DeleteWithholdingTaxDeMinimisCutOffRequest], Field(description="The cut-offs to delete, keyed by a correlation id echoed back in the response. A               cut-off is named by its fund, its tax market, its instrument type and its effectiveAt.")], success_mode : Annotated[Optional[StrictStr], Field( description="Atomic or Partial; defaults to Atomic. In Partial mode failures are returned               in the response body with a 200 status.")] = None, async_req: Optional[bool]=True, **kwargs) -> BatchDeleteRelationalDataResponse:  # noqa: E501
+        ...
+
+    @validate_arguments
+    def batch_delete_withholding_tax_de_minimis_cut_offs(self, scope : Annotated[StrictStr, Field(..., description="The Scope of the cut-off dataset's relational dataset definition.")], code : Annotated[StrictStr, Field(..., description="The Code of the cut-off dataset's relational dataset definition.")], request_body : Annotated[Dict[str, DeleteWithholdingTaxDeMinimisCutOffRequest], Field(description="The cut-offs to delete, keyed by a correlation id echoed back in the response. A               cut-off is named by its fund, its tax market, its instrument type and its effectiveAt.")], success_mode : Annotated[Optional[StrictStr], Field( description="Atomic or Partial; defaults to Atomic. In Partial mode failures are returned               in the response body with a 200 status.")] = None, async_req: Optional[bool]=None, **kwargs) -> Union[BatchDeleteRelationalDataResponse, Awaitable[BatchDeleteRelationalDataResponse]]:  # noqa: E501
+        """[EARLY ACCESS] BatchDeleteWithholdingTaxDeMinimisCutOffs: Batch delete Withholding Tax de minimis cut-offs from a cut-off dataset.  # noqa: E501
+
+        Delete rows of a de minimis cut-off dataset. A row is named by its fund, its tax market, its instrument type  and its effectiveAt. Leave out the fund, the tax market or the instrument type to name the row that applies to  every fund, every tax market or every instrument type; no other row is deleted. There is no effectiveTo field:  a cut-off stops when its row is deleted or superseded.                The dataset must have been created as a de minimis cut-off dataset, and its fields must be unchanged since.  A batch holds at most 5,000 rows. Deletes are bitemporal, so rows stay readable at a prior asAt.  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.batch_delete_withholding_tax_de_minimis_cut_offs(scope, code, request_body, success_mode, async_req=True)
+        >>> result = thread.get()
+
+        :param scope: The Scope of the cut-off dataset's relational dataset definition. (required)
+        :type scope: str
+        :param code: The Code of the cut-off dataset's relational dataset definition. (required)
+        :type code: str
+        :param request_body: The cut-offs to delete, keyed by a correlation id echoed back in the response. A               cut-off is named by its fund, its tax market, its instrument type and its effectiveAt. (required)
+        :type request_body: Dict[str, DeleteWithholdingTaxDeMinimisCutOffRequest]
+        :param success_mode: Atomic or Partial; defaults to Atomic. In Partial mode failures are returned               in the response body with a 200 status.
+        :type success_mode: str
+        :param async_req: Whether to execute the request asynchronously.
+        :type async_req: bool, optional
+        :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
+        :param opts: Configuration options for this request
+        :type opts: ConfigurationOptions, optional
+        :return: Returns the result object.
+                 If the method is called asynchronously,
+                 returns the request thread.
+        :rtype: BatchDeleteRelationalDataResponse
+        """
+        kwargs['_return_http_data_only'] = True
+        if '_preload_content' in kwargs:
+            message = "Error! Please call the batch_delete_withholding_tax_de_minimis_cut_offs_with_http_info method with `_preload_content` instead and obtain raw data from ApiResponse.raw_data"  # noqa: E501
+            raise ValueError(message)
+        if async_req is not None:
+            kwargs['async_req'] = async_req
+        return self.batch_delete_withholding_tax_de_minimis_cut_offs_with_http_info(scope, code, request_body, success_mode, **kwargs)  # noqa: E501
+
+    @validate_arguments
+    def batch_delete_withholding_tax_de_minimis_cut_offs_with_http_info(self, scope : Annotated[StrictStr, Field(..., description="The Scope of the cut-off dataset's relational dataset definition.")], code : Annotated[StrictStr, Field(..., description="The Code of the cut-off dataset's relational dataset definition.")], request_body : Annotated[Dict[str, DeleteWithholdingTaxDeMinimisCutOffRequest], Field(description="The cut-offs to delete, keyed by a correlation id echoed back in the response. A               cut-off is named by its fund, its tax market, its instrument type and its effectiveAt.")], success_mode : Annotated[Optional[StrictStr], Field( description="Atomic or Partial; defaults to Atomic. In Partial mode failures are returned               in the response body with a 200 status.")] = None, **kwargs) -> ApiResponse:  # noqa: E501
+        """[EARLY ACCESS] BatchDeleteWithholdingTaxDeMinimisCutOffs: Batch delete Withholding Tax de minimis cut-offs from a cut-off dataset.  # noqa: E501
+
+        Delete rows of a de minimis cut-off dataset. A row is named by its fund, its tax market, its instrument type  and its effectiveAt. Leave out the fund, the tax market or the instrument type to name the row that applies to  every fund, every tax market or every instrument type; no other row is deleted. There is no effectiveTo field:  a cut-off stops when its row is deleted or superseded.                The dataset must have been created as a de minimis cut-off dataset, and its fields must be unchanged since.  A batch holds at most 5,000 rows. Deletes are bitemporal, so rows stay readable at a prior asAt.  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.batch_delete_withholding_tax_de_minimis_cut_offs_with_http_info(scope, code, request_body, success_mode, async_req=True)
+        >>> result = thread.get()
+
+        :param scope: The Scope of the cut-off dataset's relational dataset definition. (required)
+        :type scope: str
+        :param code: The Code of the cut-off dataset's relational dataset definition. (required)
+        :type code: str
+        :param request_body: The cut-offs to delete, keyed by a correlation id echoed back in the response. A               cut-off is named by its fund, its tax market, its instrument type and its effectiveAt. (required)
+        :type request_body: Dict[str, DeleteWithholdingTaxDeMinimisCutOffRequest]
+        :param success_mode: Atomic or Partial; defaults to Atomic. In Partial mode failures are returned               in the response body with a 200 status.
+        :type success_mode: str
+        :param async_req: Whether to execute the request asynchronously.
+        :type async_req: bool, optional
+        :param _preload_content: if False, the ApiResponse.data will
+                                 be set to none and raw_data will store the
+                                 HTTP response body without reading/decoding.
+                                 Default is True.
+        :type _preload_content: bool, optional
+        :param _return_http_data_only: response data instead of ApiResponse
+                                       object with status code, headers, etc
+        :type _return_http_data_only: bool, optional
+        :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
+        :param opts: Configuration options for this request
+        :type opts: ConfigurationOptions, optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the authentication
+                              in the spec for a single request.
+        :type _request_auth: dict, optional
+        :type _content_type: string, optional: force content-type for the request
+        :return: Returns the result object.
+                 If the method is called asynchronously,
+                 returns the request thread.
+        :rtype: tuple(BatchDeleteRelationalDataResponse, status_code(int), headers(HTTPHeaderDict))
+        """
+
+        _params = locals()
+
+        _all_params = [
+            'scope',
+            'code',
+            'request_body',
+            'success_mode'
+        ]
+        _all_params.extend(
+            [
+                'async_req',
+                '_return_http_data_only',
+                '_preload_content',
+                '_request_timeout',
+                '_request_auth',
+                '_content_type',
+                '_headers',
+                'opts'
+            ]
+        )
+
+        # validate the arguments
+        for _key, _val in _params['kwargs'].items():
+            if _key not in _all_params:
+                raise ApiTypeError(
+                    "Got an unexpected keyword argument '%s'"
+                    " to method batch_delete_withholding_tax_de_minimis_cut_offs" % _key
+                )
+            _params[_key] = _val
+        del _params['kwargs']
+
+        _collection_formats = {}
+
+        # process the path parameters
+        _path_params = {}
+        if _params['scope']:
+            _path_params['scope'] = _params['scope']
+
+        if _params['code']:
+            _path_params['code'] = _params['code']
+
+
+        # process the query parameters
+        _query_params = []
+        if _params.get('success_mode') is not None:  # noqa: E501
+            _query_params.append(('successMode', _params['success_mode']))
+
+        # process the header parameters
+        _header_params = dict(_params.get('_headers', {}))
+        # process the form parameters
+        _form_params = []
+        _files = {}
+        # process the body parameter
+        _body_params = None
+        if _params['request_body'] is not None:
+            _body_params = _params['request_body']
+
+        # set the HTTP header `Accept`
+        _header_params['Accept'] = self.api_client.select_header_accept(
+            ['text/plain', 'application/json', 'text/json'])  # noqa: E501
+
+        # set the HTTP header `Content-Type`
+        _content_types_list = _params.get('_content_type',
+            self.api_client.select_header_content_type(
+                ['application/json-patch+json', 'application/json', 'text/json', 'application/*+json']))
+        if _content_types_list:
+                _header_params['Content-Type'] = _content_types_list
+
+        # authentication setting
+        _auth_settings = ['oauth2']  # noqa: E501
+
+        _response_types_map = {
+            '200': "BatchDeleteRelationalDataResponse",
+            '400': "LusidValidationProblemDetails",
+        }
+
+        return self.api_client.call_api(
+            '/api/withholdingtax/deminimiscutoffs/{scope}/{code}/$batchDelete', 'POST',
+            _path_params,
+            _query_params,
+            _header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            response_types_map=_response_types_map,
+            auth_settings=_auth_settings,
+            async_req=_params.get('async_req'),
+            _return_http_data_only=_params.get('_return_http_data_only'),  # noqa: E501
+            _preload_content=_params.get('_preload_content', True),
+            _request_timeout=_params.get('_request_timeout'),
+            opts=_params.get('opts'),
+            collection_formats=_collection_formats,
+            _request_auth=_params.get('_request_auth'))
 
 
     @overload
@@ -241,6 +428,189 @@ class WithholdingTaxApi:
 
         return self.api_client.call_api(
             '/api/withholdingtax/rates/{scope}/{code}/$batchDelete', 'POST',
+            _path_params,
+            _query_params,
+            _header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            response_types_map=_response_types_map,
+            auth_settings=_auth_settings,
+            async_req=_params.get('async_req'),
+            _return_http_data_only=_params.get('_return_http_data_only'),  # noqa: E501
+            _preload_content=_params.get('_preload_content', True),
+            _request_timeout=_params.get('_request_timeout'),
+            opts=_params.get('opts'),
+            collection_formats=_collection_formats,
+            _request_auth=_params.get('_request_auth'))
+
+
+    @overload
+    async def batch_upsert_withholding_tax_de_minimis_cut_offs(self, scope : Annotated[StrictStr, Field(..., description="The Scope of the cut-off dataset's relational dataset definition.")], code : Annotated[StrictStr, Field(..., description="The Code of the cut-off dataset's relational dataset definition.")], request_body : Annotated[Dict[str, UpsertWithholdingTaxDeMinimisCutOffRequest], Field(description="The cut-offs to upsert, keyed by a correlation id echoed back in the response.")], success_mode : Annotated[Optional[StrictStr], Field( description="Atomic or Partial; defaults to Atomic. In Partial mode failures are returned               in the response body with a 200 status.")] = None, **kwargs) -> BatchUpsertWithholdingTaxDeMinimisCutOffsResponse:  # noqa: E501
+        ...
+
+    @overload
+    def batch_upsert_withholding_tax_de_minimis_cut_offs(self, scope : Annotated[StrictStr, Field(..., description="The Scope of the cut-off dataset's relational dataset definition.")], code : Annotated[StrictStr, Field(..., description="The Code of the cut-off dataset's relational dataset definition.")], request_body : Annotated[Dict[str, UpsertWithholdingTaxDeMinimisCutOffRequest], Field(description="The cut-offs to upsert, keyed by a correlation id echoed back in the response.")], success_mode : Annotated[Optional[StrictStr], Field( description="Atomic or Partial; defaults to Atomic. In Partial mode failures are returned               in the response body with a 200 status.")] = None, async_req: Optional[bool]=True, **kwargs) -> BatchUpsertWithholdingTaxDeMinimisCutOffsResponse:  # noqa: E501
+        ...
+
+    @validate_arguments
+    def batch_upsert_withholding_tax_de_minimis_cut_offs(self, scope : Annotated[StrictStr, Field(..., description="The Scope of the cut-off dataset's relational dataset definition.")], code : Annotated[StrictStr, Field(..., description="The Code of the cut-off dataset's relational dataset definition.")], request_body : Annotated[Dict[str, UpsertWithholdingTaxDeMinimisCutOffRequest], Field(description="The cut-offs to upsert, keyed by a correlation id echoed back in the response.")], success_mode : Annotated[Optional[StrictStr], Field( description="Atomic or Partial; defaults to Atomic. In Partial mode failures are returned               in the response body with a 200 status.")] = None, async_req: Optional[bool]=None, **kwargs) -> Union[BatchUpsertWithholdingTaxDeMinimisCutOffsResponse, Awaitable[BatchUpsertWithholdingTaxDeMinimisCutOffsResponse]]:  # noqa: E501
+        """[EARLY ACCESS] BatchUpsertWithholdingTaxDeMinimisCutOffs: Batch upsert Withholding Tax de minimis cut-offs.  # noqa: E501
+
+        Upsert rows of a de minimis cut-off dataset. A row holds the cut-off amount, in the base currency of the  claim's fund. A Withholding Tax reclaim claim is de minimis when its outstanding amount, in base currency at  the trade-date rate, is at or below it. A row with no fund applies to every fund: its amount is read in the  base currency of each fund. A row with no tax market applies to every tax market, and a row with no instrument  type applies to every instrument type.                Row identity is the fund, the tax market and the instrument type plus effectiveAt; a cut-off is superseded by  loading a row with a later effectiveAt for the same fund, tax market and instrument type. The dataset must have  been created as a de minimis cut-off dataset, and its fields must be unchanged since. A batch holds at most  5,000 rows. To read the rows, query the relational dataset.  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.batch_upsert_withholding_tax_de_minimis_cut_offs(scope, code, request_body, success_mode, async_req=True)
+        >>> result = thread.get()
+
+        :param scope: The Scope of the cut-off dataset's relational dataset definition. (required)
+        :type scope: str
+        :param code: The Code of the cut-off dataset's relational dataset definition. (required)
+        :type code: str
+        :param request_body: The cut-offs to upsert, keyed by a correlation id echoed back in the response. (required)
+        :type request_body: Dict[str, UpsertWithholdingTaxDeMinimisCutOffRequest]
+        :param success_mode: Atomic or Partial; defaults to Atomic. In Partial mode failures are returned               in the response body with a 200 status.
+        :type success_mode: str
+        :param async_req: Whether to execute the request asynchronously.
+        :type async_req: bool, optional
+        :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
+        :param opts: Configuration options for this request
+        :type opts: ConfigurationOptions, optional
+        :return: Returns the result object.
+                 If the method is called asynchronously,
+                 returns the request thread.
+        :rtype: BatchUpsertWithholdingTaxDeMinimisCutOffsResponse
+        """
+        kwargs['_return_http_data_only'] = True
+        if '_preload_content' in kwargs:
+            message = "Error! Please call the batch_upsert_withholding_tax_de_minimis_cut_offs_with_http_info method with `_preload_content` instead and obtain raw data from ApiResponse.raw_data"  # noqa: E501
+            raise ValueError(message)
+        if async_req is not None:
+            kwargs['async_req'] = async_req
+        return self.batch_upsert_withholding_tax_de_minimis_cut_offs_with_http_info(scope, code, request_body, success_mode, **kwargs)  # noqa: E501
+
+    @validate_arguments
+    def batch_upsert_withholding_tax_de_minimis_cut_offs_with_http_info(self, scope : Annotated[StrictStr, Field(..., description="The Scope of the cut-off dataset's relational dataset definition.")], code : Annotated[StrictStr, Field(..., description="The Code of the cut-off dataset's relational dataset definition.")], request_body : Annotated[Dict[str, UpsertWithholdingTaxDeMinimisCutOffRequest], Field(description="The cut-offs to upsert, keyed by a correlation id echoed back in the response.")], success_mode : Annotated[Optional[StrictStr], Field( description="Atomic or Partial; defaults to Atomic. In Partial mode failures are returned               in the response body with a 200 status.")] = None, **kwargs) -> ApiResponse:  # noqa: E501
+        """[EARLY ACCESS] BatchUpsertWithholdingTaxDeMinimisCutOffs: Batch upsert Withholding Tax de minimis cut-offs.  # noqa: E501
+
+        Upsert rows of a de minimis cut-off dataset. A row holds the cut-off amount, in the base currency of the  claim's fund. A Withholding Tax reclaim claim is de minimis when its outstanding amount, in base currency at  the trade-date rate, is at or below it. A row with no fund applies to every fund: its amount is read in the  base currency of each fund. A row with no tax market applies to every tax market, and a row with no instrument  type applies to every instrument type.                Row identity is the fund, the tax market and the instrument type plus effectiveAt; a cut-off is superseded by  loading a row with a later effectiveAt for the same fund, tax market and instrument type. The dataset must have  been created as a de minimis cut-off dataset, and its fields must be unchanged since. A batch holds at most  5,000 rows. To read the rows, query the relational dataset.  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.batch_upsert_withholding_tax_de_minimis_cut_offs_with_http_info(scope, code, request_body, success_mode, async_req=True)
+        >>> result = thread.get()
+
+        :param scope: The Scope of the cut-off dataset's relational dataset definition. (required)
+        :type scope: str
+        :param code: The Code of the cut-off dataset's relational dataset definition. (required)
+        :type code: str
+        :param request_body: The cut-offs to upsert, keyed by a correlation id echoed back in the response. (required)
+        :type request_body: Dict[str, UpsertWithholdingTaxDeMinimisCutOffRequest]
+        :param success_mode: Atomic or Partial; defaults to Atomic. In Partial mode failures are returned               in the response body with a 200 status.
+        :type success_mode: str
+        :param async_req: Whether to execute the request asynchronously.
+        :type async_req: bool, optional
+        :param _preload_content: if False, the ApiResponse.data will
+                                 be set to none and raw_data will store the
+                                 HTTP response body without reading/decoding.
+                                 Default is True.
+        :type _preload_content: bool, optional
+        :param _return_http_data_only: response data instead of ApiResponse
+                                       object with status code, headers, etc
+        :type _return_http_data_only: bool, optional
+        :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
+        :param opts: Configuration options for this request
+        :type opts: ConfigurationOptions, optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the authentication
+                              in the spec for a single request.
+        :type _request_auth: dict, optional
+        :type _content_type: string, optional: force content-type for the request
+        :return: Returns the result object.
+                 If the method is called asynchronously,
+                 returns the request thread.
+        :rtype: tuple(BatchUpsertWithholdingTaxDeMinimisCutOffsResponse, status_code(int), headers(HTTPHeaderDict))
+        """
+
+        _params = locals()
+
+        _all_params = [
+            'scope',
+            'code',
+            'request_body',
+            'success_mode'
+        ]
+        _all_params.extend(
+            [
+                'async_req',
+                '_return_http_data_only',
+                '_preload_content',
+                '_request_timeout',
+                '_request_auth',
+                '_content_type',
+                '_headers',
+                'opts'
+            ]
+        )
+
+        # validate the arguments
+        for _key, _val in _params['kwargs'].items():
+            if _key not in _all_params:
+                raise ApiTypeError(
+                    "Got an unexpected keyword argument '%s'"
+                    " to method batch_upsert_withholding_tax_de_minimis_cut_offs" % _key
+                )
+            _params[_key] = _val
+        del _params['kwargs']
+
+        _collection_formats = {}
+
+        # process the path parameters
+        _path_params = {}
+        if _params['scope']:
+            _path_params['scope'] = _params['scope']
+
+        if _params['code']:
+            _path_params['code'] = _params['code']
+
+
+        # process the query parameters
+        _query_params = []
+        if _params.get('success_mode') is not None:  # noqa: E501
+            _query_params.append(('successMode', _params['success_mode']))
+
+        # process the header parameters
+        _header_params = dict(_params.get('_headers', {}))
+        # process the form parameters
+        _form_params = []
+        _files = {}
+        # process the body parameter
+        _body_params = None
+        if _params['request_body'] is not None:
+            _body_params = _params['request_body']
+
+        # set the HTTP header `Accept`
+        _header_params['Accept'] = self.api_client.select_header_accept(
+            ['text/plain', 'application/json', 'text/json'])  # noqa: E501
+
+        # set the HTTP header `Content-Type`
+        _content_types_list = _params.get('_content_type',
+            self.api_client.select_header_content_type(
+                ['application/json-patch+json', 'application/json', 'text/json', 'application/*+json']))
+        if _content_types_list:
+                _header_params['Content-Type'] = _content_types_list
+
+        # authentication setting
+        _auth_settings = ['oauth2']  # noqa: E501
+
+        _response_types_map = {
+            '200': "BatchUpsertWithholdingTaxDeMinimisCutOffsResponse",
+            '400': "LusidValidationProblemDetails",
+        }
+
+        return self.api_client.call_api(
+            '/api/withholdingtax/deminimiscutoffs/{scope}/{code}/$batchUpsert', 'POST',
             _path_params,
             _query_params,
             _header_params,
@@ -609,6 +979,165 @@ class WithholdingTaxApi:
 
 
     @overload
+    async def create_withholding_tax_de_minimis_cut_off_dataset_definition(self, create_withholding_tax_de_minimis_cut_off_dataset_request : Annotated[CreateWithholdingTaxDeMinimisCutOffDatasetRequest, Field(description="The scope and code of the de minimis cut-off dataset to create.")], **kwargs) -> WithholdingTaxDataset:  # noqa: E501
+        ...
+
+    @overload
+    def create_withholding_tax_de_minimis_cut_off_dataset_definition(self, create_withholding_tax_de_minimis_cut_off_dataset_request : Annotated[CreateWithholdingTaxDeMinimisCutOffDatasetRequest, Field(description="The scope and code of the de minimis cut-off dataset to create.")], async_req: Optional[bool]=True, **kwargs) -> WithholdingTaxDataset:  # noqa: E501
+        ...
+
+    @validate_arguments
+    def create_withholding_tax_de_minimis_cut_off_dataset_definition(self, create_withholding_tax_de_minimis_cut_off_dataset_request : Annotated[CreateWithholdingTaxDeMinimisCutOffDatasetRequest, Field(description="The scope and code of the de minimis cut-off dataset to create.")], async_req: Optional[bool]=None, **kwargs) -> Union[WithholdingTaxDataset, Awaitable[WithholdingTaxDataset]]:  # noqa: E501
+        """[EARLY ACCESS] CreateWithholdingTaxDeMinimisCutOffDatasetDefinition: Create a Withholding Tax de minimis cut-off dataset definition.  # noqa: E501
+
+        Create one relational dataset definition that holds de minimis cut-offs: the amounts at or below which a  Withholding Tax reclaim claim is de minimis, by fund, tax market and instrument type. A cut-off is in the base  currency of the claim's fund. It is compared with the claim's outstanding amount in base currency at the  trade-date rate.                The definition is constructed rather than accepted as given, and it has no customer-defined dimensions. LUSID  adds its fields: fundScope, fundCode, taxMarket and instrumentType as optional series identifiers, and  cutOffAmount as a required value field. A row that leaves out fundScope and fundCode applies to every fund, a  row that leaves out taxMarket applies to every tax market, and a row that leaves out instrumentType applies to  every instrument type. The tax market of a claim is the country of the instrument that paid the income, not the  tax country of the holder. Its instrument type is the LUSID instrument type of that instrument.  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.create_withholding_tax_de_minimis_cut_off_dataset_definition(create_withholding_tax_de_minimis_cut_off_dataset_request, async_req=True)
+        >>> result = thread.get()
+
+        :param create_withholding_tax_de_minimis_cut_off_dataset_request: The scope and code of the de minimis cut-off dataset to create. (required)
+        :type create_withholding_tax_de_minimis_cut_off_dataset_request: CreateWithholdingTaxDeMinimisCutOffDatasetRequest
+        :param async_req: Whether to execute the request asynchronously.
+        :type async_req: bool, optional
+        :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
+        :param opts: Configuration options for this request
+        :type opts: ConfigurationOptions, optional
+        :return: Returns the result object.
+                 If the method is called asynchronously,
+                 returns the request thread.
+        :rtype: WithholdingTaxDataset
+        """
+        kwargs['_return_http_data_only'] = True
+        if '_preload_content' in kwargs:
+            message = "Error! Please call the create_withholding_tax_de_minimis_cut_off_dataset_definition_with_http_info method with `_preload_content` instead and obtain raw data from ApiResponse.raw_data"  # noqa: E501
+            raise ValueError(message)
+        if async_req is not None:
+            kwargs['async_req'] = async_req
+        return self.create_withholding_tax_de_minimis_cut_off_dataset_definition_with_http_info(create_withholding_tax_de_minimis_cut_off_dataset_request, **kwargs)  # noqa: E501
+
+    @validate_arguments
+    def create_withholding_tax_de_minimis_cut_off_dataset_definition_with_http_info(self, create_withholding_tax_de_minimis_cut_off_dataset_request : Annotated[CreateWithholdingTaxDeMinimisCutOffDatasetRequest, Field(description="The scope and code of the de minimis cut-off dataset to create.")], **kwargs) -> ApiResponse:  # noqa: E501
+        """[EARLY ACCESS] CreateWithholdingTaxDeMinimisCutOffDatasetDefinition: Create a Withholding Tax de minimis cut-off dataset definition.  # noqa: E501
+
+        Create one relational dataset definition that holds de minimis cut-offs: the amounts at or below which a  Withholding Tax reclaim claim is de minimis, by fund, tax market and instrument type. A cut-off is in the base  currency of the claim's fund. It is compared with the claim's outstanding amount in base currency at the  trade-date rate.                The definition is constructed rather than accepted as given, and it has no customer-defined dimensions. LUSID  adds its fields: fundScope, fundCode, taxMarket and instrumentType as optional series identifiers, and  cutOffAmount as a required value field. A row that leaves out fundScope and fundCode applies to every fund, a  row that leaves out taxMarket applies to every tax market, and a row that leaves out instrumentType applies to  every instrument type. The tax market of a claim is the country of the instrument that paid the income, not the  tax country of the holder. Its instrument type is the LUSID instrument type of that instrument.  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.create_withholding_tax_de_minimis_cut_off_dataset_definition_with_http_info(create_withholding_tax_de_minimis_cut_off_dataset_request, async_req=True)
+        >>> result = thread.get()
+
+        :param create_withholding_tax_de_minimis_cut_off_dataset_request: The scope and code of the de minimis cut-off dataset to create. (required)
+        :type create_withholding_tax_de_minimis_cut_off_dataset_request: CreateWithholdingTaxDeMinimisCutOffDatasetRequest
+        :param async_req: Whether to execute the request asynchronously.
+        :type async_req: bool, optional
+        :param _preload_content: if False, the ApiResponse.data will
+                                 be set to none and raw_data will store the
+                                 HTTP response body without reading/decoding.
+                                 Default is True.
+        :type _preload_content: bool, optional
+        :param _return_http_data_only: response data instead of ApiResponse
+                                       object with status code, headers, etc
+        :type _return_http_data_only: bool, optional
+        :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
+        :param opts: Configuration options for this request
+        :type opts: ConfigurationOptions, optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the authentication
+                              in the spec for a single request.
+        :type _request_auth: dict, optional
+        :type _content_type: string, optional: force content-type for the request
+        :return: Returns the result object.
+                 If the method is called asynchronously,
+                 returns the request thread.
+        :rtype: tuple(WithholdingTaxDataset, status_code(int), headers(HTTPHeaderDict))
+        """
+
+        _params = locals()
+
+        _all_params = [
+            'create_withholding_tax_de_minimis_cut_off_dataset_request'
+        ]
+        _all_params.extend(
+            [
+                'async_req',
+                '_return_http_data_only',
+                '_preload_content',
+                '_request_timeout',
+                '_request_auth',
+                '_content_type',
+                '_headers',
+                'opts'
+            ]
+        )
+
+        # validate the arguments
+        for _key, _val in _params['kwargs'].items():
+            if _key not in _all_params:
+                raise ApiTypeError(
+                    "Got an unexpected keyword argument '%s'"
+                    " to method create_withholding_tax_de_minimis_cut_off_dataset_definition" % _key
+                )
+            _params[_key] = _val
+        del _params['kwargs']
+
+        _collection_formats = {}
+
+        # process the path parameters
+        _path_params = {}
+
+        # process the query parameters
+        _query_params = []
+        # process the header parameters
+        _header_params = dict(_params.get('_headers', {}))
+        # process the form parameters
+        _form_params = []
+        _files = {}
+        # process the body parameter
+        _body_params = None
+        if _params['create_withholding_tax_de_minimis_cut_off_dataset_request'] is not None:
+            _body_params = _params['create_withholding_tax_de_minimis_cut_off_dataset_request']
+
+        # set the HTTP header `Accept`
+        _header_params['Accept'] = self.api_client.select_header_accept(
+            ['text/plain', 'application/json', 'text/json'])  # noqa: E501
+
+        # set the HTTP header `Content-Type`
+        _content_types_list = _params.get('_content_type',
+            self.api_client.select_header_content_type(
+                ['application/json-patch+json', 'application/json', 'text/json', 'application/*+json']))
+        if _content_types_list:
+                _header_params['Content-Type'] = _content_types_list
+
+        # authentication setting
+        _auth_settings = ['oauth2']  # noqa: E501
+
+        _response_types_map = {
+            '201': "WithholdingTaxDataset",
+            '400': "LusidValidationProblemDetails",
+        }
+
+        return self.api_client.call_api(
+            '/api/withholdingtax/datasetdefinitions/deminimiscutoff', 'POST',
+            _path_params,
+            _query_params,
+            _header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            response_types_map=_response_types_map,
+            auth_settings=_auth_settings,
+            async_req=_params.get('async_req'),
+            _return_http_data_only=_params.get('_return_http_data_only'),  # noqa: E501
+            _preload_content=_params.get('_preload_content', True),
+            _request_timeout=_params.get('_request_timeout'),
+            opts=_params.get('opts'),
+            collection_formats=_collection_formats,
+            _request_auth=_params.get('_request_auth'))
+
+
+    @overload
     async def delete_withholding_tax_configuration(self, scope : Annotated[StrictStr, Field(..., description="The scope of the Withholding Tax Configuration to be deleted.")], code : Annotated[StrictStr, Field(..., description="The code of the Withholding Tax Configuration to be deleted. Together with the scope this uniquely identifies the configuration.")], **kwargs) -> DeletedEntityResponse:  # noqa: E501
         ...
 
@@ -780,7 +1309,7 @@ class WithholdingTaxApi:
     def delete_withholding_tax_dataset_definition(self, scope : Annotated[StrictStr, Field(..., description="The scope of the dataset definition to be deleted.")], code : Annotated[StrictStr, Field(..., description="The code of the dataset definition to be deleted. Together with the scope this uniquely identifies the definition.")], async_req: Optional[bool]=None, **kwargs) -> Union[DeletedEntityResponse, Awaitable[DeletedEntityResponse]]:  # noqa: E501
         """[EARLY ACCESS] DeleteWithholdingTaxDatasetDefinition: Delete a Withholding Tax dataset definition.  # noqa: E501
 
-        Delete one Withholding Tax relational dataset definition, subject to the platform's own rules on what may be  changed on a populated dataset.  # noqa: E501
+        Delete one Withholding Tax relational dataset definition of any kind, subject to the platform's own rules on  what may be changed on a populated dataset.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
@@ -813,7 +1342,7 @@ class WithholdingTaxApi:
     def delete_withholding_tax_dataset_definition_with_http_info(self, scope : Annotated[StrictStr, Field(..., description="The scope of the dataset definition to be deleted.")], code : Annotated[StrictStr, Field(..., description="The code of the dataset definition to be deleted. Together with the scope this uniquely identifies the definition.")], **kwargs) -> ApiResponse:  # noqa: E501
         """[EARLY ACCESS] DeleteWithholdingTaxDatasetDefinition: Delete a Withholding Tax dataset definition.  # noqa: E501
 
-        Delete one Withholding Tax relational dataset definition, subject to the platform's own rules on what may be  changed on a populated dataset.  # noqa: E501
+        Delete one Withholding Tax relational dataset definition of any kind, subject to the platform's own rules on  what may be changed on a populated dataset.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
@@ -1111,7 +1640,7 @@ class WithholdingTaxApi:
     def get_withholding_tax_dataset_definition(self, scope : Annotated[StrictStr, Field(..., description="The scope of the dataset definition.")], code : Annotated[StrictStr, Field(..., description="The code of the dataset definition. Together with the scope this uniquely identifies the definition.")], as_at : Annotated[Optional[datetime], Field(description="The asAt datetime at which to retrieve the dataset definition. Defaults to returning the latest version if not specified.")] = None, async_req: Optional[bool]=None, **kwargs) -> Union[WithholdingTaxDataset, Awaitable[WithholdingTaxDataset]]:  # noqa: E501
         """[EARLY ACCESS] GetWithholdingTaxDatasetDefinition: Get a Withholding Tax dataset definition.  # noqa: E501
 
-        Retrieve one Withholding Tax dataset definition by scope and code, in the same shape the create returns: the  matching dimensions the caller supplied. The mandatory core is not returned here; read the full field schema  from the relational dataset definition at the returned href.  # noqa: E501
+        Retrieve one Withholding Tax dataset definition of any kind by scope and code, in the same shape its create  returns: the dataset type and the matching dimensions the caller supplied. A de minimis cut-off dataset has  fixed fields, so it returns no dimensions. The fields LUSID adds are not returned here; read the full field  schema from the relational dataset definition at the returned href.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
@@ -1146,7 +1675,7 @@ class WithholdingTaxApi:
     def get_withholding_tax_dataset_definition_with_http_info(self, scope : Annotated[StrictStr, Field(..., description="The scope of the dataset definition.")], code : Annotated[StrictStr, Field(..., description="The code of the dataset definition. Together with the scope this uniquely identifies the definition.")], as_at : Annotated[Optional[datetime], Field(description="The asAt datetime at which to retrieve the dataset definition. Defaults to returning the latest version if not specified.")] = None, **kwargs) -> ApiResponse:  # noqa: E501
         """[EARLY ACCESS] GetWithholdingTaxDatasetDefinition: Get a Withholding Tax dataset definition.  # noqa: E501
 
-        Retrieve one Withholding Tax dataset definition by scope and code, in the same shape the create returns: the  matching dimensions the caller supplied. The mandatory core is not returned here; read the full field schema  from the relational dataset definition at the returned href.  # noqa: E501
+        Retrieve one Withholding Tax dataset definition of any kind by scope and code, in the same shape its create  returns: the dataset type and the matching dimensions the caller supplied. A de minimis cut-off dataset has  fixed fields, so it returns no dimensions. The fields LUSID adds are not returned here; read the full field  schema from the relational dataset definition at the returned href.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
@@ -1470,7 +1999,7 @@ class WithholdingTaxApi:
     def list_withholding_tax_dataset_definitions(self, as_at : Annotated[Optional[datetime], Field(description="The asAt datetime at which to list the dataset definitions. Defaults to returning the latest version of each definition if not specified.")] = None, page : Annotated[Optional[StrictStr], Field( description="The pagination token to use to continue listing dataset definitions; this value is returned              from the previous call. If a pagination token is provided, the filter and asAt fields must not have changed              since the original request.")] = None, limit : Annotated[Optional[StrictInt], Field(description="When paginating, limit the results to this number. Defaults to 100 if not specified.")] = None, filter : Annotated[Optional[StrictStr], Field( description="Expression to filter the results. For example, to filter on the scope, specify              \"scope eq 'WithholdingTax'\", to filter on the code, specify \"code eq 'wht-main-rates'\", and to filter on the              dataset type, specify \"datasetType eq 'Anomaly'\". For more information about filtering results, see              https://support.lusid.com/docs/filtering-information-retrieved-from-lusid.")] = None, sort_by : Annotated[Optional[List[StrictStr]], Field(description="A list of field names or properties to sort by, each suffixed by \" ASC\" or \" DESC\".")] = None, async_req: Optional[bool]=None, **kwargs) -> Union[PagedResourceListOfWithholdingTaxDataset, Awaitable[PagedResourceListOfWithholdingTaxDataset]]:  # noqa: E501
         """[EARLY ACCESS] ListWithholdingTaxDatasetDefinitions: List Withholding Tax dataset definitions.  # noqa: E501
 
-        List the Withholding Tax dataset definitions across every scope the caller is entitled to, each in the same  shape the create returns. To list the definitions of a single scope, filter on the scope.  # noqa: E501
+        List the Withholding Tax dataset definitions of every kind across every scope the caller is entitled to, each  in the same shape its create returns. To list the definitions of a single scope, filter on the scope; to list  those of a single kind, filter on the dataset type.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
@@ -1509,7 +2038,7 @@ class WithholdingTaxApi:
     def list_withholding_tax_dataset_definitions_with_http_info(self, as_at : Annotated[Optional[datetime], Field(description="The asAt datetime at which to list the dataset definitions. Defaults to returning the latest version of each definition if not specified.")] = None, page : Annotated[Optional[StrictStr], Field( description="The pagination token to use to continue listing dataset definitions; this value is returned              from the previous call. If a pagination token is provided, the filter and asAt fields must not have changed              since the original request.")] = None, limit : Annotated[Optional[StrictInt], Field(description="When paginating, limit the results to this number. Defaults to 100 if not specified.")] = None, filter : Annotated[Optional[StrictStr], Field( description="Expression to filter the results. For example, to filter on the scope, specify              \"scope eq 'WithholdingTax'\", to filter on the code, specify \"code eq 'wht-main-rates'\", and to filter on the              dataset type, specify \"datasetType eq 'Anomaly'\". For more information about filtering results, see              https://support.lusid.com/docs/filtering-information-retrieved-from-lusid.")] = None, sort_by : Annotated[Optional[List[StrictStr]], Field(description="A list of field names or properties to sort by, each suffixed by \" ASC\" or \" DESC\".")] = None, **kwargs) -> ApiResponse:  # noqa: E501
         """[EARLY ACCESS] ListWithholdingTaxDatasetDefinitions: List Withholding Tax dataset definitions.  # noqa: E501
 
-        List the Withholding Tax dataset definitions across every scope the caller is entitled to, each in the same  shape the create returns. To list the definitions of a single scope, filter on the scope.  # noqa: E501
+        List the Withholding Tax dataset definitions of every kind across every scope the caller is entitled to, each  in the same shape its create returns. To list the definitions of a single scope, filter on the scope; to list  those of a single kind, filter on the dataset type.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
@@ -1658,7 +2187,7 @@ class WithholdingTaxApi:
     def patch_withholding_tax_dataset_definition(self, scope : Annotated[StrictStr, Field(..., description="The scope of the dataset definition to amend.")], code : Annotated[StrictStr, Field(..., description="The code of the dataset definition to amend. Together with the scope this uniquely identifies the definition.")], operation : Annotated[List[Operation], Field(description="The json patch document. For more information see: https://datatracker.ietf.org/doc/html/rfc6902.")], async_req: Optional[bool]=None, **kwargs) -> Union[WithholdingTaxDataset, Awaitable[WithholdingTaxDataset]]:  # noqa: E501
         """[EARLY ACCESS] PatchWithholdingTaxDatasetDefinition: Patch a Withholding Tax dataset definition.  # noqa: E501
 
-        Amend one Withholding Tax relational dataset definition, adding a matching dimension being the common case.  Subject to the platform's own rules on what may be changed on a populated dataset.                Only the matching dimensions the document addresses are affected; a dimension it does not address is left as  it is. Append a dimension with an add on \"/dimensions/-\", insert one at a position with an add on its index,  and remove one with a remove on its index. To amend a dimension, remove it and add it again.                A dimension whose name collides with a mandatory core field is rejected, as is any attempt to add a rate tier:  the tier set is fixed at four and cannot be extended by schema evolution, because the engine could never read  a tier it does not know by name. The mandatory core is not addressable by this endpoint at all.                The amended dataset is returned in the same shape the get and the list return: the matching dimensions alone.  Read the full field schema from the relational dataset definition at the returned href.  The behaviour is defined by the JSON Patch specification.    Currently supported fields are: Dimensions.  # noqa: E501
+        Amend one Withholding Tax rate dataset definition, anomaly or main, adding a matching dimension being the  common case. Subject to the platform's own rules on what may be changed on a populated dataset. A de minimis  cut-off dataset has fixed fields and no matching dimensions, so a patch of one is rejected.                Only the matching dimensions the document addresses are affected; a dimension it does not address is left as  it is. Append a dimension with an add on \"/dimensions/-\", insert one at a position with an add on its index,  and remove one with a remove on its index. To amend a dimension, remove it and add it again.                A dimension whose name collides with a mandatory core field is rejected, as is any attempt to add a rate tier:  the tier set is fixed at four and cannot be extended by schema evolution, because the engine could never read  a tier it does not know by name. The mandatory core is not addressable by this endpoint at all.                The amended dataset is returned in the same shape the get and the list return: the matching dimensions alone.  Read the full field schema from the relational dataset definition at the returned href.  The behaviour is defined by the JSON Patch specification.    Currently supported fields are: Dimensions.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
@@ -1693,7 +2222,7 @@ class WithholdingTaxApi:
     def patch_withholding_tax_dataset_definition_with_http_info(self, scope : Annotated[StrictStr, Field(..., description="The scope of the dataset definition to amend.")], code : Annotated[StrictStr, Field(..., description="The code of the dataset definition to amend. Together with the scope this uniquely identifies the definition.")], operation : Annotated[List[Operation], Field(description="The json patch document. For more information see: https://datatracker.ietf.org/doc/html/rfc6902.")], **kwargs) -> ApiResponse:  # noqa: E501
         """[EARLY ACCESS] PatchWithholdingTaxDatasetDefinition: Patch a Withholding Tax dataset definition.  # noqa: E501
 
-        Amend one Withholding Tax relational dataset definition, adding a matching dimension being the common case.  Subject to the platform's own rules on what may be changed on a populated dataset.                Only the matching dimensions the document addresses are affected; a dimension it does not address is left as  it is. Append a dimension with an add on \"/dimensions/-\", insert one at a position with an add on its index,  and remove one with a remove on its index. To amend a dimension, remove it and add it again.                A dimension whose name collides with a mandatory core field is rejected, as is any attempt to add a rate tier:  the tier set is fixed at four and cannot be extended by schema evolution, because the engine could never read  a tier it does not know by name. The mandatory core is not addressable by this endpoint at all.                The amended dataset is returned in the same shape the get and the list return: the matching dimensions alone.  Read the full field schema from the relational dataset definition at the returned href.  The behaviour is defined by the JSON Patch specification.    Currently supported fields are: Dimensions.  # noqa: E501
+        Amend one Withholding Tax rate dataset definition, anomaly or main, adding a matching dimension being the  common case. Subject to the platform's own rules on what may be changed on a populated dataset. A de minimis  cut-off dataset has fixed fields and no matching dimensions, so a patch of one is rejected.                Only the matching dimensions the document addresses are affected; a dimension it does not address is left as  it is. Append a dimension with an add on \"/dimensions/-\", insert one at a position with an add on its index,  and remove one with a remove on its index. To amend a dimension, remove it and add it again.                A dimension whose name collides with a mandatory core field is rejected, as is any attempt to add a rate tier:  the tier set is fixed at four and cannot be extended by schema evolution, because the engine could never read  a tier it does not know by name. The mandatory core is not addressable by this endpoint at all.                The amended dataset is returned in the same shape the get and the list return: the matching dimensions alone.  Read the full field schema from the relational dataset definition at the returned href.  The behaviour is defined by the JSON Patch specification.    Currently supported fields are: Dimensions.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 

@@ -28,8 +28,8 @@ class PikBondInterestCapitalisationEvent(InstrumentEvent):
     """
     Definition of a PIK Bond Interest Capitalisation Event  This is an event that describes the capitalised (paid-in-kind) portion of a coupon period on a  Payment-in-Kind ComplexBond, whereby the coupon amount is added to the bond's current face.  # noqa: E501
     """
-    ex_date: Optional[datetime] = Field(default=None, description="The ex date (entitlement date) of the coupon", alias="exDate")
-    payment_date: Optional[datetime] = Field(default=None, description="The payment date of the coupon", alias="paymentDate")
+    ex_date: Optional[datetime] = Field(default=None, description="The ex date (entitlement date) of the coupon  This is a required field, unless otherwise supplied via \"EventDateStamps\" in  the instrument event upsert request.", alias="exDate")
+    payment_date: Optional[datetime] = Field(default=None, description="The payment date of the coupon  This is a required field, unless otherwise supplied via \"EventDateStamps\" in  the instrument event upsert request.", alias="paymentDate")
     currency:  StrictStr = Field(...,alias="currency", description="The currency in which the coupon is denominated") 
     coupon_per_unit: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The capitalised coupon amount per unit of the held bond's current face. Never rounded.", alias="couponPerUnit")
     face_rounding_convention:  Optional[StrictStr] = Field(None,alias="faceRoundingConvention", description="How the face credited to a holding is rounded once CouponPerUnit has been scaled by the holding's  current face. Defaults to null, which leaves it unrounded. Carried from the bond's PikSchedule; the  per-unit coupon itself is never rounded. BuyUp is one of the available values but is rejected for  this event: a capitalisation has no cash leg to fund the next whole unit from. Available values: Floor, Ceiling, RoundHalfUp, RoundHalfDown, RoundToDecimalPlaces, BuyUp, BankerRounding.") 

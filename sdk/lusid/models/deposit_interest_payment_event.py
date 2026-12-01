@@ -29,8 +29,8 @@ class DepositInterestPaymentEvent(InstrumentEvent):
     """
     Event to signify the repayment of interest accrued against a deposit holding. Not applied when upserted  for a period the deposit settles partly or wholly in kind, as its scheduled events settle that period's interest.  # noqa: E501
     """
-    payment_date: Optional[datetime] = Field(default=None, description="Date that the interest is due to be paid.", alias="paymentDate")
-    ex_date: Optional[datetime] = Field(default=None, description="Date that the accrued interest is calculated up until.", alias="exDate")
+    payment_date: Optional[datetime] = Field(default=None, description="Date that the interest is due to be paid.  This is a required field, unless otherwise supplied via \"EventDateStamps\" in  the instrument event upsert request.", alias="paymentDate")
+    ex_date: Optional[datetime] = Field(default=None, description="Date that the accrued interest is calculated up until.  This is a required field, unless otherwise supplied via \"EventDateStamps\" in  the instrument event upsert request.", alias="exDate")
     currency:  StrictStr = Field(...,alias="currency", description="Currency of the repayment.") 
     fraction: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Fraction of the accrued interest to be paid, between 0 and 1 inclusive. Defaults to 1 if not set.")
     lapse_elections: Optional[List[LapseElection]] = Field(default=None, description="Election for controlling whether the interest is paid. Stored but not yet acted on, so a chosen  lapse election does not stop the payment. Optional; if provided, exactly one.", alias="lapseElections")

@@ -4,8 +4,8 @@ A StripBond's receipt of one (payment date, ex date) pair of its parent's flows:
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ex_date** | **datetime** | The parent flow&#39;s ex-date, the record-date boundary: a lot settled on or after it is not entitled. Required. | [optional] 
-**payment_date** | **datetime** | The payment date. Required. | [optional] 
+**ex_date** | **datetime** | The parent flow&#39;s ex-date, the record-date boundary: a lot settled on or after it is not entitled.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] 
+**payment_date** | **datetime** | The payment date.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] 
 **currency** | **str** | The parent&#39;s payment currency. Required. | 
 **cash_flow_per_unit** | **float** | The strip&#39;s cash per unit of original face on this date: the summed parent amount divided by the parent&#39;s  initial notional. Required. | 
 **payments_per_year** | **int** | The parent&#39;s payments per year, 12 for a monthly parent. The nominal annual yield over this is the  periodic yield a receipt is split on. Required. | 

@@ -28,7 +28,7 @@ class CapitalCallReceiptEvent(InstrumentEvent):
     """
     The investor's payment against a capital call on a CapitalInterest. Booked separately from the call  because it arrives on a later date and may come in instalments; each populated slot books its own  receipt transaction so an unpaid fee never short-pays the deal.                The total amount may optionally be broken down into the same slots as the call (investment,  managementFee, otherFee, partnershipExpense, organisationalCost, recall, equalisationInterest,  latePaymentInterest). When any slot amount is supplied the slot amounts must sum to the total and  one transaction is booked per populated slot; otherwise a single receipt transaction is booked for  the total.  # noqa: E501
     """
-    var_date: Optional[datetime] = Field(default=None, description="The date the receipt is paid.", alias="date")
+    var_date: Optional[datetime] = Field(default=None, description="The date the receipt is paid.  This is a required field, unless otherwise supplied via \"EventDateStamps\" in  the instrument event upsert request.", alias="date")
     amount: Union[StrictFloat, StrictInt] = Field(description="The total amount paid against the call. Must be positive. When slot amounts are supplied they  must sum to this total.")
     call_event_id:  StrictStr = Field(...,alias="callEventId", description="The identifier of the capital call event this receipt pays.") 
     investment_amount: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The part of the receipt that pays the investment slot of the call. Optional slot; must not be negative.", alias="investmentAmount")

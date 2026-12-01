@@ -4,9 +4,9 @@ Warrants Exercise (EXWA) — the holder's election to exercise an outstanding wa
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**payment_date** | **datetime** | The DvP settlement date on which the strike is paid and the underlying is delivered.  Must be on or after PeriodOfActionEnd. | [optional] 
-**period_of_action_start** | **datetime** | Start of the exercise window. | [optional] 
-**period_of_action_end** | **datetime** | End of the exercise window. | [optional] 
+**payment_date** | **datetime** | The DvP settlement date on which the strike is paid and the underlying is delivered.  Must be on or after PeriodOfActionEnd.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] 
+**period_of_action_start** | **datetime** | Start of the exercise window.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] 
+**period_of_action_end** | **datetime** | End of the exercise window.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] 
 **response_deadline_date** | **datetime** | Holder response deadline. Required when participation is MandatoryWithChoices. | [optional] 
 **market_deadline_date** | **datetime** | Market deadline. Required when participation is MandatoryWithChoices. | [optional] 
 **early_response_deadline** | **datetime** | Early response deadline. Optional; populated by some vendor wires. | [optional] 

@@ -33,9 +33,9 @@ class WarrantsExerciseEvent(InstrumentEvent):
     """
     Warrants Exercise (EXWA) — the holder's election to exercise an outstanding warrant, paying the  strike and receiving the underlying security, or to let it lapse at zero proceeds. Elective  (Voluntary / MandatoryWithChoices) on EquityOption (EquityOptionType = Warrant) and SimpleInstrument.  # noqa: E501
     """
-    payment_date: Optional[datetime] = Field(default=None, description="The DvP settlement date on which the strike is paid and the underlying is delivered.  Must be on or after PeriodOfActionEnd.", alias="paymentDate")
-    period_of_action_start: Optional[datetime] = Field(default=None, description="Start of the exercise window.", alias="periodOfActionStart")
-    period_of_action_end: Optional[datetime] = Field(default=None, description="End of the exercise window.", alias="periodOfActionEnd")
+    payment_date: Optional[datetime] = Field(default=None, description="The DvP settlement date on which the strike is paid and the underlying is delivered.  Must be on or after PeriodOfActionEnd.  This is a required field, unless otherwise supplied via \"EventDateStamps\" in  the instrument event upsert request.", alias="paymentDate")
+    period_of_action_start: Optional[datetime] = Field(default=None, description="Start of the exercise window.  This is a required field, unless otherwise supplied via \"EventDateStamps\" in  the instrument event upsert request.", alias="periodOfActionStart")
+    period_of_action_end: Optional[datetime] = Field(default=None, description="End of the exercise window.  This is a required field, unless otherwise supplied via \"EventDateStamps\" in  the instrument event upsert request.", alias="periodOfActionEnd")
     response_deadline_date: Optional[datetime] = Field(default=None, description="Holder response deadline. Required when participation is MandatoryWithChoices.", alias="responseDeadlineDate")
     market_deadline_date: Optional[datetime] = Field(default=None, description="Market deadline. Required when participation is MandatoryWithChoices.", alias="marketDeadlineDate")
     early_response_deadline: Optional[datetime] = Field(default=None, description="Early response deadline. Optional; populated by some vendor wires.", alias="earlyResponseDeadline")

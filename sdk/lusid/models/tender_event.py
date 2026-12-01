@@ -41,7 +41,7 @@ class TenderEvent(InstrumentEvent):
     announcement_date: Optional[datetime] = Field(default=None, description="The date the tender is announced.", alias="announcementDate")
     ex_date: Optional[datetime] = Field(default=None, description="The ex date (entitlement date) of the event. Optional: if not supplied, it is set to the earliest of the record date, response deadline, market deadline and payment date that is present.", alias="exDate")
     record_date: Optional[datetime] = Field(default=None, description="Date you have to be the holder of record in order to participate in the tender.", alias="recordDate")
-    payment_date: Optional[datetime] = Field(default=None, description="The payment date of the event.", alias="paymentDate")
+    payment_date: Optional[datetime] = Field(default=None, description="The payment date of the event.  This is a required field, unless otherwise supplied via \"EventDateStamps\" in  the instrument event upsert request.", alias="paymentDate")
     new_instrument: Optional[NewInstrument] = Field(default=None, alias="newInstrument")
     fractional_units_cash_price: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The cash price paid in lieu of fractionalUnits.", alias="fractionalUnitsCashPrice")
     fractional_units_cash_currency:  Optional[StrictStr] = Field(None,alias="fractionalUnitsCashCurrency", description="The currency of the cash paid in lieu of fractionalUnits.") 

@@ -4,7 +4,7 @@ A Bankruptcy (BRUP) event recording the legal status of a company unable to meet
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**effective_date** | **datetime** | Date of the bankruptcy filing or court ruling. | [optional] 
+**effective_date** | **datetime** | Date of the bankruptcy filing or court ruling.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] 
 **notification_type** | **str** | Notification type: NEWM (new announcement), REPL (replacement/correction), or CANC (proceedings dismissed). Available values: NEWM, REPL, CANC. | 
 **claim_filing_deadline** | **datetime** | Date by which creditors must file a proof of claim. Optional — null when not applicable.  If provided, overrides EffectiveDate as the settle date of the resulting virtual transactions. | [optional] 
 **narrative** | **str** | Free-text detail: court, jurisdiction, trustee, plan reference. Optional. | [optional] 

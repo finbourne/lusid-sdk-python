@@ -28,7 +28,7 @@ class CommodityForwardCashSettlementEvent(InstrumentEvent):
     """
     Cash settlement of a cash-delivery CommodityForward at maturity. The cash flow per unit is the  pre-netted settlement price (forward price minus strike) supplied externally via the quote store;  LUSID does not compute the difference itself. A negative cash flow per unit is valid and means the  position was out of the money at settlement.  # noqa: E501
     """
-    maturity_date: Optional[datetime] = Field(default=None, description="The single settlement / maturity date of the forward. Required.", alias="maturityDate")
+    maturity_date: Optional[datetime] = Field(default=None, description="The single settlement / maturity date of the forward.  This is a required field, unless otherwise supplied via \"EventDateStamps\" in  the instrument event upsert request.", alias="maturityDate")
     dom_ccy:  StrictStr = Field(...,alias="domCcy", description="Settlement currency of the forward. Required.") 
     cash_flow_per_unit: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The pre-netted settlement amount per unit (current forward price minus strike), supplied  externally via the quote store, after the instrument price scale factor. Optional — absent until the  settlement price has been loaded.  Negative when the position is out of the money.", alias="cashFlowPerUnit")
     cash_flow_amount: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The realised cash amount, calculated as CashFlowPerUnit multiplied by the eligible balance.  Optional — it needs holdings-level data so it is never populated by the instrument layer.  Carries the sign of CashFlowPerUnit.", alias="cashFlowAmount")

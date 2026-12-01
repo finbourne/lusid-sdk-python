@@ -29,7 +29,7 @@ class FacilityDrawEvent(InstrumentEvent):
     A drawdown on a fund-level credit facility recorded against a CapitalInterest: cash comes in and the  facility payable goes up by the same amount. Financing, not capital: no partner balance moves.  # noqa: E501
     """
     facility_id:  StrictStr = Field(...,alias="facilityId", description="The code of the facility on the fund that the event relates to.") 
-    var_date: Optional[datetime] = Field(default=None, description="The date the draw is made.", alias="date")
+    var_date: Optional[datetime] = Field(default=None, description="The date the draw is made.  This is a required field, unless otherwise supplied via \"EventDateStamps\" in  the instrument event upsert request.", alias="date")
     amount: Union[StrictFloat, StrictInt] = Field(description="The principal drawn, in the facility currency. Must be positive.")
     currency:  StrictStr = Field(...,alias="currency", description="The currency of the facility, in which the amount is denominated.") 
     purpose:  Optional[StrictStr] = Field(None,alias="purpose", description="What the draw funds: a deal identifier or an expense description. Optional.") 

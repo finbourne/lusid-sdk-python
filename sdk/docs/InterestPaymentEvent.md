@@ -4,8 +4,8 @@ Interest Payment event (INTR). A cash distribution of interest from a debt issue
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**record_date** | **datetime** | The record-date cut-off determining entitlement. Required. Map from the vendor RecordDate (NOT the  ExDate sentinel). | [optional] 
-**payment_date** | **datetime** | The date the interest is paid to noteholders. Required. Also the effective date of the event. | [optional] 
+**record_date** | **datetime** | The record-date cut-off determining entitlement. Required. Map from the vendor RecordDate (NOT the  ExDate sentinel).  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] 
+**payment_date** | **datetime** | The date the interest is paid to noteholders. Required. Also the effective date of the event.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] 
 **response_deadline** | **datetime** | The holder-instruction deadline. Required for MandatoryWithChoices; must be null for Mandatory. | [optional] 
 **market_deadline** | **datetime** | The market-organisation deadline. Required for MandatoryWithChoices; must be null for Mandatory. | [optional] 
 **announcement_date** | **datetime** | The date the event was announced by the issuer. Optional. | [optional] 

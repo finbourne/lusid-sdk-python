@@ -4,8 +4,8 @@ Event to signify the repayment of interest accrued against a deposit holding. No
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**payment_date** | **datetime** | Date that the interest is due to be paid. | [optional] 
-**ex_date** | **datetime** | Date that the accrued interest is calculated up until. | [optional] 
+**payment_date** | **datetime** | Date that the interest is due to be paid.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] 
+**ex_date** | **datetime** | Date that the accrued interest is calculated up until.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] 
 **currency** | **str** | Currency of the repayment. | 
 **fraction** | **float** | Fraction of the accrued interest to be paid, between 0 and 1 inclusive. Defaults to 1 if not set. | [optional] 
 **lapse_elections** | [**List[LapseElection]**](LapseElection.md) | Election for controlling whether the interest is paid. Stored but not yet acted on, so a chosen  lapse election does not stop the payment. Optional; if provided, exactly one. | [optional] 

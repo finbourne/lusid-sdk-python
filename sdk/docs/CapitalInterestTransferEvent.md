@@ -4,7 +4,7 @@ The movement of a proportion of a CapitalInterest line's capital balances from o
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**var_date** | **datetime** | The date the transfer takes effect. | [optional] 
+**var_date** | **datetime** | The date the transfer takes effect.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] 
 **direction** | **str** | Which side of the transfer this event books: &#39;Out&#39; on the source line or &#39;In&#39; on the destination line. Available values: Out, In. | 
 **fraction** | **float** | The fraction of the source line being transferred. Must be greater than zero and at most one;  a fraction of one moves the whole line. | 
 **from_line_id** | **str** | The identifier of the line the balances move from. | 

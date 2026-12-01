@@ -28,7 +28,7 @@ class BondOptionTerminationEvent(InstrumentEvent):
     """
     Bond option termination — the underlying bond of a BondOption was redeemed early (called), which  terminates the option and settles its residual intrinsic value against the price the underlying was  actually called at. Posted against the option's own instrument by the feed or orchestration layer:  LUSID does not derive it from the underlying's own EarlyRedemptionEvent, because the corporate action  dependency graph is self-keyed by LUID.  # noqa: E501
     """
-    termination_date: Optional[datetime] = Field(default=None, description="The date the option terminates, being the effective date of the underlying bond's early redemption.", alias="terminationDate")
+    termination_date: Optional[datetime] = Field(default=None, description="The date the option terminates, being the effective date of the underlying bond's early redemption.  This is a required field, unless otherwise supplied via \"EventDateStamps\" in  the instrument event upsert request.", alias="terminationDate")
     call_price: Union[StrictFloat, StrictInt] = Field(description="The price the underlying bond was actually redeemed at, as a percentage of par. Must be supplied:  it comes from the underlying's own redemption and cannot be inferred from the option.", alias="callPrice")
     settlement_currency:  StrictStr = Field(...,alias="settlementCurrency", description="The currency the residual settlement is paid in, being the option's domestic currency.") 
     dom_ccy:  StrictStr = Field(...,alias="domCcy", description="The domestic currency of the option.") 

@@ -259,7 +259,7 @@ class OrderManagementApi:
 
     @validate_arguments
     def cancel_orders(self, request_body : Annotated[Dict[str, ResourceId], Field(description="The request containing the ids of the orders to be cancelled.")], async_req: Optional[bool]=None, **kwargs) -> Union[CancelOrdersResponse, Awaitable[CancelOrdersResponse]]:  # noqa: E501
-        """[EARLY ACCESS] CancelOrders: Cancel existing orders  # noqa: E501
+        """CancelOrders: Cancel existing orders  # noqa: E501
 
         The response returns both the collection of successfully canceled orders, as well as those  that failed. For each failure, a reason is provided. It is important to check the failed set for  unsuccessful results.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
@@ -290,7 +290,7 @@ class OrderManagementApi:
 
     @validate_arguments
     def cancel_orders_with_http_info(self, request_body : Annotated[Dict[str, ResourceId], Field(description="The request containing the ids of the orders to be cancelled.")], **kwargs) -> ApiResponse:  # noqa: E501
-        """[EARLY ACCESS] CancelOrders: Cancel existing orders  # noqa: E501
+        """CancelOrders: Cancel existing orders  # noqa: E501
 
         The response returns both the collection of successfully canceled orders, as well as those  that failed. For each failure, a reason is provided. It is important to check the failed set for  unsuccessful results.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
@@ -418,7 +418,7 @@ class OrderManagementApi:
 
     @validate_arguments
     def cancel_orders_and_move_remaining(self, request_body : Annotated[Dict[str, CancelOrdersAndMoveRemainingRequest], Field(description="The request containing the orders to be cancelled, and the destinations of remaining quantities.")], async_req: Optional[bool]=None, **kwargs) -> Union[CancelOrdersAndMoveRemainingResponse, Awaitable[CancelOrdersAndMoveRemainingResponse]]:  # noqa: E501
-        """[EARLY ACCESS] CancelOrdersAndMoveRemaining: Cancel existing orders and move any unplaced quantities to new orders in new blocks  # noqa: E501
+        """CancelOrdersAndMoveRemaining: Cancel existing orders and move any unplaced quantities to new orders in new blocks  # noqa: E501
 
         Cancels existing orders, reducing their quantities to those aleady placed. Any remaining quantities are moved  to new orders in new blocks. The placed quantities are distributed to the cancelled orders on a pro-rata basis.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
@@ -449,7 +449,7 @@ class OrderManagementApi:
 
     @validate_arguments
     def cancel_orders_and_move_remaining_with_http_info(self, request_body : Annotated[Dict[str, CancelOrdersAndMoveRemainingRequest], Field(description="The request containing the orders to be cancelled, and the destinations of remaining quantities.")], **kwargs) -> ApiResponse:  # noqa: E501
-        """[EARLY ACCESS] CancelOrdersAndMoveRemaining: Cancel existing orders and move any unplaced quantities to new orders in new blocks  # noqa: E501
+        """CancelOrdersAndMoveRemaining: Cancel existing orders and move any unplaced quantities to new orders in new blocks  # noqa: E501
 
         Cancels existing orders, reducing their quantities to those aleady placed. Any remaining quantities are moved  to new orders in new blocks. The placed quantities are distributed to the cancelled orders on a pro-rata basis.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
@@ -577,7 +577,7 @@ class OrderManagementApi:
 
     @validate_arguments
     def cancel_placements(self, request_body : Annotated[Dict[str, ResourceId], Field(description="The request containing the ids of the placements to be cancelled.")], async_req: Optional[bool]=None, **kwargs) -> Union[CancelPlacementsResponse, Awaitable[CancelPlacementsResponse]]:  # noqa: E501
-        """[EARLY ACCESS] CancelPlacements: Cancel existing placements  # noqa: E501
+        """CancelPlacements: Cancel existing placements  # noqa: E501
 
         The response returns both the collection of successfully canceled placements, as well as those  that failed. For each failure, a reason is provided. It is important to check the failed set for  unsuccessful results.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
@@ -608,7 +608,7 @@ class OrderManagementApi:
 
     @validate_arguments
     def cancel_placements_with_http_info(self, request_body : Annotated[Dict[str, ResourceId], Field(description="The request containing the ids of the placements to be cancelled.")], **kwargs) -> ApiResponse:  # noqa: E501
-        """[EARLY ACCESS] CancelPlacements: Cancel existing placements  # noqa: E501
+        """CancelPlacements: Cancel existing placements  # noqa: E501
 
         The response returns both the collection of successfully canceled placements, as well as those  that failed. For each failure, a reason is provided. It is important to check the failed set for  unsuccessful results.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
@@ -1067,7 +1067,7 @@ class OrderManagementApi:
 
     @validate_arguments
     def move_orders(self, move_orders_to_different_blocks_request : Annotated[MoveOrdersToDifferentBlocksRequest, Field(description="The collection of order and destination block ids.")], async_req: Optional[bool]=None, **kwargs) -> Union[ResourceListOfMovedOrderToDifferentBlockResponse, Awaitable[ResourceListOfMovedOrderToDifferentBlockResponse]]:  # noqa: E501
-        """[EARLY ACCESS] MoveOrders: Move orders to new or existing block  # noqa: E501
+        """MoveOrders: Move orders to new or existing block  # noqa: E501
 
         Move an order to a block, creating the block if it does not already exist.   This will fail if the block exists and already references orders with differing fields to the upsert request.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
@@ -1098,7 +1098,7 @@ class OrderManagementApi:
 
     @validate_arguments
     def move_orders_with_http_info(self, move_orders_to_different_blocks_request : Annotated[MoveOrdersToDifferentBlocksRequest, Field(description="The collection of order and destination block ids.")], **kwargs) -> ApiResponse:  # noqa: E501
-        """[EARLY ACCESS] MoveOrders: Move orders to new or existing block  # noqa: E501
+        """MoveOrders: Move orders to new or existing block  # noqa: E501
 
         Move an order to a block, creating the block if it does not already exist.   This will fail if the block exists and already references orders with differing fields to the upsert request.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
@@ -1226,7 +1226,7 @@ class OrderManagementApi:
 
     @validate_arguments
     def place_blocks(self, place_blocks_request : Annotated[Optional[PlaceBlocksRequest], Field(description="The request containing the blocks to the placed.")] = None, async_req: Optional[bool]=None, **kwargs) -> Union[ResourceListOfPlacement, Awaitable[ResourceListOfPlacement]]:  # noqa: E501
-        """[EARLY ACCESS] PlaceBlocks: Places blocks for a given list of placement requests.  # noqa: E501
+        """PlaceBlocks: Places blocks for a given list of placement requests.  # noqa: E501
 
         The referenced block's existence will be verified.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
@@ -1257,7 +1257,7 @@ class OrderManagementApi:
 
     @validate_arguments
     def place_blocks_with_http_info(self, place_blocks_request : Annotated[Optional[PlaceBlocksRequest], Field(description="The request containing the blocks to the placed.")] = None, **kwargs) -> ApiResponse:  # noqa: E501
-        """[EARLY ACCESS] PlaceBlocks: Places blocks for a given list of placement requests.  # noqa: E501
+        """PlaceBlocks: Places blocks for a given list of placement requests.  # noqa: E501
 
         The referenced block's existence will be verified.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
@@ -2069,7 +2069,7 @@ class OrderManagementApi:
 
     @validate_arguments
     def update_orders(self, request_body : Annotated[Dict[str, OrderUpdateRequest], Field(description="The request containing the orders to be updated.")], async_req: Optional[bool]=None, **kwargs) -> Union[UpdateOrdersResponse, Awaitable[UpdateOrdersResponse]]:  # noqa: E501
-        """[EARLY ACCESS] UpdateOrders: Update existing orders  # noqa: E501
+        """UpdateOrders: Update existing orders  # noqa: E501
 
         The response returns both the collection of successfully updated orders, as well as those  that failed. For each failure, a reason is provided. It is important to check the failed set for  unsuccessful results.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
@@ -2100,7 +2100,7 @@ class OrderManagementApi:
 
     @validate_arguments
     def update_orders_with_http_info(self, request_body : Annotated[Dict[str, OrderUpdateRequest], Field(description="The request containing the orders to be updated.")], **kwargs) -> ApiResponse:  # noqa: E501
-        """[EARLY ACCESS] UpdateOrders: Update existing orders  # noqa: E501
+        """UpdateOrders: Update existing orders  # noqa: E501
 
         The response returns both the collection of successfully updated orders, as well as those  that failed. For each failure, a reason is provided. It is important to check the failed set for  unsuccessful results.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
@@ -2228,7 +2228,7 @@ class OrderManagementApi:
 
     @validate_arguments
     def update_placements(self, request_body : Annotated[Dict[str, PlacementUpdateRequest], Field(description="The request containing the placements to be updated.")], async_req: Optional[bool]=None, **kwargs) -> Union[UpdatePlacementsResponse, Awaitable[UpdatePlacementsResponse]]:  # noqa: E501
-        """[EARLY ACCESS] UpdatePlacements: Update existing placements  # noqa: E501
+        """UpdatePlacements: Update existing placements  # noqa: E501
 
         The response returns both the collection of successfully updated placements, as well as those  that failed. For each failure, a reason is provided. It is important to check the failed set for  unsuccessful results.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
@@ -2259,7 +2259,7 @@ class OrderManagementApi:
 
     @validate_arguments
     def update_placements_with_http_info(self, request_body : Annotated[Dict[str, PlacementUpdateRequest], Field(description="The request containing the placements to be updated.")], **kwargs) -> ApiResponse:  # noqa: E501
-        """[EARLY ACCESS] UpdatePlacements: Update existing placements  # noqa: E501
+        """UpdatePlacements: Update existing placements  # noqa: E501
 
         The response returns both the collection of successfully updated placements, as well as those  that failed. For each failure, a reason is provided. It is important to check the failed set for  unsuccessful results.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an

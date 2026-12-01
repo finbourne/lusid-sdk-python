@@ -29,8 +29,8 @@ class CashDividendEvent(InstrumentEvent):
     """
     A cash distribution paid out to shareholders.  # noqa: E501
     """
-    payment_date: Optional[datetime] = Field(default=None, description="The date the company begins distributing the dividend.", alias="paymentDate")
-    ex_date: Optional[datetime] = Field(default=None, description="The first business day on which the dividend is not owed to the buying party.", alias="exDate")
+    payment_date: Optional[datetime] = Field(default=None, description="The date the company begins distributing the dividend. This is a required field, unless otherwise supplied via \"EventDateStamps\" in the instrument event upsert request.", alias="paymentDate")
+    ex_date: Optional[datetime] = Field(default=None, description="The first business day on which the dividend is not owed to the buying party. This is a required field, unless otherwise supplied via \"EventDateStamps\" in the instrument event upsert request.", alias="exDate")
     cash_elections: List[CashElection] = Field(description="Possible elections for this event, each keyed with a unique identifier.", alias="cashElections")
     announcement_date: Optional[datetime] = Field(default=None, description="Date on which the dividend is announced by the company.", alias="announcementDate")
     record_date: Optional[datetime] = Field(default=None, description="Date you have to be the holder of record in order to participate in the tender.", alias="recordDate")

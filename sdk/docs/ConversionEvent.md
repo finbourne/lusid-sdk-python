@@ -4,8 +4,8 @@ Conversion Event (CONV) - Conversion of securities (generally convertible bonds 
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**record_date** | **datetime** | Required.  Date at which positions are struck at the end of the day to  note which parties will receive the relevant amount of  entitlement, due to be distributed on the PaymentDate. | [optional] 
-**payment_date** | **datetime** | Required. Date on which the movement is due to take place (cash and/or securities). | [optional] 
+**record_date** | **datetime** | Required.  Date at which positions are struck at the end of the day to  note which parties will receive the relevant amount of  entitlement, due to be distributed on the PaymentDate.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] 
+**payment_date** | **datetime** | Required. Date on which the movement is due to take place (cash and/or securities).  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] 
 **new_instrument** | [**NewInstrument**](NewInstrument.md) |  | 
 **response_deadline_date** | **datetime** | Date/time that the account servicer has set as the deadline to respond,  with instructions, to an outstanding event. Not required. | [optional] 
 **market_deadline_date** | **datetime** | Date/time which the issuer or issuer&#39;s agent has set as the deadline to respond,  with an instruction, to an outstanding offer or privilege. Not required. | [optional] 

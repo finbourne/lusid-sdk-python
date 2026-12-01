@@ -4,7 +4,7 @@ Bond option termination — the underlying bond of a BondOption was redeemed ear
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**termination_date** | **datetime** | The date the option terminates, being the effective date of the underlying bond&#39;s early redemption. | [optional] 
+**termination_date** | **datetime** | The date the option terminates, being the effective date of the underlying bond&#39;s early redemption.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] 
 **call_price** | **float** | The price the underlying bond was actually redeemed at, as a percentage of par. Must be supplied:  it comes from the underlying&#39;s own redemption and cannot be inferred from the option. | 
 **settlement_currency** | **str** | The currency the residual settlement is paid in, being the option&#39;s domestic currency. | 
 **dom_ccy** | **str** | The domestic currency of the option. | 

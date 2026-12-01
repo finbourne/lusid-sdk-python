@@ -4,8 +4,8 @@ All URIs are relative to *https://fbn-prd.lusid.com/api*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**delete_order**](OrdersApi.md#delete_order) | **DELETE** /api/orders/{scope}/{code} | [EARLY ACCESS] DeleteOrder: Delete order
-[**get_order**](OrdersApi.md#get_order) | **GET** /api/orders/{scope}/{code} | [EARLY ACCESS] GetOrder: Get Order
+[**delete_order**](OrdersApi.md#delete_order) | **DELETE** /api/orders/{scope}/{code} | DeleteOrder: Delete order
+[**get_order**](OrdersApi.md#get_order) | **GET** /api/orders/{scope}/{code} | GetOrder: Get Order
 [**list_orders**](OrdersApi.md#list_orders) | **GET** /api/orders | ListOrders: List Orders
 [**upsert_orders**](OrdersApi.md#upsert_orders) | **POST** /api/orders | UpsertOrders: Upsert Order
 
@@ -13,7 +13,7 @@ Method | HTTP request | Description
 # **delete_order**
 > DeletedEntityResponse delete_order(scope, code)
 
-[EARLY ACCESS] DeleteOrder: Delete order
+DeleteOrder: Delete order
 
 Delete an order. Deletion will be valid from the order's creation datetime.  This means that the order will no longer exist at any effective datetime from the asAt datetime of deletion.
 
@@ -69,7 +69,7 @@ def main():
         # uncomment the below to set overrides at the request level
         # api_response =  api_instance.delete_order(scope, code, opts=opts)
 
-        # [EARLY ACCESS] DeleteOrder: Delete order
+        # DeleteOrder: Delete order
         api_response = api_instance.delete_order(scope, code)
         pprint(api_response)
 
@@ -107,7 +107,7 @@ Name | Type | Description  | Notes
 # **get_order**
 > Order get_order(scope, code, as_at=as_at, property_keys=property_keys)
 
-[EARLY ACCESS] GetOrder: Get Order
+GetOrder: Get Order
 
 Fetch an Order that matches the specified identifier.
 
@@ -165,7 +165,7 @@ def main():
         # uncomment the below to set overrides at the request level
         # api_response =  api_instance.get_order(scope, code, as_at=as_at, property_keys=property_keys, opts=opts)
 
-        # [EARLY ACCESS] GetOrder: Get Order
+        # GetOrder: Get Order
         api_response = api_instance.get_order(scope, code, as_at=as_at, property_keys=property_keys)
         pprint(api_response)
 

@@ -29,8 +29,8 @@ class InterestPaymentEvent(InstrumentEvent):
     """
     Interest Payment event (INTR). A cash distribution of interest from a debt issuer to its noteholders,  carrying a per-unit absolute interest rate on each CashElection. Supports Mandatory  (single declared election) and MandatoryWithChoices (one election per offered currency) participation.  # noqa: E501
     """
-    record_date: Optional[datetime] = Field(default=None, description="The record-date cut-off determining entitlement. Required. Map from the vendor RecordDate (NOT the  ExDate sentinel).", alias="recordDate")
-    payment_date: Optional[datetime] = Field(default=None, description="The date the interest is paid to noteholders. Required. Also the effective date of the event.", alias="paymentDate")
+    record_date: Optional[datetime] = Field(default=None, description="The record-date cut-off determining entitlement. Required. Map from the vendor RecordDate (NOT the  ExDate sentinel).  This is a required field, unless otherwise supplied via \"EventDateStamps\" in  the instrument event upsert request.", alias="recordDate")
+    payment_date: Optional[datetime] = Field(default=None, description="The date the interest is paid to noteholders. Required. Also the effective date of the event.  This is a required field, unless otherwise supplied via \"EventDateStamps\" in  the instrument event upsert request.", alias="paymentDate")
     response_deadline: Optional[datetime] = Field(default=None, description="The holder-instruction deadline. Required for MandatoryWithChoices; must be null for Mandatory.", alias="responseDeadline")
     market_deadline: Optional[datetime] = Field(default=None, description="The market-organisation deadline. Required for MandatoryWithChoices; must be null for Mandatory.", alias="marketDeadline")
     announcement_date: Optional[datetime] = Field(default=None, description="The date the event was announced by the issuer. Optional.", alias="announcementDate")

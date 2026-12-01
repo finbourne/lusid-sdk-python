@@ -29,7 +29,7 @@ class PricingMethodologyOverride(BaseModel):
     The fund manager's override a share class's dealing price follows instead of the pricing methodology's proposal,  and who made it when.  # noqa: E501
     """
     decision:  StrictStr = Field(...,alias="decision", description="The basis the dealing price is published on: Mid, Bid or Offer. Under a Stored spread source the spread for Bid or Offer is the stored tier the override chooses or, for an approval, the tier the engine's proposal to that side matched, whatever the net cashflow is afterwards. Under a Market spread source Bid or Offer reads that side's price including notional dealing costs, which every active NAV type's valuation recipe must publish.") 
-    reason:  StrictStr = Field(...,alias="reason", description="Why the fund manager overrode the methodology's decision.") 
+    reason:  Optional[StrictStr] = Field(None,alias="reason", description="Why the fund manager overrode the methodology's decision. Null when the fund manager approved the engine's proposal without giving a reason.") 
     user:  Optional[StrictStr] = Field(None,alias="user", description="The user who made the override.") 
     timestamp: datetime = Field(description="When the override was made.")
     net_cashflow: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The fund's net dealing cashflow the decision was taken on, in the fund currency, read as at the override's timestamp. An inflow is positive and an outflow negative. A net that moves within its swing tier leaves the decision standing, so this can differ from the audit's current netCashflow, and both are kept on the final valuation point. Null when the swing policy approves automatically, or the decision was taken before the net was recorded.", alias="netCashflow")
@@ -71,6 +71,11 @@ class PricingMethodologyOverride(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of tier
         if self.tier:
             _dict['tier'] = self.tier.to_dict()
+        # set to None if reason (nullable) is None
+        # and __fields_set__ contains the field
+        if self.reason is None and "reason" in self.__fields_set__:
+            _dict['reason'] = None
+
         # set to None if user (nullable) is None
         # and __fields_set__ contains the field
         if self.user is None and "user" in self.__fields_set__:

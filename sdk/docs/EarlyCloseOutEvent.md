@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **close_out_amount** | **float** | The amount to be closed out early. Required. Must be strictly positive. | 
 **close_out_ccy** | **str** | The currency corresponding to the amount to be closed out early. Required. | 
 **close_out_to_other_rate** | **float** | The rate between close out amount and other amount. Optional. If provided, must be strictly positive. | [optional] 
-**effective_date** | **datetime** | The date of the event. | [optional] 
+**effective_date** | **datetime** | The date of the event.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] 
 **close_out_tolerance** | **float** | Tolerance for inferring a full close-out. Optional. When set, and the recomputed close-out quantity is  within this tolerance of the holding&#39;s units, the full holding is closed out so the holding nets to zero;  otherwise the recomputed quantity is used. When absent, the recomputed quantity is always used, which may  leave a residual holding.  For example, if the tolerance is set to 0.01 and the calculated value returns 99.99 against a true  sub-holding of 100, the full holding will be closed out and no residual will be produced. | [optional] 
 **other_amount** | **float** | The other amount to be closed out early. Optional. If provided, must be strictly positive. | [optional] 
 **other_ccy** | **str** | The currency corresponding to the other amount to be closed out early. Optional. | [optional] 

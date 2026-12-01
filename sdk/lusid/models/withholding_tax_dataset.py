@@ -32,8 +32,8 @@ class WithholdingTaxDataset(BaseModel):
     """
     scope:  StrictStr = Field(...,alias="scope", description="The scope of the relational dataset definition.") 
     code:  StrictStr = Field(...,alias="code", description="The code of the relational dataset definition. Together with the scope this uniquely identifies the definition.") 
-    dataset_type:  Optional[StrictStr] = Field(None,alias="datasetType", description="Which of the two rate tables this dataset is: Anomaly or Main. Set when the dataset is created through the withholding tax dataset definitions endpoint and never changed afterwards. Available values: Anomaly, Main.") 
-    dimensions: List[SeriesIdentifierField] = Field(description="The dimensions created on this dataset as series identifiers, as stored. The mandatory core is not returned here; read the full field schema from the relational dataset definition at Href.")
+    dataset_type:  Optional[StrictStr] = Field(None,alias="datasetType", description="The kind of withholding tax dataset this is: Anomaly or Main for one of the two rate tables, or DeMinimisCutOff for a de minimis cut-off dataset. Set when the dataset is created through a withholding tax dataset definitions endpoint and never changed afterwards. Available values: Anomaly, Main, DeMinimisCutOff.") 
+    dimensions: List[SeriesIdentifierField] = Field(description="The customer-defined dimensions created on this dataset as series identifiers, as stored. A de minimis cut-off dataset has none. The fields that LUSID adds are not returned here; read the full field schema from the relational dataset definition at Href.")
     href:  Optional[StrictStr] = Field(None,alias="href", description="The specific Uri of the relational dataset definition.") 
     version: Optional[Version] = None
     links: Optional[List[Link]] = None

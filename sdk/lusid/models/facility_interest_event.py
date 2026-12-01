@@ -29,8 +29,8 @@ class FacilityInterestEvent(InstrumentEvent):
     Interest accrued on the drawn balance of a fund-level credit facility for a period, at the facility rate  on the given day-count basis: outstanding x rate x days / basis. A partnership expense that is allocated  to partners like other fund expenses; it never moves a partner's capital balances.  # noqa: E501
     """
     facility_id:  StrictStr = Field(...,alias="facilityId", description="The code of the facility on the fund that the event relates to.") 
-    period_start: Optional[datetime] = Field(default=None, description="The first day of the accrual period.", alias="periodStart")
-    var_date: Optional[datetime] = Field(default=None, description="The last day of the accrual period; the date the interest is booked.", alias="date")
+    period_start: Optional[datetime] = Field(default=None, description="The first day of the accrual period.  This is a required field, unless otherwise supplied via \"EventDateStamps\" in  the instrument event upsert request.", alias="periodStart")
+    var_date: Optional[datetime] = Field(default=None, description="The last day of the accrual period; the date the interest is booked.  This is a required field, unless otherwise supplied via \"EventDateStamps\" in  the instrument event upsert request.", alias="date")
     outstanding: Union[StrictFloat, StrictInt] = Field(description="The drawn balance the interest accrues on, in the facility currency. Must be positive.")
     rate: Union[StrictFloat, StrictInt] = Field(description="The annual interest rate of the facility (reference rate plus margin) as a decimal fraction, e.g. 0.06 for 6%.")
     day_count_convention:  StrictStr = Field(...,alias="dayCountConvention", description="The day-count convention the accrual is calculated on, e.g. Act360, Act365 or Thirty360.") 

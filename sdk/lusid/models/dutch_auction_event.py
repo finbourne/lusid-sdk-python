@@ -36,13 +36,13 @@ class DutchAuctionEvent(InstrumentEvent):
     """
     Dutch Auction Event (DTCH) — a voluntary corporate action with price-discovery, proration,  and per-holder bid audit. Tri-modal: CASH (uniform clearing-price cash buyback via  TenderOfferElection), SECU (clean security-for-security exchange via SecurityOfferElection),  or CASE (security exchange with signed per-unit cash settlement via CashAndSecurityOfferElection).  # noqa: E501
     """
-    payment_date: Optional[datetime] = Field(default=None, description="Settlement date for both the security and cash legs of the auction.", alias="paymentDate")
-    market_deadline_date: Optional[datetime] = Field(default=None, description="Issuer or acquirer instruction deadline.", alias="marketDeadlineDate")
+    payment_date: Optional[datetime] = Field(default=None, description="Settlement date for both the security and cash legs of the auction.  This is a required field, unless otherwise supplied via \"EventDateStamps\" in  the instrument event upsert request.", alias="paymentDate")
+    market_deadline_date: Optional[datetime] = Field(default=None, description="Issuer or acquirer instruction deadline.  This is a required field, unless otherwise supplied via \"EventDateStamps\" in  the instrument event upsert request.", alias="marketDeadlineDate")
     currency:  Optional[StrictStr] = Field(None,alias="currency", description="Event settlement currency (ISO 4217). Optional: when absent the settlement currency is  taken from the elected path (TenderOfferCurrency, CashOfferCurrency or  FractionalUnitsCashCurrency as applicable).") 
     tender_offer_elections: Optional[List[TenderOfferElection]] = Field(default=None, description="List of possible TenderOfferElections for this event. Populated on the CASH path (Count == 1);  empty on the SECU and CASE paths.", alias="tenderOfferElections")
     security_offer_elections: Optional[List[SecurityOfferElection]] = Field(default=None, description="List of possible SecurityOfferElections for this event. Populated on the SECU path (Count == 1);  empty on the CASH and CASE paths.", alias="securityOfferElections")
     cash_and_security_offer_elections: Optional[List[CashAndSecurityOfferElection]] = Field(default=None, description="List of possible CashAndSecurityOfferElections for this event. Populated on the CASE path  (Count == 1); empty on the CASH and SECU paths.", alias="cashAndSecurityOfferElections")
-    lapse_elections: Optional[List[LapseElection]] = Field(default=None, description="List of possible LapseElections for this event. Required on all three paths (Count == 1).  Allows the holder to opt out of the offer (NOAC).", alias="lapseElections")
+    lapse_elections: List[LapseElection] = Field(description="List of possible LapseElections for this event. Required on all three paths (Count == 1).  Allows the holder to opt out of the offer (NOAC).", alias="lapseElections")
     mixed_lot_constituents_elections: Optional[List[MixedLotConstituentsElection]] = Field(default=None, description="List of possible MixedLotConstituentsElections for this event, if any. Each election settles into one or more  distinct new securities and/or cash legs of its own, in place of the single event-level NewInstrument the  SecurityOffer and CashAndSecurityOffer paths resolve to.    Several may be present: a Dutch Auction commonly offers a number of mutually exclusive destinations, and each  is described by its own election. Not applicable to the CASH path, which has no security leg to multiply.", alias="mixedLotConstituentsElections")
     unknown_proceeds_elections: Optional[List[UnknownProceedsElection]] = Field(default=None, description="List of possible unknown-proceeds elections for this event (UNKNOWN) — the outturn is not yet known.", alias="unknownProceedsElections")
     response_deadline_date: Optional[datetime] = Field(default=None, description="Account-servicer response deadline. Defaults to MarketDeadlineDate when not supplied.  When provided, must be on or before MarketDeadlineDate.", alias="responseDeadlineDate")
@@ -51,7 +51,7 @@ class DutchAuctionEvent(InstrumentEvent):
     record_date: Optional[datetime] = Field(default=None, description="The record date of the event. Optional and not required by AMI-SeCo for DTCH  (the event is instruction-driven via QINS, not record-date-driven).", alias="recordDate")
     announcement_date: Optional[datetime] = Field(default=None, description="Public announcement date of the auction. Optional.", alias="announcementDate")
     target_quantity: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Total quantity of securities sought by the issuer or acquirer. Optional.", alias="targetQuantity")
-    proration_rate: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Proportional adjustment applied to the security and cash legs on all paths.  Must be in (0, 1].", alias="prorationRate")
+    proration_rate: Union[StrictFloat, StrictInt] = Field(description="Proportional adjustment applied to the security and cash legs on all paths.  Must be in (0, 1].", alias="prorationRate")
     new_instrument: Optional[NewInstrument] = Field(default=None, alias="newInstrument")
     fractional_units_cash_price: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Cash-in-lieu price per fractional unit on the SECU and CASE paths.  Null indicates round-down disposition of fractional remainders.  Distinct from the CASE path's main cash settlement (which lives on CashAndSecurityOfferElection).", alias="fractionalUnitsCashPrice")
     fractional_units_cash_currency:  Optional[StrictStr] = Field(None,alias="fractionalUnitsCashCurrency", description="Currency of the cash-in-lieu paid on fractional remainders on the SECU and CASE paths.  Required when FractionalUnitsCashPrice is non-null.") 
@@ -191,11 +191,6 @@ class DutchAuctionEvent(InstrumentEvent):
         # and __fields_set__ contains the field
         if self.cash_and_security_offer_elections is None and "cash_and_security_offer_elections" in self.__fields_set__:
             _dict['cashAndSecurityOfferElections'] = None
-
-        # set to None if lapse_elections (nullable) is None
-        # and __fields_set__ contains the field
-        if self.lapse_elections is None and "lapse_elections" in self.__fields_set__:
-            _dict['lapseElections'] = None
 
         # set to None if mixed_lot_constituents_elections (nullable) is None
         # and __fields_set__ contains the field

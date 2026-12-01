@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **agreed_clean_price** | **float** | The agreed price, percent of par, carried from the definition. | 
 **contract_size** | **float** | Face amount per unit, carried from the definition. It scales the payoff, so it is rejected where it  differs from the instrument&#39;s own value. | 
-**maturity_date** | **datetime** | The forward&#39;s contractual settlement date, on which the price difference fixes. | [optional] 
+**maturity_date** | **datetime** | The forward&#39;s contractual settlement date, on which the price difference fixes.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] 
 **reference_price** | **float** | The underlying&#39;s clean price, percent of par, at the settlement date. Null resolves from the  underlying&#39;s quote; a supplied value wins and the quote is not consulted. | [optional] 
 **settlement_amount_per_unit** | **float** | Output only: the net settlement per unit, computed from the reference price, the agreed price and  the contract size. A supplied value is overwritten. Negative is valid and means the holder pays. | [optional] 
 **settlement_currency** | **str** | Currency the net amount settles in, being the forward&#39;s domestic currency. | 

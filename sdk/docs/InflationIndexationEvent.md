@@ -5,7 +5,7 @@ The day-on-day change in the indexed face of an inflation-linked bond, as its in
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **currency** | **str** | The bond&#39;s domestic currency. | 
-**event_date** | **datetime** | The instant from which the new index ratio applies: the bond&#39;s local midnight on the indexation day. On an  event LUSID generates it is returned in UTC, and the event id names the bond&#39;s local calendar day. An  upserted event may give it with any offset; it is normalised to UTC when stored. | [optional] 
+**event_date** | **datetime** | The instant from which the new index ratio applies: the bond&#39;s local midnight on the indexation day. On an  event LUSID generates it is returned in UTC, and the event id names the bond&#39;s local calendar day. An  upserted event may give it with any offset; it is normalised to UTC when stored.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] 
 **index_ratio_after** | **float** | The bond&#39;s un-floored inflation index ratio on the event date. | 
 **index_ratio_before** | **float** | The bond&#39;s un-floored inflation index ratio on the day before the event date. | 
 **indexed_face_change_per_unit** | **float** | The day&#39;s change in indexed face per unit: the un-indexed face per unit multiplied by  (index ratio after minus index ratio before). | 

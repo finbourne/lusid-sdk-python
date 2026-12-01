@@ -30,8 +30,8 @@ class StockDividendEvent(InstrumentEvent):
     A payment to shareholders that consists of additional shares rather than cash.  # noqa: E501
     """
     announcement_date: Optional[datetime] = Field(default=None, description="Date on which the dividend was announced / declared.", alias="announcementDate")
-    ex_date: Optional[datetime] = Field(default=None, description="The first business day on which the dividend is not owed to the buying party.  Typically this is T-1 from the RecordDate.", alias="exDate")
-    payment_date: Optional[datetime] = Field(default=None, description="The date the company pays out dividends to shareholders.", alias="paymentDate")
+    ex_date: Optional[datetime] = Field(default=None, description="The first business day on which the dividend is not owed to the buying party.  Typically this is T-1 from the RecordDate.  This is a required field, unless otherwise supplied via \"EventDateStamps\" in  the instrument event upsert request.", alias="exDate")
+    payment_date: Optional[datetime] = Field(default=None, description="The date the company pays out dividends to shareholders.  This is a required field, unless otherwise supplied via \"EventDateStamps\" in  the instrument event upsert request.", alias="paymentDate")
     record_date: Optional[datetime] = Field(default=None, description="Date you have to be the holder of record in order to participate in the tender.", alias="recordDate")
     fractional_units_cash_price: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The cash price paid in lieu of fractionalUnits.", alias="fractionalUnitsCashPrice")
     fractional_units_cash_currency:  Optional[StrictStr] = Field(None,alias="fractionalUnitsCashCurrency", description="The currency of the cash paid in lieu of fractionalUnits.") 

@@ -4,16 +4,16 @@ All URIs are relative to *https://fbn-prd.lusid.com/api*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**delete_placement**](PlacementsApi.md#delete_placement) | **DELETE** /api/placements/{scope}/{code} | [EARLY ACCESS] DeletePlacement: Delete placement
-[**get_placement**](PlacementsApi.md#get_placement) | **GET** /api/placements/{scope}/{code} | [EARLY ACCESS] GetPlacement: Get Placement
-[**list_placements**](PlacementsApi.md#list_placements) | **GET** /api/placements | [EARLY ACCESS] ListPlacements: List Placements
-[**upsert_placements**](PlacementsApi.md#upsert_placements) | **POST** /api/placements | [EARLY ACCESS] UpsertPlacements: Upsert Placement
+[**delete_placement**](PlacementsApi.md#delete_placement) | **DELETE** /api/placements/{scope}/{code} | DeletePlacement: Delete placement
+[**get_placement**](PlacementsApi.md#get_placement) | **GET** /api/placements/{scope}/{code} | GetPlacement: Get Placement
+[**list_placements**](PlacementsApi.md#list_placements) | **GET** /api/placements | ListPlacements: List Placements
+[**upsert_placements**](PlacementsApi.md#upsert_placements) | **POST** /api/placements | UpsertPlacements: Upsert Placement
 
 
 # **delete_placement**
 > DeletedEntityResponse delete_placement(scope, code)
 
-[EARLY ACCESS] DeletePlacement: Delete placement
+DeletePlacement: Delete placement
 
 Delete an placement. Deletion will be valid from the placement's creation datetime.  This means that the placement will no longer exist at any effective datetime from the asAt datetime of deletion.
 
@@ -69,7 +69,7 @@ def main():
         # uncomment the below to set overrides at the request level
         # api_response =  api_instance.delete_placement(scope, code, opts=opts)
 
-        # [EARLY ACCESS] DeletePlacement: Delete placement
+        # DeletePlacement: Delete placement
         api_response = api_instance.delete_placement(scope, code)
         pprint(api_response)
 
@@ -107,7 +107,7 @@ Name | Type | Description  | Notes
 # **get_placement**
 > Placement get_placement(scope, code, as_at=as_at, property_keys=property_keys)
 
-[EARLY ACCESS] GetPlacement: Get Placement
+GetPlacement: Get Placement
 
 Fetch a Placement that matches the specified identifier
 
@@ -165,7 +165,7 @@ def main():
         # uncomment the below to set overrides at the request level
         # api_response =  api_instance.get_placement(scope, code, as_at=as_at, property_keys=property_keys, opts=opts)
 
-        # [EARLY ACCESS] GetPlacement: Get Placement
+        # GetPlacement: Get Placement
         api_response = api_instance.get_placement(scope, code, as_at=as_at, property_keys=property_keys)
         pprint(api_response)
 
@@ -205,7 +205,7 @@ Name | Type | Description  | Notes
 # **list_placements**
 > PagedResourceListOfPlacement list_placements(as_at=as_at, page=page, sort_by=sort_by, limit=limit, filter=filter, property_keys=property_keys)
 
-[EARLY ACCESS] ListPlacements: List Placements
+ListPlacements: List Placements
 
 Fetch the last pre-AsAt date version of each placement in scope (does not fetch the entire history).
 
@@ -265,7 +265,7 @@ def main():
         # uncomment the below to set overrides at the request level
         # api_response =  api_instance.list_placements(as_at=as_at, page=page, sort_by=sort_by, limit=limit, filter=filter, property_keys=property_keys, opts=opts)
 
-        # [EARLY ACCESS] ListPlacements: List Placements
+        # ListPlacements: List Placements
         api_response = api_instance.list_placements(as_at=as_at, page=page, sort_by=sort_by, limit=limit, filter=filter, property_keys=property_keys)
         pprint(api_response)
 
@@ -307,7 +307,7 @@ Name | Type | Description  | Notes
 # **upsert_placements**
 > ResourceListOfPlacement upsert_placements(placement_set_request=placement_set_request)
 
-[EARLY ACCESS] UpsertPlacements: Upsert Placement
+UpsertPlacements: Upsert Placement
 
 Upsert; update existing placements with given ids, or create new placements otherwise.
 
@@ -367,7 +367,7 @@ def main():
         # uncomment the below to set overrides at the request level
         # api_response =  api_instance.upsert_placements(placement_set_request=placement_set_request, opts=opts)
 
-        # [EARLY ACCESS] UpsertPlacements: Upsert Placement
+        # UpsertPlacements: Upsert Placement
         api_response = api_instance.upsert_placements(placement_set_request=placement_set_request)
         pprint(api_response)
 

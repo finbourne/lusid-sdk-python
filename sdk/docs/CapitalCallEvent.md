@@ -4,7 +4,7 @@ A call of committed capital on a CapitalInterest: a notice that reduces the inve
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**var_date** | **datetime** | The date the capital call takes effect. | [optional] 
+**var_date** | **datetime** | The date the capital call takes effect.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] 
 **amount** | **float** | The total amount of committed capital called. Must be positive. When slot amounts are  supplied they must sum to this total. | 
 **investment_amount** | **float** | The part of the call that funds investments. Optional slot; must not be negative. | [optional] 
 **management_fee_amount** | **float** | The part of the call that pays management fees. Optional slot; must not be negative. | [optional] 

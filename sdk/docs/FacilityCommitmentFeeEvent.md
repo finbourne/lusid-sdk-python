@@ -5,8 +5,8 @@ The commitment fee accrued on the undrawn limit of a fund-level credit facility 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **facility_id** | **str** | The code of the facility on the fund that the event relates to. | 
-**period_start** | **datetime** | The first day of the accrual period. | [optional] 
-**var_date** | **datetime** | The last day of the accrual period; the date the fee is booked. | [optional] 
+**period_start** | **datetime** | The first day of the accrual period.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] 
+**var_date** | **datetime** | The last day of the accrual period; the date the fee is booked.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] 
 **undrawn_amount** | **float** | The undrawn limit the fee accrues on, in the facility currency. Must be positive. | 
 **rate** | **float** | The annual commitment-fee rate of the facility as a decimal fraction, e.g. 0.005 for 50bp. | 
 **day_count_convention** | **str** | The day-count convention the accrual is calculated on, e.g. Act360, Act365 or Thirty360. | 

@@ -4,7 +4,7 @@ The investor's payment against a capital call on a CapitalInterest. Booked separ
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**var_date** | **datetime** | The date the receipt is paid. | [optional] 
+**var_date** | **datetime** | The date the receipt is paid.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] 
 **amount** | **float** | The total amount paid against the call. Must be positive. When slot amounts are supplied they  must sum to this total. | 
 **call_event_id** | **str** | The identifier of the capital call event this receipt pays. | 
 **investment_amount** | **float** | The part of the receipt that pays the investment slot of the call. Optional slot; must not be negative. | [optional] 

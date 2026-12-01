@@ -65,7 +65,7 @@ class OrdersApi:
 
     @validate_arguments
     def delete_order(self, scope : Annotated[StrictStr, Field(..., description="The order scope.")], code : Annotated[StrictStr, Field(..., description="The order's code. This, together with the scope uniquely identifies the order to delete.")], async_req: Optional[bool]=None, **kwargs) -> Union[DeletedEntityResponse, Awaitable[DeletedEntityResponse]]:  # noqa: E501
-        """[EARLY ACCESS] DeleteOrder: Delete order  # noqa: E501
+        """DeleteOrder: Delete order  # noqa: E501
 
         Delete an order. Deletion will be valid from the order's creation datetime.  This means that the order will no longer exist at any effective datetime from the asAt datetime of deletion.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
@@ -98,7 +98,7 @@ class OrdersApi:
 
     @validate_arguments
     def delete_order_with_http_info(self, scope : Annotated[StrictStr, Field(..., description="The order scope.")], code : Annotated[StrictStr, Field(..., description="The order's code. This, together with the scope uniquely identifies the order to delete.")], **kwargs) -> ApiResponse:  # noqa: E501
-        """[EARLY ACCESS] DeleteOrder: Delete order  # noqa: E501
+        """DeleteOrder: Delete order  # noqa: E501
 
         Delete an order. Deletion will be valid from the order's creation datetime.  This means that the order will no longer exist at any effective datetime from the asAt datetime of deletion.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
@@ -225,7 +225,7 @@ class OrdersApi:
 
     @validate_arguments
     def get_order(self, scope : Annotated[StrictStr, Field(..., description="The scope to which the order belongs.")], code : Annotated[StrictStr, Field(..., description="The order's unique identifier.")], as_at : Annotated[Optional[datetime], Field(description="The asAt datetime at which to retrieve the order. Defaults to return the latest version of the order if not specified.")] = None, property_keys : Annotated[Optional[List[StrictStr]], Field(description="A list of property keys from the \"Orders\" domain to decorate onto the order.              These take the format {domain}/{scope}/{code} e.g. \"Orders/system/Name\".")] = None, async_req: Optional[bool]=None, **kwargs) -> Union[Order, Awaitable[Order]]:  # noqa: E501
-        """[EARLY ACCESS] GetOrder: Get Order  # noqa: E501
+        """GetOrder: Get Order  # noqa: E501
 
         Fetch an Order that matches the specified identifier.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
@@ -262,7 +262,7 @@ class OrdersApi:
 
     @validate_arguments
     def get_order_with_http_info(self, scope : Annotated[StrictStr, Field(..., description="The scope to which the order belongs.")], code : Annotated[StrictStr, Field(..., description="The order's unique identifier.")], as_at : Annotated[Optional[datetime], Field(description="The asAt datetime at which to retrieve the order. Defaults to return the latest version of the order if not specified.")] = None, property_keys : Annotated[Optional[List[StrictStr]], Field(description="A list of property keys from the \"Orders\" domain to decorate onto the order.              These take the format {domain}/{scope}/{code} e.g. \"Orders/system/Name\".")] = None, **kwargs) -> ApiResponse:  # noqa: E501
-        """[EARLY ACCESS] GetOrder: Get Order  # noqa: E501
+        """GetOrder: Get Order  # noqa: E501
 
         Fetch an Order that matches the specified identifier.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an

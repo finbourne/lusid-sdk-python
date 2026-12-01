@@ -7,12 +7,12 @@ Name | Type | Description | Notes
 **exercise_date** | **datetime** | The exercise date of the option. | [optional] 
 **delivery_date** | **datetime** | The delivery date of the option. | [optional] 
 **exercise_type** | **str** | The optionality type of the underlying option. Available values: None, European, Bermudan, American. | 
-**maturity_date** | **datetime** | The maturity date of the option. | [optional] 
+**maturity_date** | **datetime** | The maturity date of the option.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] 
 **moneyness** | **str** | The moneyness of the option. Available values: Unknown, InTheMoney, OutOfTheMoney, AtTheMoney. | [optional] 
 **new_instrument** | [**NewInstrument**](NewInstrument.md) |  | 
-**option_exercise_elections** | [**List[OptionExerciseElection]**](OptionExerciseElection.md) | Option exercise election for this OptionExercisePhysicalEvent. | [optional] 
+**option_exercise_elections** | [**List[OptionExerciseElection]**](OptionExerciseElection.md) | Option exercise election for this OptionExercisePhysicalEvent. | 
 **option_type** | **str** | Type of optionality that is present. Available values: None, Call, Put. | 
-**start_date** | **datetime** | The trade date of the option. | [optional] 
+**start_date** | **datetime** | The trade date of the option.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] 
 **strike_currency** | **str** | The strike currency of the equity option. | 
 **strike_per_unit** | **float** | The strike of the equity option times the number of shares to exchange if exercised. | 
 **underlying_value_per_unit** | **float** | The underlying price times the number of shares to exchange if exercised. | [optional] 
@@ -33,7 +33,7 @@ exercise_type: StrictStr = "example_exercise_type"
 maturity_date: Optional[datetime] = # Replace with your value
 moneyness: Optional[StrictStr] = "example_moneyness"
 new_instrument: NewInstrument = # Replace with your value
-option_exercise_elections: Optional[List[OptionExerciseElection]] = # Replace with your value
+option_exercise_elections: List[OptionExerciseElection] = # Replace with your value
 option_type: StrictStr = "example_option_type"
 start_date: Optional[datetime] = # Replace with your value
 strike_currency: StrictStr = "example_strike_currency"

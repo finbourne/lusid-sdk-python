@@ -28,13 +28,13 @@ class FxForwardSettlementEvent(InstrumentEvent):
     """
     Settlement for FX Forward, including NDF and deliverable.  # noqa: E501
     """
-    maturity_date: Optional[datetime] = Field(default=None, description="Maturity date of the forward", alias="maturityDate")
+    maturity_date: Optional[datetime] = Field(default=None, description="Maturity date of the forward  This is a required field, unless otherwise supplied via \"EventDateStamps\" in  the instrument event upsert request.", alias="maturityDate")
     dom_amount_per_unit: Union[StrictFloat, StrictInt] = Field(description="Amount per unit in the DomCcy (domestic currency)", alias="domAmountPerUnit")
     dom_ccy:  StrictStr = Field(...,alias="domCcy", description="The domestic currency of the forward") 
     fgn_amount_per_unit: Union[StrictFloat, StrictInt] = Field(description="Amount per unit in the FgnCcy (foreign currency)", alias="fgnAmountPerUnit")
     fgn_ccy:  StrictStr = Field(...,alias="fgnCcy", description="The foreign currency of the forward.") 
     is_ndf: StrictBool = Field(description="Is this settlement corresponding to a deliverable forward, or an NDF", alias="isNdf")
-    fixing_date: Optional[datetime] = Field(default=None, description="Optional.  Required if the event is an NDF (i.e. if IsNdf = true).  Date of the FxRate fixings.", alias="fixingDate")
+    fixing_date: Optional[datetime] = Field(default=None, description="Optional. Required if the event is an NDF (i.e. if IsNdf = true). For an NDF it must be strictly earlier  than MaturityDate; a FixingDate equal to MaturityDate is rejected.  Date of the FxRate fixings.", alias="fixingDate")
     settlement_ccy:  Optional[StrictStr] = Field(None,alias="settlementCcy", description="Optional.  If omitted, the domestic currency (DomCcy) is used.  May be set to either DomCcy or FgnCcy, or a third currency.") 
     cash_flow_per_unit: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Optional.  Required if the event is an NDF (i.e. if IsNdf = true).  CashFlow per unit.  Paid in the SettlementCcy.", alias="cashFlowPerUnit")
     domestic_to_foreign_rate: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Domestic currency to foreign currency FX rate.  Not required, only used to override quotes.", alias="domesticToForeignRate")

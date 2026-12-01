@@ -21,6 +21,7 @@ Name | Type | Description | Notes
 **outstanding** | **float** | The amount still owed, in the claim currency. | 
 **age_in_days** | **int** | The age of the claim in whole days, from its pay date to the effective datetime of the query. It is negative before the pay date. | 
 **instruction_ids** | **List[str]** | The ids of the settlement instructions that settled or wrote off the claim, in settlement date order. | 
+**corrected_up_by** | **float** | The amount by which a correction raised the claim after a write-off that states the claim amount at booking, in the claim currency. Null when no such write-off shows a rise that the claim still owes. | [optional] 
 ## Example
 
 ```python
@@ -49,7 +50,8 @@ outstanding: Union[StrictFloat, StrictInt] = # Replace with your value
 age_in_days: StrictInt = # Replace with your value
 age_in_days: StrictInt = 42
 instruction_ids: List[StrictStr] = # Replace with your value
-withholding_tax_claim_instance = WithholdingTaxClaim(claim_id=claim_id, portfolio_id=portfolio_id, fund_id=fund_id, lusid_instrument_id=lusid_instrument_id, sub_holding_keys=sub_holding_keys, currency=currency, claim_amount=claim_amount, base_currency=base_currency, base_amount_at_creation=base_amount_at_creation, base_outstanding_at_creation=base_outstanding_at_creation, trade_date=trade_date, pay_date=pay_date, status=status, received=received, written_off=written_off, outstanding=outstanding, age_in_days=age_in_days, instruction_ids=instruction_ids)
+corrected_up_by: Optional[Union[StrictFloat, StrictInt]] = # Replace with your value
+withholding_tax_claim_instance = WithholdingTaxClaim(claim_id=claim_id, portfolio_id=portfolio_id, fund_id=fund_id, lusid_instrument_id=lusid_instrument_id, sub_holding_keys=sub_holding_keys, currency=currency, claim_amount=claim_amount, base_currency=base_currency, base_amount_at_creation=base_amount_at_creation, base_outstanding_at_creation=base_outstanding_at_creation, trade_date=trade_date, pay_date=pay_date, status=status, received=received, written_off=written_off, outstanding=outstanding, age_in_days=age_in_days, instruction_ids=instruction_ids, corrected_up_by=corrected_up_by)
 
 ```
 

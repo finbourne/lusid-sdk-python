@@ -28,7 +28,7 @@ class CapitalisationEvent(InstrumentEvent):
     """
     Capitalisation (CAPI, AMI-SeCo SCoRE section 4.10): an increase in the current principal of a debt instrument  without an increase in its nominal value, normally from incorporating due but unpaid interest into the  principal. A notified CAPI on a ComplexBond, recording the factor before (previousFactor) and after  (nextFactor) the event. Mandatory and purely informational: it generates no cash flow, movements or  transactions. The capitalisation itself is booked by the bond's PikSchedule.  # noqa: E501
     """
-    effective_date: Optional[datetime] = Field(default=None, description="The date the next factor applies (:98A::EFFD). Required.", alias="effectiveDate")
+    effective_date: Optional[datetime] = Field(default=None, description="The date the next factor applies (:98A::EFFD).  This is a required field, unless otherwise supplied via \"EventDateStamps\" in  the instrument event upsert request.", alias="effectiveDate")
     payment_date: Optional[datetime] = Field(default=None, description="The payment date (:98A::PAYD). Optional and informational; it may fall before effectiveDate.", alias="paymentDate")
     record_date: Optional[datetime] = Field(default=None, description="The record date (:98A::RDTE). Optional and informational; when supplied it must not fall after  effectiveDate.", alias="recordDate")
     previous_factor: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The factor, current principal per unit of nominal, in force before the event (:92A::PRFC). Optional, but  supplied together with nextFactor or not at all; greater than 0 when supplied. An event without the  factors is stored as economically incomplete.", alias="previousFactor")

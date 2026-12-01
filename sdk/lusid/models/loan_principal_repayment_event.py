@@ -29,9 +29,9 @@ class LoanPrincipalRepaymentEvent(InstrumentEvent):
     """
     Event to signify the repayment of some or all of the principal balance of a loan contract.  # noqa: E501
     """
-    payment_date: Optional[datetime] = Field(default=None, description="Date that the Principal is due to be paid.", alias="paymentDate")
+    payment_date: Optional[datetime] = Field(default=None, description="Date that the Principal is due to be paid.  This is a required field, unless otherwise supplied via \"EventDateStamps\" in  the instrument event upsert request.", alias="paymentDate")
     currency:  StrictStr = Field(...,alias="currency", description="Currency of the repayment.") 
-    lapse_elections: Optional[List[LapseElection]] = Field(default=None, description="Election for controlling whether the Principal is paid automatically or not.  Exactly one election must be provided.", alias="lapseElections")
+    lapse_elections: List[LapseElection] = Field(description="Election for controlling whether the Principal is paid automatically or not.  Exactly one election must be provided.", alias="lapseElections")
     fraction: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Fraction of the outstanding settled principal balance to be repaid. Must be between 0 and 1, inclusive.  Defaults to 1 if not set. Ignored if the field Amount is set to a value different than zero.")
     amount: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Amount to be repaid (independent of the fraction).  This field is not used at all if not set or set to 0, in this case the fraction field will be used instead.  Otherwise, the fraction field is ignored.")
     with_interest: Optional[StrictBool] = Field(default=None, description="If set to true, then active contracts whose balance is reduced by the repayment will have  their accrued interest repaid proportionally to the balance reduction.", alias="withInterest")
@@ -101,11 +101,6 @@ class LoanPrincipalRepaymentEvent(InstrumentEvent):
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
                 _dict[_key] = _value
-
-        # set to None if lapse_elections (nullable) is None
-        # and __fields_set__ contains the field
-        if self.lapse_elections is None and "lapse_elections" in self.__fields_set__:
-            _dict['lapseElections'] = None
 
         # set to None if fraction (nullable) is None
         # and __fields_set__ contains the field

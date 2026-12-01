@@ -4,7 +4,7 @@ A distribution from the fund to the holder of a CapitalInterest. A recallable di
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**var_date** | **datetime** | The date the distribution takes effect. | [optional] 
+**var_date** | **datetime** | The date the distribution takes effect.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] 
 **amount** | **float** | The total amount distributed. Must be positive. When slot amounts are supplied they must sum to this total. | 
 **is_recallable** | **bool** | Legacy flag, used only when no slot amount is supplied: true when the fund may recall the whole  distributed amount, so the distribution restores unfunded capital rather than permanently returning  it. Defaults to false. Must not be combined with slot amounts. | [optional] 
 **return_of_capital_amount** | **float** | The part of the distribution that returns capital. Optional slot; must not be negative. | [optional] 

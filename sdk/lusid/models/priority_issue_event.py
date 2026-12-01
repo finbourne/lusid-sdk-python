@@ -33,14 +33,14 @@ class PriorityIssueEvent(InstrumentEvent):
     """
     announcement_date: Optional[datetime] = Field(default=None, description="Date on which the priority issue was announced. Optional, informational.", alias="announcementDate")
     ex_date: Optional[datetime] = Field(default=None, description="First business day on which the security trades without the entitlement. Optional.  When not supplied, transaction-template generation falls back to RecordDate", alias="exDate")
-    record_date: Optional[datetime] = Field(default=None, description="The entitlement determination date — holders of record on this date are eligible to subscribe.", alias="recordDate")
-    response_deadline: Optional[datetime] = Field(default=None, description="The account-servicer instruction deadline. Must be less than or equal to MarketDeadline.", alias="responseDeadline")
-    market_deadline: Optional[datetime] = Field(default=None, description="The issuer-agent deadline.", alias="marketDeadline")
-    payment_date: Optional[datetime] = Field(default=None, description="Date on which cash is debited and the new securities are credited.", alias="paymentDate")
+    record_date: Optional[datetime] = Field(default=None, description="The entitlement determination date — holders of record on this date are eligible to subscribe.  This is a required field, unless otherwise supplied via \"EventDateStamps\" in  the instrument event upsert request.", alias="recordDate")
+    response_deadline: Optional[datetime] = Field(default=None, description="The account-servicer instruction deadline. Must be less than or equal to MarketDeadline.  This is a required field, unless otherwise supplied via \"EventDateStamps\" in  the instrument event upsert request.", alias="responseDeadline")
+    market_deadline: Optional[datetime] = Field(default=None, description="The issuer-agent deadline.  This is a required field, unless otherwise supplied via \"EventDateStamps\" in  the instrument event upsert request.", alias="marketDeadline")
+    payment_date: Optional[datetime] = Field(default=None, description="Date on which cash is debited and the new securities are credited.  This is a required field, unless otherwise supplied via \"EventDateStamps\" in  the instrument event upsert request.", alias="paymentDate")
     security_settlement_date: Optional[datetime] = Field(default=None, description="Date the security leg settles when it differs from the cash leg. Optional.  When not supplied, transaction-template generation falls back to PaymentDate", alias="securitySettlementDate")
-    subscription_price: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The subscription price per new unit. Applies to both SECU and OVER subscriptions.  Must be greater than zero. For Bond and ComplexBond it is per unit of face, e.g. 0.97 for 97% of par.", alias="subscriptionPrice")
-    subscription_currency:  Optional[StrictStr] = Field(None,alias="subscriptionCurrency", description="Currency of the SubscriptionPrice.") 
-    new_instrument: Optional[NewInstrument] = Field(default=None, alias="newInstrument")
+    subscription_price: Union[StrictFloat, StrictInt] = Field(description="The subscription price per new unit. Applies to both SECU and OVER subscriptions.  Must be greater than zero. For Bond and ComplexBond it is per unit of face, e.g. 0.97 for 97% of par.", alias="subscriptionPrice")
+    subscription_currency:  StrictStr = Field(...,alias="subscriptionCurrency", description="Currency of the SubscriptionPrice.") 
+    new_instrument: NewInstrument = Field(alias="newInstrument")
     proration_rate: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The proration rate applied to OVER subscriptions when the offer is oversubscribed.  Treated as 1 (full allocation) when not supplied. Must be greater than 0 and less than  or equal to 1. SECU basic entitlement is never prorated.", alias="prorationRate")
     fractional_units_cash_price: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Price per fractional unit used to compute cash-in-lieu for fractional entitlement remainders.  When not supplied, fractional residuals are discarded with no cash-in-lieu.  Forms an optional pair with FractionalUnitsCashCurrency — both must be supplied together.", alias="fractionalUnitsCashPrice")
     fractional_units_cash_currency:  Optional[StrictStr] = Field(None,alias="fractionalUnitsCashCurrency", description="Currency of FractionalUnitsCashPrice. Required if and only if FractionalUnitsCashPrice is supplied.") 
@@ -139,11 +139,6 @@ class PriorityIssueEvent(InstrumentEvent):
         # and __fields_set__ contains the field
         if self.security_settlement_date is None and "security_settlement_date" in self.__fields_set__:
             _dict['securitySettlementDate'] = None
-
-        # set to None if subscription_currency (nullable) is None
-        # and __fields_set__ contains the field
-        if self.subscription_currency is None and "subscription_currency" in self.__fields_set__:
-            _dict['subscriptionCurrency'] = None
 
         # set to None if proration_rate (nullable) is None
         # and __fields_set__ contains the field

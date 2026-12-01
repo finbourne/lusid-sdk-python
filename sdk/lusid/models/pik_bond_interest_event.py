@@ -29,8 +29,8 @@ class PikBondInterestEvent(InstrumentEvent):
     """
     Definition of a PIK Bond Interest Event  This is an event that describes the paid-in-kind portion of a coupon period on a  Payment-in-Kind ComplexBond that is settled by delivering units of another instrument, rather  than in cash or by capitalising the amount into the bond's current face. The interest amount is  converted to units of the deliverable at the delivery price and added to the deliverable's  holding as a new tax lot; the paying bond's own units and current face are unchanged.  # noqa: E501
     """
-    ex_date: Optional[datetime] = Field(default=None, description="The ex date (entitlement date) of the interest", alias="exDate")
-    payment_date: Optional[datetime] = Field(default=None, description="The date on which the securities are delivered", alias="paymentDate")
+    ex_date: Optional[datetime] = Field(default=None, description="The ex date (entitlement date) of the interest  This is a required field, unless otherwise supplied via \"EventDateStamps\" in  the instrument event upsert request.", alias="exDate")
+    payment_date: Optional[datetime] = Field(default=None, description="The date on which the securities are delivered  This is a required field, unless otherwise supplied via \"EventDateStamps\" in  the instrument event upsert request.", alias="paymentDate")
     currency:  StrictStr = Field(...,alias="currency", description="The currency in which the interest amount is expressed") 
     coupon_per_unit: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The interest amount, in cash terms, per unit of the held bond's current face", alias="couponPerUnit")
     new_instrument: NewInstrument = Field(alias="newInstrument")

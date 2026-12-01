@@ -32,7 +32,7 @@ class InstalmentCallEvent(InstrumentEvent):
     """
     Instalment Call Event (PPMT) — the issuer calls the next instalment due on a partly-paid equity line.  The holder pays the call price per unit and the holding moves from the partly-paid line to the  line carrying the higher paid-up amount. Under MandatoryWithChoices the holder may instead lapse,  in which case nothing moves and the partly-paid line survives.  # noqa: E501
     """
-    payment_date: Optional[datetime] = Field(default=None, description="The date on which the call cash and the replacement units settle.", alias="paymentDate")
+    payment_date: Optional[datetime] = Field(default=None, description="The date on which the call cash and the replacement units settle.  This is a required field, unless otherwise supplied via \"EventDateStamps\" in  the instrument event upsert request.", alias="paymentDate")
     record_date: Optional[datetime] = Field(default=None, description="The date on which entitlement is struck. Optional; when absent, entitlement strikes on the payment date.", alias="recordDate")
     response_deadline_date: Optional[datetime] = Field(default=None, description="The deadline by which the holder must instruct. Required when the participation type is  MandatoryWithChoices; must be null when it is Mandatory.", alias="responseDeadlineDate")
     market_deadline_date: Optional[datetime] = Field(default=None, description="The deadline by which the custodian must forward instructions to the market. Required when the  participation type is MandatoryWithChoices; must be null when it is Mandatory.", alias="marketDeadlineDate")

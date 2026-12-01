@@ -31,9 +31,9 @@ class SpinOffEvent(InstrumentEvent):
     Spin-off event (SOFF), representing the distribution of securities issued by another company.  # noqa: E501
     """
     announcement_date: Optional[datetime] = Field(default=None, description="Optional.  The date the spin-off is announced.", alias="announcementDate")
-    ex_date: Optional[datetime] = Field(default=None, description="The first date on which the holder of record has entitled ownership of the new shares.", alias="exDate")
+    ex_date: Optional[datetime] = Field(default=None, description="The first date on which the holder of record has entitled ownership of the new shares.  This is a required field, unless otherwise supplied via \"EventDateStamps\" in  the instrument event upsert request.", alias="exDate")
     record_date: Optional[datetime] = Field(default=None, description="Optional.  Date you have to be the holder of record in order to receive the additional shares.", alias="recordDate")
-    payment_date: Optional[datetime] = Field(default=None, description="Date on which the distribution of shares takes place.", alias="paymentDate")
+    payment_date: Optional[datetime] = Field(default=None, description="Date on which the distribution of shares takes place.  This is a required field, unless otherwise supplied via \"EventDateStamps\" in  the instrument event upsert request.", alias="paymentDate")
     new_instrument: NewInstrument = Field(alias="newInstrument")
     units_ratio: UnitsRatio = Field(alias="unitsRatio")
     cost_factor: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Optional. The fraction of cost that is transferred from the existing shares to the new shares.", alias="costFactor")

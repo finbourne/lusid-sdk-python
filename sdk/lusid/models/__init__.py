@@ -205,6 +205,7 @@ from lusid.models.batch_upsert_portfolio_transactions_response import BatchUpser
 from lusid.models.batch_upsert_property_definition_properties_response import BatchUpsertPropertyDefinitionPropertiesResponse
 from lusid.models.batch_upsert_relational_datasets_response import BatchUpsertRelationalDatasetsResponse
 from lusid.models.batch_upsert_transaction_settlement_instruction_response import BatchUpsertTransactionSettlementInstructionResponse
+from lusid.models.batch_upsert_withholding_tax_de_minimis_cut_offs_response import BatchUpsertWithholdingTaxDeMinimisCutOffsResponse
 from lusid.models.batch_upsert_withholding_tax_rates_response import BatchUpsertWithholdingTaxRatesResponse
 from lusid.models.block import Block
 from lusid.models.block_and_order_id_request import BlockAndOrderIdRequest
@@ -518,6 +519,7 @@ from lusid.models.create_unit_definition import CreateUnitDefinition
 from lusid.models.create_valuation_point_request import CreateValuationPointRequest
 from lusid.models.create_withholding_tax_dataset import CreateWithholdingTaxDataset
 from lusid.models.create_withholding_tax_dataset_definitions_request import CreateWithholdingTaxDatasetDefinitionsRequest
+from lusid.models.create_withholding_tax_de_minimis_cut_off_dataset_request import CreateWithholdingTaxDeMinimisCutOffDatasetRequest
 from lusid.models.credit_default_swap import CreditDefaultSwap
 from lusid.models.credit_premium_cash_flow_event import CreditPremiumCashFlowEvent
 from lusid.models.credit_rating import CreditRating
@@ -601,6 +603,7 @@ from lusid.models.delete_relationship_request import DeleteRelationshipRequest
 from lusid.models.delete_transfer_agency_order_request import DeleteTransferAgencyOrderRequest
 from lusid.models.delete_transfer_agency_order_result import DeleteTransferAgencyOrderResult
 from lusid.models.delete_transfer_agency_orders_response import DeleteTransferAgencyOrdersResponse
+from lusid.models.delete_withholding_tax_de_minimis_cut_off_request import DeleteWithholdingTaxDeMinimisCutOffRequest
 from lusid.models.delete_withholding_tax_rate_request import DeleteWithholdingTaxRateRequest
 from lusid.models.deleted_entity_response import DeletedEntityResponse
 from lusid.models.delisting_event import DelistingEvent
@@ -1851,6 +1854,8 @@ from lusid.models.single_valuation_point_query_parameters import SingleValuation
 from lusid.models.sort_order import SortOrder
 from lusid.models.specific_holding_pricing_info import SpecificHoldingPricingInfo
 from lusid.models.spin_off_event import SpinOffEvent
+from lusid.models.split_mapping import SplitMapping
+from lusid.models.split_rate_rounding import SplitRateRounding
 from lusid.models.staged_modification import StagedModification
 from lusid.models.staged_modification_decision import StagedModificationDecision
 from lusid.models.staged_modification_decision_request import StagedModificationDecisionRequest
@@ -2161,6 +2166,7 @@ from lusid.models.upsert_valuation_address_key_template_request import UpsertVal
 from lusid.models.upsert_valuation_point_request import UpsertValuationPointRequest
 from lusid.models.upsert_virtual_transaction_override_response import UpsertVirtualTransactionOverrideResponse
 from lusid.models.upsert_withholding_tax_configuration_request import UpsertWithholdingTaxConfigurationRequest
+from lusid.models.upsert_withholding_tax_de_minimis_cut_off_request import UpsertWithholdingTaxDeMinimisCutOffRequest
 from lusid.models.upsert_withholding_tax_rate_request import UpsertWithholdingTaxRateRequest
 from lusid.models.user import User
 from lusid.models.valuation_address_key_template import ValuationAddressKeyTemplate
@@ -2229,6 +2235,7 @@ from lusid.models.withholding_tax_claim import WithholdingTaxClaim
 from lusid.models.withholding_tax_configuration import WithholdingTaxConfiguration
 from lusid.models.withholding_tax_dataset import WithholdingTaxDataset
 from lusid.models.withholding_tax_dataset_definitions import WithholdingTaxDatasetDefinitions
+from lusid.models.withholding_tax_de_minimis_cut_off import WithholdingTaxDeMinimisCutOff
 from lusid.models.withholding_tax_matched_rule import WithholdingTaxMatchedRule
 from lusid.models.withholding_tax_rate_response import WithholdingTaxRateResponse
 from lusid.models.withholding_tax_rate_split import WithholdingTaxRateSplit
@@ -2446,6 +2453,7 @@ __all__ = [
     "BatchUpsertPropertyDefinitionPropertiesResponse",
     "BatchUpsertRelationalDatasetsResponse",
     "BatchUpsertTransactionSettlementInstructionResponse",
+    "BatchUpsertWithholdingTaxDeMinimisCutOffsResponse",
     "BatchUpsertWithholdingTaxRatesResponse",
     "Block",
     "BlockAndOrderIdRequest",
@@ -2759,6 +2767,7 @@ __all__ = [
     "CreateValuationPointRequest",
     "CreateWithholdingTaxDataset",
     "CreateWithholdingTaxDatasetDefinitionsRequest",
+    "CreateWithholdingTaxDeMinimisCutOffDatasetRequest",
     "CreditDefaultSwap",
     "CreditPremiumCashFlowEvent",
     "CreditRating",
@@ -2842,6 +2851,7 @@ __all__ = [
     "DeleteTransferAgencyOrderRequest",
     "DeleteTransferAgencyOrderResult",
     "DeleteTransferAgencyOrdersResponse",
+    "DeleteWithholdingTaxDeMinimisCutOffRequest",
     "DeleteWithholdingTaxRateRequest",
     "DeletedEntityResponse",
     "DelistingEvent",
@@ -4092,6 +4102,8 @@ __all__ = [
     "SortOrder",
     "SpecificHoldingPricingInfo",
     "SpinOffEvent",
+    "SplitMapping",
+    "SplitRateRounding",
     "StagedModification",
     "StagedModificationDecision",
     "StagedModificationDecisionRequest",
@@ -4402,6 +4414,7 @@ __all__ = [
     "UpsertValuationPointRequest",
     "UpsertVirtualTransactionOverrideResponse",
     "UpsertWithholdingTaxConfigurationRequest",
+    "UpsertWithholdingTaxDeMinimisCutOffRequest",
     "UpsertWithholdingTaxRateRequest",
     "User",
     "ValuationAddressKeyTemplate",
@@ -4470,6 +4483,7 @@ __all__ = [
     "WithholdingTaxConfiguration",
     "WithholdingTaxDataset",
     "WithholdingTaxDatasetDefinitions",
+    "WithholdingTaxDeMinimisCutOff",
     "WithholdingTaxMatchedRule",
     "WithholdingTaxRateResponse",
     "WithholdingTaxRateSplit",

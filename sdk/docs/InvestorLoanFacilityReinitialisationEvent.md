@@ -5,7 +5,7 @@ Sets one investor's loan-facility position at tax lot granularity - contract bal
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **contract_allocations** | [**List[LoanFacilityTaxLotAllocation]**](LoanFacilityTaxLotAllocation.md) | Investor-level state per contract per tax lot - the balance, and the accrued interest on it where  that is stated rather than derived. Each entry names its own contract, so a tax lot holding a balance  on two contracts appears twice. May be omitted for a fully undrawn lot named in TaxLotStates. | [optional] 
-**var_date** | **datetime** | Effective date of the reinitialisation. The tax lots it names must already have been opened, and  settled, by a trade dated no later than this. | [optional] 
+**var_date** | **datetime** | Effective date of the reinitialisation. The tax lots it names must already have been opened, and  settled, by a trade dated no later than this.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] 
 **portfolio_scope** | **str** | Scope of the portfolio whose lots the event corrects. | 
 **portfolio_code** | **str** | Code of the portfolio whose lots the event corrects. | 
 **tax_lot_states** | [**List[LoanFacilityTaxLotState]**](LoanFacilityTaxLotState.md) | Facility-level state per tax lot - cost, and the facility&#39;s own accrual on its undrawn amount. Keyed  on the tax lot alone, so a lot holding balances on several contracts has one entry here and one  ContractAllocation per contract. | [optional] 

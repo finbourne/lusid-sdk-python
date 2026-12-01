@@ -30,7 +30,7 @@ class BondForwardCashSettlementEvent(InstrumentEvent):
     """
     agreed_clean_price: Union[StrictFloat, StrictInt] = Field(description="The agreed price, percent of par, carried from the definition.", alias="agreedCleanPrice")
     contract_size: Union[StrictFloat, StrictInt] = Field(description="Face amount per unit, carried from the definition. It scales the payoff, so it is rejected where it  differs from the instrument's own value.", alias="contractSize")
-    maturity_date: Optional[datetime] = Field(default=None, description="The forward's contractual settlement date, on which the price difference fixes.", alias="maturityDate")
+    maturity_date: Optional[datetime] = Field(default=None, description="The forward's contractual settlement date, on which the price difference fixes.  This is a required field, unless otherwise supplied via \"EventDateStamps\" in  the instrument event upsert request.", alias="maturityDate")
     reference_price: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The underlying's clean price, percent of par, at the settlement date. Null resolves from the  underlying's quote; a supplied value wins and the quote is not consulted.", alias="referencePrice")
     settlement_amount_per_unit: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Output only: the net settlement per unit, computed from the reference price, the agreed price and  the contract size. A supplied value is overwritten. Negative is valid and means the holder pays.", alias="settlementAmountPerUnit")
     settlement_currency:  StrictStr = Field(...,alias="settlementCurrency", description="Currency the net amount settles in, being the forward's domestic currency.") 

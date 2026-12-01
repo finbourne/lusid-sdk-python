@@ -4,13 +4,13 @@ Dutch Auction Event (DTCH) — a voluntary corporate action with price-discovery
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**payment_date** | **datetime** | Settlement date for both the security and cash legs of the auction. | [optional] 
-**market_deadline_date** | **datetime** | Issuer or acquirer instruction deadline. | [optional] 
+**payment_date** | **datetime** | Settlement date for both the security and cash legs of the auction.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] 
+**market_deadline_date** | **datetime** | Issuer or acquirer instruction deadline.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] 
 **currency** | **str** | Event settlement currency (ISO 4217). Optional: when absent the settlement currency is  taken from the elected path (TenderOfferCurrency, CashOfferCurrency or  FractionalUnitsCashCurrency as applicable). | [optional] 
 **tender_offer_elections** | [**List[TenderOfferElection]**](TenderOfferElection.md) | List of possible TenderOfferElections for this event. Populated on the CASH path (Count &#x3D;&#x3D; 1);  empty on the SECU and CASE paths. | [optional] 
 **security_offer_elections** | [**List[SecurityOfferElection]**](SecurityOfferElection.md) | List of possible SecurityOfferElections for this event. Populated on the SECU path (Count &#x3D;&#x3D; 1);  empty on the CASH and CASE paths. | [optional] 
 **cash_and_security_offer_elections** | [**List[CashAndSecurityOfferElection]**](CashAndSecurityOfferElection.md) | List of possible CashAndSecurityOfferElections for this event. Populated on the CASE path  (Count &#x3D;&#x3D; 1); empty on the CASH and SECU paths. | [optional] 
-**lapse_elections** | [**List[LapseElection]**](LapseElection.md) | List of possible LapseElections for this event. Required on all three paths (Count &#x3D;&#x3D; 1).  Allows the holder to opt out of the offer (NOAC). | [optional] 
+**lapse_elections** | [**List[LapseElection]**](LapseElection.md) | List of possible LapseElections for this event. Required on all three paths (Count &#x3D;&#x3D; 1).  Allows the holder to opt out of the offer (NOAC). | 
 **mixed_lot_constituents_elections** | [**List[MixedLotConstituentsElection]**](MixedLotConstituentsElection.md) | List of possible MixedLotConstituentsElections for this event, if any. Each election settles into one or more  distinct new securities and/or cash legs of its own, in place of the single event-level NewInstrument the  SecurityOffer and CashAndSecurityOffer paths resolve to.    Several may be present: a Dutch Auction commonly offers a number of mutually exclusive destinations, and each  is described by its own election. Not applicable to the CASH path, which has no security leg to multiply. | [optional] 
 **unknown_proceeds_elections** | [**List[UnknownProceedsElection]**](UnknownProceedsElection.md) | List of possible unknown-proceeds elections for this event (UNKNOWN) — the outturn is not yet known. | [optional] 
 **response_deadline_date** | **datetime** | Account-servicer response deadline. Defaults to MarketDeadlineDate when not supplied.  When provided, must be on or before MarketDeadlineDate. | [optional] 
@@ -19,7 +19,7 @@ Name | Type | Description | Notes
 **record_date** | **datetime** | The record date of the event. Optional and not required by AMI-SeCo for DTCH  (the event is instruction-driven via QINS, not record-date-driven). | [optional] 
 **announcement_date** | **datetime** | Public announcement date of the auction. Optional. | [optional] 
 **target_quantity** | **float** | Total quantity of securities sought by the issuer or acquirer. Optional. | [optional] 
-**proration_rate** | **float** | Proportional adjustment applied to the security and cash legs on all paths.  Must be in (0, 1]. | [optional] 
+**proration_rate** | **float** | Proportional adjustment applied to the security and cash legs on all paths.  Must be in (0, 1]. | 
 **new_instrument** | [**NewInstrument**](NewInstrument.md) |  | [optional] 
 **fractional_units_cash_price** | **float** | Cash-in-lieu price per fractional unit on the SECU and CASE paths.  Null indicates round-down disposition of fractional remainders.  Distinct from the CASE path&#39;s main cash settlement (which lives on CashAndSecurityOfferElection). | [optional] 
 **fractional_units_cash_currency** | **str** | Currency of the cash-in-lieu paid on fractional remainders on the SECU and CASE paths.  Required when FractionalUnitsCashPrice is non-null. | [optional] 
@@ -44,7 +44,7 @@ currency: Optional[StrictStr] = "example_currency"
 tender_offer_elections: Optional[List[TenderOfferElection]] = # Replace with your value
 security_offer_elections: Optional[List[SecurityOfferElection]] = # Replace with your value
 cash_and_security_offer_elections: Optional[List[CashAndSecurityOfferElection]] = # Replace with your value
-lapse_elections: Optional[List[LapseElection]] = # Replace with your value
+lapse_elections: List[LapseElection] = # Replace with your value
 mixed_lot_constituents_elections: Optional[List[MixedLotConstituentsElection]] = # Replace with your value
 unknown_proceeds_elections: Optional[List[UnknownProceedsElection]] = # Replace with your value
 response_deadline_date: Optional[datetime] = # Replace with your value
@@ -53,7 +53,7 @@ ex_date: Optional[datetime] = # Replace with your value
 record_date: Optional[datetime] = # Replace with your value
 announcement_date: Optional[datetime] = # Replace with your value
 target_quantity: Optional[Union[StrictFloat, StrictInt]] = # Replace with your value
-proration_rate: Optional[Union[StrictFloat, StrictInt]] = # Replace with your value
+proration_rate: Union[StrictFloat, StrictInt] = # Replace with your value
 new_instrument: Optional[NewInstrument] = # Replace with your value
 fractional_units_cash_price: Optional[Union[StrictFloat, StrictInt]] = # Replace with your value
 fractional_units_cash_currency: Optional[StrictStr] = "example_fractional_units_cash_currency"

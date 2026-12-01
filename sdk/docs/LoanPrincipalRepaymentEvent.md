@@ -4,9 +4,9 @@ Event to signify the repayment of some or all of the principal balance of a loan
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**payment_date** | **datetime** | Date that the Principal is due to be paid. | [optional] 
+**payment_date** | **datetime** | Date that the Principal is due to be paid.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] 
 **currency** | **str** | Currency of the repayment. | 
-**lapse_elections** | [**List[LapseElection]**](LapseElection.md) | Election for controlling whether the Principal is paid automatically or not.  Exactly one election must be provided. | [optional] 
+**lapse_elections** | [**List[LapseElection]**](LapseElection.md) | Election for controlling whether the Principal is paid automatically or not.  Exactly one election must be provided. | 
 **fraction** | **float** | Fraction of the outstanding settled principal balance to be repaid. Must be between 0 and 1, inclusive.  Defaults to 1 if not set. Ignored if the field Amount is set to a value different than zero. | [optional] 
 **amount** | **float** | Amount to be repaid (independent of the fraction).  This field is not used at all if not set or set to 0, in this case the fraction field will be used instead.  Otherwise, the fraction field is ignored. | [optional] 
 **with_interest** | **bool** | If set to true, then active contracts whose balance is reduced by the repayment will have  their accrued interest repaid proportionally to the balance reduction. | [optional] 
@@ -22,7 +22,7 @@ from datetime import datetime
 
 payment_date: Optional[datetime] = # Replace with your value
 currency: StrictStr = "example_currency"
-lapse_elections: Optional[List[LapseElection]] = # Replace with your value
+lapse_elections: List[LapseElection] = # Replace with your value
 fraction: Optional[Union[StrictFloat, StrictInt]] = # Replace with your value
 amount: Optional[Union[StrictFloat, StrictInt]] = # Replace with your value
 with_interest: Optional[StrictBool] = # Replace with your value

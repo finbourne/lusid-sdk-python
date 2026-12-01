@@ -30,6 +30,7 @@ from lusid.models.fund_closing import FundClosing
 from lusid.models.fund_terms import FundTerms
 from lusid.models.model_property import ModelProperty
 from lusid.models.partnership_accounting_configuration import PartnershipAccountingConfiguration
+from lusid.models.split_mapping import SplitMapping
 
 class FundConfigurationRequest(BaseModel):
     """
@@ -49,7 +50,8 @@ class FundConfigurationRequest(BaseModel):
     partnership_accounting: Optional[PartnershipAccountingConfiguration] = Field(default=None, alias="partnershipAccounting")
     fund_terms: Optional[FundTerms] = Field(default=None, alias="fundTerms")
     closings: Optional[List[FundClosing]] = Field(default=None, description="The register of fund closings (first close, subsequent closes, final close) for partnership funds using this configuration.")
-    __properties = ["code", "displayName", "description", "dealingFilters", "pnlFilters", "backOutFilters", "externalFeeFilters", "bucketSets", "properties", "apportionmentBucketSet", "apportionmentMethodProperty", "partnershipAccounting", "fundTerms", "closings"]
+    split_mappings: Optional[List[SplitMapping]] = Field(default=None, description="How transactions are split into price components, by transaction class. Each mapping names the transaction classes it applies to, the bucket set whose per-unit values give the rates, and the buckets to split out. A transaction whose type requests a split but whose class has no mapping is not split.", alias="splitMappings")
+    __properties = ["code", "displayName", "description", "dealingFilters", "pnlFilters", "backOutFilters", "externalFeeFilters", "bucketSets", "properties", "apportionmentBucketSet", "apportionmentMethodProperty", "partnershipAccounting", "fundTerms", "closings", "splitMappings"]
 
     class Config:
         """Pydantic configuration"""
@@ -141,6 +143,13 @@ class FundConfigurationRequest(BaseModel):
                 if _item:
                     _items.append(_item.to_dict())
             _dict['closings'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in split_mappings (list)
+        _items = []
+        if self.split_mappings:
+            for _item in self.split_mappings:
+                if _item:
+                    _items.append(_item.to_dict())
+            _dict['splitMappings'] = _items
         # set to None if display_name (nullable) is None
         # and __fields_set__ contains the field
         if self.display_name is None and "display_name" in self.__fields_set__:
@@ -191,6 +200,11 @@ class FundConfigurationRequest(BaseModel):
         if self.closings is None and "closings" in self.__fields_set__:
             _dict['closings'] = None
 
+        # set to None if split_mappings (nullable) is None
+        # and __fields_set__ contains the field
+        if self.split_mappings is None and "split_mappings" in self.__fields_set__:
+            _dict['splitMappings'] = None
+
         return _dict
 
     @classmethod
@@ -221,7 +235,8 @@ class FundConfigurationRequest(BaseModel):
             "apportionment_method_property": ApportionmentMethodProperty.from_dict(obj.get("apportionmentMethodProperty")) if obj.get("apportionmentMethodProperty") is not None else None,
             "partnership_accounting": PartnershipAccountingConfiguration.from_dict(obj.get("partnershipAccounting")) if obj.get("partnershipAccounting") is not None else None,
             "fund_terms": FundTerms.from_dict(obj.get("fundTerms")) if obj.get("fundTerms") is not None else None,
-            "closings": [FundClosing.from_dict(_item) for _item in obj.get("closings")] if obj.get("closings") is not None else None
+            "closings": [FundClosing.from_dict(_item) for _item in obj.get("closings")] if obj.get("closings") is not None else None,
+            "split_mappings": [SplitMapping.from_dict(_item) for _item in obj.get("splitMappings")] if obj.get("splitMappings") is not None else None
         })
         return _obj
 

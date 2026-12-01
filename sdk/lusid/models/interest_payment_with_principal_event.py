@@ -28,11 +28,11 @@ class InterestPaymentWithPrincipalEvent(InstrumentEvent):
     """
     Interest Payment with Principal (PRII, ISO 15022 :22F::CAEV//PRII): an event which consists of two components,  the decrease of the amortised value of a pool factor security and an interest payment. A notified PRII on an  asset-backed ComplexBond (RMBS, CMO or ABS) carries the interest of one payment date and the principal paydown  of the same date side by side: couponPerUnit of original face is paid as interest, and principalPerUnit of  original face is repaid at pricePerUnit, par when omitted, as the pool factor falls from previousFactor to  nextFactor. The holder keeps its original face (units) and the current face falls with the factor. On its  payment date it replaces the schedule's MbsCouponEvent and MbsPrincipalEvent. Mandatory participation only.  # noqa: E501
     """
-    ex_date: Optional[datetime] = Field(default=None, description="The entitlement date of both the interest and the principal (:98A::RDTE). Units settled on this date are  eligible. Required.", alias="exDate")
-    payment_date: Optional[datetime] = Field(default=None, description="The date the interest and the principal are paid, and the date the next factor takes effect (:98A::PAYD).  Required; on or after exDate. It must equal the scheduled payment date for the event to replace the  schedule's coupon and paydown.", alias="paymentDate")
+    ex_date: Optional[datetime] = Field(default=None, description="The entitlement date of both the interest and the principal (:98A::RDTE). Units settled on this date are  eligible.  This is a required field, unless otherwise supplied via \"EventDateStamps\" in  the instrument event upsert request.", alias="exDate")
+    payment_date: Optional[datetime] = Field(default=None, description="The date the interest and the principal are paid, and the date the next factor takes effect (:98A::PAYD).  Required; on or after exDate. It must equal the scheduled payment date for the event to replace the  schedule's coupon and paydown.  This is a required field, unless otherwise supplied via \"EventDateStamps\" in  the instrument event upsert request.", alias="paymentDate")
     currency:  StrictStr = Field(...,alias="currency", description="The ISO 4217 code of the currency in which both the interest and the principal are paid (:11A::OPTN).  Required.") 
-    coupon_per_unit: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The gross interest paid for each unit of original face held on the ex date, before any shortfall or  deferral. Required and strictly positive.", alias="couponPerUnit")
-    principal_per_unit: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The principal repaid for each unit of original face held on the ex date: previous minus next factor, minus  any same-date write-off factor, plus any same-date deferral factor. Required and strictly positive. It is not  checked against the two factors, because a same-date write-off or deferral legitimately moves the factor  difference away from the principal paid.", alias="principalPerUnit")
+    coupon_per_unit: Union[StrictFloat, StrictInt] = Field(description="The gross interest paid for each unit of original face held on the ex date, before any shortfall or  deferral. Required and strictly positive.", alias="couponPerUnit")
+    principal_per_unit: Union[StrictFloat, StrictInt] = Field(description="The principal repaid for each unit of original face held on the ex date: previous minus next factor, minus  any same-date write-off factor, plus any same-date deferral factor. Required and strictly positive. It is not  checked against the two factors, because a same-date write-off or deferral legitimately moves the factor  difference away from the principal paid.", alias="principalPerUnit")
     previous_factor: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The pool factor in force until paymentDate (:92A::PRFC). Required, together with nextFactor and above it, so  the notified pool factor reduction can be reconciled against the custodian's factor file.", alias="previousFactor")
     next_factor: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The pool factor in force from paymentDate (:92A::NWFC). Required, together with previousFactor; strictly  positive and below previousFactor.", alias="nextFactor")
     price_per_unit: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The price per 1 of principal repaid (:90A::OFFR or :90B::OFFR), with 1 representing par; PRCT/98 is sent as  0.98. Optional, above 0 and below 2; a null is read as 1, so an omitted price is par.", alias="pricePerUnit")
@@ -95,16 +95,6 @@ class InterestPaymentWithPrincipalEvent(InstrumentEvent):
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
                 _dict[_key] = _value
-
-        # set to None if coupon_per_unit (nullable) is None
-        # and __fields_set__ contains the field
-        if self.coupon_per_unit is None and "coupon_per_unit" in self.__fields_set__:
-            _dict['couponPerUnit'] = None
-
-        # set to None if principal_per_unit (nullable) is None
-        # and __fields_set__ contains the field
-        if self.principal_per_unit is None and "principal_per_unit" in self.__fields_set__:
-            _dict['principalPerUnit'] = None
 
         # set to None if previous_factor (nullable) is None
         # and __fields_set__ contains the field

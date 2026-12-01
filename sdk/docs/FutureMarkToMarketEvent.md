@@ -4,7 +4,7 @@ Definition of a Future Mark to Market Event.  Represents 'Mark to Market' daily 
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**effective_date** | **datetime** | The date of the mark to market event. | [optional] 
+**effective_date** | **datetime** | The date of the mark to market event.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] 
 **settlement_currency** | **str** | The currency in which the Future contract is paid. | 
 **notional_amount_per_unit** | **float** | The notional value of the contract on the effective date. | [optional] 
 **payment_date** | **datetime** | The date the variation margin is paid: the effective date plus the future&#39;s mark to market settlement offset.  This is an optional field; when absent the variation margin is paid on the effective date. | [optional] 

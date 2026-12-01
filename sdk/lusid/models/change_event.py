@@ -30,8 +30,8 @@ class ChangeEvent(InstrumentEvent):
     """
     Change event (CHAN) — a reorganisation in which an instrument's certificates, name, or  terms are changed. Holders of record on the record date have their positions converted  automatically to the new instrument at a fixed 1:1 ratio on the payment date.  # noqa: E501
     """
-    record_date: Optional[datetime] = Field(default=None, description="The record date — the eligibility cutoff. Holders of record on this date enter the  change.", alias="recordDate")
-    payment_date: Optional[datetime] = Field(default=None, description="The payment date — the date the change fires and the paired StockMovement  transactions land.", alias="paymentDate")
+    record_date: Optional[datetime] = Field(default=None, description="The record date — the eligibility cutoff. Holders of record on this date enter the  change.  This is a required field, unless otherwise supplied via \"EventDateStamps\" in  the instrument event upsert request.", alias="recordDate")
+    payment_date: Optional[datetime] = Field(default=None, description="The payment date — the date the change fires and the paired StockMovement  transactions land.  This is a required field, unless otherwise supplied via \"EventDateStamps\" in  the instrument event upsert request.", alias="paymentDate")
     new_instrument: NewInstrument = Field(alias="newInstrument")
     units_ratio: UnitsRatio = Field(alias="unitsRatio")
     change_type:  StrictStr = Field(...,alias="changeType", description="The nature of the change — one of \"Certificates\", \"Name\", or \"Terms\". Available values: Certificates, Name, Terms.") 

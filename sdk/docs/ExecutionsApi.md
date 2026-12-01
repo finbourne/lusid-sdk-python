@@ -4,8 +4,8 @@ All URIs are relative to *https://fbn-prd.lusid.com/api*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**delete_execution**](ExecutionsApi.md#delete_execution) | **DELETE** /api/executions/{scope}/{code} | [EARLY ACCESS] DeleteExecution: Delete execution
-[**get_execution**](ExecutionsApi.md#get_execution) | **GET** /api/executions/{scope}/{code} | [EARLY ACCESS] GetExecution: Get Execution
+[**delete_execution**](ExecutionsApi.md#delete_execution) | **DELETE** /api/executions/{scope}/{code} | DeleteExecution: Delete execution
+[**get_execution**](ExecutionsApi.md#get_execution) | **GET** /api/executions/{scope}/{code} | GetExecution: Get Execution
 [**list_executions**](ExecutionsApi.md#list_executions) | **GET** /api/executions | ListExecutions: List Executions
 [**upsert_executions**](ExecutionsApi.md#upsert_executions) | **POST** /api/executions | UpsertExecutions: Upsert Execution
 
@@ -13,7 +13,7 @@ Method | HTTP request | Description
 # **delete_execution**
 > DeletedEntityResponse delete_execution(scope, code)
 
-[EARLY ACCESS] DeleteExecution: Delete execution
+DeleteExecution: Delete execution
 
 Delete an execution. Deletion will be valid from the execution's creation datetime.  This means that the execution will no longer exist at any effective datetime from the asAt datetime of deletion.
 
@@ -69,7 +69,7 @@ def main():
         # uncomment the below to set overrides at the request level
         # api_response =  api_instance.delete_execution(scope, code, opts=opts)
 
-        # [EARLY ACCESS] DeleteExecution: Delete execution
+        # DeleteExecution: Delete execution
         api_response = api_instance.delete_execution(scope, code)
         pprint(api_response)
 
@@ -107,7 +107,7 @@ Name | Type | Description  | Notes
 # **get_execution**
 > Execution get_execution(scope, code, as_at=as_at, property_keys=property_keys)
 
-[EARLY ACCESS] GetExecution: Get Execution
+GetExecution: Get Execution
 
 Fetch a Execution that matches the specified identifier
 
@@ -165,7 +165,7 @@ def main():
         # uncomment the below to set overrides at the request level
         # api_response =  api_instance.get_execution(scope, code, as_at=as_at, property_keys=property_keys, opts=opts)
 
-        # [EARLY ACCESS] GetExecution: Get Execution
+        # GetExecution: Get Execution
         api_response = api_instance.get_execution(scope, code, as_at=as_at, property_keys=property_keys)
         pprint(api_response)
 

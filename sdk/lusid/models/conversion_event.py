@@ -36,8 +36,8 @@ class ConversionEvent(InstrumentEvent):
     """
     Conversion Event (CONV) - Conversion of securities (generally convertible bonds or preferred shares) into  another form of securities (usually common shares) at a pre-stated price/ratio.  # noqa: E501
     """
-    record_date: Optional[datetime] = Field(default=None, description="Required.  Date at which positions are struck at the end of the day to  note which parties will receive the relevant amount of  entitlement, due to be distributed on the PaymentDate.", alias="recordDate")
-    payment_date: Optional[datetime] = Field(default=None, description="Required. Date on which the movement is due to take place (cash and/or securities).", alias="paymentDate")
+    record_date: Optional[datetime] = Field(default=None, description="Required.  Date at which positions are struck at the end of the day to  note which parties will receive the relevant amount of  entitlement, due to be distributed on the PaymentDate.  This is a required field, unless otherwise supplied via \"EventDateStamps\" in  the instrument event upsert request.", alias="recordDate")
+    payment_date: Optional[datetime] = Field(default=None, description="Required. Date on which the movement is due to take place (cash and/or securities).  This is a required field, unless otherwise supplied via \"EventDateStamps\" in  the instrument event upsert request.", alias="paymentDate")
     new_instrument: NewInstrument = Field(alias="newInstrument")
     response_deadline_date: Optional[datetime] = Field(default=None, description="Date/time that the account servicer has set as the deadline to respond,  with instructions, to an outstanding event. Not required.", alias="responseDeadlineDate")
     market_deadline_date: Optional[datetime] = Field(default=None, description="Date/time which the issuer or issuer's agent has set as the deadline to respond,  with an instruction, to an outstanding offer or privilege. Not required.", alias="marketDeadlineDate")

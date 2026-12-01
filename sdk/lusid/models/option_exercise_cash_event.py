@@ -33,11 +33,11 @@ class OptionExerciseCashEvent(InstrumentEvent):
     exercise_date: Optional[datetime] = Field(default=None, description="The exercise date of the option.", alias="exerciseDate")
     delivery_date: Optional[datetime] = Field(default=None, description="The delivery date of the option.", alias="deliveryDate")
     exercise_type:  StrictStr = Field(...,alias="exerciseType", description="The optionality type of the underlying option. Available values: None, European, Bermudan, American.") 
-    maturity_date: Optional[datetime] = Field(default=None, description="The maturity date of the option.", alias="maturityDate")
+    maturity_date: Optional[datetime] = Field(default=None, description="The maturity date of the option.  This is a required field, unless otherwise supplied via \"EventDateStamps\" in  the instrument event upsert request.", alias="maturityDate")
     moneyness:  Optional[StrictStr] = Field(None,alias="moneyness", description="The moneyness of the option. Available values: Unknown, InTheMoney, OutOfTheMoney, AtTheMoney.") 
-    option_exercise_elections: Optional[List[OptionExerciseElection]] = Field(default=None, description="Option exercise election for this OptionExercisePhysicalEvent.", alias="optionExerciseElections")
+    option_exercise_elections: List[OptionExerciseElection] = Field(description="Option exercise election for this OptionExercisePhysicalEvent.", alias="optionExerciseElections")
     option_type:  StrictStr = Field(...,alias="optionType", description="Type of optionality that is present. Available values: None, Call, Put.") 
-    start_date: Optional[datetime] = Field(default=None, description="The start date of the option.", alias="startDate")
+    start_date: Optional[datetime] = Field(default=None, description="The start date of the option.  This is a required field, unless otherwise supplied via \"EventDateStamps\" in  the instrument event upsert request.", alias="startDate")
     strike_currency:  StrictStr = Field(...,alias="strikeCurrency", description="The strike currency of the equity option.") 
     strike_per_unit: Union[StrictFloat, StrictInt] = Field(description="The strike of the equity option times the number of shares to exchange if exercised.", alias="strikePerUnit")
     underlying_value_per_unit: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The underlying price times the number of shares to exchange if exercised.", alias="underlyingValuePerUnit")
@@ -127,11 +127,6 @@ class OptionExerciseCashEvent(InstrumentEvent):
         # and __fields_set__ contains the field
         if self.moneyness is None and "moneyness" in self.__fields_set__:
             _dict['moneyness'] = None
-
-        # set to None if option_exercise_elections (nullable) is None
-        # and __fields_set__ contains the field
-        if self.option_exercise_elections is None and "option_exercise_elections" in self.__fields_set__:
-            _dict['optionExerciseElections'] = None
 
         # set to None if underlying_value_per_unit (nullable) is None
         # and __fields_set__ contains the field

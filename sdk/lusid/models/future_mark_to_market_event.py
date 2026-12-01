@@ -28,7 +28,7 @@ class FutureMarkToMarketEvent(InstrumentEvent):
     """
     Definition of a Future Mark to Market Event.  Represents 'Mark to Market' daily settlement of Future instruments.  # noqa: E501
     """
-    effective_date: Optional[datetime] = Field(default=None, description="The date of the mark to market event.", alias="effectiveDate")
+    effective_date: Optional[datetime] = Field(default=None, description="The date of the mark to market event.  This is a required field, unless otherwise supplied via \"EventDateStamps\" in  the instrument event upsert request.", alias="effectiveDate")
     settlement_currency:  StrictStr = Field(...,alias="settlementCurrency", description="The currency in which the Future contract is paid.") 
     notional_amount_per_unit: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The notional value of the contract on the effective date.", alias="notionalAmountPerUnit")
     payment_date: Optional[datetime] = Field(default=None, description="The date the variation margin is paid: the effective date plus the future's mark to market settlement offset.  This is an optional field; when absent the variation margin is paid on the effective date.", alias="paymentDate")

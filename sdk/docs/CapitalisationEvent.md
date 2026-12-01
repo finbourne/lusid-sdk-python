@@ -4,7 +4,7 @@ Capitalisation (CAPI, AMI-SeCo SCoRE section 4.10): an increase in the current p
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**effective_date** | **datetime** | The date the next factor applies (:98A::EFFD). Required. | [optional] 
+**effective_date** | **datetime** | The date the next factor applies (:98A::EFFD).  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] 
 **payment_date** | **datetime** | The payment date (:98A::PAYD). Optional and informational; it may fall before effectiveDate. | [optional] 
 **record_date** | **datetime** | The record date (:98A::RDTE). Optional and informational; when supplied it must not fall after  effectiveDate. | [optional] 
 **previous_factor** | **float** | The factor, current principal per unit of nominal, in force before the event (:92A::PRFC). Optional, but  supplied together with nextFactor or not at all; greater than 0 when supplied. An event without the  factors is stored as economically incomplete. | [optional] 

@@ -28,14 +28,15 @@ class DrawingEvent(InstrumentEvent):
     """
     Mandatory partial bond redemption (DRAW) where the issuer lottery-selects specific bonds for early redemption.  The affected face amount (AFFB) is the lottery-selected portion of a holding that is redeemed. Because the  lottery selects per holder, AFFB genuinely differs between portfolios holding the same instrument, so it is  supplied per portfolio via an instrument event instruction rather than on the event itself. The event-level  AffectedAmount remains available as an optional fallback applied uniformly to every holding.  # noqa: E501
     """
-    payment_date: Optional[datetime] = Field(default=None, description="Date the cash actually flows for the drawn portion of the holding.", alias="paymentDate")
-    effective_date: Optional[datetime] = Field(default=None, description="Lottery Date (= Record Date). Holdings are snapshotted at the close of this date to determine the affected balance.", alias="effectiveDate")
+    payment_date: Optional[datetime] = Field(default=None, description="Date the cash actually flows for the drawn portion of the holding.  This is a required field, unless otherwise supplied via \"EventDateStamps\" in  the instrument event upsert request.", alias="paymentDate")
+    effective_date: Optional[datetime] = Field(default=None, description="Lottery Date (= Record Date). Holdings are snapshotted at the close of this date to determine the affected balance.  This is a required field, unless otherwise supplied via \"EventDateStamps\" in  the instrument event upsert request.", alias="effectiveDate")
     affected_amount: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Affected face amount (AFFB) — the lottery-selected portion of the holding that is redeemed, applied uniformly  to every portfolio holding the instrument. Optional: because the lottery selects per holder, AFFB is normally  supplied per portfolio via an instrument event instruction instead. When supplied it must be strictly positive.  A portfolio with neither an instruction nor an event-level value is treated as unaffected (UNAF).", alias="affectedAmount")
-    price_per_unit: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Redemption price per unit (OFFR / 100). Clean price convention.  Optional: AFFB is typically known before the issuer publishes OFFR, so a null price is permitted on upsert.", alias="pricePerUnit")
+    price_per_unit: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Redemption price per unit of face (OFFR / 100). A clean price: accrued interest is paid separately and is set by  AccruedInterestPerUnit, never folded into this price.  Optional: AFFB is typically known before the issuer publishes OFFR, so a null price is permitted on upsert.", alias="pricePerUnit")
     currency:  StrictStr = Field(...,alias="currency", description="Settlement currency for the redemption.") 
+    accrued_interest_per_unit: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Accrued interest paid on the drawn units, per unit held (not per unit of face), with the same meaning as on  EarlyRedemptionEvent and TenderEvent. Optional: if left empty on a Bond or ComplexBond, LUSID sets it to the  bond's accrued interest per unit on the PaymentDate, or to zero when that is negative. Must not be negative.", alias="accruedInterestPerUnit")
     instrument_event_type:  StrictStr = Field(...,alias="instrumentEventType", description="The Type of Event. Available values: TransitionEvent, InformationalEvent, OpenEvent, CloseEvent, StockSplitEvent, BondDefaultEvent, CashDividendEvent, AmortisationEvent, CashFlowEvent, ExerciseEvent, ResetEvent, TriggerEvent, RawVendorEvent, InformationalErrorEvent, BondCouponEvent, DividendReinvestmentEvent, AccumulationEvent, BondPrincipalEvent, DividendOptionEvent, MaturityEvent, FxForwardSettlementEvent, ExpiryEvent, ScripDividendEvent, StockDividendEvent, ReverseStockSplitEvent, CapitalDistributionEvent, SpinOffEvent, MergerEvent, FutureExpiryEvent, SwapCashFlowEvent, SwapPrincipalEvent, CreditPremiumCashFlowEvent, CdsCreditEvent, CdxCreditEvent, MbsCouponEvent, MbsPrincipalEvent, BonusIssueEvent, MbsPrincipalWriteOffEvent, MbsInterestDeferralEvent, MbsInterestShortfallEvent, TenderEvent, CallOnIntermediateSecuritiesEvent, IntermediateSecuritiesDistributionEvent, OptionExercisePhysicalEvent, OptionExerciseCashEvent, ProtectionPayoutCashFlowEvent, TermDepositInterestEvent, TermDepositPrincipalEvent, EarlyRedemptionEvent, FutureMarkToMarketEvent, AdjustGlobalCommitmentEvent, ContractInitialisationEvent, DrawdownEvent, LoanInterestRepaymentEvent, UpdateDepositAmountEvent, LoanPrincipalRepaymentEvent, DepositInterestPaymentEvent, DepositCloseEvent, LoanFacilityContractRolloverEvent, RepurchaseOfferEvent, RepoPartialClosureEvent, RepoCashFlowEvent, FlexibleRepoInterestPaymentEvent, FlexibleRepoCashFlowEvent, FlexibleRepoCollateralEvent, ConversionEvent, FlexibleRepoPartialClosureEvent, FlexibleRepoFullClosureEvent, CapletFloorletCashFlowEvent, EarlyCloseOutEvent, DepositRollEvent, ConsentEvent, DrawingEvent, CapitalGainsDistributionEvent, ExchangeOfferEvent, DutchAuctionEvent, WorthlessEvent, PutRedemptionEvent, LoanFacilityDelayedCompensationPaymentEvent, InterestPaymentEvent, PriorityIssueEvent, ClassActionEvent, BankruptcyEvent, LiquidationPaymentEvent, PartialDefeasanceEvent, SecurityWriteOffEvent, WarrantsExerciseEvent, PariPassuEvent, ChangeEvent, PikBondCouponEvent, PikBondCashCouponEvent, PikBondInterestCapitalisationEvent, PikBondPrincipalEvent, DelistingEvent, PikBondInterestEvent, CommodityForwardCashSettlementEvent, PaymentInKindEvent, CommodityForwardPhysicalSettlementEvent, CancelSwapEvent, BondOptionTerminationEvent, TerminationEvent, CommodityCalendarSwapCashFlowEvent, DepositSweepEvent, BondForwardCashSettlementEvent, BondForwardTerminationEvent, AmendCommitmentEvent, CapitalCallEvent, FundDistributionEvent, NavReportEvent, DividendSuspensionEvent, LoanInterestCapitalisationEvent, TotalReturnSwapCashFlowEvent, GlobalLoanFacilityReinitialisationEvent, InvestorLoanFacilityReinitialisationEvent, CapitalCallReceiptEvent, RecallableCapitalExpiryEvent, CapitalInterestTransferEvent, FacilityDrawEvent, FacilityRepaymentEvent, FacilityInterestEvent, FacilityCommitmentFeeEvent, InstalmentCallEvent, DepositInterestCapitalisationEvent, PartialRedemptionWithoutReductionOfNominalValueEvent, StripBondCashflowEvent, CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent, InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent, FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent.") 
     additional_properties: Dict[str, Any] = {}
-    __properties = ["instrumentEventType", "paymentDate", "effectiveDate", "affectedAmount", "pricePerUnit", "currency"]
+    __properties = ["instrumentEventType", "paymentDate", "effectiveDate", "affectedAmount", "pricePerUnit", "currency", "accruedInterestPerUnit"]
 
     @validator('instrument_event_type')
     def instrument_event_type_validate_enum(cls, value):
@@ -103,6 +104,11 @@ class DrawingEvent(InstrumentEvent):
         if self.price_per_unit is None and "price_per_unit" in self.__fields_set__:
             _dict['pricePerUnit'] = None
 
+        # set to None if accrued_interest_per_unit (nullable) is None
+        # and __fields_set__ contains the field
+        if self.accrued_interest_per_unit is None and "accrued_interest_per_unit" in self.__fields_set__:
+            _dict['accruedInterestPerUnit'] = None
+
         return _dict
 
     @classmethod
@@ -120,7 +126,8 @@ class DrawingEvent(InstrumentEvent):
             "effective_date": obj.get("effectiveDate"),
             "affected_amount": obj.get("affectedAmount"),
             "price_per_unit": obj.get("pricePerUnit"),
-            "currency": obj.get("currency")
+            "currency": obj.get("currency"),
+            "accrued_interest_per_unit": obj.get("accruedInterestPerUnit")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

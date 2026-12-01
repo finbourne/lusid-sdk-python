@@ -30,10 +30,10 @@ class ClassActionEvent(InstrumentEvent):
     """
     Class Action Event (CLSA) — a voluntary corporate action under which security holders  receive cash compensation from a court-approved settlement fund following litigation  against an issuer.  # noqa: E501
     """
-    payment_date: Optional[datetime] = Field(default=None, description="Date on which the settlement distribution is paid to the holder.", alias="paymentDate")
-    filing_deadline: Optional[datetime] = Field(default=None, description="Court-set deadline for submitting a proof of claim.", alias="filingDeadline")
-    class_period_start: Optional[datetime] = Field(default=None, description="Lower bound of the eligibility window (inclusive).", alias="classPeriodStart")
-    class_period_end: Optional[datetime] = Field(default=None, description="Upper bound of the eligibility window (inclusive).", alias="classPeriodEnd")
+    payment_date: Optional[datetime] = Field(default=None, description="Date on which the settlement distribution is paid to the holder.  This is a required field, unless otherwise supplied via \"EventDateStamps\" in  the instrument event upsert request.", alias="paymentDate")
+    filing_deadline: Optional[datetime] = Field(default=None, description="Court-set deadline for submitting a proof of claim.  This is a required field, unless otherwise supplied via \"EventDateStamps\" in  the instrument event upsert request.", alias="filingDeadline")
+    class_period_start: Optional[datetime] = Field(default=None, description="Lower bound of the eligibility window (inclusive).  This is a required field, unless otherwise supplied via \"EventDateStamps\" in  the instrument event upsert request.", alias="classPeriodStart")
+    class_period_end: Optional[datetime] = Field(default=None, description="Upper bound of the eligibility window (inclusive).  This is a required field, unless otherwise supplied via \"EventDateStamps\" in  the instrument event upsert request.", alias="classPeriodEnd")
     ex_date: Optional[datetime] = Field(default=None, description="Date from which the security trades without the settlement right.  Null for most class actions where no ex date is defined.", alias="exDate")
     record_date: Optional[datetime] = Field(default=None, description="Date at which positions are struck for notification scope. Informational only.", alias="recordDate")
     announcement_date: Optional[datetime] = Field(default=None, description="Settlement public-announcement or court-approval date.", alias="announcementDate")

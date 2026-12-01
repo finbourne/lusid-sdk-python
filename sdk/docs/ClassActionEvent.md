@@ -4,10 +4,10 @@ Class Action Event (CLSA) — a voluntary corporate action under which security 
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**payment_date** | **datetime** | Date on which the settlement distribution is paid to the holder. | [optional] 
-**filing_deadline** | **datetime** | Court-set deadline for submitting a proof of claim. | [optional] 
-**class_period_start** | **datetime** | Lower bound of the eligibility window (inclusive). | [optional] 
-**class_period_end** | **datetime** | Upper bound of the eligibility window (inclusive). | [optional] 
+**payment_date** | **datetime** | Date on which the settlement distribution is paid to the holder.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] 
+**filing_deadline** | **datetime** | Court-set deadline for submitting a proof of claim.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] 
+**class_period_start** | **datetime** | Lower bound of the eligibility window (inclusive).  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] 
+**class_period_end** | **datetime** | Upper bound of the eligibility window (inclusive).  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] 
 **ex_date** | **datetime** | Date from which the security trades without the settlement right.  Null for most class actions where no ex date is defined. | [optional] 
 **record_date** | **datetime** | Date at which positions are struck for notification scope. Informational only. | [optional] 
 **announcement_date** | **datetime** | Settlement public-announcement or court-approval date. | [optional] 

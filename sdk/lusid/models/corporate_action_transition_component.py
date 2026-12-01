@@ -27,7 +27,7 @@ class CorporateActionTransitionComponent(BaseModel):
     """
     A single transition component, when grouped with other components a corporate action transition is formed.  # noqa: E501
     """
-    instrument_scope:  StrictStr = Field(...,alias="instrumentScope", description="The scope in which the instrument lies.") 
+    instrument_scope:  Optional[StrictStr] = Field(None,alias="instrumentScope", description="The scope in which the instrument lies. Not set when the instrument identifiers did not resolve to an instrument.") 
     instrument_identifiers: Dict[str, Optional[StrictStr]] = Field(description="Unique instrument identifiers", alias="instrumentIdentifiers")
     instrument_uid:  StrictStr = Field(...,alias="instrumentUid", description="LUSID's internal unique instrument identifier, resolved from the instrument identifiers") 
     units_factor: Union[StrictFloat, StrictInt] = Field(description="The factor to scale units by", alias="unitsFactor")
@@ -66,6 +66,11 @@ class CorporateActionTransitionComponent(BaseModel):
                           exclude={
                           },
                           exclude_none=True)
+        # set to None if instrument_scope (nullable) is None
+        # and __fields_set__ contains the field
+        if self.instrument_scope is None and "instrument_scope" in self.__fields_set__:
+            _dict['instrumentScope'] = None
+
         return _dict
 
     @classmethod

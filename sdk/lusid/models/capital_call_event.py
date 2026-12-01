@@ -28,7 +28,7 @@ class CapitalCallEvent(InstrumentEvent):
     """
     A call of committed capital on a CapitalInterest: a notice that reduces the investor's uncalled  commitment. It moves no cost or cash. The matching CapitalCallReceiptEvent books those when paid.                The total amount may optionally be broken down into slots (investment, managementFee, otherFee,  partnershipExpense, organisationalCost, recall, equalisationInterest, latePaymentInterest). When any  slot amount is supplied the slot amounts must sum to the total and one transaction is booked per  populated slot; otherwise a single call-notice transaction is booked for the total.  # noqa: E501
     """
-    var_date: Optional[datetime] = Field(default=None, description="The date the capital call takes effect.", alias="date")
+    var_date: Optional[datetime] = Field(default=None, description="The date the capital call takes effect.  This is a required field, unless otherwise supplied via \"EventDateStamps\" in  the instrument event upsert request.", alias="date")
     amount: Union[StrictFloat, StrictInt] = Field(description="The total amount of committed capital called. Must be positive. When slot amounts are  supplied they must sum to this total.")
     investment_amount: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The part of the call that funds investments. Optional slot; must not be negative.", alias="investmentAmount")
     management_fee_amount: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The part of the call that pays management fees. Optional slot; must not be negative.", alias="managementFeeAmount")

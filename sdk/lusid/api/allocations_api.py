@@ -65,7 +65,7 @@ class AllocationsApi:
 
     @validate_arguments
     def delete_allocation(self, scope : Annotated[StrictStr, Field(..., description="The allocation scope.")], code : Annotated[StrictStr, Field(..., description="The allocation's code. This, together with the scope uniquely identifies the allocation to delete.")], async_req: Optional[bool]=None, **kwargs) -> Union[DeletedEntityResponse, Awaitable[DeletedEntityResponse]]:  # noqa: E501
-        """[EARLY ACCESS] DeleteAllocation: Delete allocation  # noqa: E501
+        """DeleteAllocation: Delete allocation  # noqa: E501
 
         Delete an allocation. Deletion will be valid from the allocation's creation datetime.  This means that the allocation will no longer exist at any effective datetime from the asAt datetime of deletion.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
@@ -98,7 +98,7 @@ class AllocationsApi:
 
     @validate_arguments
     def delete_allocation_with_http_info(self, scope : Annotated[StrictStr, Field(..., description="The allocation scope.")], code : Annotated[StrictStr, Field(..., description="The allocation's code. This, together with the scope uniquely identifies the allocation to delete.")], **kwargs) -> ApiResponse:  # noqa: E501
-        """[EARLY ACCESS] DeleteAllocation: Delete allocation  # noqa: E501
+        """DeleteAllocation: Delete allocation  # noqa: E501
 
         Delete an allocation. Deletion will be valid from the allocation's creation datetime.  This means that the allocation will no longer exist at any effective datetime from the asAt datetime of deletion.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
@@ -225,7 +225,7 @@ class AllocationsApi:
 
     @validate_arguments
     def get_allocation(self, scope : Annotated[StrictStr, Field(..., description="The scope to which the allocation belongs.")], code : Annotated[StrictStr, Field(..., description="The allocation's unique identifier.")], as_at : Annotated[Optional[datetime], Field(description="The asAt datetime at which to retrieve the allocation. Defaults to return the latest version of the allocation if not specified.")] = None, property_keys : Annotated[Optional[List[StrictStr]], Field(description="A list of property keys from the \"Allocations\" domain to decorate onto the allocation.              These take the format {domain}/{scope}/{code} e.g. \"Allocations/system/Name\".")] = None, async_req: Optional[bool]=None, **kwargs) -> Union[Allocation, Awaitable[Allocation]]:  # noqa: E501
-        """[EARLY ACCESS] GetAllocation: Get Allocation  # noqa: E501
+        """GetAllocation: Get Allocation  # noqa: E501
 
         Fetch an Allocation matching the provided identifier  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
@@ -262,7 +262,7 @@ class AllocationsApi:
 
     @validate_arguments
     def get_allocation_with_http_info(self, scope : Annotated[StrictStr, Field(..., description="The scope to which the allocation belongs.")], code : Annotated[StrictStr, Field(..., description="The allocation's unique identifier.")], as_at : Annotated[Optional[datetime], Field(description="The asAt datetime at which to retrieve the allocation. Defaults to return the latest version of the allocation if not specified.")] = None, property_keys : Annotated[Optional[List[StrictStr]], Field(description="A list of property keys from the \"Allocations\" domain to decorate onto the allocation.              These take the format {domain}/{scope}/{code} e.g. \"Allocations/system/Name\".")] = None, **kwargs) -> ApiResponse:  # noqa: E501
-        """[EARLY ACCESS] GetAllocation: Get Allocation  # noqa: E501
+        """GetAllocation: Get Allocation  # noqa: E501
 
         Fetch an Allocation matching the provided identifier  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an

@@ -31,8 +31,8 @@ class DepositRollEvent(InstrumentEvent):
     """
     Event used to represent a roll on a FlexibleDeposit instrument. Its interest updates are not applied in a period  the deposit settles partly or wholly in kind, as that period's interest is settled by its scheduled events.  # noqa: E501
     """
-    entitlement_date: Optional[datetime] = Field(default=None, description="The entitlement date of the roll event.", alias="entitlementDate")
-    settlement_date: Optional[datetime] = Field(default=None, description="The settlement date of the roll event.", alias="settlementDate")
+    entitlement_date: Optional[datetime] = Field(default=None, description="The entitlement date of the roll event.  This is a required field, unless otherwise supplied via \"EventDateStamps\" in  the instrument event upsert request.", alias="entitlementDate")
+    settlement_date: Optional[datetime] = Field(default=None, description="The settlement date of the roll event.  This is a required field, unless otherwise supplied via \"EventDateStamps\" in  the instrument event upsert request.", alias="settlementDate")
     principal_updates: RollPrincipalUpdates = Field(alias="principalUpdates")
     interest_updates: RollInterestUpdates = Field(alias="interestUpdates")
     new_schedule: Optional[Schedule] = Field(default=None, alias="newSchedule")

@@ -4,11 +4,11 @@ Interest Payment with Principal (PRII, ISO 15022 :22F::CAEV//PRII): an event whi
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ex_date** | **datetime** | The entitlement date of both the interest and the principal (:98A::RDTE). Units settled on this date are  eligible. Required. | [optional] 
-**payment_date** | **datetime** | The date the interest and the principal are paid, and the date the next factor takes effect (:98A::PAYD).  Required; on or after exDate. It must equal the scheduled payment date for the event to replace the  schedule&#39;s coupon and paydown. | [optional] 
+**ex_date** | **datetime** | The entitlement date of both the interest and the principal (:98A::RDTE). Units settled on this date are  eligible.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] 
+**payment_date** | **datetime** | The date the interest and the principal are paid, and the date the next factor takes effect (:98A::PAYD).  Required; on or after exDate. It must equal the scheduled payment date for the event to replace the  schedule&#39;s coupon and paydown.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] 
 **currency** | **str** | The ISO 4217 code of the currency in which both the interest and the principal are paid (:11A::OPTN).  Required. | 
-**coupon_per_unit** | **float** | The gross interest paid for each unit of original face held on the ex date, before any shortfall or  deferral. Required and strictly positive. | [optional] 
-**principal_per_unit** | **float** | The principal repaid for each unit of original face held on the ex date: previous minus next factor, minus  any same-date write-off factor, plus any same-date deferral factor. Required and strictly positive. It is not  checked against the two factors, because a same-date write-off or deferral legitimately moves the factor  difference away from the principal paid. | [optional] 
+**coupon_per_unit** | **float** | The gross interest paid for each unit of original face held on the ex date, before any shortfall or  deferral. Required and strictly positive. | 
+**principal_per_unit** | **float** | The principal repaid for each unit of original face held on the ex date: previous minus next factor, minus  any same-date write-off factor, plus any same-date deferral factor. Required and strictly positive. It is not  checked against the two factors, because a same-date write-off or deferral legitimately moves the factor  difference away from the principal paid. | 
 **previous_factor** | **float** | The pool factor in force until paymentDate (:92A::PRFC). Required, together with nextFactor and above it, so  the notified pool factor reduction can be reconciled against the custodian&#39;s factor file. | [optional] 
 **next_factor** | **float** | The pool factor in force from paymentDate (:92A::NWFC). Required, together with previousFactor; strictly  positive and below previousFactor. | [optional] 
 **price_per_unit** | **float** | The price per 1 of principal repaid (:90A::OFFR or :90B::OFFR), with 1 representing par; PRCT/98 is sent as  0.98. Optional, above 0 and below 2; a null is read as 1, so an omitted price is par. | [optional] 
@@ -25,8 +25,8 @@ from datetime import datetime
 ex_date: Optional[datetime] = # Replace with your value
 payment_date: Optional[datetime] = # Replace with your value
 currency: StrictStr = "example_currency"
-coupon_per_unit: Optional[Union[StrictFloat, StrictInt]] = # Replace with your value
-principal_per_unit: Optional[Union[StrictFloat, StrictInt]] = # Replace with your value
+coupon_per_unit: Union[StrictFloat, StrictInt] = # Replace with your value
+principal_per_unit: Union[StrictFloat, StrictInt] = # Replace with your value
 previous_factor: Optional[Union[StrictFloat, StrictInt]] = # Replace with your value
 next_factor: Optional[Union[StrictFloat, StrictInt]] = # Replace with your value
 price_per_unit: Optional[Union[StrictFloat, StrictInt]] = # Replace with your value

@@ -6,14 +6,14 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **announcement_date** | **datetime** | Date on which the priority issue was announced. Optional, informational. | [optional] 
 **ex_date** | **datetime** | First business day on which the security trades without the entitlement. Optional.  When not supplied, transaction-template generation falls back to RecordDate | [optional] 
-**record_date** | **datetime** | The entitlement determination date — holders of record on this date are eligible to subscribe. | [optional] 
-**response_deadline** | **datetime** | The account-servicer instruction deadline. Must be less than or equal to MarketDeadline. | [optional] 
-**market_deadline** | **datetime** | The issuer-agent deadline. | [optional] 
-**payment_date** | **datetime** | Date on which cash is debited and the new securities are credited. | [optional] 
+**record_date** | **datetime** | The entitlement determination date — holders of record on this date are eligible to subscribe.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] 
+**response_deadline** | **datetime** | The account-servicer instruction deadline. Must be less than or equal to MarketDeadline.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] 
+**market_deadline** | **datetime** | The issuer-agent deadline.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] 
+**payment_date** | **datetime** | Date on which cash is debited and the new securities are credited.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] 
 **security_settlement_date** | **datetime** | Date the security leg settles when it differs from the cash leg. Optional.  When not supplied, transaction-template generation falls back to PaymentDate | [optional] 
-**subscription_price** | **float** | The subscription price per new unit. Applies to both SECU and OVER subscriptions.  Must be greater than zero. For Bond and ComplexBond it is per unit of face, e.g. 0.97 for 97% of par. | [optional] 
-**subscription_currency** | **str** | Currency of the SubscriptionPrice. | [optional] 
-**new_instrument** | [**NewInstrument**](NewInstrument.md) |  | [optional] 
+**subscription_price** | **float** | The subscription price per new unit. Applies to both SECU and OVER subscriptions.  Must be greater than zero. For Bond and ComplexBond it is per unit of face, e.g. 0.97 for 97% of par. | 
+**subscription_currency** | **str** | Currency of the SubscriptionPrice. | 
+**new_instrument** | [**NewInstrument**](NewInstrument.md) |  | 
 **proration_rate** | **float** | The proration rate applied to OVER subscriptions when the offer is oversubscribed.  Treated as 1 (full allocation) when not supplied. Must be greater than 0 and less than  or equal to 1. SECU basic entitlement is never prorated. | [optional] 
 **fractional_units_cash_price** | **float** | Price per fractional unit used to compute cash-in-lieu for fractional entitlement remainders.  When not supplied, fractional residuals are discarded with no cash-in-lieu.  Forms an optional pair with FractionalUnitsCashCurrency — both must be supplied together. | [optional] 
 **fractional_units_cash_currency** | **str** | Currency of FractionalUnitsCashPrice. Required if and only if FractionalUnitsCashPrice is supplied. | [optional] 
@@ -38,9 +38,9 @@ response_deadline: Optional[datetime] = # Replace with your value
 market_deadline: Optional[datetime] = # Replace with your value
 payment_date: Optional[datetime] = # Replace with your value
 security_settlement_date: Optional[datetime] = # Replace with your value
-subscription_price: Optional[Union[StrictFloat, StrictInt]] = # Replace with your value
-subscription_currency: Optional[StrictStr] = "example_subscription_currency"
-new_instrument: Optional[NewInstrument] = # Replace with your value
+subscription_price: Union[StrictFloat, StrictInt] = # Replace with your value
+subscription_currency: StrictStr = "example_subscription_currency"
+new_instrument: NewInstrument = # Replace with your value
 proration_rate: Optional[Union[StrictFloat, StrictInt]] = # Replace with your value
 fractional_units_cash_price: Optional[Union[StrictFloat, StrictInt]] = # Replace with your value
 fractional_units_cash_currency: Optional[StrictStr] = "example_fractional_units_cash_currency"

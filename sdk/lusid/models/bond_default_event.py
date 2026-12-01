@@ -29,7 +29,7 @@ class BondDefaultEvent(InstrumentEvent):
     """
     Indicates when an issuer has defaulted on an obligation due to technical default, missed payments, or bankruptcy filing.  # noqa: E501
     """
-    effective_date: Optional[datetime] = Field(default=None, description="The date the bond default occurred.", alias="effectiveDate")
+    effective_date: Optional[datetime] = Field(default=None, description="The date the bond default occurred.  This is a required field, unless otherwise supplied via \"EventDateStamps\" in  the instrument event upsert request.", alias="effectiveDate")
     default_reason:  Optional[StrictStr] = Field(None,alias="defaultReason", description="Why the issuer defaulted, in the client's own words. Free text, with no effect on any calculation.  This field is optional.") 
     suppression_details: Optional[BondDefaultSuppressionDetails] = Field(default=None, alias="suppressionDetails")
     suppression_details_specified: Optional[StrictBool] = Field(default=None, description="Whether SuppressionDetails was supplied at all, which an absent section and an empty one cannot  otherwise be told apart by when the percentages are read as separate columns. An absent section  suppresses coupons and principal outright; an empty one suppresses nothing.  Setting this to false while also supplying a percentage is contradictory. The percentages win and  the section is treated as present, because honouring the false would silently discard values the  caller explicitly sent.", alias="suppressionDetailsSpecified")

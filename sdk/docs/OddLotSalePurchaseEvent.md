@@ -4,8 +4,8 @@ Odd Lot Sale/Purchase Event (ODLT): a voluntary offer under which the holder of 
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**payment_date** | **datetime** | The date on which the sale cash, or the buy-up cash and units, settle. | [optional] 
-**market_deadline_date** | **datetime** | The issuer&#39;s deadline for instructions, and the entitlement date. Must be on or before PaymentDate. | [optional] 
+**payment_date** | **datetime** | The date on which the sale cash, or the buy-up cash and units, settle.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] 
+**market_deadline_date** | **datetime** | The issuer&#39;s deadline for instructions, and the entitlement date. Must be on or before PaymentDate.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] 
 **response_deadline_date** | **datetime** | The account servicer&#39;s deadline for instructions. Optional; when set, must be on or before  MarketDeadlineDate. Defaults to MarketDeadlineDate when not supplied. | [optional] 
 **proration_rate** | **float** | The fraction of the instructed quantity the issuer accepts on every election without its own rate in  ElectionProrationRates. Defaults to 1. Must be greater than 0 and less than or equal to 1. | [optional] 
 **election_proration_rates** | [**List[ElectionProrationRate]**](ElectionProrationRate.md) | Optional proration rate per option, keyed by election key. An entry overrides ProrationRate for that  election; an option without an entry uses ProrationRate. Each key must name a CashOfferElection or  SubscribeElection of this event, once, with a rate greater than 0 and less than or equal to 1. | [optional] 

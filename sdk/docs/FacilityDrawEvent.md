@@ -5,7 +5,7 @@ A drawdown on a fund-level credit facility recorded against a CapitalInterest: c
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **facility_id** | **str** | The code of the facility on the fund that the event relates to. | 
-**var_date** | **datetime** | The date the draw is made. | [optional] 
+**var_date** | **datetime** | The date the draw is made.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] 
 **amount** | **float** | The principal drawn, in the facility currency. Must be positive. | 
 **currency** | **str** | The currency of the facility, in which the amount is denominated. | 
 **purpose** | **str** | What the draw funds: a deal identifier or an expense description. Optional. | [optional] 

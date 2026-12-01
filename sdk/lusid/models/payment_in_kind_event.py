@@ -28,8 +28,8 @@ class PaymentInKindEvent(InstrumentEvent):
     """
     A Payment in Kind (PINK) event recording that a ComplexBond has paid a coupon in kind. Mandatory and  purely informational: it carries no entitlement and generates no cash flow, movements or transactions,  and leaves Units, current face, PV and accrual untouched. The accretion itself stays with the intrinsic  chain driven by the bond's PikSchedule.  # noqa: E501
     """
-    ex_date: Optional[datetime] = Field(default=None, description="The first business day on which the in-kind coupon is not owed to the buying party. Anchors the  lifecycle; must be on or before PaymentDate.", alias="exDate")
-    payment_date: Optional[datetime] = Field(default=None, description="The payment date of the in-kind coupon this marker records.", alias="paymentDate")
+    ex_date: Optional[datetime] = Field(default=None, description="The first business day on which the in-kind coupon is not owed to the buying party. Anchors the  lifecycle; must be on or before PaymentDate.  This is a required field, unless otherwise supplied via \"EventDateStamps\" in  the instrument event upsert request.", alias="exDate")
+    payment_date: Optional[datetime] = Field(default=None, description="The payment date of the in-kind coupon this marker records.  This is a required field, unless otherwise supplied via \"EventDateStamps\" in  the instrument event upsert request.", alias="paymentDate")
     announcement_date: Optional[datetime] = Field(default=None, description="Date on which the issuer announced the payment in kind. Optional and informational.", alias="announcementDate")
     record_date: Optional[datetime] = Field(default=None, description="Date on which the holder of record is struck. Optional and informational; when supplied it must fall  on or between ExDate and PaymentDate.", alias="recordDate")
     currency:  Optional[StrictStr] = Field(None,alias="currency", description="Currency of the coupon that was paid in kind. Optional and informational.") 

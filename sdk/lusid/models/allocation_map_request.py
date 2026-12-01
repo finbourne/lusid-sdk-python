@@ -40,9 +40,10 @@ class AllocationMapRequest(BaseModel):
     basis_by_event_type: Optional[List[AllocationMapEventBasis]] = Field(default=None, description="The basis on which each kind of allocation event is shared between the participants. At most one entry per event type and component; an entry without a component is the default for the event type.", alias="basisByEventType")
     rounding_partner_line:  Optional[StrictStr] = Field(None,alias="roundingPartnerLine", description="The investor record that takes every minor unit left over when the shares of an event are rounded. Absent means the leftover is spread one minor unit at a time over the largest remainders.") 
     ilpa_transaction_types: Optional[List[AllocationMapIlpaTransactionType]] = Field(default=None, description="The ILPA transaction types the map reports particular kinds of allocation event under, where they differ from the default for the event type and component. At most one entry per event type and component; an entry without a component is the default for the event type. Every value must be one the system IlpaTransactionType data type lists.", alias="ilpaTransactionTypes")
-    excuse_cap_multiple: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="How far above its pro-rata share of a call a line may be taken when other participants are excused, as a multiple of that share: the LPA's over-call cap. At least 1. Absent means the platform default of 1.25.", alias="excuseCapMultiple")
+    excuse_cap_multiple: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="How far above its pro-rata share of a call a line may be taken when other participants are excused, as a multiple of that share: the LPA's over-call cap. At least 1. Absent means the platform default of 1.25. Not applied to Default events, whose overcall is capped by defaultOvercallCapPct.", alias="excuseCapMultiple")
+    default_overcall_cap_pct: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The most a line may be overcalled for a Default, as a percentage of its own share of the defaulted call: 50 means a line called 400,000 on the defaulted call takes at most 200,000 of the shortfall. Above 0 and at most 100. Absent means no cap beyond the line's uncalled commitment. What no line can take stays with the defaulter as the Default's uncoveredShortfall.", alias="defaultOvercallCapPct")
     effective_at: Optional[datetime] = Field(default=None, description="The effective datetime from which the Allocation Map applies. On create, defaults to the beginning of time if not specified, so that the map is visible at every effective datetime. On update of an existing Allocation Map it is required, in the body or as the effectiveAt query parameter, so that a change is never back-dated or forward-dated by accident.", alias="effectiveAt")
-    __properties = ["code", "name", "description", "structureMemberId", "inheritsFrom", "participants", "basisByEventType", "roundingPartnerLine", "ilpaTransactionTypes", "excuseCapMultiple", "effectiveAt"]
+    __properties = ["code", "name", "description", "structureMemberId", "inheritsFrom", "participants", "basisByEventType", "roundingPartnerLine", "ilpaTransactionTypes", "excuseCapMultiple", "defaultOvercallCapPct", "effectiveAt"]
 
     class Config:
         """Pydantic configuration"""
@@ -124,6 +125,11 @@ class AllocationMapRequest(BaseModel):
         if self.excuse_cap_multiple is None and "excuse_cap_multiple" in self.__fields_set__:
             _dict['excuseCapMultiple'] = None
 
+        # set to None if default_overcall_cap_pct (nullable) is None
+        # and __fields_set__ contains the field
+        if self.default_overcall_cap_pct is None and "default_overcall_cap_pct" in self.__fields_set__:
+            _dict['defaultOvercallCapPct'] = None
+
         # set to None if effective_at (nullable) is None
         # and __fields_set__ contains the field
         if self.effective_at is None and "effective_at" in self.__fields_set__:
@@ -151,6 +157,7 @@ class AllocationMapRequest(BaseModel):
             "rounding_partner_line": obj.get("roundingPartnerLine"),
             "ilpa_transaction_types": [AllocationMapIlpaTransactionType.from_dict(_item) for _item in obj.get("ilpaTransactionTypes")] if obj.get("ilpaTransactionTypes") is not None else None,
             "excuse_cap_multiple": obj.get("excuseCapMultiple"),
+            "default_overcall_cap_pct": obj.get("defaultOvercallCapPct"),
             "effective_at": obj.get("effectiveAt")
         })
         return _obj

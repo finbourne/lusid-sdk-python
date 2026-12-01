@@ -28,7 +28,7 @@ class CdxCreditEvent(InstrumentEvent):
     """
     Definition of a credit event for credit default swap index (CDX) instruments.  # noqa: E501
     """
-    effective_date: Optional[datetime] = Field(default=None, description="The date of the credit default - i.e. date on which the debt issuer defaulted on its repayment obligation.", alias="effectiveDate")
+    effective_date: Optional[datetime] = Field(default=None, description="The date of the credit default - i.e. date on which the debt issuer defaulted on its repayment obligation.  This is a required field, unless otherwise supplied via \"EventDateStamps\" in  the instrument event upsert request.", alias="effectiveDate")
     auction_date: Optional[datetime] = Field(default=None, description="The date of the credit event auction - i.e. date on which the defaulted debt is sold via auction, and a recovery rate determined.", alias="auctionDate")
     recovery_rate: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The fraction of the defaulted debt that can be recovered.", alias="recoveryRate")
     constituent_weight: Union[StrictFloat, StrictInt] = Field(description="The relative weight of the CDX constituent.", alias="constituentWeight")
