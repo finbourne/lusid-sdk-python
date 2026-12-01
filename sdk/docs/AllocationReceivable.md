@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **portfolio** | [**ResourceId**](ResourceId.md) |  | [optional] 
 **side** | **str** | Whether the record owes on its own line (LP) or as a feeder&#39;s roll-up on the master (ROLLUP). | [optional] 
 **refund_payable** | **float** | What the fund still owes the investor record back: receipts beyond what it owed, less the refunds paid out. Zero once the event is reversed, when the reversal&#39;s own refund takes over. | [optional] 
+**defaulted** | **float** | What a booked Default on the call moved to the defaulted state: still owed by the investor record, but no longer counted in outstanding as capital the fund expects. The general ledger does not move. | [optional] 
 ## Example
 
 ```python
@@ -32,7 +33,8 @@ bucket: Optional[StrictStr] = "example_bucket"
 portfolio: Optional[ResourceId] = None
 side: Optional[StrictStr] = "example_side"
 refund_payable: Optional[Union[StrictFloat, StrictInt]] = # Replace with your value
-allocation_receivable_instance = AllocationReceivable(investor_record_id=investor_record_id, called=called, received=received, outstanding=outstanding, days_past_due=days_past_due, bucket=bucket, portfolio=portfolio, side=side, refund_payable=refund_payable)
+defaulted: Optional[Union[StrictFloat, StrictInt]] = # Replace with your value
+allocation_receivable_instance = AllocationReceivable(investor_record_id=investor_record_id, called=called, received=received, outstanding=outstanding, days_past_due=days_past_due, bucket=bucket, portfolio=portfolio, side=side, refund_payable=refund_payable, defaulted=defaulted)
 
 ```
 

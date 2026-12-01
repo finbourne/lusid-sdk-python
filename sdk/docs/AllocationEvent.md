@@ -38,6 +38,9 @@ Name | Type | Description | Notes
 **receipts** | [**List[AllocationEventReceipt]**](AllocationEventReceipt.md) | The cash received against the event, in the order it was recorded. | [optional] 
 **refund_payments** | [**List[AllocationEventRefundPayment]**](AllocationEventRefundPayment.md) | The refunds paid out against the event to investors whose receipts exceeded what they owed, in the order they were recorded. | [optional] 
 **transferees** | [**List[AllocationEventTransferee]**](AllocationEventTransferee.md) | For a Transfer event, each transferee the booking gives a line: the line, and the investment account it is opened under. On a dry run, the account and line the booking would create; on a booking, what it created. Empty on every other event. | [optional] 
+**defaulted_event_id** | [**ResourceId**](ResourceId.md) |  | [optional] 
+**defaulters** | [**List[AllocationEventDefaulter]**](AllocationEventDefaulter.md) | For a Default event, the commitment lines that defaulted on the call, each named once, with the amount it defaulted on or none for its whole outstanding on the call. Several defaulters on one call go in one Default. Each line that the call called and that does not default is overcalled for the shortfall pro rata to its commitment, held at its uncalled commitment and at the map&#39;s defaultOvercallCapPct; excused lines and lines with a zero share on the call take none. | [optional] 
+**uncovered_shortfall** | **float** | For a Default event, the part of the shortfall that no line could be overcalled for, which stays with the defaulters. Zero when the overcall covers the shortfall; the whole shortfall when every line on the call defaults. | [optional] 
 **links** | [**List[Link]**](Link.md) |  | [optional] 
 ## Example
 
@@ -82,8 +85,11 @@ settlement_date: Optional[datetime] = # Replace with your value
 receipts: Optional[List[AllocationEventReceipt]] = # Replace with your value
 refund_payments: Optional[List[AllocationEventRefundPayment]] = # Replace with your value
 transferees: Optional[List[AllocationEventTransferee]] = # Replace with your value
+defaulted_event_id: Optional[ResourceId] = # Replace with your value
+defaulters: Optional[List[AllocationEventDefaulter]] = # Replace with your value
+uncovered_shortfall: Optional[Union[StrictFloat, StrictInt]] = # Replace with your value
 links: Optional[List[Link]] = None
-allocation_event_instance = AllocationEvent(href=href, id=id, description=description, allocation_map_id=allocation_map_id, event_type=event_type, amount=amount, currency=currency, event_date=event_date, status=status, basis_source=basis_source, allocations=allocations, booking_reference=booking_reference, booked_at=booked_at, reallocation_reason=reallocation_reason, components=components, residuals=residuals, basis_diagnostics=basis_diagnostics, written_ids=written_ids, booking_errors=booking_errors, warnings=warnings, transfers=transfers, equalisation=equalisation, use_of_proceeds=use_of_proceeds, deal_funding=deal_funding, version=version, parent_allocation_event_id=parent_allocation_event_id, replaces=replaces, reversal=reversal, notice_date=notice_date, due_date=due_date, settlement_date=settlement_date, receipts=receipts, refund_payments=refund_payments, transferees=transferees, links=links)
+allocation_event_instance = AllocationEvent(href=href, id=id, description=description, allocation_map_id=allocation_map_id, event_type=event_type, amount=amount, currency=currency, event_date=event_date, status=status, basis_source=basis_source, allocations=allocations, booking_reference=booking_reference, booked_at=booked_at, reallocation_reason=reallocation_reason, components=components, residuals=residuals, basis_diagnostics=basis_diagnostics, written_ids=written_ids, booking_errors=booking_errors, warnings=warnings, transfers=transfers, equalisation=equalisation, use_of_proceeds=use_of_proceeds, deal_funding=deal_funding, version=version, parent_allocation_event_id=parent_allocation_event_id, replaces=replaces, reversal=reversal, notice_date=notice_date, due_date=due_date, settlement_date=settlement_date, receipts=receipts, refund_payments=refund_payments, transferees=transferees, defaulted_event_id=defaulted_event_id, defaulters=defaulters, uncovered_shortfall=uncovered_shortfall, links=links)
 
 ```
 

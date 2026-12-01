@@ -22,6 +22,8 @@ Name | Type | Description | Notes
 **notice_date** | **datetime** | The date the notice went to investors. | [optional] 
 **due_date** | **datetime** | The date the investors&#39; cash is due. | [optional] 
 **settlement_date** | **datetime** | The date the postings settle. Defaults to the event date. | [optional] 
+**defaulted_event_id** | [**ResourceId**](ResourceId.md) |  | [optional] 
+**defaulters** | [**List[AllocationEventDefaulterRequest]**](AllocationEventDefaulterRequest.md) | For a Default event, the commitment lines that defaulted on the call, each named once, with the amount it defaulted on or none for its whole outstanding on the call. Several defaulters on one call go in one Default. Each line that the call called and that does not default is overcalled for the shortfall pro rata to its commitment, held at its uncalled commitment and at the map&#39;s defaultOvercallCapPct; excused lines and lines with a zero share on the call take none. | [optional] 
 ## Example
 
 ```python
@@ -49,7 +51,9 @@ replaces: Optional[ResourceId] = None
 notice_date: Optional[datetime] = # Replace with your value
 due_date: Optional[datetime] = # Replace with your value
 settlement_date: Optional[datetime] = # Replace with your value
-allocation_event_request_instance = AllocationEventRequest(code=code, allocation_map_id=allocation_map_id, event_type=event_type, amount=amount, currency=currency, event_date=event_date, description=description, basis_values=basis_values, components=components, transfers=transfers, equalisation=equalisation, use_of_proceeds=use_of_proceeds, deal_funding=deal_funding, effective_at=effective_at, replaces=replaces, notice_date=notice_date, due_date=due_date, settlement_date=settlement_date)
+defaulted_event_id: Optional[ResourceId] = # Replace with your value
+defaulters: Optional[List[AllocationEventDefaulterRequest]] = # Replace with your value
+allocation_event_request_instance = AllocationEventRequest(code=code, allocation_map_id=allocation_map_id, event_type=event_type, amount=amount, currency=currency, event_date=event_date, description=description, basis_values=basis_values, components=components, transfers=transfers, equalisation=equalisation, use_of_proceeds=use_of_proceeds, deal_funding=deal_funding, effective_at=effective_at, replaces=replaces, notice_date=notice_date, due_date=due_date, settlement_date=settlement_date, defaulted_event_id=defaulted_event_id, defaulters=defaulters)
 
 ```
 

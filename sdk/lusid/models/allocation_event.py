@@ -27,6 +27,7 @@ from lusid.models.allocation_event_booking_error import AllocationEventBookingEr
 from lusid.models.allocation_event_booking_warning import AllocationEventBookingWarning
 from lusid.models.allocation_event_component import AllocationEventComponent
 from lusid.models.allocation_event_deal_funding import AllocationEventDealFunding
+from lusid.models.allocation_event_defaulter import AllocationEventDefaulter
 from lusid.models.allocation_event_equalisation import AllocationEventEqualisation
 from lusid.models.allocation_event_receipt import AllocationEventReceipt
 from lusid.models.allocation_event_refund_payment import AllocationEventRefundPayment
@@ -78,8 +79,11 @@ class AllocationEvent(BaseModel):
     receipts: Optional[List[AllocationEventReceipt]] = Field(default=None, description="The cash received against the event, in the order it was recorded.")
     refund_payments: Optional[List[AllocationEventRefundPayment]] = Field(default=None, description="The refunds paid out against the event to investors whose receipts exceeded what they owed, in the order they were recorded.", alias="refundPayments")
     transferees: Optional[List[AllocationEventTransferee]] = Field(default=None, description="For a Transfer event, each transferee the booking gives a line: the line, and the investment account it is opened under. On a dry run, the account and line the booking would create; on a booking, what it created. Empty on every other event.")
+    defaulted_event_id: Optional[ResourceId] = Field(default=None, alias="defaultedEventId")
+    defaulters: Optional[List[AllocationEventDefaulter]] = Field(default=None, description="For a Default event, the commitment lines that defaulted on the call, each named once, with the amount it defaulted on or none for its whole outstanding on the call. Several defaulters on one call go in one Default. Each line that the call called and that does not default is overcalled for the shortfall pro rata to its commitment, held at its uncalled commitment and at the map's defaultOvercallCapPct; excused lines and lines with a zero share on the call take none.")
+    uncovered_shortfall: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="For a Default event, the part of the shortfall that no line could be overcalled for, which stays with the defaulters. Zero when the overcall covers the shortfall; the whole shortfall when every line on the call defaults.", alias="uncoveredShortfall")
     links: Optional[List[Link]] = None
-    __properties = ["href", "id", "description", "allocationMapId", "eventType", "amount", "currency", "eventDate", "status", "basisSource", "allocations", "bookingReference", "bookedAt", "reallocationReason", "components", "residuals", "basisDiagnostics", "writtenIds", "bookingErrors", "warnings", "transfers", "equalisation", "useOfProceeds", "dealFunding", "version", "parentAllocationEventId", "replaces", "reversal", "noticeDate", "dueDate", "settlementDate", "receipts", "refundPayments", "transferees", "links"]
+    __properties = ["href", "id", "description", "allocationMapId", "eventType", "amount", "currency", "eventDate", "status", "basisSource", "allocations", "bookingReference", "bookedAt", "reallocationReason", "components", "residuals", "basisDiagnostics", "writtenIds", "bookingErrors", "warnings", "transfers", "equalisation", "useOfProceeds", "dealFunding", "version", "parentAllocationEventId", "replaces", "reversal", "noticeDate", "dueDate", "settlementDate", "receipts", "refundPayments", "transferees", "defaultedEventId", "defaulters", "uncoveredShortfall", "links"]
 
     class Config:
         """Pydantic configuration"""
@@ -210,6 +214,16 @@ class AllocationEvent(BaseModel):
                 if _item:
                     _items.append(_item.to_dict())
             _dict['transferees'] = _items
+        # override the default output from pydantic by calling `to_dict()` of defaulted_event_id
+        if self.defaulted_event_id:
+            _dict['defaultedEventId'] = self.defaulted_event_id.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of each item in defaulters (list)
+        _items = []
+        if self.defaulters:
+            for _item in self.defaulters:
+                if _item:
+                    _items.append(_item.to_dict())
+            _dict['defaulters'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in links (list)
         _items = []
         if self.links:
@@ -312,6 +326,16 @@ class AllocationEvent(BaseModel):
         if self.transferees is None and "transferees" in self.__fields_set__:
             _dict['transferees'] = None
 
+        # set to None if defaulters (nullable) is None
+        # and __fields_set__ contains the field
+        if self.defaulters is None and "defaulters" in self.__fields_set__:
+            _dict['defaulters'] = None
+
+        # set to None if uncovered_shortfall (nullable) is None
+        # and __fields_set__ contains the field
+        if self.uncovered_shortfall is None and "uncovered_shortfall" in self.__fields_set__:
+            _dict['uncoveredShortfall'] = None
+
         # set to None if links (nullable) is None
         # and __fields_set__ contains the field
         if self.links is None and "links" in self.__fields_set__:
@@ -363,6 +387,9 @@ class AllocationEvent(BaseModel):
             "receipts": [AllocationEventReceipt.from_dict(_item) for _item in obj.get("receipts")] if obj.get("receipts") is not None else None,
             "refund_payments": [AllocationEventRefundPayment.from_dict(_item) for _item in obj.get("refundPayments")] if obj.get("refundPayments") is not None else None,
             "transferees": [AllocationEventTransferee.from_dict(_item) for _item in obj.get("transferees")] if obj.get("transferees") is not None else None,
+            "defaulted_event_id": ResourceId.from_dict(obj.get("defaultedEventId")) if obj.get("defaultedEventId") is not None else None,
+            "defaulters": [AllocationEventDefaulter.from_dict(_item) for _item in obj.get("defaulters")] if obj.get("defaulters") is not None else None,
+            "uncovered_shortfall": obj.get("uncoveredShortfall"),
             "links": [Link.from_dict(_item) for _item in obj.get("links")] if obj.get("links") is not None else None
         })
         return _obj

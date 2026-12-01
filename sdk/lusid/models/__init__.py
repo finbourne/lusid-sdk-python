@@ -90,6 +90,8 @@ from lusid.models.allocation_event_booking_error import AllocationEventBookingEr
 from lusid.models.allocation_event_booking_warning import AllocationEventBookingWarning
 from lusid.models.allocation_event_component import AllocationEventComponent
 from lusid.models.allocation_event_deal_funding import AllocationEventDealFunding
+from lusid.models.allocation_event_defaulter import AllocationEventDefaulter
+from lusid.models.allocation_event_defaulter_request import AllocationEventDefaulterRequest
 from lusid.models.allocation_event_equalisation import AllocationEventEqualisation
 from lusid.models.allocation_event_equalisation_fee_catch_up import AllocationEventEqualisationFeeCatchUp
 from lusid.models.allocation_event_equalisation_mark import AllocationEventEqualisationMark
@@ -2338,6 +2340,8 @@ __all__ = [
     "AllocationEventBookingWarning",
     "AllocationEventComponent",
     "AllocationEventDealFunding",
+    "AllocationEventDefaulter",
+    "AllocationEventDefaulterRequest",
     "AllocationEventEqualisation",
     "AllocationEventEqualisationFeeCatchUp",
     "AllocationEventEqualisationMark",

@@ -24,6 +24,7 @@ from pydantic.v1 import BaseModel, StrictStr, StrictInt, StrictBool, StrictFloat
 from datetime import datetime
 from lusid.models.allocation_event_component import AllocationEventComponent
 from lusid.models.allocation_event_deal_funding import AllocationEventDealFunding
+from lusid.models.allocation_event_defaulter_request import AllocationEventDefaulterRequest
 from lusid.models.allocation_event_equalisation import AllocationEventEqualisation
 from lusid.models.allocation_event_transfer import AllocationEventTransfer
 from lusid.models.allocation_event_use_of_proceeds import AllocationEventUseOfProceeds
@@ -52,7 +53,9 @@ class AllocationEventRequest(BaseModel):
     notice_date: Optional[datetime] = Field(default=None, description="The date the notice went to investors.", alias="noticeDate")
     due_date: Optional[datetime] = Field(default=None, description="The date the investors' cash is due.", alias="dueDate")
     settlement_date: Optional[datetime] = Field(default=None, description="The date the postings settle. Defaults to the event date.", alias="settlementDate")
-    __properties = ["code", "allocationMapId", "eventType", "amount", "currency", "eventDate", "description", "basisValues", "components", "transfers", "equalisation", "useOfProceeds", "dealFunding", "effectiveAt", "replaces", "noticeDate", "dueDate", "settlementDate"]
+    defaulted_event_id: Optional[ResourceId] = Field(default=None, alias="defaultedEventId")
+    defaulters: Optional[List[AllocationEventDefaulterRequest]] = Field(default=None, description="For a Default event, the commitment lines that defaulted on the call, each named once, with the amount it defaulted on or none for its whole outstanding on the call. Several defaulters on one call go in one Default. Each line that the call called and that does not default is overcalled for the shortfall pro rata to its commitment, held at its uncalled commitment and at the map's defaultOvercallCapPct; excused lines and lines with a zero share on the call take none.")
+    __properties = ["code", "allocationMapId", "eventType", "amount", "currency", "eventDate", "description", "basisValues", "components", "transfers", "equalisation", "useOfProceeds", "dealFunding", "effectiveAt", "replaces", "noticeDate", "dueDate", "settlementDate", "defaultedEventId", "defaulters"]
 
     class Config:
         """Pydantic configuration"""
@@ -126,6 +129,16 @@ class AllocationEventRequest(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of replaces
         if self.replaces:
             _dict['replaces'] = self.replaces.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of defaulted_event_id
+        if self.defaulted_event_id:
+            _dict['defaultedEventId'] = self.defaulted_event_id.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of each item in defaulters (list)
+        _items = []
+        if self.defaulters:
+            for _item in self.defaulters:
+                if _item:
+                    _items.append(_item.to_dict())
+            _dict['defaulters'] = _items
         # set to None if description (nullable) is None
         # and __fields_set__ contains the field
         if self.description is None and "description" in self.__fields_set__:
@@ -171,6 +184,11 @@ class AllocationEventRequest(BaseModel):
         if self.settlement_date is None and "settlement_date" in self.__fields_set__:
             _dict['settlementDate'] = None
 
+        # set to None if defaulters (nullable) is None
+        # and __fields_set__ contains the field
+        if self.defaulters is None and "defaulters" in self.__fields_set__:
+            _dict['defaulters'] = None
+
         return _dict
 
     @classmethod
@@ -200,7 +218,9 @@ class AllocationEventRequest(BaseModel):
             "replaces": ResourceId.from_dict(obj.get("replaces")) if obj.get("replaces") is not None else None,
             "notice_date": obj.get("noticeDate"),
             "due_date": obj.get("dueDate"),
-            "settlement_date": obj.get("settlementDate")
+            "settlement_date": obj.get("settlementDate"),
+            "defaulted_event_id": ResourceId.from_dict(obj.get("defaultedEventId")) if obj.get("defaultedEventId") is not None else None,
+            "defaulters": [AllocationEventDefaulterRequest.from_dict(_item) for _item in obj.get("defaulters")] if obj.get("defaulters") is not None else None
         })
         return _obj
 

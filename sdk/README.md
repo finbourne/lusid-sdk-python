@@ -1071,6 +1071,8 @@ Class | Method | HTTP request | Description
  - [AllocationEventBookingWarning](docs/AllocationEventBookingWarning.md)
  - [AllocationEventComponent](docs/AllocationEventComponent.md)
  - [AllocationEventDealFunding](docs/AllocationEventDealFunding.md)
+ - [AllocationEventDefaulter](docs/AllocationEventDefaulter.md)
+ - [AllocationEventDefaulterRequest](docs/AllocationEventDefaulterRequest.md)
  - [AllocationEventEqualisation](docs/AllocationEventEqualisation.md)
  - [AllocationEventEqualisationFeeCatchUp](docs/AllocationEventEqualisationFeeCatchUp.md)
  - [AllocationEventEqualisationMark](docs/AllocationEventEqualisationMark.md)
