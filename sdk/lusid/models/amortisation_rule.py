@@ -22,6 +22,7 @@ from typing import List, Dict, Optional, Any, Union, TYPE_CHECKING
 from typing_extensions import Annotated
 from pydantic.v1 import BaseModel, StrictStr, StrictInt, StrictBool, StrictFloat, StrictBytes, Field, validator, ValidationError, conlist, constr
 from datetime import datetime
+from lusid.models.amortisation_horizon import AmortisationHorizon
 
 class AmortisationRule(BaseModel):
     """
@@ -31,7 +32,8 @@ class AmortisationRule(BaseModel):
     description:  Optional[StrictStr] = Field(None,alias="description", description="A description of the rule.") 
     filter:  StrictStr = Field(...,alias="filter", description="The filter for this rule.") 
     amortisation_method:  StrictStr = Field(...,alias="amortisationMethod", description="The filter for this rule. Available values: NoAmortisation, StraightLine, EffectiveYield, StraightLineSettlementDate, EffectiveYieldSettlementDate.") 
-    __properties = ["name", "description", "filter", "amortisationMethod"]
+    horizon: Optional[AmortisationHorizon] = None
+    __properties = ["name", "description", "filter", "amortisationMethod", "horizon"]
 
     class Config:
         """Pydantic configuration"""
@@ -65,6 +67,9 @@ class AmortisationRule(BaseModel):
                           exclude={
                           },
                           exclude_none=True)
+        # override the default output from pydantic by calling `to_dict()` of horizon
+        if self.horizon:
+            _dict['horizon'] = self.horizon.to_dict()
         # set to None if description (nullable) is None
         # and __fields_set__ contains the field
         if self.description is None and "description" in self.__fields_set__:
@@ -85,7 +90,8 @@ class AmortisationRule(BaseModel):
             "name": obj.get("name"),
             "description": obj.get("description"),
             "filter": obj.get("filter"),
-            "amortisation_method": obj.get("amortisationMethod")
+            "amortisation_method": obj.get("amortisationMethod"),
+            "horizon": AmortisationHorizon.from_dict(obj.get("horizon")) if obj.get("horizon") is not None else None
         })
         return _obj
 

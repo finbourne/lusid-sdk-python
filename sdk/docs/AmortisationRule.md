@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 **description** | **str** | A description of the rule. | [optional] 
 **filter** | **str** | The filter for this rule. | 
 **amortisation_method** | **str** | The filter for this rule. Available values: NoAmortisation, StraightLine, EffectiveYield, StraightLineSettlementDate, EffectiveYieldSettlementDate. | 
+**horizon** | [**AmortisationHorizon**](AmortisationHorizon.md) |  | [optional] 
 ## Example
 
 ```python
@@ -20,7 +21,8 @@ name: StrictStr = "example_name"
 description: Optional[StrictStr] = "example_description"
 filter: StrictStr = "example_filter"
 amortisation_method: StrictStr = "example_amortisation_method"
-amortisation_rule_instance = AmortisationRule(name=name, description=description, filter=filter, amortisation_method=amortisation_method)
+horizon: Optional[AmortisationHorizon] = None
+amortisation_rule_instance = AmortisationRule(name=name, description=description, filter=filter, amortisation_method=amortisation_method, horizon=horizon)
 
 ```
 
