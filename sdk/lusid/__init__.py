@@ -323,6 +323,7 @@ from lusid.models.batch_upsert_portfolio_transactions_response import BatchUpser
 from lusid.models.batch_upsert_property_definition_properties_response import BatchUpsertPropertyDefinitionPropertiesResponse
 from lusid.models.batch_upsert_relational_datasets_response import BatchUpsertRelationalDatasetsResponse
 from lusid.models.batch_upsert_transaction_settlement_instruction_response import BatchUpsertTransactionSettlementInstructionResponse
+from lusid.models.batch_upsert_withholding_tax_claim_deadlines_response import BatchUpsertWithholdingTaxClaimDeadlinesResponse
 from lusid.models.batch_upsert_withholding_tax_de_minimis_cut_offs_response import BatchUpsertWithholdingTaxDeMinimisCutOffsResponse
 from lusid.models.batch_upsert_withholding_tax_rates_response import BatchUpsertWithholdingTaxRatesResponse
 from lusid.models.block import Block
@@ -378,6 +379,7 @@ from lusid.models.bucket_set_share_class_details import BucketSetShareClassDetai
 from lusid.models.bucketed_cash_flow_request import BucketedCashFlowRequest
 from lusid.models.bucketed_cash_flow_response import BucketedCashFlowResponse
 from lusid.models.bucketing_schedule import BucketingSchedule
+from lusid.models.build_transactions_for_portfolios_request import BuildTransactionsForPortfoliosRequest
 from lusid.models.calculate_order_dates_request import CalculateOrderDatesRequest
 from lusid.models.calculate_order_dates_response import CalculateOrderDatesResponse
 from lusid.models.calculation_info import CalculationInfo
@@ -430,6 +432,7 @@ from lusid.models.cash_interest import CashInterest
 from lusid.models.cash_ladder_record import CashLadderRecord
 from lusid.models.cash_offer_constituent import CashOfferConstituent
 from lusid.models.cash_offer_election import CashOfferElection
+from lusid.models.cash_on_account_event import CashOnAccountEvent
 from lusid.models.cash_perpetual import CashPerpetual
 from lusid.models.category_settlement_status import CategorySettlementStatus
 from lusid.models.cds_credit_event import CdsCreditEvent
@@ -465,6 +468,8 @@ from lusid.models.cleardown_module_response import CleardownModuleResponse
 from lusid.models.cleardown_module_rule import CleardownModuleRule
 from lusid.models.cleardown_module_rules_updated_response import CleardownModuleRulesUpdatedResponse
 from lusid.models.client import Client
+from lusid.models.close_compliance_breaches_v3_request import CloseComplianceBreachesV3Request
+from lusid.models.close_compliance_breaches_v3_response import CloseComplianceBreachesV3Response
 from lusid.models.close_event import CloseEvent
 from lusid.models.close_period_diary_entry_request import ClosePeriodDiaryEntryRequest
 from lusid.models.closed_period import ClosedPeriod
@@ -479,6 +484,7 @@ from lusid.models.collateral_allocation_override import CollateralAllocationOver
 from lusid.models.collateral_funding_terms import CollateralFundingTerms
 from lusid.models.collateral_instrument import CollateralInstrument
 from lusid.models.collateral_optimisation_terms import CollateralOptimisationTerms
+from lusid.models.collateral_substitution import CollateralSubstitution
 from lusid.models.collateral_substitution_constituent import CollateralSubstitutionConstituent
 from lusid.models.commodity_calendar_schedule import CommodityCalendarSchedule
 from lusid.models.commodity_calendar_swap import CommodityCalendarSwap
@@ -495,6 +501,8 @@ from lusid.models.complex_market_data import ComplexMarketData
 from lusid.models.complex_market_data_activity import ComplexMarketDataActivity
 from lusid.models.complex_market_data_activity_adjustment import ComplexMarketDataActivityAdjustment
 from lusid.models.complex_market_data_id import ComplexMarketDataId
+from lusid.models.compliance_breach_v3_response import ComplianceBreachV3Response
+from lusid.models.compliance_breach_v3_run_response import ComplianceBreachV3RunResponse
 from lusid.models.compliance_breached_order_info import ComplianceBreachedOrderInfo
 from lusid.models.compliance_breakdown_group_counts import ComplianceBreakdownGroupCounts
 from lusid.models.compliance_comparison import ComplianceComparison
@@ -534,6 +542,12 @@ from lusid.models.compliance_rule_v3_rule_result import ComplianceRuleV3RuleResu
 from lusid.models.compliance_run_configuration import ComplianceRunConfiguration
 from lusid.models.compliance_run_info import ComplianceRunInfo
 from lusid.models.compliance_run_info_v2 import ComplianceRunInfoV2
+from lusid.models.compliance_run_v3_info import ComplianceRunV3Info
+from lusid.models.compliance_run_v3_missing_data_item import ComplianceRunV3MissingDataItem
+from lusid.models.compliance_run_v3_portfolio_group_result import ComplianceRunV3PortfolioGroupResult
+from lusid.models.compliance_run_v3_portfolio_outcome import ComplianceRunV3PortfolioOutcome
+from lusid.models.compliance_run_v3_portfolio_result_info import ComplianceRunV3PortfolioResultInfo
+from lusid.models.compliance_run_v3_portfolio_rule_result import ComplianceRunV3PortfolioRuleResult
 from lusid.models.compliance_run_v3_response import ComplianceRunV3Response
 from lusid.models.compliance_step import ComplianceStep
 from lusid.models.compliance_step_request import ComplianceStepRequest
@@ -635,6 +649,7 @@ from lusid.models.create_transfer_request import CreateTransferRequest
 from lusid.models.create_transfer_response import CreateTransferResponse
 from lusid.models.create_unit_definition import CreateUnitDefinition
 from lusid.models.create_valuation_point_request import CreateValuationPointRequest
+from lusid.models.create_withholding_tax_claim_deadline_dataset_request import CreateWithholdingTaxClaimDeadlineDatasetRequest
 from lusid.models.create_withholding_tax_dataset import CreateWithholdingTaxDataset
 from lusid.models.create_withholding_tax_dataset_definitions_request import CreateWithholdingTaxDatasetDefinitionsRequest
 from lusid.models.create_withholding_tax_de_minimis_cut_off_dataset_request import CreateWithholdingTaxDeMinimisCutOffDatasetRequest
@@ -721,6 +736,7 @@ from lusid.models.delete_relationship_request import DeleteRelationshipRequest
 from lusid.models.delete_transfer_agency_order_request import DeleteTransferAgencyOrderRequest
 from lusid.models.delete_transfer_agency_order_result import DeleteTransferAgencyOrderResult
 from lusid.models.delete_transfer_agency_orders_response import DeleteTransferAgencyOrdersResponse
+from lusid.models.delete_withholding_tax_claim_deadline_request import DeleteWithholdingTaxClaimDeadlineRequest
 from lusid.models.delete_withholding_tax_de_minimis_cut_off_request import DeleteWithholdingTaxDeMinimisCutOffRequest
 from lusid.models.delete_withholding_tax_rate_request import DeleteWithholdingTaxRateRequest
 from lusid.models.deleted_entity_response import DeletedEntityResponse
@@ -877,6 +893,7 @@ from lusid.models.flow_conventions import FlowConventions
 from lusid.models.forward_rate_agreement import ForwardRateAgreement
 from lusid.models.fractional_units_true_up_configuration import FractionalUnitsTrueUpConfiguration
 from lusid.models.from_recipe import FromRecipe
+from lusid.models.full_call_event import FullCallEvent
 from lusid.models.fund import Fund
 from lusid.models.fund_a2_b_data_record import FundA2BDataRecord
 from lusid.models.fund_a2_b_movement_record import FundA2BMovementRecord
@@ -1242,6 +1259,8 @@ from lusid.models.nav_settlement_configuration_category import NavSettlementConf
 from lusid.models.nav_type import NavType
 from lusid.models.nav_type_catch_up import NavTypeCatchUp
 from lusid.models.nav_type_definition import NavTypeDefinition
+from lusid.models.nav_type_fallback import NavTypeFallback
+from lusid.models.nav_type_holdings_request import NavTypeHoldingsRequest
 from lusid.models.nav_type_selection import NavTypeSelection
 from lusid.models.netting_recommendation import NettingRecommendation
 from lusid.models.new_instrument import NewInstrument
@@ -1327,9 +1346,13 @@ from lusid.models.paged_resource_list_of_cleardown_module_response import PagedR
 from lusid.models.paged_resource_list_of_cleardown_module_rule import PagedResourceListOfCleardownModuleRule
 from lusid.models.paged_resource_list_of_closed_period import PagedResourceListOfClosedPeriod
 from lusid.models.paged_resource_list_of_collateral_agreement import PagedResourceListOfCollateralAgreement
+from lusid.models.paged_resource_list_of_collateral_substitution import PagedResourceListOfCollateralSubstitution
+from lusid.models.paged_resource_list_of_compliance_breach_v3_response import PagedResourceListOfComplianceBreachV3Response
 from lusid.models.paged_resource_list_of_compliance_rule_response import PagedResourceListOfComplianceRuleResponse
 from lusid.models.paged_resource_list_of_compliance_rule_v3_response import PagedResourceListOfComplianceRuleV3Response
 from lusid.models.paged_resource_list_of_compliance_run_info_v2 import PagedResourceListOfComplianceRunInfoV2
+from lusid.models.paged_resource_list_of_compliance_run_v3_info import PagedResourceListOfComplianceRunV3Info
+from lusid.models.paged_resource_list_of_compliance_run_v3_portfolio_result_info import PagedResourceListOfComplianceRunV3PortfolioResultInfo
 from lusid.models.paged_resource_list_of_compliance_template import PagedResourceListOfComplianceTemplate
 from lusid.models.paged_resource_list_of_corporate_action_source import PagedResourceListOfCorporateActionSource
 from lusid.models.paged_resource_list_of_currency_group_response import PagedResourceListOfCurrencyGroupResponse
@@ -1419,6 +1442,7 @@ from lusid.models.paged_resource_list_of_withholding_tax_dataset import PagedRes
 from lusid.models.paged_resource_list_of_workspace import PagedResourceListOfWorkspace
 from lusid.models.paged_resource_list_of_workspace_item import PagedResourceListOfWorkspaceItem
 from lusid.models.pari_passu_event import PariPassuEvent
+from lusid.models.partial_call_event import PartialCallEvent
 from lusid.models.partial_closure_constituent import PartialClosureConstituent
 from lusid.models.partial_defeasance_event import PartialDefeasanceEvent
 from lusid.models.partial_redemption_without_reduction_of_nominal_value_event import PartialRedemptionWithoutReductionOfNominalValueEvent
@@ -1559,6 +1583,11 @@ from lusid.models.primary_schedule import PrimarySchedule
 from lusid.models.priority_issue_event import PriorityIssueEvent
 from lusid.models.processed_command import ProcessedCommand
 from lusid.models.processing_group import ProcessingGroup
+from lusid.models.processing_group_extra_nav_point import ProcessingGroupExtraNavPoint
+from lusid.models.processing_group_member_override import ProcessingGroupMemberOverride
+from lusid.models.processing_group_nav_point import ProcessingGroupNavPoint
+from lusid.models.processing_group_nav_point_member import ProcessingGroupNavPointMember
+from lusid.models.processing_group_nav_points import ProcessingGroupNavPoints
 from lusid.models.processing_group_next_scheduled_details import ProcessingGroupNextScheduledDetails
 from lusid.models.processing_group_request import ProcessingGroupRequest
 from lusid.models.processing_group_schedule import ProcessingGroupSchedule
@@ -1923,6 +1952,10 @@ from lusid.models.series_definition_request import SeriesDefinitionRequest
 from lusid.models.series_identifier_field import SeriesIdentifierField
 from lusid.models.service_api_endpoints import ServiceApiEndpoints
 from lusid.models.set_amortisation_rules_request import SetAmortisationRulesRequest
+from lusid.models.set_external_dealing_estimates_completeness_request import SetExternalDealingEstimatesCompletenessRequest
+from lusid.models.set_external_dealing_estimates_completeness_response import SetExternalDealingEstimatesCompletenessResponse
+from lusid.models.set_holdings_for_nav_types_request import SetHoldingsForNavTypesRequest
+from lusid.models.set_holdings_for_nav_types_response import SetHoldingsForNavTypesResponse
 from lusid.models.set_legal_entity_identifiers_request import SetLegalEntityIdentifiersRequest
 from lusid.models.set_legal_entity_properties_request import SetLegalEntityPropertiesRequest
 from lusid.models.set_person_identifiers_request import SetPersonIdentifiersRequest
@@ -2283,6 +2316,7 @@ from lusid.models.upsert_translation_script_request import UpsertTranslationScri
 from lusid.models.upsert_valuation_address_key_template_request import UpsertValuationAddressKeyTemplateRequest
 from lusid.models.upsert_valuation_point_request import UpsertValuationPointRequest
 from lusid.models.upsert_virtual_transaction_override_response import UpsertVirtualTransactionOverrideResponse
+from lusid.models.upsert_withholding_tax_claim_deadline_request import UpsertWithholdingTaxClaimDeadlineRequest
 from lusid.models.upsert_withholding_tax_configuration_request import UpsertWithholdingTaxConfigurationRequest
 from lusid.models.upsert_withholding_tax_de_minimis_cut_off_request import UpsertWithholdingTaxDeMinimisCutOffRequest
 from lusid.models.upsert_withholding_tax_rate_request import UpsertWithholdingTaxRateRequest
@@ -2350,6 +2384,7 @@ from lusid.models.whole_loan_facility import WholeLoanFacility
 from lusid.models.wht_parameters import WhtParameters
 from lusid.models.withholding_tax_alternative_match import WithholdingTaxAlternativeMatch
 from lusid.models.withholding_tax_claim import WithholdingTaxClaim
+from lusid.models.withholding_tax_claim_deadline import WithholdingTaxClaimDeadline
 from lusid.models.withholding_tax_configuration import WithholdingTaxConfiguration
 from lusid.models.withholding_tax_dataset import WithholdingTaxDataset
 from lusid.models.withholding_tax_dataset_definitions import WithholdingTaxDatasetDefinitions
@@ -2688,6 +2723,7 @@ __all__ = [
     "BatchUpsertPropertyDefinitionPropertiesResponse",
     "BatchUpsertRelationalDatasetsResponse",
     "BatchUpsertTransactionSettlementInstructionResponse",
+    "BatchUpsertWithholdingTaxClaimDeadlinesResponse",
     "BatchUpsertWithholdingTaxDeMinimisCutOffsResponse",
     "BatchUpsertWithholdingTaxRatesResponse",
     "Block",
@@ -2743,6 +2779,7 @@ __all__ = [
     "BucketedCashFlowRequest",
     "BucketedCashFlowResponse",
     "BucketingSchedule",
+    "BuildTransactionsForPortfoliosRequest",
     "CalculateOrderDatesRequest",
     "CalculateOrderDatesResponse",
     "CalculationInfo",
@@ -2795,6 +2832,7 @@ __all__ = [
     "CashLadderRecord",
     "CashOfferConstituent",
     "CashOfferElection",
+    "CashOnAccountEvent",
     "CashPerpetual",
     "CategorySettlementStatus",
     "CdsCreditEvent",
@@ -2830,6 +2868,8 @@ __all__ = [
     "CleardownModuleRule",
     "CleardownModuleRulesUpdatedResponse",
     "Client",
+    "CloseComplianceBreachesV3Request",
+    "CloseComplianceBreachesV3Response",
     "CloseEvent",
     "ClosePeriodDiaryEntryRequest",
     "ClosedPeriod",
@@ -2844,6 +2884,7 @@ __all__ = [
     "CollateralFundingTerms",
     "CollateralInstrument",
     "CollateralOptimisationTerms",
+    "CollateralSubstitution",
     "CollateralSubstitutionConstituent",
     "CommodityCalendarSchedule",
     "CommodityCalendarSwap",
@@ -2860,6 +2901,8 @@ __all__ = [
     "ComplexMarketDataActivity",
     "ComplexMarketDataActivityAdjustment",
     "ComplexMarketDataId",
+    "ComplianceBreachV3Response",
+    "ComplianceBreachV3RunResponse",
     "ComplianceBreachedOrderInfo",
     "ComplianceBreakdownGroupCounts",
     "ComplianceComparison",
@@ -2899,6 +2942,12 @@ __all__ = [
     "ComplianceRunConfiguration",
     "ComplianceRunInfo",
     "ComplianceRunInfoV2",
+    "ComplianceRunV3Info",
+    "ComplianceRunV3MissingDataItem",
+    "ComplianceRunV3PortfolioGroupResult",
+    "ComplianceRunV3PortfolioOutcome",
+    "ComplianceRunV3PortfolioResultInfo",
+    "ComplianceRunV3PortfolioRuleResult",
     "ComplianceRunV3Response",
     "ComplianceStep",
     "ComplianceStepRequest",
@@ -3000,6 +3049,7 @@ __all__ = [
     "CreateTransferResponse",
     "CreateUnitDefinition",
     "CreateValuationPointRequest",
+    "CreateWithholdingTaxClaimDeadlineDatasetRequest",
     "CreateWithholdingTaxDataset",
     "CreateWithholdingTaxDatasetDefinitionsRequest",
     "CreateWithholdingTaxDeMinimisCutOffDatasetRequest",
@@ -3086,6 +3136,7 @@ __all__ = [
     "DeleteTransferAgencyOrderRequest",
     "DeleteTransferAgencyOrderResult",
     "DeleteTransferAgencyOrdersResponse",
+    "DeleteWithholdingTaxClaimDeadlineRequest",
     "DeleteWithholdingTaxDeMinimisCutOffRequest",
     "DeleteWithholdingTaxRateRequest",
     "DeletedEntityResponse",
@@ -3242,6 +3293,7 @@ __all__ = [
     "ForwardRateAgreement",
     "FractionalUnitsTrueUpConfiguration",
     "FromRecipe",
+    "FullCallEvent",
     "Fund",
     "FundA2BDataRecord",
     "FundA2BMovementRecord",
@@ -3607,6 +3659,8 @@ __all__ = [
     "NavType",
     "NavTypeCatchUp",
     "NavTypeDefinition",
+    "NavTypeFallback",
+    "NavTypeHoldingsRequest",
     "NavTypeSelection",
     "NettingRecommendation",
     "NewInstrument",
@@ -3692,9 +3746,13 @@ __all__ = [
     "PagedResourceListOfCleardownModuleRule",
     "PagedResourceListOfClosedPeriod",
     "PagedResourceListOfCollateralAgreement",
+    "PagedResourceListOfCollateralSubstitution",
+    "PagedResourceListOfComplianceBreachV3Response",
     "PagedResourceListOfComplianceRuleResponse",
     "PagedResourceListOfComplianceRuleV3Response",
     "PagedResourceListOfComplianceRunInfoV2",
+    "PagedResourceListOfComplianceRunV3Info",
+    "PagedResourceListOfComplianceRunV3PortfolioResultInfo",
     "PagedResourceListOfComplianceTemplate",
     "PagedResourceListOfCorporateActionSource",
     "PagedResourceListOfCurrencyGroupResponse",
@@ -3784,6 +3842,7 @@ __all__ = [
     "PagedResourceListOfWorkspace",
     "PagedResourceListOfWorkspaceItem",
     "PariPassuEvent",
+    "PartialCallEvent",
     "PartialClosureConstituent",
     "PartialDefeasanceEvent",
     "PartialRedemptionWithoutReductionOfNominalValueEvent",
@@ -3924,6 +3983,11 @@ __all__ = [
     "PriorityIssueEvent",
     "ProcessedCommand",
     "ProcessingGroup",
+    "ProcessingGroupExtraNavPoint",
+    "ProcessingGroupMemberOverride",
+    "ProcessingGroupNavPoint",
+    "ProcessingGroupNavPointMember",
+    "ProcessingGroupNavPoints",
     "ProcessingGroupNextScheduledDetails",
     "ProcessingGroupRequest",
     "ProcessingGroupSchedule",
@@ -4288,6 +4352,10 @@ __all__ = [
     "SeriesIdentifierField",
     "ServiceApiEndpoints",
     "SetAmortisationRulesRequest",
+    "SetExternalDealingEstimatesCompletenessRequest",
+    "SetExternalDealingEstimatesCompletenessResponse",
+    "SetHoldingsForNavTypesRequest",
+    "SetHoldingsForNavTypesResponse",
     "SetLegalEntityIdentifiersRequest",
     "SetLegalEntityPropertiesRequest",
     "SetPersonIdentifiersRequest",
@@ -4648,6 +4716,7 @@ __all__ = [
     "UpsertValuationAddressKeyTemplateRequest",
     "UpsertValuationPointRequest",
     "UpsertVirtualTransactionOverrideResponse",
+    "UpsertWithholdingTaxClaimDeadlineRequest",
     "UpsertWithholdingTaxConfigurationRequest",
     "UpsertWithholdingTaxDeMinimisCutOffRequest",
     "UpsertWithholdingTaxRateRequest",
@@ -4715,6 +4784,7 @@ __all__ = [
     "WhtParameters",
     "WithholdingTaxAlternativeMatch",
     "WithholdingTaxClaim",
+    "WithholdingTaxClaimDeadline",
     "WithholdingTaxConfiguration",
     "WithholdingTaxDataset",
     "WithholdingTaxDatasetDefinitions",

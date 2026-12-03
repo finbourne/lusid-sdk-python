@@ -22,22 +22,26 @@ from typing import List, Dict, Optional, Any, Union, TYPE_CHECKING
 from typing_extensions import Annotated
 from pydantic.v1 import BaseModel, StrictStr, StrictInt, StrictBool, StrictFloat, StrictBytes, Field, validator, ValidationError, conlist, constr
 from datetime import datetime
+from lusid.models.resource_id import ResourceId
 
 class ProcessingGroupSchedule(BaseModel):
     """
-    Specification of the dates on which a Processing Group is executed: a date range plus  tenor / roll / business-day conventions and holiday calendars that generate the schedule,  or an explicit override set of dates. Modelled on the valuation schedule shape, without the  bitemporal timeline fields.  # noqa: E501
+    A schedule line of a Processing Group: a date range plus tenor / roll / business-day conventions and holiday  calendars that generate the dates, or an explicit override set of dates, run at the line's times of day.  Modelled on the valuation schedule shape, without the bitemporal timeline fields.  # noqa: E501
     """
     effective_from:  Optional[StrictStr] = Field(None,alias="effectiveFrom", description="The start of the date range over which the schedule is generated.") 
-    effective_at:  Optional[StrictStr] = Field(None,alias="effectiveAt", description="The end of the date range over which the schedule is generated.") 
+    effective_at:  Optional[StrictStr] = Field(None,alias="effectiveAt", description="The end of the date range over which the schedule is generated. Optional: without it the line is open-ended  and runs until it is given an end.") 
     tenor:  Optional[StrictStr] = Field(None,alias="tenor", description="Tenor, e.g. \"1D\", \"1M\", used to generate the date schedule between EffectiveFrom and EffectiveAt.") 
     roll_convention:  Optional[StrictStr] = Field(None,alias="rollConvention", description="When Tenor is \"1M\" or longer, the rule used to generate the date schedule, e.g. \"EndOfMonth\" or \"1\".") 
-    holiday_calendars: Optional[List[StrictStr]] = Field(default=None, description="The holiday calendar(s), by name, used when determining business days for the schedule.", alias="holidayCalendars")
-    schedule_dates: Optional[List[StrictStr]] = Field(default=None, description="If given, the exact set of dates on which to execute. Overrides the generated schedule.", alias="scheduleDates")
+    holiday_calendars: Optional[List[StrictStr]] = Field(default=None, description="The holiday calendar(s), by name, in the scope of the Processing Group, used when determining business days  for the schedule. Combined with HolidayCalendarIds.", alias="holidayCalendars")
+    schedule_dates: Optional[List[StrictStr]] = Field(default=None, description="If given, the exact set of dates on which to execute. Overrides the generated schedule. On a line with  TimesOfDay a date-only entry runs at each time of day, and an entry with a time runs at that local time.", alias="scheduleDates")
     business_day_convention:  Optional[StrictStr] = Field(None,alias="businessDayConvention", description="When Tenor is not \"1D\", the convention (e.g. \"MF\") used to roll dates that land on non-business days.") 
-    time_zone:  Optional[StrictStr] = Field(None,alias="timeZone", description="The IANA approved time zone (tzdb id, e.g. \"Europe/London\") the schedule is expressed in.  Informational for consumers of the schedule: the generated schedule dates are calendar dates  and are not adjusted by this time zone. Optional.") 
-    business_day_offset: Optional[StrictInt] = Field(default=None, description="If given, the number of good business days (per the holiday calendars) added to each generated  date. Can be negative. For example, the 10th business day of each month is a \"1M\" tenor with an  \"EndOfMonth\" roll convention and a business day offset of 10. Cannot be combined with ScheduleDates.", alias="businessDayOffset")
-    date_exceptions: Optional[List[StrictStr]] = Field(default=None, description="Dates, in yyyy-MM-dd format, on which the Processing Group does not run. These are removed  from the generated schedule after all other conventions and offsets have been applied.", alias="dateExceptions")
-    __properties = ["effectiveFrom", "effectiveAt", "tenor", "rollConvention", "holidayCalendars", "scheduleDates", "businessDayConvention", "timeZone", "businessDayOffset", "dateExceptions"]
+    time_zone:  Optional[StrictStr] = Field(None,alias="timeZone", description="The IANA approved time zone (tzdb id, e.g. \"Europe/London\") of the schedule, when given as the Processing  Group's single schedule: it is then the group's time zone. On a schedule line leave it empty and give the  time zone on the group. Optional.") 
+    business_day_offset: Optional[StrictInt] = Field(default=None, description="If given, the number of good business days (per the holiday calendars) added to each generated  date. Can be negative. For example, the 10th business day of each month is a \"1M\" tenor with an  \"EndOfMonth\" roll convention and a business day offset of 10. Not applied to explicit ScheduleDates, which run as given.", alias="businessDayOffset")
+    date_exceptions: Optional[List[StrictStr]] = Field(default=None, description="The date exceptions of the schedule, when given as the Processing Group's single schedule: they are then the  group's DateExceptions. On a schedule line leave them empty and give them on the group.", alias="dateExceptions")
+    times_of_day: Optional[List[StrictStr]] = Field(default=None, description="The local times of day, as HH:mm in the TimeZone, at which the line runs on each of its dates, e.g.  [\"13:00\", \"15:00\"]. Either every schedule line of a group has times of day or none does.", alias="timesOfDay")
+    nav_production_stage:  Optional[StrictStr] = Field(None,alias="navProductionStage", description="The NAV production stage the line's NAV points produce: Estimate, Candidate or Final. Defaults to Estimate.  Where two lines give the same NAV point, the more advanced stage applies. Available values: Estimate, Candidate, Final.") 
+    holiday_calendar_ids: Optional[List[ResourceId]] = Field(default=None, description="The holiday calendar(s), by scope and code, used when determining business days for the schedule. A  calendar from any scope can be given. Combined with HolidayCalendars.", alias="holidayCalendarIds")
+    __properties = ["effectiveFrom", "effectiveAt", "tenor", "rollConvention", "holidayCalendars", "scheduleDates", "businessDayConvention", "timeZone", "businessDayOffset", "dateExceptions", "timesOfDay", "navProductionStage", "holidayCalendarIds"]
 
     class Config:
         """Pydantic configuration"""
@@ -71,6 +75,13 @@ class ProcessingGroupSchedule(BaseModel):
                           exclude={
                           },
                           exclude_none=True)
+        # override the default output from pydantic by calling `to_dict()` of each item in holiday_calendar_ids (list)
+        _items = []
+        if self.holiday_calendar_ids:
+            for _item in self.holiday_calendar_ids:
+                if _item:
+                    _items.append(_item.to_dict())
+            _dict['holidayCalendarIds'] = _items
         # set to None if effective_from (nullable) is None
         # and __fields_set__ contains the field
         if self.effective_from is None and "effective_from" in self.__fields_set__:
@@ -121,6 +132,21 @@ class ProcessingGroupSchedule(BaseModel):
         if self.date_exceptions is None and "date_exceptions" in self.__fields_set__:
             _dict['dateExceptions'] = None
 
+        # set to None if times_of_day (nullable) is None
+        # and __fields_set__ contains the field
+        if self.times_of_day is None and "times_of_day" in self.__fields_set__:
+            _dict['timesOfDay'] = None
+
+        # set to None if nav_production_stage (nullable) is None
+        # and __fields_set__ contains the field
+        if self.nav_production_stage is None and "nav_production_stage" in self.__fields_set__:
+            _dict['navProductionStage'] = None
+
+        # set to None if holiday_calendar_ids (nullable) is None
+        # and __fields_set__ contains the field
+        if self.holiday_calendar_ids is None and "holiday_calendar_ids" in self.__fields_set__:
+            _dict['holidayCalendarIds'] = None
+
         return _dict
 
     @classmethod
@@ -142,7 +168,10 @@ class ProcessingGroupSchedule(BaseModel):
             "business_day_convention": obj.get("businessDayConvention"),
             "time_zone": obj.get("timeZone"),
             "business_day_offset": obj.get("businessDayOffset"),
-            "date_exceptions": obj.get("dateExceptions")
+            "date_exceptions": obj.get("dateExceptions"),
+            "times_of_day": obj.get("timesOfDay"),
+            "nav_production_stage": obj.get("navProductionStage"),
+            "holiday_calendar_ids": [ResourceId.from_dict(_item) for _item in obj.get("holidayCalendarIds")] if obj.get("holidayCalendarIds") is not None else None
         })
         return _obj
 

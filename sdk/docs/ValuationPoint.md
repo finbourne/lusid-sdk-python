@@ -18,6 +18,7 @@ Name | Type | Description | Notes
 **version** | [**Version**](Version.md) |  | [optional] 
 **staged_modifications** | [**StagedModificationsInfo**](StagedModificationsInfo.md) |  | [optional] 
 **bucket_set_seeds** | [**List[BucketSetSeed]**](BucketSetSeed.md) | The bucket set seeds set on this variant of the Valuation Point. Null when it has none. | [optional] 
+**apply_deemed_disposals** | [**List[ResourceId]**](ResourceId.md) | The deemed disposal definitions this variant of the Valuation Point applies, in the order they run. Empty when it applies none. | [optional] 
 **links** | [**List[Link]**](Link.md) |  | [optional] 
 ## Example
 
@@ -44,8 +45,9 @@ properties: Optional[Dict[str, ModelProperty]] = # Replace with your value
 version: Optional[Version] = None
 staged_modifications: Optional[StagedModificationsInfo] = # Replace with your value
 bucket_set_seeds: Optional[List[BucketSetSeed]] = # Replace with your value
+apply_deemed_disposals: Optional[List[ResourceId]] = # Replace with your value
 links: Optional[List[Link]] = None
-valuation_point_instance = ValuationPoint(href=href, valuation_point_code=valuation_point_code, variant=variant, name=name, status=status, apply_clear_down=apply_clear_down, effective_at=effective_at, query_as_at=query_as_at, holdings_as_at=holdings_as_at, valuation_as_at=valuation_as_at, previous=previous, properties=properties, version=version, staged_modifications=staged_modifications, bucket_set_seeds=bucket_set_seeds, links=links)
+valuation_point_instance = ValuationPoint(href=href, valuation_point_code=valuation_point_code, variant=variant, name=name, status=status, apply_clear_down=apply_clear_down, effective_at=effective_at, query_as_at=query_as_at, holdings_as_at=holdings_as_at, valuation_as_at=valuation_as_at, previous=previous, properties=properties, version=version, staged_modifications=staged_modifications, bucket_set_seeds=bucket_set_seeds, apply_deemed_disposals=apply_deemed_disposals, links=links)
 
 ```
 

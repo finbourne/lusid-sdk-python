@@ -30,7 +30,9 @@ class AllocationEventReverseRequest(BaseModel):
     reason:  StrictStr = Field(...,alias="reason", description="Why the booked event is being reversed.") 
     effective_at: Optional[datetime] = Field(default=None, description="The date to post the mirror entries at. Defaults to the original event date unless that period is closed, when it defaults to the current date.", alias="effectiveAt")
     backdated: Optional[StrictBool] = Field(default=None, description="Whether to post the mirror entries at the original event date even when that period is closed. Defaults to false.")
-    __properties = ["reason", "effectiveAt", "backdated"]
+    receipt_reference:  Optional[StrictStr] = Field(None,alias="receiptReference", description="The reference, or posting id, of a cure receipt on the event to reverse instead of the event: the defaulter's receipt against its defaulted receivable. Its cash becomes a refund payable to the defaulter and the Default's defaulted receivable and overcall are restored. Refused while a refund payment the cure gave rise to stands.") 
+    refund_payment_reference:  Optional[StrictStr] = Field(None,alias="refundPaymentReference", description="The reference of a refund payment on the event to reverse instead of the event: the refund becomes payable again and its cash comes back into the books.") 
+    __properties = ["reason", "effectiveAt", "backdated", "receiptReference", "refundPaymentReference"]
 
     class Config:
         """Pydantic configuration"""
@@ -69,6 +71,16 @@ class AllocationEventReverseRequest(BaseModel):
         if self.effective_at is None and "effective_at" in self.__fields_set__:
             _dict['effectiveAt'] = None
 
+        # set to None if receipt_reference (nullable) is None
+        # and __fields_set__ contains the field
+        if self.receipt_reference is None and "receipt_reference" in self.__fields_set__:
+            _dict['receiptReference'] = None
+
+        # set to None if refund_payment_reference (nullable) is None
+        # and __fields_set__ contains the field
+        if self.refund_payment_reference is None and "refund_payment_reference" in self.__fields_set__:
+            _dict['refundPaymentReference'] = None
+
         return _dict
 
     @classmethod
@@ -83,7 +95,9 @@ class AllocationEventReverseRequest(BaseModel):
         _obj = AllocationEventReverseRequest.parse_obj({
             "reason": obj.get("reason"),
             "effective_at": obj.get("effectiveAt"),
-            "backdated": obj.get("backdated")
+            "backdated": obj.get("backdated"),
+            "receipt_reference": obj.get("receiptReference"),
+            "refund_payment_reference": obj.get("refundPaymentReference")
         })
         return _obj
 

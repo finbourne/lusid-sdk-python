@@ -38,8 +38,9 @@ class WithholdingTaxConfiguration(BaseModel):
     source_priority: Optional[List[StrictStr]] = Field(default=None, description="The rule sources in priority order, most preferred first. Optional: a single-source customer configures none and loads its rate rows without a ruleSource, in which case no source filter is applied and specificity alone decides.", alias="sourcePriority")
     value_sources: Optional[List[WithholdingTaxValueSource]] = Field(default=None, description="One declaration per customer-defined matching dimension across both datasets, naming where the engine reads that dimension's value from. A dataset column name cannot imply a storage location, so a declaration is required for every customer dimension: an unmapped dimension is never supplied by the matching request, so no row ever matches on it and the customer silently gets a broader rate than they configured. No declaration is required for taxCountry or profileType, which the engine fills from the waterfall, nor for ruleSource, which is compared against SourcePriority.", alias="valueSources")
     version: Optional[Version] = None
+    claim_deadline_dataset: Optional[ResourceId] = Field(default=None, alias="claimDeadlineDataset")
     links: Optional[List[Link]] = None
-    __properties = ["href", "id", "anomalyDataset", "mainDataset", "sourcePriority", "valueSources", "version", "links"]
+    __properties = ["href", "id", "anomalyDataset", "mainDataset", "sourcePriority", "valueSources", "version", "claimDeadlineDataset", "links"]
 
     class Config:
         """Pydantic configuration"""
@@ -92,6 +93,9 @@ class WithholdingTaxConfiguration(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of version
         if self.version:
             _dict['version'] = self.version.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of claim_deadline_dataset
+        if self.claim_deadline_dataset:
+            _dict['claimDeadlineDataset'] = self.claim_deadline_dataset.to_dict()
         # override the default output from pydantic by calling `to_dict()` of each item in links (list)
         _items = []
         if self.links:
@@ -138,6 +142,7 @@ class WithholdingTaxConfiguration(BaseModel):
             "source_priority": obj.get("sourcePriority"),
             "value_sources": [WithholdingTaxValueSource.from_dict(_item) for _item in obj.get("valueSources")] if obj.get("valueSources") is not None else None,
             "version": Version.from_dict(obj.get("version")) if obj.get("version") is not None else None,
+            "claim_deadline_dataset": ResourceId.from_dict(obj.get("claimDeadlineDataset")) if obj.get("claimDeadlineDataset") is not None else None,
             "links": [Link.from_dict(_item) for _item in obj.get("links")] if obj.get("links") is not None else None
         })
         return _obj

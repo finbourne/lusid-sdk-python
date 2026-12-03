@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **late** | **bool** |  | [optional] 
 **upserted_estimates** | [**List[ResourceId]**](ResourceId.md) |  | [optional] 
 **deleted_estimates** | [**List[ResourceId]**](ResourceId.md) |  | [optional] 
+**mode** | **str** |  | [optional] 
 ## Example
 
 ```python
@@ -23,7 +24,8 @@ late: Optional[StrictBool] = None
 late:Optional[StrictBool] = None
 upserted_estimates: Optional[List[ResourceId]] = # Replace with your value
 deleted_estimates: Optional[List[ResourceId]] = # Replace with your value
-upsert_external_dealing_estimate_result_instance = UpsertExternalDealingEstimateResult(fund_id=fund_id, dealing_point=dealing_point, late=late, upserted_estimates=upserted_estimates, deleted_estimates=deleted_estimates)
+mode: Optional[StrictStr] = "example_mode"
+upsert_external_dealing_estimate_result_instance = UpsertExternalDealingEstimateResult(fund_id=fund_id, dealing_point=dealing_point, late=late, upserted_estimates=upserted_estimates, deleted_estimates=deleted_estimates, mode=mode)
 
 ```
 

@@ -133,6 +133,7 @@ class PropertyDomain(str, Enum):
     ELIGIBLECOLLATERALSCHEDULE = 'EligibleCollateralSchedule'
     RELATIONALDATASETDEFINITION = 'RelationalDatasetDefinition'
     COMPLIANCERULEV3 = 'ComplianceRuleV3'
+    COMPLIANCEBREACHV3 = 'ComplianceBreachV3'
 
     @classmethod
     def from_json(cls, json_str: str) -> PropertyDomain:

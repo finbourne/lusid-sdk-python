@@ -7,8 +7,8 @@ Name | Type | Description | Notes
 **rule_ids** | [**List[ResourceId]**](ResourceId.md) |  | 
 **portfolio_ids** | [**List[ResourceId]**](ResourceId.md) |  | 
 **recipe_id** | [**ResourceId**](ResourceId.md) |  | 
-**effective_at** | **datetime** |  | [optional] 
-**as_at** | **datetime** |  | [optional] 
+**evaluation_effective_at** | **datetime** |  | [optional] 
+**evaluation_as_at** | **datetime** |  | [optional] 
 ## Example
 
 ```python
@@ -21,9 +21,9 @@ from datetime import datetime
 rule_ids: List[ResourceId] = # Replace with your value
 portfolio_ids: List[ResourceId] = # Replace with your value
 recipe_id: ResourceId = # Replace with your value
-effective_at: Optional[datetime] = # Replace with your value
-as_at: Optional[datetime] = # Replace with your value
-run_compliance_v3_request_instance = RunComplianceV3Request(rule_ids=rule_ids, portfolio_ids=portfolio_ids, recipe_id=recipe_id, effective_at=effective_at, as_at=as_at)
+evaluation_effective_at: Optional[datetime] = # Replace with your value
+evaluation_as_at: Optional[datetime] = # Replace with your value
+run_compliance_v3_request_instance = RunComplianceV3Request(rule_ids=rule_ids, portfolio_ids=portfolio_ids, recipe_id=recipe_id, evaluation_effective_at=evaluation_effective_at, evaluation_as_at=evaluation_as_at)
 
 ```
 

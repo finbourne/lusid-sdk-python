@@ -33,7 +33,8 @@ class UpsertExternalDealingEstimateResult(BaseModel):
     late: Optional[StrictBool] = None
     upserted_estimates: Optional[List[ResourceId]] = Field(default=None, alias="upsertedEstimates")
     deleted_estimates: Optional[List[ResourceId]] = Field(default=None, alias="deletedEstimates")
-    __properties = ["fundId", "dealingPoint", "late", "upsertedEstimates", "deletedEstimates"]
+    mode:  Optional[StrictStr] = Field(None,alias="mode") 
+    __properties = ["fundId", "dealingPoint", "late", "upsertedEstimates", "deletedEstimates", "mode"]
 
     class Config:
         """Pydantic configuration"""
@@ -94,6 +95,11 @@ class UpsertExternalDealingEstimateResult(BaseModel):
         if self.deleted_estimates is None and "deleted_estimates" in self.__fields_set__:
             _dict['deletedEstimates'] = None
 
+        # set to None if mode (nullable) is None
+        # and __fields_set__ contains the field
+        if self.mode is None and "mode" in self.__fields_set__:
+            _dict['mode'] = None
+
         return _dict
 
     @classmethod
@@ -110,7 +116,8 @@ class UpsertExternalDealingEstimateResult(BaseModel):
             "dealing_point": obj.get("dealingPoint"),
             "late": obj.get("late"),
             "upserted_estimates": [ResourceId.from_dict(_item) for _item in obj.get("upsertedEstimates")] if obj.get("upsertedEstimates") is not None else None,
-            "deleted_estimates": [ResourceId.from_dict(_item) for _item in obj.get("deletedEstimates")] if obj.get("deletedEstimates") is not None else None
+            "deleted_estimates": [ResourceId.from_dict(_item) for _item in obj.get("deletedEstimates")] if obj.get("deletedEstimates") is not None else None,
+            "mode": obj.get("mode")
         })
         return _obj
 

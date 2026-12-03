@@ -23,6 +23,9 @@ from datetime import datetime
 from pydantic.v1 import Field, StrictBool, StrictInt, StrictStr
 from typing import List, Optional
 from typing_extensions import Annotated
+from lusid.models.close_compliance_breaches_v3_request import CloseComplianceBreachesV3Request
+from lusid.models.close_compliance_breaches_v3_response import CloseComplianceBreachesV3Response
+from lusid.models.compliance_breach_v3_response import ComplianceBreachV3Response
 from lusid.models.compliance_rule_group_v3_response import ComplianceRuleGroupV3Response
 from lusid.models.compliance_rule_response import ComplianceRuleResponse
 from lusid.models.compliance_rule_result_v2 import ComplianceRuleResultV2
@@ -32,15 +35,20 @@ from lusid.models.compliance_rule_v3_describe_response import ComplianceRuleV3De
 from lusid.models.compliance_rule_v3_response import ComplianceRuleV3Response
 from lusid.models.compliance_run_configuration import ComplianceRunConfiguration
 from lusid.models.compliance_run_info_v2 import ComplianceRunInfoV2
+from lusid.models.compliance_run_v3_info import ComplianceRunV3Info
+from lusid.models.compliance_run_v3_portfolio_result_info import ComplianceRunV3PortfolioResultInfo
 from lusid.models.compliance_run_v3_response import ComplianceRunV3Response
 from lusid.models.compliance_template import ComplianceTemplate
 from lusid.models.create_compliance_template_request import CreateComplianceTemplateRequest
 from lusid.models.decorated_compliance_run_summary import DecoratedComplianceRunSummary
 from lusid.models.decorated_compliance_run_summary_request import DecoratedComplianceRunSummaryRequest
 from lusid.models.deleted_entity_response import DeletedEntityResponse
+from lusid.models.paged_resource_list_of_compliance_breach_v3_response import PagedResourceListOfComplianceBreachV3Response
 from lusid.models.paged_resource_list_of_compliance_rule_response import PagedResourceListOfComplianceRuleResponse
 from lusid.models.paged_resource_list_of_compliance_rule_v3_response import PagedResourceListOfComplianceRuleV3Response
 from lusid.models.paged_resource_list_of_compliance_run_info_v2 import PagedResourceListOfComplianceRunInfoV2
+from lusid.models.paged_resource_list_of_compliance_run_v3_info import PagedResourceListOfComplianceRunV3Info
+from lusid.models.paged_resource_list_of_compliance_run_v3_portfolio_result_info import PagedResourceListOfComplianceRunV3PortfolioResultInfo
 from lusid.models.paged_resource_list_of_compliance_template import PagedResourceListOfComplianceTemplate
 from lusid.models.paged_resource_list_of_order_breach_history import PagedResourceListOfOrderBreachHistory
 from lusid.models.run_compliance_v3_request import RunComplianceV3Request
@@ -75,6 +83,165 @@ class ComplianceApi:
         if api_client is None:
             api_client = ApiClient.get_default()
         self.api_client = api_client
+
+
+    @overload
+    async def close_compliance_breaches_v3(self, close_compliance_breaches_v3_request : Annotated[CloseComplianceBreachesV3Request, Field(description="The breaches to close.")], **kwargs) -> CloseComplianceBreachesV3Response:  # noqa: E501
+        ...
+
+    @overload
+    def close_compliance_breaches_v3(self, close_compliance_breaches_v3_request : Annotated[CloseComplianceBreachesV3Request, Field(description="The breaches to close.")], async_req: Optional[bool]=True, **kwargs) -> CloseComplianceBreachesV3Response:  # noqa: E501
+        ...
+
+    @validate_arguments
+    def close_compliance_breaches_v3(self, close_compliance_breaches_v3_request : Annotated[CloseComplianceBreachesV3Request, Field(description="The breaches to close.")], async_req: Optional[bool]=None, **kwargs) -> Union[CloseComplianceBreachesV3Response, Awaitable[CloseComplianceBreachesV3Response]]:  # noqa: E501
+        """[EXPERIMENTAL] CloseComplianceBreachesV3: [EXPERIMENTAL] Close V3 compliance breaches.  # noqa: E501
+
+        Use this endpoint to close up to 500 post-trade compliance breaches, whatever their status, with an optional  reason recorded on each. A breach that is already closed is returned as it is, with its original reason. A  breach that cannot be closed is reported in the response and does not stop the others.  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.close_compliance_breaches_v3(close_compliance_breaches_v3_request, async_req=True)
+        >>> result = thread.get()
+
+        :param close_compliance_breaches_v3_request: The breaches to close. (required)
+        :type close_compliance_breaches_v3_request: CloseComplianceBreachesV3Request
+        :param async_req: Whether to execute the request asynchronously.
+        :type async_req: bool, optional
+        :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
+        :param opts: Configuration options for this request
+        :type opts: ConfigurationOptions, optional
+        :return: Returns the result object.
+                 If the method is called asynchronously,
+                 returns the request thread.
+        :rtype: CloseComplianceBreachesV3Response
+        """
+        kwargs['_return_http_data_only'] = True
+        if '_preload_content' in kwargs:
+            message = "Error! Please call the close_compliance_breaches_v3_with_http_info method with `_preload_content` instead and obtain raw data from ApiResponse.raw_data"  # noqa: E501
+            raise ValueError(message)
+        if async_req is not None:
+            kwargs['async_req'] = async_req
+        return self.close_compliance_breaches_v3_with_http_info(close_compliance_breaches_v3_request, **kwargs)  # noqa: E501
+
+    @validate_arguments
+    def close_compliance_breaches_v3_with_http_info(self, close_compliance_breaches_v3_request : Annotated[CloseComplianceBreachesV3Request, Field(description="The breaches to close.")], **kwargs) -> ApiResponse:  # noqa: E501
+        """[EXPERIMENTAL] CloseComplianceBreachesV3: [EXPERIMENTAL] Close V3 compliance breaches.  # noqa: E501
+
+        Use this endpoint to close up to 500 post-trade compliance breaches, whatever their status, with an optional  reason recorded on each. A breach that is already closed is returned as it is, with its original reason. A  breach that cannot be closed is reported in the response and does not stop the others.  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.close_compliance_breaches_v3_with_http_info(close_compliance_breaches_v3_request, async_req=True)
+        >>> result = thread.get()
+
+        :param close_compliance_breaches_v3_request: The breaches to close. (required)
+        :type close_compliance_breaches_v3_request: CloseComplianceBreachesV3Request
+        :param async_req: Whether to execute the request asynchronously.
+        :type async_req: bool, optional
+        :param _preload_content: if False, the ApiResponse.data will
+                                 be set to none and raw_data will store the
+                                 HTTP response body without reading/decoding.
+                                 Default is True.
+        :type _preload_content: bool, optional
+        :param _return_http_data_only: response data instead of ApiResponse
+                                       object with status code, headers, etc
+        :type _return_http_data_only: bool, optional
+        :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
+        :param opts: Configuration options for this request
+        :type opts: ConfigurationOptions, optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the authentication
+                              in the spec for a single request.
+        :type _request_auth: dict, optional
+        :type _content_type: string, optional: force content-type for the request
+        :return: Returns the result object.
+                 If the method is called asynchronously,
+                 returns the request thread.
+        :rtype: tuple(CloseComplianceBreachesV3Response, status_code(int), headers(HTTPHeaderDict))
+        """
+
+        _params = locals()
+
+        _all_params = [
+            'close_compliance_breaches_v3_request'
+        ]
+        _all_params.extend(
+            [
+                'async_req',
+                '_return_http_data_only',
+                '_preload_content',
+                '_request_timeout',
+                '_request_auth',
+                '_content_type',
+                '_headers',
+                'opts'
+            ]
+        )
+
+        # validate the arguments
+        for _key, _val in _params['kwargs'].items():
+            if _key not in _all_params:
+                raise ApiTypeError(
+                    "Got an unexpected keyword argument '%s'"
+                    " to method close_compliance_breaches_v3" % _key
+                )
+            _params[_key] = _val
+        del _params['kwargs']
+
+        _collection_formats = {}
+
+        # process the path parameters
+        _path_params = {}
+
+        # process the query parameters
+        _query_params = []
+        # process the header parameters
+        _header_params = dict(_params.get('_headers', {}))
+        # process the form parameters
+        _form_params = []
+        _files = {}
+        # process the body parameter
+        _body_params = None
+        if _params['close_compliance_breaches_v3_request'] is not None:
+            _body_params = _params['close_compliance_breaches_v3_request']
+
+        # set the HTTP header `Accept`
+        _header_params['Accept'] = self.api_client.select_header_accept(
+            ['text/plain', 'application/json', 'text/json'])  # noqa: E501
+
+        # set the HTTP header `Content-Type`
+        _content_types_list = _params.get('_content_type',
+            self.api_client.select_header_content_type(
+                ['application/json-patch+json', 'application/json', 'text/json', 'application/*+json']))
+        if _content_types_list:
+                _header_params['Content-Type'] = _content_types_list
+
+        # authentication setting
+        _auth_settings = ['oauth2']  # noqa: E501
+
+        _response_types_map = {
+            '200': "CloseComplianceBreachesV3Response",
+            '400': "LusidValidationProblemDetails",
+        }
+
+        return self.api_client.call_api(
+            '/api/compliance/v3/breaches/$close', 'POST',
+            _path_params,
+            _query_params,
+            _header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            response_types_map=_response_types_map,
+            auth_settings=_auth_settings,
+            async_req=_params.get('async_req'),
+            _return_http_data_only=_params.get('_return_http_data_only'),  # noqa: E501
+            _preload_content=_params.get('_preload_content', True),
+            _request_timeout=_params.get('_request_timeout'),
+            opts=_params.get('opts'),
+            collection_formats=_collection_formats,
+            _request_auth=_params.get('_request_auth'))
 
 
     @overload
@@ -1056,6 +1223,186 @@ class ComplianceApi:
 
 
     @overload
+    async def get_compliance_breach_v3(self, scope : Annotated[StrictStr, Field(..., description="The breach's scope.")], code : Annotated[StrictStr, Field(..., description="The breach's code.")], as_at : Annotated[Optional[datetime], Field(description="Optional. The asAt datetime at which to retrieve the breach. Default: latest.")] = None, property_keys : Annotated[Optional[List[StrictStr]], Field(description="Optional. A list of property keys from the 'ComplianceBreachV3' domain to decorate              onto the breach, in the format {domain}/{scope}/{code}.")] = None, **kwargs) -> ComplianceBreachV3Response:  # noqa: E501
+        ...
+
+    @overload
+    def get_compliance_breach_v3(self, scope : Annotated[StrictStr, Field(..., description="The breach's scope.")], code : Annotated[StrictStr, Field(..., description="The breach's code.")], as_at : Annotated[Optional[datetime], Field(description="Optional. The asAt datetime at which to retrieve the breach. Default: latest.")] = None, property_keys : Annotated[Optional[List[StrictStr]], Field(description="Optional. A list of property keys from the 'ComplianceBreachV3' domain to decorate              onto the breach, in the format {domain}/{scope}/{code}.")] = None, async_req: Optional[bool]=True, **kwargs) -> ComplianceBreachV3Response:  # noqa: E501
+        ...
+
+    @validate_arguments
+    def get_compliance_breach_v3(self, scope : Annotated[StrictStr, Field(..., description="The breach's scope.")], code : Annotated[StrictStr, Field(..., description="The breach's code.")], as_at : Annotated[Optional[datetime], Field(description="Optional. The asAt datetime at which to retrieve the breach. Default: latest.")] = None, property_keys : Annotated[Optional[List[StrictStr]], Field(description="Optional. A list of property keys from the 'ComplianceBreachV3' domain to decorate              onto the breach, in the format {domain}/{scope}/{code}.")] = None, async_req: Optional[bool]=None, **kwargs) -> Union[ComplianceBreachV3Response, Awaitable[ComplianceBreachV3Response]]:  # noqa: E501
+        """[EXPERIMENTAL] GetComplianceBreachV3: [EXPERIMENTAL] Get a V3 compliance breach.  # noqa: E501
+
+        Use this endpoint to retrieve a single post-trade compliance breach, with every run that has seen it.  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.get_compliance_breach_v3(scope, code, as_at, property_keys, async_req=True)
+        >>> result = thread.get()
+
+        :param scope: The breach's scope. (required)
+        :type scope: str
+        :param code: The breach's code. (required)
+        :type code: str
+        :param as_at: Optional. The asAt datetime at which to retrieve the breach. Default: latest.
+        :type as_at: datetime
+        :param property_keys: Optional. A list of property keys from the 'ComplianceBreachV3' domain to decorate              onto the breach, in the format {domain}/{scope}/{code}.
+        :type property_keys: List[str]
+        :param async_req: Whether to execute the request asynchronously.
+        :type async_req: bool, optional
+        :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
+        :param opts: Configuration options for this request
+        :type opts: ConfigurationOptions, optional
+        :return: Returns the result object.
+                 If the method is called asynchronously,
+                 returns the request thread.
+        :rtype: ComplianceBreachV3Response
+        """
+        kwargs['_return_http_data_only'] = True
+        if '_preload_content' in kwargs:
+            message = "Error! Please call the get_compliance_breach_v3_with_http_info method with `_preload_content` instead and obtain raw data from ApiResponse.raw_data"  # noqa: E501
+            raise ValueError(message)
+        if async_req is not None:
+            kwargs['async_req'] = async_req
+        return self.get_compliance_breach_v3_with_http_info(scope, code, as_at, property_keys, **kwargs)  # noqa: E501
+
+    @validate_arguments
+    def get_compliance_breach_v3_with_http_info(self, scope : Annotated[StrictStr, Field(..., description="The breach's scope.")], code : Annotated[StrictStr, Field(..., description="The breach's code.")], as_at : Annotated[Optional[datetime], Field(description="Optional. The asAt datetime at which to retrieve the breach. Default: latest.")] = None, property_keys : Annotated[Optional[List[StrictStr]], Field(description="Optional. A list of property keys from the 'ComplianceBreachV3' domain to decorate              onto the breach, in the format {domain}/{scope}/{code}.")] = None, **kwargs) -> ApiResponse:  # noqa: E501
+        """[EXPERIMENTAL] GetComplianceBreachV3: [EXPERIMENTAL] Get a V3 compliance breach.  # noqa: E501
+
+        Use this endpoint to retrieve a single post-trade compliance breach, with every run that has seen it.  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.get_compliance_breach_v3_with_http_info(scope, code, as_at, property_keys, async_req=True)
+        >>> result = thread.get()
+
+        :param scope: The breach's scope. (required)
+        :type scope: str
+        :param code: The breach's code. (required)
+        :type code: str
+        :param as_at: Optional. The asAt datetime at which to retrieve the breach. Default: latest.
+        :type as_at: datetime
+        :param property_keys: Optional. A list of property keys from the 'ComplianceBreachV3' domain to decorate              onto the breach, in the format {domain}/{scope}/{code}.
+        :type property_keys: List[str]
+        :param async_req: Whether to execute the request asynchronously.
+        :type async_req: bool, optional
+        :param _preload_content: if False, the ApiResponse.data will
+                                 be set to none and raw_data will store the
+                                 HTTP response body without reading/decoding.
+                                 Default is True.
+        :type _preload_content: bool, optional
+        :param _return_http_data_only: response data instead of ApiResponse
+                                       object with status code, headers, etc
+        :type _return_http_data_only: bool, optional
+        :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
+        :param opts: Configuration options for this request
+        :type opts: ConfigurationOptions, optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the authentication
+                              in the spec for a single request.
+        :type _request_auth: dict, optional
+        :type _content_type: string, optional: force content-type for the request
+        :return: Returns the result object.
+                 If the method is called asynchronously,
+                 returns the request thread.
+        :rtype: tuple(ComplianceBreachV3Response, status_code(int), headers(HTTPHeaderDict))
+        """
+
+        _params = locals()
+
+        _all_params = [
+            'scope',
+            'code',
+            'as_at',
+            'property_keys'
+        ]
+        _all_params.extend(
+            [
+                'async_req',
+                '_return_http_data_only',
+                '_preload_content',
+                '_request_timeout',
+                '_request_auth',
+                '_content_type',
+                '_headers',
+                'opts'
+            ]
+        )
+
+        # validate the arguments
+        for _key, _val in _params['kwargs'].items():
+            if _key not in _all_params:
+                raise ApiTypeError(
+                    "Got an unexpected keyword argument '%s'"
+                    " to method get_compliance_breach_v3" % _key
+                )
+            _params[_key] = _val
+        del _params['kwargs']
+
+        _collection_formats = {}
+
+        # process the path parameters
+        _path_params = {}
+        if _params['scope']:
+            _path_params['scope'] = _params['scope']
+
+        if _params['code']:
+            _path_params['code'] = _params['code']
+
+
+        # process the query parameters
+        _query_params = []
+        if _params.get('as_at') is not None:  # noqa: E501
+            if isinstance(_params['as_at'], datetime):
+                _query_params.append(('asAt', _params['as_at'].strftime(self.api_client.configuration.datetime_format)))
+            else:
+                _query_params.append(('asAt', _params['as_at']))
+
+        if _params.get('property_keys') is not None:  # noqa: E501
+            _query_params.append(('propertyKeys', _params['property_keys']))
+            _collection_formats['propertyKeys'] = 'multi'
+
+        # process the header parameters
+        _header_params = dict(_params.get('_headers', {}))
+        # process the form parameters
+        _form_params = []
+        _files = {}
+        # process the body parameter
+        _body_params = None
+        # set the HTTP header `Accept`
+        _header_params['Accept'] = self.api_client.select_header_accept(
+            ['text/plain', 'application/json', 'text/json'])  # noqa: E501
+
+        # authentication setting
+        _auth_settings = ['oauth2']  # noqa: E501
+
+        _response_types_map = {
+            '200': "ComplianceBreachV3Response",
+            '400': "LusidValidationProblemDetails",
+        }
+
+        return self.api_client.call_api(
+            '/api/compliance/v3/breaches/{scope}/{code}', 'GET',
+            _path_params,
+            _query_params,
+            _header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            response_types_map=_response_types_map,
+            auth_settings=_auth_settings,
+            async_req=_params.get('async_req'),
+            _return_http_data_only=_params.get('_return_http_data_only'),  # noqa: E501
+            _preload_content=_params.get('_preload_content', True),
+            _request_timeout=_params.get('_request_timeout'),
+            opts=_params.get('opts'),
+            collection_formats=_collection_formats,
+            _request_auth=_params.get('_request_auth'))
+
+
+    @overload
     async def get_compliance_rule(self, scope : Annotated[StrictStr, Field(..., description="The compliance rule's scope.")], code : Annotated[StrictStr, Field(..., description="The compliance rule's code.")], as_at : Annotated[Optional[datetime], Field(description="Optional. Asat time for query.")] = None, property_keys : Annotated[Optional[List[StrictStr]], Field(description="A list of property keys from the 'Compliance' domain to decorate onto the rule.              These must take the format {domain}/{scope}/{code}, for example 'Compliance/live/UCITS'.")] = None, **kwargs) -> ComplianceRuleResponse:  # noqa: E501
         ...
 
@@ -1930,6 +2277,177 @@ class ComplianceApi:
 
 
     @overload
+    async def get_compliance_run_v3(self, scope : Annotated[StrictStr, Field(..., description="The run's scope.")], code : Annotated[StrictStr, Field(..., description="The run's code.")], as_at : Annotated[Optional[datetime], Field(description="Optional. The asAt datetime at which to retrieve the run. Default: latest.")] = None, **kwargs) -> ComplianceRunV3Info:  # noqa: E501
+        ...
+
+    @overload
+    def get_compliance_run_v3(self, scope : Annotated[StrictStr, Field(..., description="The run's scope.")], code : Annotated[StrictStr, Field(..., description="The run's code.")], as_at : Annotated[Optional[datetime], Field(description="Optional. The asAt datetime at which to retrieve the run. Default: latest.")] = None, async_req: Optional[bool]=True, **kwargs) -> ComplianceRunV3Info:  # noqa: E501
+        ...
+
+    @validate_arguments
+    def get_compliance_run_v3(self, scope : Annotated[StrictStr, Field(..., description="The run's scope.")], code : Annotated[StrictStr, Field(..., description="The run's code.")], as_at : Annotated[Optional[datetime], Field(description="Optional. The asAt datetime at which to retrieve the run. Default: latest.")] = None, async_req: Optional[bool]=None, **kwargs) -> Union[ComplianceRunV3Info, Awaitable[ComplianceRunV3Info]]:  # noqa: E501
+        """[EXPERIMENTAL] GetComplianceRunV3: [EXPERIMENTAL] Get a saved V3 compliance run.  # noqa: E501
+
+        Use this endpoint to retrieve a saved V3 compliance run. A Running run returns the portfolio outcomes saved so  far. Only the portfolios, and their outcomes, that the caller is entitled to read are returned. List the run's  portfolio results with ListComplianceRunV3PortfolioResults, filtering on its RunId.  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.get_compliance_run_v3(scope, code, as_at, async_req=True)
+        >>> result = thread.get()
+
+        :param scope: The run's scope. (required)
+        :type scope: str
+        :param code: The run's code. (required)
+        :type code: str
+        :param as_at: Optional. The asAt datetime at which to retrieve the run. Default: latest.
+        :type as_at: datetime
+        :param async_req: Whether to execute the request asynchronously.
+        :type async_req: bool, optional
+        :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
+        :param opts: Configuration options for this request
+        :type opts: ConfigurationOptions, optional
+        :return: Returns the result object.
+                 If the method is called asynchronously,
+                 returns the request thread.
+        :rtype: ComplianceRunV3Info
+        """
+        kwargs['_return_http_data_only'] = True
+        if '_preload_content' in kwargs:
+            message = "Error! Please call the get_compliance_run_v3_with_http_info method with `_preload_content` instead and obtain raw data from ApiResponse.raw_data"  # noqa: E501
+            raise ValueError(message)
+        if async_req is not None:
+            kwargs['async_req'] = async_req
+        return self.get_compliance_run_v3_with_http_info(scope, code, as_at, **kwargs)  # noqa: E501
+
+    @validate_arguments
+    def get_compliance_run_v3_with_http_info(self, scope : Annotated[StrictStr, Field(..., description="The run's scope.")], code : Annotated[StrictStr, Field(..., description="The run's code.")], as_at : Annotated[Optional[datetime], Field(description="Optional. The asAt datetime at which to retrieve the run. Default: latest.")] = None, **kwargs) -> ApiResponse:  # noqa: E501
+        """[EXPERIMENTAL] GetComplianceRunV3: [EXPERIMENTAL] Get a saved V3 compliance run.  # noqa: E501
+
+        Use this endpoint to retrieve a saved V3 compliance run. A Running run returns the portfolio outcomes saved so  far. Only the portfolios, and their outcomes, that the caller is entitled to read are returned. List the run's  portfolio results with ListComplianceRunV3PortfolioResults, filtering on its RunId.  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.get_compliance_run_v3_with_http_info(scope, code, as_at, async_req=True)
+        >>> result = thread.get()
+
+        :param scope: The run's scope. (required)
+        :type scope: str
+        :param code: The run's code. (required)
+        :type code: str
+        :param as_at: Optional. The asAt datetime at which to retrieve the run. Default: latest.
+        :type as_at: datetime
+        :param async_req: Whether to execute the request asynchronously.
+        :type async_req: bool, optional
+        :param _preload_content: if False, the ApiResponse.data will
+                                 be set to none and raw_data will store the
+                                 HTTP response body without reading/decoding.
+                                 Default is True.
+        :type _preload_content: bool, optional
+        :param _return_http_data_only: response data instead of ApiResponse
+                                       object with status code, headers, etc
+        :type _return_http_data_only: bool, optional
+        :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
+        :param opts: Configuration options for this request
+        :type opts: ConfigurationOptions, optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the authentication
+                              in the spec for a single request.
+        :type _request_auth: dict, optional
+        :type _content_type: string, optional: force content-type for the request
+        :return: Returns the result object.
+                 If the method is called asynchronously,
+                 returns the request thread.
+        :rtype: tuple(ComplianceRunV3Info, status_code(int), headers(HTTPHeaderDict))
+        """
+
+        _params = locals()
+
+        _all_params = [
+            'scope',
+            'code',
+            'as_at'
+        ]
+        _all_params.extend(
+            [
+                'async_req',
+                '_return_http_data_only',
+                '_preload_content',
+                '_request_timeout',
+                '_request_auth',
+                '_content_type',
+                '_headers',
+                'opts'
+            ]
+        )
+
+        # validate the arguments
+        for _key, _val in _params['kwargs'].items():
+            if _key not in _all_params:
+                raise ApiTypeError(
+                    "Got an unexpected keyword argument '%s'"
+                    " to method get_compliance_run_v3" % _key
+                )
+            _params[_key] = _val
+        del _params['kwargs']
+
+        _collection_formats = {}
+
+        # process the path parameters
+        _path_params = {}
+        if _params['scope']:
+            _path_params['scope'] = _params['scope']
+
+        if _params['code']:
+            _path_params['code'] = _params['code']
+
+
+        # process the query parameters
+        _query_params = []
+        if _params.get('as_at') is not None:  # noqa: E501
+            if isinstance(_params['as_at'], datetime):
+                _query_params.append(('asAt', _params['as_at'].strftime(self.api_client.configuration.datetime_format)))
+            else:
+                _query_params.append(('asAt', _params['as_at']))
+
+        # process the header parameters
+        _header_params = dict(_params.get('_headers', {}))
+        # process the form parameters
+        _form_params = []
+        _files = {}
+        # process the body parameter
+        _body_params = None
+        # set the HTTP header `Accept`
+        _header_params['Accept'] = self.api_client.select_header_accept(
+            ['text/plain', 'application/json', 'text/json'])  # noqa: E501
+
+        # authentication setting
+        _auth_settings = ['oauth2']  # noqa: E501
+
+        _response_types_map = {
+            '200': "ComplianceRunV3Info",
+            '400': "LusidValidationProblemDetails",
+        }
+
+        return self.api_client.call_api(
+            '/api/compliance/v3/runs/{scope}/{code}', 'GET',
+            _path_params,
+            _query_params,
+            _header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            response_types_map=_response_types_map,
+            auth_settings=_auth_settings,
+            async_req=_params.get('async_req'),
+            _return_http_data_only=_params.get('_return_http_data_only'),  # noqa: E501
+            _preload_content=_params.get('_preload_content', True),
+            _request_timeout=_params.get('_request_timeout'),
+            opts=_params.get('opts'),
+            collection_formats=_collection_formats,
+            _request_auth=_params.get('_request_auth'))
+
+
+    @overload
     async def get_compliance_template(self, scope : Annotated[StrictStr, Field(..., description="Scope of TemplateID")], code : Annotated[StrictStr, Field(..., description="Code of TemplateID")], as_at : Annotated[Optional[datetime], Field(description="Optional. The time at which to get results from. Default : latest")] = None, **kwargs) -> ComplianceTemplate:  # noqa: E501
         ...
 
@@ -2429,6 +2947,426 @@ class ComplianceApi:
 
 
     @overload
+    async def get_latest_compliance_run_v3_portfolio_result(self, portfolio_scope : Annotated[StrictStr, Field(..., description="The portfolio's scope.")], portfolio_code : Annotated[StrictStr, Field(..., description="The portfolio's code.")], as_at : Annotated[Optional[datetime], Field(description="Optional. The asAt datetime at which to retrieve the result. Default: latest.")] = None, instigated_from : Annotated[Optional[datetime], Field(description="Optional. Only consider runs started at or after this datetime.")] = None, instigated_to : Annotated[Optional[datetime], Field(description="Optional. Only consider runs started at or before this datetime.")] = None, **kwargs) -> ComplianceRunV3PortfolioResultInfo:  # noqa: E501
+        ...
+
+    @overload
+    def get_latest_compliance_run_v3_portfolio_result(self, portfolio_scope : Annotated[StrictStr, Field(..., description="The portfolio's scope.")], portfolio_code : Annotated[StrictStr, Field(..., description="The portfolio's code.")], as_at : Annotated[Optional[datetime], Field(description="Optional. The asAt datetime at which to retrieve the result. Default: latest.")] = None, instigated_from : Annotated[Optional[datetime], Field(description="Optional. Only consider runs started at or after this datetime.")] = None, instigated_to : Annotated[Optional[datetime], Field(description="Optional. Only consider runs started at or before this datetime.")] = None, async_req: Optional[bool]=True, **kwargs) -> ComplianceRunV3PortfolioResultInfo:  # noqa: E501
+        ...
+
+    @validate_arguments
+    def get_latest_compliance_run_v3_portfolio_result(self, portfolio_scope : Annotated[StrictStr, Field(..., description="The portfolio's scope.")], portfolio_code : Annotated[StrictStr, Field(..., description="The portfolio's code.")], as_at : Annotated[Optional[datetime], Field(description="Optional. The asAt datetime at which to retrieve the result. Default: latest.")] = None, instigated_from : Annotated[Optional[datetime], Field(description="Optional. Only consider runs started at or after this datetime.")] = None, instigated_to : Annotated[Optional[datetime], Field(description="Optional. Only consider runs started at or before this datetime.")] = None, async_req: Optional[bool]=None, **kwargs) -> Union[ComplianceRunV3PortfolioResultInfo, Awaitable[ComplianceRunV3PortfolioResultInfo]]:  # noqa: E501
+        """[EXPERIMENTAL] GetLatestComplianceRunV3PortfolioResult: [EXPERIMENTAL] Get the latest Standard pre-trade V3 compliance result for a portfolio.  # noqa: E501
+
+        Use this endpoint to retrieve a portfolio's most recently instigated saved result of a Standard pre-trade run.  Test and post-trade runs are ignored. Supply instigatedFrom and instigatedTo to bound when the run was started.  The caller must be entitled to read both the portfolio and its results.  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.get_latest_compliance_run_v3_portfolio_result(portfolio_scope, portfolio_code, as_at, instigated_from, instigated_to, async_req=True)
+        >>> result = thread.get()
+
+        :param portfolio_scope: The portfolio's scope. (required)
+        :type portfolio_scope: str
+        :param portfolio_code: The portfolio's code. (required)
+        :type portfolio_code: str
+        :param as_at: Optional. The asAt datetime at which to retrieve the result. Default: latest.
+        :type as_at: datetime
+        :param instigated_from: Optional. Only consider runs started at or after this datetime.
+        :type instigated_from: datetime
+        :param instigated_to: Optional. Only consider runs started at or before this datetime.
+        :type instigated_to: datetime
+        :param async_req: Whether to execute the request asynchronously.
+        :type async_req: bool, optional
+        :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
+        :param opts: Configuration options for this request
+        :type opts: ConfigurationOptions, optional
+        :return: Returns the result object.
+                 If the method is called asynchronously,
+                 returns the request thread.
+        :rtype: ComplianceRunV3PortfolioResultInfo
+        """
+        kwargs['_return_http_data_only'] = True
+        if '_preload_content' in kwargs:
+            message = "Error! Please call the get_latest_compliance_run_v3_portfolio_result_with_http_info method with `_preload_content` instead and obtain raw data from ApiResponse.raw_data"  # noqa: E501
+            raise ValueError(message)
+        if async_req is not None:
+            kwargs['async_req'] = async_req
+        return self.get_latest_compliance_run_v3_portfolio_result_with_http_info(portfolio_scope, portfolio_code, as_at, instigated_from, instigated_to, **kwargs)  # noqa: E501
+
+    @validate_arguments
+    def get_latest_compliance_run_v3_portfolio_result_with_http_info(self, portfolio_scope : Annotated[StrictStr, Field(..., description="The portfolio's scope.")], portfolio_code : Annotated[StrictStr, Field(..., description="The portfolio's code.")], as_at : Annotated[Optional[datetime], Field(description="Optional. The asAt datetime at which to retrieve the result. Default: latest.")] = None, instigated_from : Annotated[Optional[datetime], Field(description="Optional. Only consider runs started at or after this datetime.")] = None, instigated_to : Annotated[Optional[datetime], Field(description="Optional. Only consider runs started at or before this datetime.")] = None, **kwargs) -> ApiResponse:  # noqa: E501
+        """[EXPERIMENTAL] GetLatestComplianceRunV3PortfolioResult: [EXPERIMENTAL] Get the latest Standard pre-trade V3 compliance result for a portfolio.  # noqa: E501
+
+        Use this endpoint to retrieve a portfolio's most recently instigated saved result of a Standard pre-trade run.  Test and post-trade runs are ignored. Supply instigatedFrom and instigatedTo to bound when the run was started.  The caller must be entitled to read both the portfolio and its results.  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.get_latest_compliance_run_v3_portfolio_result_with_http_info(portfolio_scope, portfolio_code, as_at, instigated_from, instigated_to, async_req=True)
+        >>> result = thread.get()
+
+        :param portfolio_scope: The portfolio's scope. (required)
+        :type portfolio_scope: str
+        :param portfolio_code: The portfolio's code. (required)
+        :type portfolio_code: str
+        :param as_at: Optional. The asAt datetime at which to retrieve the result. Default: latest.
+        :type as_at: datetime
+        :param instigated_from: Optional. Only consider runs started at or after this datetime.
+        :type instigated_from: datetime
+        :param instigated_to: Optional. Only consider runs started at or before this datetime.
+        :type instigated_to: datetime
+        :param async_req: Whether to execute the request asynchronously.
+        :type async_req: bool, optional
+        :param _preload_content: if False, the ApiResponse.data will
+                                 be set to none and raw_data will store the
+                                 HTTP response body without reading/decoding.
+                                 Default is True.
+        :type _preload_content: bool, optional
+        :param _return_http_data_only: response data instead of ApiResponse
+                                       object with status code, headers, etc
+        :type _return_http_data_only: bool, optional
+        :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
+        :param opts: Configuration options for this request
+        :type opts: ConfigurationOptions, optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the authentication
+                              in the spec for a single request.
+        :type _request_auth: dict, optional
+        :type _content_type: string, optional: force content-type for the request
+        :return: Returns the result object.
+                 If the method is called asynchronously,
+                 returns the request thread.
+        :rtype: tuple(ComplianceRunV3PortfolioResultInfo, status_code(int), headers(HTTPHeaderDict))
+        """
+
+        _params = locals()
+
+        _all_params = [
+            'portfolio_scope',
+            'portfolio_code',
+            'as_at',
+            'instigated_from',
+            'instigated_to'
+        ]
+        _all_params.extend(
+            [
+                'async_req',
+                '_return_http_data_only',
+                '_preload_content',
+                '_request_timeout',
+                '_request_auth',
+                '_content_type',
+                '_headers',
+                'opts'
+            ]
+        )
+
+        # validate the arguments
+        for _key, _val in _params['kwargs'].items():
+            if _key not in _all_params:
+                raise ApiTypeError(
+                    "Got an unexpected keyword argument '%s'"
+                    " to method get_latest_compliance_run_v3_portfolio_result" % _key
+                )
+            _params[_key] = _val
+        del _params['kwargs']
+
+        _collection_formats = {}
+
+        # process the path parameters
+        _path_params = {}
+        if _params['portfolio_scope']:
+            _path_params['portfolioScope'] = _params['portfolio_scope']
+
+        if _params['portfolio_code']:
+            _path_params['portfolioCode'] = _params['portfolio_code']
+
+
+        # process the query parameters
+        _query_params = []
+        if _params.get('as_at') is not None:  # noqa: E501
+            if isinstance(_params['as_at'], datetime):
+                _query_params.append(('asAt', _params['as_at'].strftime(self.api_client.configuration.datetime_format)))
+            else:
+                _query_params.append(('asAt', _params['as_at']))
+
+        if _params.get('instigated_from') is not None:  # noqa: E501
+            if isinstance(_params['instigated_from'], datetime):
+                _query_params.append(('instigatedFrom', _params['instigated_from'].strftime(self.api_client.configuration.datetime_format)))
+            else:
+                _query_params.append(('instigatedFrom', _params['instigated_from']))
+
+        if _params.get('instigated_to') is not None:  # noqa: E501
+            if isinstance(_params['instigated_to'], datetime):
+                _query_params.append(('instigatedTo', _params['instigated_to'].strftime(self.api_client.configuration.datetime_format)))
+            else:
+                _query_params.append(('instigatedTo', _params['instigated_to']))
+
+        # process the header parameters
+        _header_params = dict(_params.get('_headers', {}))
+        # process the form parameters
+        _form_params = []
+        _files = {}
+        # process the body parameter
+        _body_params = None
+        # set the HTTP header `Accept`
+        _header_params['Accept'] = self.api_client.select_header_accept(
+            ['text/plain', 'application/json', 'text/json'])  # noqa: E501
+
+        # authentication setting
+        _auth_settings = ['oauth2']  # noqa: E501
+
+        _response_types_map = {
+            '200': "ComplianceRunV3PortfolioResultInfo",
+            '400': "LusidValidationProblemDetails",
+        }
+
+        return self.api_client.call_api(
+            '/api/compliance/v3/runs/portfolioresults/{portfolioScope}/{portfolioCode}/$latest', 'GET',
+            _path_params,
+            _query_params,
+            _header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            response_types_map=_response_types_map,
+            auth_settings=_auth_settings,
+            async_req=_params.get('async_req'),
+            _return_http_data_only=_params.get('_return_http_data_only'),  # noqa: E501
+            _preload_content=_params.get('_preload_content', True),
+            _request_timeout=_params.get('_request_timeout'),
+            opts=_params.get('opts'),
+            collection_formats=_collection_formats,
+            _request_auth=_params.get('_request_auth'))
+
+
+    @overload
+    async def list_compliance_breaches_v3(self, as_at : Annotated[Optional[datetime], Field(description="Optional. The asAt datetime at which to list the breaches. Default: latest.")] = None, include_closed : Annotated[Optional[StrictBool], Field(description="Optional. Whether to include closed breaches. Default: false.")] = None, from_effective_at : Annotated[Optional[datetime], Field(description="Optional. Only breaches first raised at or after this datetime.")] = None, to_effective_at : Annotated[Optional[datetime], Field(description="Optional. Only breaches first raised at or before this datetime.")] = None, page : Annotated[Optional[StrictStr], Field( description="Optional. The pagination token from a previous call. If supplied, asAt, includeClosed,              fromEffectiveAt, toEffectiveAt, filter and sortBy must be the same as on the original request.")] = None, sort_by : Annotated[Optional[List[StrictStr]], Field(description="Optional. A list of field names to sort by, each suffixed by \" ASC\" or \" DESC\".")] = None, limit : Annotated[Optional[StrictInt], Field(description="Optional. When paginating, limit the number of returned results to this many.")] = None, filter : Annotated[Optional[StrictStr], Field( description="Optional. Expression to filter the result set, for example on portfolioId, ruleId,              status or type. Read more about filtering results from LUSID here https://support.lusid.com/filtering-results-from-lusid.")] = None, property_keys : Annotated[Optional[List[StrictStr]], Field(description="Optional. A list of property keys from the 'ComplianceBreachV3' domain to decorate              onto each breach, in the format {domain}/{scope}/{code}. They are not carried in the pagination token, so must              be supplied again with each page.")] = None, **kwargs) -> PagedResourceListOfComplianceBreachV3Response:  # noqa: E501
+        ...
+
+    @overload
+    def list_compliance_breaches_v3(self, as_at : Annotated[Optional[datetime], Field(description="Optional. The asAt datetime at which to list the breaches. Default: latest.")] = None, include_closed : Annotated[Optional[StrictBool], Field(description="Optional. Whether to include closed breaches. Default: false.")] = None, from_effective_at : Annotated[Optional[datetime], Field(description="Optional. Only breaches first raised at or after this datetime.")] = None, to_effective_at : Annotated[Optional[datetime], Field(description="Optional. Only breaches first raised at or before this datetime.")] = None, page : Annotated[Optional[StrictStr], Field( description="Optional. The pagination token from a previous call. If supplied, asAt, includeClosed,              fromEffectiveAt, toEffectiveAt, filter and sortBy must be the same as on the original request.")] = None, sort_by : Annotated[Optional[List[StrictStr]], Field(description="Optional. A list of field names to sort by, each suffixed by \" ASC\" or \" DESC\".")] = None, limit : Annotated[Optional[StrictInt], Field(description="Optional. When paginating, limit the number of returned results to this many.")] = None, filter : Annotated[Optional[StrictStr], Field( description="Optional. Expression to filter the result set, for example on portfolioId, ruleId,              status or type. Read more about filtering results from LUSID here https://support.lusid.com/filtering-results-from-lusid.")] = None, property_keys : Annotated[Optional[List[StrictStr]], Field(description="Optional. A list of property keys from the 'ComplianceBreachV3' domain to decorate              onto each breach, in the format {domain}/{scope}/{code}. They are not carried in the pagination token, so must              be supplied again with each page.")] = None, async_req: Optional[bool]=True, **kwargs) -> PagedResourceListOfComplianceBreachV3Response:  # noqa: E501
+        ...
+
+    @validate_arguments
+    def list_compliance_breaches_v3(self, as_at : Annotated[Optional[datetime], Field(description="Optional. The asAt datetime at which to list the breaches. Default: latest.")] = None, include_closed : Annotated[Optional[StrictBool], Field(description="Optional. Whether to include closed breaches. Default: false.")] = None, from_effective_at : Annotated[Optional[datetime], Field(description="Optional. Only breaches first raised at or after this datetime.")] = None, to_effective_at : Annotated[Optional[datetime], Field(description="Optional. Only breaches first raised at or before this datetime.")] = None, page : Annotated[Optional[StrictStr], Field( description="Optional. The pagination token from a previous call. If supplied, asAt, includeClosed,              fromEffectiveAt, toEffectiveAt, filter and sortBy must be the same as on the original request.")] = None, sort_by : Annotated[Optional[List[StrictStr]], Field(description="Optional. A list of field names to sort by, each suffixed by \" ASC\" or \" DESC\".")] = None, limit : Annotated[Optional[StrictInt], Field(description="Optional. When paginating, limit the number of returned results to this many.")] = None, filter : Annotated[Optional[StrictStr], Field( description="Optional. Expression to filter the result set, for example on portfolioId, ruleId,              status or type. Read more about filtering results from LUSID here https://support.lusid.com/filtering-results-from-lusid.")] = None, property_keys : Annotated[Optional[List[StrictStr]], Field(description="Optional. A list of property keys from the 'ComplianceBreachV3' domain to decorate              onto each breach, in the format {domain}/{scope}/{code}. They are not carried in the pagination token, so must              be supplied again with each page.")] = None, async_req: Optional[bool]=None, **kwargs) -> Union[PagedResourceListOfComplianceBreachV3Response, Awaitable[PagedResourceListOfComplianceBreachV3Response]]:  # noqa: E501
+        """[EXPERIMENTAL] ListComplianceBreachesV3: [EXPERIMENTAL] List V3 compliance breaches.  # noqa: E501
+
+        Use this endpoint to list the post-trade compliance breaches in the client's scopes, with every run that has  seen each one. Closed breaches are left out unless includeClosed is true. Supports pagination.  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.list_compliance_breaches_v3(as_at, include_closed, from_effective_at, to_effective_at, page, sort_by, limit, filter, property_keys, async_req=True)
+        >>> result = thread.get()
+
+        :param as_at: Optional. The asAt datetime at which to list the breaches. Default: latest.
+        :type as_at: datetime
+        :param include_closed: Optional. Whether to include closed breaches. Default: false.
+        :type include_closed: bool
+        :param from_effective_at: Optional. Only breaches first raised at or after this datetime.
+        :type from_effective_at: datetime
+        :param to_effective_at: Optional. Only breaches first raised at or before this datetime.
+        :type to_effective_at: datetime
+        :param page: Optional. The pagination token from a previous call. If supplied, asAt, includeClosed,              fromEffectiveAt, toEffectiveAt, filter and sortBy must be the same as on the original request.
+        :type page: str
+        :param sort_by: Optional. A list of field names to sort by, each suffixed by \" ASC\" or \" DESC\".
+        :type sort_by: List[str]
+        :param limit: Optional. When paginating, limit the number of returned results to this many.
+        :type limit: int
+        :param filter: Optional. Expression to filter the result set, for example on portfolioId, ruleId,              status or type. Read more about filtering results from LUSID here https://support.lusid.com/filtering-results-from-lusid.
+        :type filter: str
+        :param property_keys: Optional. A list of property keys from the 'ComplianceBreachV3' domain to decorate              onto each breach, in the format {domain}/{scope}/{code}. They are not carried in the pagination token, so must              be supplied again with each page.
+        :type property_keys: List[str]
+        :param async_req: Whether to execute the request asynchronously.
+        :type async_req: bool, optional
+        :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
+        :param opts: Configuration options for this request
+        :type opts: ConfigurationOptions, optional
+        :return: Returns the result object.
+                 If the method is called asynchronously,
+                 returns the request thread.
+        :rtype: PagedResourceListOfComplianceBreachV3Response
+        """
+        kwargs['_return_http_data_only'] = True
+        if '_preload_content' in kwargs:
+            message = "Error! Please call the list_compliance_breaches_v3_with_http_info method with `_preload_content` instead and obtain raw data from ApiResponse.raw_data"  # noqa: E501
+            raise ValueError(message)
+        if async_req is not None:
+            kwargs['async_req'] = async_req
+        return self.list_compliance_breaches_v3_with_http_info(as_at, include_closed, from_effective_at, to_effective_at, page, sort_by, limit, filter, property_keys, **kwargs)  # noqa: E501
+
+    @validate_arguments
+    def list_compliance_breaches_v3_with_http_info(self, as_at : Annotated[Optional[datetime], Field(description="Optional. The asAt datetime at which to list the breaches. Default: latest.")] = None, include_closed : Annotated[Optional[StrictBool], Field(description="Optional. Whether to include closed breaches. Default: false.")] = None, from_effective_at : Annotated[Optional[datetime], Field(description="Optional. Only breaches first raised at or after this datetime.")] = None, to_effective_at : Annotated[Optional[datetime], Field(description="Optional. Only breaches first raised at or before this datetime.")] = None, page : Annotated[Optional[StrictStr], Field( description="Optional. The pagination token from a previous call. If supplied, asAt, includeClosed,              fromEffectiveAt, toEffectiveAt, filter and sortBy must be the same as on the original request.")] = None, sort_by : Annotated[Optional[List[StrictStr]], Field(description="Optional. A list of field names to sort by, each suffixed by \" ASC\" or \" DESC\".")] = None, limit : Annotated[Optional[StrictInt], Field(description="Optional. When paginating, limit the number of returned results to this many.")] = None, filter : Annotated[Optional[StrictStr], Field( description="Optional. Expression to filter the result set, for example on portfolioId, ruleId,              status or type. Read more about filtering results from LUSID here https://support.lusid.com/filtering-results-from-lusid.")] = None, property_keys : Annotated[Optional[List[StrictStr]], Field(description="Optional. A list of property keys from the 'ComplianceBreachV3' domain to decorate              onto each breach, in the format {domain}/{scope}/{code}. They are not carried in the pagination token, so must              be supplied again with each page.")] = None, **kwargs) -> ApiResponse:  # noqa: E501
+        """[EXPERIMENTAL] ListComplianceBreachesV3: [EXPERIMENTAL] List V3 compliance breaches.  # noqa: E501
+
+        Use this endpoint to list the post-trade compliance breaches in the client's scopes, with every run that has  seen each one. Closed breaches are left out unless includeClosed is true. Supports pagination.  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.list_compliance_breaches_v3_with_http_info(as_at, include_closed, from_effective_at, to_effective_at, page, sort_by, limit, filter, property_keys, async_req=True)
+        >>> result = thread.get()
+
+        :param as_at: Optional. The asAt datetime at which to list the breaches. Default: latest.
+        :type as_at: datetime
+        :param include_closed: Optional. Whether to include closed breaches. Default: false.
+        :type include_closed: bool
+        :param from_effective_at: Optional. Only breaches first raised at or after this datetime.
+        :type from_effective_at: datetime
+        :param to_effective_at: Optional. Only breaches first raised at or before this datetime.
+        :type to_effective_at: datetime
+        :param page: Optional. The pagination token from a previous call. If supplied, asAt, includeClosed,              fromEffectiveAt, toEffectiveAt, filter and sortBy must be the same as on the original request.
+        :type page: str
+        :param sort_by: Optional. A list of field names to sort by, each suffixed by \" ASC\" or \" DESC\".
+        :type sort_by: List[str]
+        :param limit: Optional. When paginating, limit the number of returned results to this many.
+        :type limit: int
+        :param filter: Optional. Expression to filter the result set, for example on portfolioId, ruleId,              status or type. Read more about filtering results from LUSID here https://support.lusid.com/filtering-results-from-lusid.
+        :type filter: str
+        :param property_keys: Optional. A list of property keys from the 'ComplianceBreachV3' domain to decorate              onto each breach, in the format {domain}/{scope}/{code}. They are not carried in the pagination token, so must              be supplied again with each page.
+        :type property_keys: List[str]
+        :param async_req: Whether to execute the request asynchronously.
+        :type async_req: bool, optional
+        :param _preload_content: if False, the ApiResponse.data will
+                                 be set to none and raw_data will store the
+                                 HTTP response body without reading/decoding.
+                                 Default is True.
+        :type _preload_content: bool, optional
+        :param _return_http_data_only: response data instead of ApiResponse
+                                       object with status code, headers, etc
+        :type _return_http_data_only: bool, optional
+        :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
+        :param opts: Configuration options for this request
+        :type opts: ConfigurationOptions, optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the authentication
+                              in the spec for a single request.
+        :type _request_auth: dict, optional
+        :type _content_type: string, optional: force content-type for the request
+        :return: Returns the result object.
+                 If the method is called asynchronously,
+                 returns the request thread.
+        :rtype: tuple(PagedResourceListOfComplianceBreachV3Response, status_code(int), headers(HTTPHeaderDict))
+        """
+
+        _params = locals()
+
+        _all_params = [
+            'as_at',
+            'include_closed',
+            'from_effective_at',
+            'to_effective_at',
+            'page',
+            'sort_by',
+            'limit',
+            'filter',
+            'property_keys'
+        ]
+        _all_params.extend(
+            [
+                'async_req',
+                '_return_http_data_only',
+                '_preload_content',
+                '_request_timeout',
+                '_request_auth',
+                '_content_type',
+                '_headers',
+                'opts'
+            ]
+        )
+
+        # validate the arguments
+        for _key, _val in _params['kwargs'].items():
+            if _key not in _all_params:
+                raise ApiTypeError(
+                    "Got an unexpected keyword argument '%s'"
+                    " to method list_compliance_breaches_v3" % _key
+                )
+            _params[_key] = _val
+        del _params['kwargs']
+
+        _collection_formats = {}
+
+        # process the path parameters
+        _path_params = {}
+
+        # process the query parameters
+        _query_params = []
+        if _params.get('as_at') is not None:  # noqa: E501
+            if isinstance(_params['as_at'], datetime):
+                _query_params.append(('asAt', _params['as_at'].strftime(self.api_client.configuration.datetime_format)))
+            else:
+                _query_params.append(('asAt', _params['as_at']))
+
+        if _params.get('include_closed') is not None:  # noqa: E501
+            _query_params.append(('includeClosed', _params['include_closed']))
+
+        if _params.get('from_effective_at') is not None:  # noqa: E501
+            if isinstance(_params['from_effective_at'], datetime):
+                _query_params.append(('fromEffectiveAt', _params['from_effective_at'].strftime(self.api_client.configuration.datetime_format)))
+            else:
+                _query_params.append(('fromEffectiveAt', _params['from_effective_at']))
+
+        if _params.get('to_effective_at') is not None:  # noqa: E501
+            if isinstance(_params['to_effective_at'], datetime):
+                _query_params.append(('toEffectiveAt', _params['to_effective_at'].strftime(self.api_client.configuration.datetime_format)))
+            else:
+                _query_params.append(('toEffectiveAt', _params['to_effective_at']))
+
+        if _params.get('page') is not None:  # noqa: E501
+            _query_params.append(('page', _params['page']))
+
+        if _params.get('sort_by') is not None:  # noqa: E501
+            _query_params.append(('sortBy', _params['sort_by']))
+            _collection_formats['sortBy'] = 'multi'
+
+        if _params.get('limit') is not None:  # noqa: E501
+            _query_params.append(('limit', _params['limit']))
+
+        if _params.get('filter') is not None:  # noqa: E501
+            _query_params.append(('filter', _params['filter']))
+
+        if _params.get('property_keys') is not None:  # noqa: E501
+            _query_params.append(('propertyKeys', _params['property_keys']))
+            _collection_formats['propertyKeys'] = 'multi'
+
+        # process the header parameters
+        _header_params = dict(_params.get('_headers', {}))
+        # process the form parameters
+        _form_params = []
+        _files = {}
+        # process the body parameter
+        _body_params = None
+        # set the HTTP header `Accept`
+        _header_params['Accept'] = self.api_client.select_header_accept(
+            ['text/plain', 'application/json', 'text/json'])  # noqa: E501
+
+        # authentication setting
+        _auth_settings = ['oauth2']  # noqa: E501
+
+        _response_types_map = {
+            '200': "PagedResourceListOfComplianceBreachV3Response",
+            '400': "LusidValidationProblemDetails",
+        }
+
+        return self.api_client.call_api(
+            '/api/compliance/v3/breaches', 'GET',
+            _path_params,
+            _query_params,
+            _header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            response_types_map=_response_types_map,
+            auth_settings=_auth_settings,
+            async_req=_params.get('async_req'),
+            _return_http_data_only=_params.get('_return_http_data_only'),  # noqa: E501
+            _preload_content=_params.get('_preload_content', True),
+            _request_timeout=_params.get('_request_timeout'),
+            opts=_params.get('opts'),
+            collection_formats=_collection_formats,
+            _request_auth=_params.get('_request_auth'))
+
+
+    @overload
     async def list_compliance_rules(self, as_at : Annotated[Optional[datetime], Field(description="Optional. Asat time.")] = None, page : Annotated[Optional[StrictStr], Field( description="Optional. Pagination token.")] = None, limit : Annotated[Optional[StrictInt], Field(description="Optional. Entries per page.")] = None, filter : Annotated[Optional[StrictStr], Field( description="Optional. Filter.")] = None, property_keys : Annotated[Optional[List[StrictStr]], Field(description="A list of property keys from the 'Compliance' domain to decorate onto each rule.              These must take the format {domain}/{scope}/{code}, for example 'Compliance/live/UCITS'. If not provided will return all the entitled properties for each rule.")] = None, **kwargs) -> PagedResourceListOfComplianceRuleResponse:  # noqa: E501
         ...
 
@@ -2805,6 +3743,194 @@ class ComplianceApi:
 
 
     @overload
+    async def list_compliance_run_v3_portfolio_results(self, as_at : Annotated[Optional[datetime], Field(description="Optional. The asAt datetime at which to list the results. Default: latest.")] = None, page : Annotated[Optional[StrictStr], Field( description="Optional. The pagination token from a previous call.")] = None, limit : Annotated[Optional[StrictInt], Field(description="Optional. When paginating, limit the number of returned results to this many.")] = None, filter : Annotated[Optional[StrictStr], Field( description="Optional. Expression to filter the results on RunId, PortfolioId, RunType, Schedule, Outcome,              EvaluationEffectiveAt, EvaluationAsAt, InstigatedAt or Id.")] = None, sort_by : Annotated[Optional[List[StrictStr]], Field(description="Optional. A list of field names to sort by, each suffixed by \"ASC\" or \"DESC\". Default: InstigatedAt DESC.")] = None, **kwargs) -> PagedResourceListOfComplianceRunV3PortfolioResultInfo:  # noqa: E501
+        ...
+
+    @overload
+    def list_compliance_run_v3_portfolio_results(self, as_at : Annotated[Optional[datetime], Field(description="Optional. The asAt datetime at which to list the results. Default: latest.")] = None, page : Annotated[Optional[StrictStr], Field( description="Optional. The pagination token from a previous call.")] = None, limit : Annotated[Optional[StrictInt], Field(description="Optional. When paginating, limit the number of returned results to this many.")] = None, filter : Annotated[Optional[StrictStr], Field( description="Optional. Expression to filter the results on RunId, PortfolioId, RunType, Schedule, Outcome,              EvaluationEffectiveAt, EvaluationAsAt, InstigatedAt or Id.")] = None, sort_by : Annotated[Optional[List[StrictStr]], Field(description="Optional. A list of field names to sort by, each suffixed by \"ASC\" or \"DESC\". Default: InstigatedAt DESC.")] = None, async_req: Optional[bool]=True, **kwargs) -> PagedResourceListOfComplianceRunV3PortfolioResultInfo:  # noqa: E501
+        ...
+
+    @validate_arguments
+    def list_compliance_run_v3_portfolio_results(self, as_at : Annotated[Optional[datetime], Field(description="Optional. The asAt datetime at which to list the results. Default: latest.")] = None, page : Annotated[Optional[StrictStr], Field( description="Optional. The pagination token from a previous call.")] = None, limit : Annotated[Optional[StrictInt], Field(description="Optional. When paginating, limit the number of returned results to this many.")] = None, filter : Annotated[Optional[StrictStr], Field( description="Optional. Expression to filter the results on RunId, PortfolioId, RunType, Schedule, Outcome,              EvaluationEffectiveAt, EvaluationAsAt, InstigatedAt or Id.")] = None, sort_by : Annotated[Optional[List[StrictStr]], Field(description="Optional. A list of field names to sort by, each suffixed by \"ASC\" or \"DESC\". Default: InstigatedAt DESC.")] = None, async_req: Optional[bool]=None, **kwargs) -> Union[PagedResourceListOfComplianceRunV3PortfolioResultInfo, Awaitable[PagedResourceListOfComplianceRunV3PortfolioResultInfo]]:  # noqa: E501
+        """[EXPERIMENTAL] ListComplianceRunV3PortfolioResults: [EXPERIMENTAL] List saved V3 compliance run portfolio results.  # noqa: E501
+
+        Use this endpoint to list saved V3 compliance run portfolio results across runs, newest first by default. Only  the results the caller is entitled to read, of portfolios the caller is entitled to read, are returned.  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.list_compliance_run_v3_portfolio_results(as_at, page, limit, filter, sort_by, async_req=True)
+        >>> result = thread.get()
+
+        :param as_at: Optional. The asAt datetime at which to list the results. Default: latest.
+        :type as_at: datetime
+        :param page: Optional. The pagination token from a previous call.
+        :type page: str
+        :param limit: Optional. When paginating, limit the number of returned results to this many.
+        :type limit: int
+        :param filter: Optional. Expression to filter the results on RunId, PortfolioId, RunType, Schedule, Outcome,              EvaluationEffectiveAt, EvaluationAsAt, InstigatedAt or Id.
+        :type filter: str
+        :param sort_by: Optional. A list of field names to sort by, each suffixed by \"ASC\" or \"DESC\". Default: InstigatedAt DESC.
+        :type sort_by: List[str]
+        :param async_req: Whether to execute the request asynchronously.
+        :type async_req: bool, optional
+        :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
+        :param opts: Configuration options for this request
+        :type opts: ConfigurationOptions, optional
+        :return: Returns the result object.
+                 If the method is called asynchronously,
+                 returns the request thread.
+        :rtype: PagedResourceListOfComplianceRunV3PortfolioResultInfo
+        """
+        kwargs['_return_http_data_only'] = True
+        if '_preload_content' in kwargs:
+            message = "Error! Please call the list_compliance_run_v3_portfolio_results_with_http_info method with `_preload_content` instead and obtain raw data from ApiResponse.raw_data"  # noqa: E501
+            raise ValueError(message)
+        if async_req is not None:
+            kwargs['async_req'] = async_req
+        return self.list_compliance_run_v3_portfolio_results_with_http_info(as_at, page, limit, filter, sort_by, **kwargs)  # noqa: E501
+
+    @validate_arguments
+    def list_compliance_run_v3_portfolio_results_with_http_info(self, as_at : Annotated[Optional[datetime], Field(description="Optional. The asAt datetime at which to list the results. Default: latest.")] = None, page : Annotated[Optional[StrictStr], Field( description="Optional. The pagination token from a previous call.")] = None, limit : Annotated[Optional[StrictInt], Field(description="Optional. When paginating, limit the number of returned results to this many.")] = None, filter : Annotated[Optional[StrictStr], Field( description="Optional. Expression to filter the results on RunId, PortfolioId, RunType, Schedule, Outcome,              EvaluationEffectiveAt, EvaluationAsAt, InstigatedAt or Id.")] = None, sort_by : Annotated[Optional[List[StrictStr]], Field(description="Optional. A list of field names to sort by, each suffixed by \"ASC\" or \"DESC\". Default: InstigatedAt DESC.")] = None, **kwargs) -> ApiResponse:  # noqa: E501
+        """[EXPERIMENTAL] ListComplianceRunV3PortfolioResults: [EXPERIMENTAL] List saved V3 compliance run portfolio results.  # noqa: E501
+
+        Use this endpoint to list saved V3 compliance run portfolio results across runs, newest first by default. Only  the results the caller is entitled to read, of portfolios the caller is entitled to read, are returned.  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.list_compliance_run_v3_portfolio_results_with_http_info(as_at, page, limit, filter, sort_by, async_req=True)
+        >>> result = thread.get()
+
+        :param as_at: Optional. The asAt datetime at which to list the results. Default: latest.
+        :type as_at: datetime
+        :param page: Optional. The pagination token from a previous call.
+        :type page: str
+        :param limit: Optional. When paginating, limit the number of returned results to this many.
+        :type limit: int
+        :param filter: Optional. Expression to filter the results on RunId, PortfolioId, RunType, Schedule, Outcome,              EvaluationEffectiveAt, EvaluationAsAt, InstigatedAt or Id.
+        :type filter: str
+        :param sort_by: Optional. A list of field names to sort by, each suffixed by \"ASC\" or \"DESC\". Default: InstigatedAt DESC.
+        :type sort_by: List[str]
+        :param async_req: Whether to execute the request asynchronously.
+        :type async_req: bool, optional
+        :param _preload_content: if False, the ApiResponse.data will
+                                 be set to none and raw_data will store the
+                                 HTTP response body without reading/decoding.
+                                 Default is True.
+        :type _preload_content: bool, optional
+        :param _return_http_data_only: response data instead of ApiResponse
+                                       object with status code, headers, etc
+        :type _return_http_data_only: bool, optional
+        :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
+        :param opts: Configuration options for this request
+        :type opts: ConfigurationOptions, optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the authentication
+                              in the spec for a single request.
+        :type _request_auth: dict, optional
+        :type _content_type: string, optional: force content-type for the request
+        :return: Returns the result object.
+                 If the method is called asynchronously,
+                 returns the request thread.
+        :rtype: tuple(PagedResourceListOfComplianceRunV3PortfolioResultInfo, status_code(int), headers(HTTPHeaderDict))
+        """
+
+        _params = locals()
+
+        _all_params = [
+            'as_at',
+            'page',
+            'limit',
+            'filter',
+            'sort_by'
+        ]
+        _all_params.extend(
+            [
+                'async_req',
+                '_return_http_data_only',
+                '_preload_content',
+                '_request_timeout',
+                '_request_auth',
+                '_content_type',
+                '_headers',
+                'opts'
+            ]
+        )
+
+        # validate the arguments
+        for _key, _val in _params['kwargs'].items():
+            if _key not in _all_params:
+                raise ApiTypeError(
+                    "Got an unexpected keyword argument '%s'"
+                    " to method list_compliance_run_v3_portfolio_results" % _key
+                )
+            _params[_key] = _val
+        del _params['kwargs']
+
+        _collection_formats = {}
+
+        # process the path parameters
+        _path_params = {}
+
+        # process the query parameters
+        _query_params = []
+        if _params.get('as_at') is not None:  # noqa: E501
+            if isinstance(_params['as_at'], datetime):
+                _query_params.append(('asAt', _params['as_at'].strftime(self.api_client.configuration.datetime_format)))
+            else:
+                _query_params.append(('asAt', _params['as_at']))
+
+        if _params.get('page') is not None:  # noqa: E501
+            _query_params.append(('page', _params['page']))
+
+        if _params.get('limit') is not None:  # noqa: E501
+            _query_params.append(('limit', _params['limit']))
+
+        if _params.get('filter') is not None:  # noqa: E501
+            _query_params.append(('filter', _params['filter']))
+
+        if _params.get('sort_by') is not None:  # noqa: E501
+            _query_params.append(('sortBy', _params['sort_by']))
+            _collection_formats['sortBy'] = 'multi'
+
+        # process the header parameters
+        _header_params = dict(_params.get('_headers', {}))
+        # process the form parameters
+        _form_params = []
+        _files = {}
+        # process the body parameter
+        _body_params = None
+        # set the HTTP header `Accept`
+        _header_params['Accept'] = self.api_client.select_header_accept(
+            ['text/plain', 'application/json', 'text/json'])  # noqa: E501
+
+        # authentication setting
+        _auth_settings = ['oauth2']  # noqa: E501
+
+        _response_types_map = {
+            '200': "PagedResourceListOfComplianceRunV3PortfolioResultInfo",
+            '400': "LusidValidationProblemDetails",
+        }
+
+        return self.api_client.call_api(
+            '/api/compliance/v3/runs/portfolioresults', 'GET',
+            _path_params,
+            _query_params,
+            _header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            response_types_map=_response_types_map,
+            auth_settings=_auth_settings,
+            async_req=_params.get('async_req'),
+            _return_http_data_only=_params.get('_return_http_data_only'),  # noqa: E501
+            _preload_content=_params.get('_preload_content', True),
+            _request_timeout=_params.get('_request_timeout'),
+            opts=_params.get('opts'),
+            collection_formats=_collection_formats,
+            _request_auth=_params.get('_request_auth'))
+
+
+    @overload
     async def list_compliance_runs(self, as_at : Annotated[Optional[datetime], Field(description="Optional. The time at which to get results from. Default : latest")] = None, page : Annotated[Optional[StrictStr], Field( description="Optional. The pagination token to use to continue listing compliance runs from a previous call to list compliance runs.              This value is returned from the previous call. If a pagination token is provided the sortBy, filter, and asAt fields              must not have changed since the original request.")] = None, limit : Annotated[Optional[StrictInt], Field(description="Optional. When paginating, limit the number of returned results to this many.")] = None, filter : Annotated[Optional[StrictStr], Field( description="Optional. Expression to filter the result set. Read more about filtering results from LUSID here https://support.lusid.com/filtering-results-from-lusid.")] = None, sort_by : Annotated[Optional[List[StrictStr]], Field(description="Optional. A list of field names to sort by, each suffixed by \"ASC\" or \"DESC\"")] = None, **kwargs) -> PagedResourceListOfComplianceRunInfoV2:  # noqa: E501
         ...
 
@@ -2975,6 +4101,210 @@ class ComplianceApi:
 
         return self.api_client.call_api(
             '/api/compliance/runs', 'GET',
+            _path_params,
+            _query_params,
+            _header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            response_types_map=_response_types_map,
+            auth_settings=_auth_settings,
+            async_req=_params.get('async_req'),
+            _return_http_data_only=_params.get('_return_http_data_only'),  # noqa: E501
+            _preload_content=_params.get('_preload_content', True),
+            _request_timeout=_params.get('_request_timeout'),
+            opts=_params.get('opts'),
+            collection_formats=_collection_formats,
+            _request_auth=_params.get('_request_auth'))
+
+
+    @overload
+    async def list_compliance_runs_v3(self, as_at : Annotated[Optional[datetime], Field(description="Optional. The asAt datetime at which to list the runs. Default: latest.")] = None, page : Annotated[Optional[StrictStr], Field( description="Optional. The pagination token from a previous call.")] = None, limit : Annotated[Optional[StrictInt], Field(description="Optional. When paginating, limit the number of returned results to this many.")] = None, filter : Annotated[Optional[StrictStr], Field( description="Optional. Expression to filter the runs on RunType, Schedule, Status, InstigatedBy,              EvaluationEffectiveAt, EvaluationAsAt, InstigatedAt, CompletedAt or Id.")] = None, sort_by : Annotated[Optional[List[StrictStr]], Field(description="Optional. A list of field names to sort by, each suffixed by \"ASC\" or \"DESC\". Default: InstigatedAt DESC.")] = None, portfolio_scope : Annotated[Optional[StrictStr], Field( description="Optional. With portfolioCode, list only the runs that cover this portfolio.")] = None, portfolio_code : Annotated[Optional[StrictStr], Field( description="Optional. With portfolioScope, list only the runs that cover this portfolio.")] = None, **kwargs) -> PagedResourceListOfComplianceRunV3Info:  # noqa: E501
+        ...
+
+    @overload
+    def list_compliance_runs_v3(self, as_at : Annotated[Optional[datetime], Field(description="Optional. The asAt datetime at which to list the runs. Default: latest.")] = None, page : Annotated[Optional[StrictStr], Field( description="Optional. The pagination token from a previous call.")] = None, limit : Annotated[Optional[StrictInt], Field(description="Optional. When paginating, limit the number of returned results to this many.")] = None, filter : Annotated[Optional[StrictStr], Field( description="Optional. Expression to filter the runs on RunType, Schedule, Status, InstigatedBy,              EvaluationEffectiveAt, EvaluationAsAt, InstigatedAt, CompletedAt or Id.")] = None, sort_by : Annotated[Optional[List[StrictStr]], Field(description="Optional. A list of field names to sort by, each suffixed by \"ASC\" or \"DESC\". Default: InstigatedAt DESC.")] = None, portfolio_scope : Annotated[Optional[StrictStr], Field( description="Optional. With portfolioCode, list only the runs that cover this portfolio.")] = None, portfolio_code : Annotated[Optional[StrictStr], Field( description="Optional. With portfolioScope, list only the runs that cover this portfolio.")] = None, async_req: Optional[bool]=True, **kwargs) -> PagedResourceListOfComplianceRunV3Info:  # noqa: E501
+        ...
+
+    @validate_arguments
+    def list_compliance_runs_v3(self, as_at : Annotated[Optional[datetime], Field(description="Optional. The asAt datetime at which to list the runs. Default: latest.")] = None, page : Annotated[Optional[StrictStr], Field( description="Optional. The pagination token from a previous call.")] = None, limit : Annotated[Optional[StrictInt], Field(description="Optional. When paginating, limit the number of returned results to this many.")] = None, filter : Annotated[Optional[StrictStr], Field( description="Optional. Expression to filter the runs on RunType, Schedule, Status, InstigatedBy,              EvaluationEffectiveAt, EvaluationAsAt, InstigatedAt, CompletedAt or Id.")] = None, sort_by : Annotated[Optional[List[StrictStr]], Field(description="Optional. A list of field names to sort by, each suffixed by \"ASC\" or \"DESC\". Default: InstigatedAt DESC.")] = None, portfolio_scope : Annotated[Optional[StrictStr], Field( description="Optional. With portfolioCode, list only the runs that cover this portfolio.")] = None, portfolio_code : Annotated[Optional[StrictStr], Field( description="Optional. With portfolioScope, list only the runs that cover this portfolio.")] = None, async_req: Optional[bool]=None, **kwargs) -> Union[PagedResourceListOfComplianceRunV3Info, Awaitable[PagedResourceListOfComplianceRunV3Info]]:  # noqa: E501
+        """[EXPERIMENTAL] ListComplianceRunsV3: [EXPERIMENTAL] List saved V3 compliance runs.  # noqa: E501
+
+        Use this endpoint to list saved V3 compliance runs, newest first by default. Each run shows only the portfolios,  and their outcomes, that the caller is entitled to read. Supply both portfolioScope and portfolioCode to list  only the runs that cover that portfolio, which returns none if the caller is not entitled to read the portfolio;  filter on Status as well to find its in-progress runs.  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.list_compliance_runs_v3(as_at, page, limit, filter, sort_by, portfolio_scope, portfolio_code, async_req=True)
+        >>> result = thread.get()
+
+        :param as_at: Optional. The asAt datetime at which to list the runs. Default: latest.
+        :type as_at: datetime
+        :param page: Optional. The pagination token from a previous call.
+        :type page: str
+        :param limit: Optional. When paginating, limit the number of returned results to this many.
+        :type limit: int
+        :param filter: Optional. Expression to filter the runs on RunType, Schedule, Status, InstigatedBy,              EvaluationEffectiveAt, EvaluationAsAt, InstigatedAt, CompletedAt or Id.
+        :type filter: str
+        :param sort_by: Optional. A list of field names to sort by, each suffixed by \"ASC\" or \"DESC\". Default: InstigatedAt DESC.
+        :type sort_by: List[str]
+        :param portfolio_scope: Optional. With portfolioCode, list only the runs that cover this portfolio.
+        :type portfolio_scope: str
+        :param portfolio_code: Optional. With portfolioScope, list only the runs that cover this portfolio.
+        :type portfolio_code: str
+        :param async_req: Whether to execute the request asynchronously.
+        :type async_req: bool, optional
+        :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
+        :param opts: Configuration options for this request
+        :type opts: ConfigurationOptions, optional
+        :return: Returns the result object.
+                 If the method is called asynchronously,
+                 returns the request thread.
+        :rtype: PagedResourceListOfComplianceRunV3Info
+        """
+        kwargs['_return_http_data_only'] = True
+        if '_preload_content' in kwargs:
+            message = "Error! Please call the list_compliance_runs_v3_with_http_info method with `_preload_content` instead and obtain raw data from ApiResponse.raw_data"  # noqa: E501
+            raise ValueError(message)
+        if async_req is not None:
+            kwargs['async_req'] = async_req
+        return self.list_compliance_runs_v3_with_http_info(as_at, page, limit, filter, sort_by, portfolio_scope, portfolio_code, **kwargs)  # noqa: E501
+
+    @validate_arguments
+    def list_compliance_runs_v3_with_http_info(self, as_at : Annotated[Optional[datetime], Field(description="Optional. The asAt datetime at which to list the runs. Default: latest.")] = None, page : Annotated[Optional[StrictStr], Field( description="Optional. The pagination token from a previous call.")] = None, limit : Annotated[Optional[StrictInt], Field(description="Optional. When paginating, limit the number of returned results to this many.")] = None, filter : Annotated[Optional[StrictStr], Field( description="Optional. Expression to filter the runs on RunType, Schedule, Status, InstigatedBy,              EvaluationEffectiveAt, EvaluationAsAt, InstigatedAt, CompletedAt or Id.")] = None, sort_by : Annotated[Optional[List[StrictStr]], Field(description="Optional. A list of field names to sort by, each suffixed by \"ASC\" or \"DESC\". Default: InstigatedAt DESC.")] = None, portfolio_scope : Annotated[Optional[StrictStr], Field( description="Optional. With portfolioCode, list only the runs that cover this portfolio.")] = None, portfolio_code : Annotated[Optional[StrictStr], Field( description="Optional. With portfolioScope, list only the runs that cover this portfolio.")] = None, **kwargs) -> ApiResponse:  # noqa: E501
+        """[EXPERIMENTAL] ListComplianceRunsV3: [EXPERIMENTAL] List saved V3 compliance runs.  # noqa: E501
+
+        Use this endpoint to list saved V3 compliance runs, newest first by default. Each run shows only the portfolios,  and their outcomes, that the caller is entitled to read. Supply both portfolioScope and portfolioCode to list  only the runs that cover that portfolio, which returns none if the caller is not entitled to read the portfolio;  filter on Status as well to find its in-progress runs.  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.list_compliance_runs_v3_with_http_info(as_at, page, limit, filter, sort_by, portfolio_scope, portfolio_code, async_req=True)
+        >>> result = thread.get()
+
+        :param as_at: Optional. The asAt datetime at which to list the runs. Default: latest.
+        :type as_at: datetime
+        :param page: Optional. The pagination token from a previous call.
+        :type page: str
+        :param limit: Optional. When paginating, limit the number of returned results to this many.
+        :type limit: int
+        :param filter: Optional. Expression to filter the runs on RunType, Schedule, Status, InstigatedBy,              EvaluationEffectiveAt, EvaluationAsAt, InstigatedAt, CompletedAt or Id.
+        :type filter: str
+        :param sort_by: Optional. A list of field names to sort by, each suffixed by \"ASC\" or \"DESC\". Default: InstigatedAt DESC.
+        :type sort_by: List[str]
+        :param portfolio_scope: Optional. With portfolioCode, list only the runs that cover this portfolio.
+        :type portfolio_scope: str
+        :param portfolio_code: Optional. With portfolioScope, list only the runs that cover this portfolio.
+        :type portfolio_code: str
+        :param async_req: Whether to execute the request asynchronously.
+        :type async_req: bool, optional
+        :param _preload_content: if False, the ApiResponse.data will
+                                 be set to none and raw_data will store the
+                                 HTTP response body without reading/decoding.
+                                 Default is True.
+        :type _preload_content: bool, optional
+        :param _return_http_data_only: response data instead of ApiResponse
+                                       object with status code, headers, etc
+        :type _return_http_data_only: bool, optional
+        :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
+        :param opts: Configuration options for this request
+        :type opts: ConfigurationOptions, optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the authentication
+                              in the spec for a single request.
+        :type _request_auth: dict, optional
+        :type _content_type: string, optional: force content-type for the request
+        :return: Returns the result object.
+                 If the method is called asynchronously,
+                 returns the request thread.
+        :rtype: tuple(PagedResourceListOfComplianceRunV3Info, status_code(int), headers(HTTPHeaderDict))
+        """
+
+        _params = locals()
+
+        _all_params = [
+            'as_at',
+            'page',
+            'limit',
+            'filter',
+            'sort_by',
+            'portfolio_scope',
+            'portfolio_code'
+        ]
+        _all_params.extend(
+            [
+                'async_req',
+                '_return_http_data_only',
+                '_preload_content',
+                '_request_timeout',
+                '_request_auth',
+                '_content_type',
+                '_headers',
+                'opts'
+            ]
+        )
+
+        # validate the arguments
+        for _key, _val in _params['kwargs'].items():
+            if _key not in _all_params:
+                raise ApiTypeError(
+                    "Got an unexpected keyword argument '%s'"
+                    " to method list_compliance_runs_v3" % _key
+                )
+            _params[_key] = _val
+        del _params['kwargs']
+
+        _collection_formats = {}
+
+        # process the path parameters
+        _path_params = {}
+
+        # process the query parameters
+        _query_params = []
+        if _params.get('as_at') is not None:  # noqa: E501
+            if isinstance(_params['as_at'], datetime):
+                _query_params.append(('asAt', _params['as_at'].strftime(self.api_client.configuration.datetime_format)))
+            else:
+                _query_params.append(('asAt', _params['as_at']))
+
+        if _params.get('page') is not None:  # noqa: E501
+            _query_params.append(('page', _params['page']))
+
+        if _params.get('limit') is not None:  # noqa: E501
+            _query_params.append(('limit', _params['limit']))
+
+        if _params.get('filter') is not None:  # noqa: E501
+            _query_params.append(('filter', _params['filter']))
+
+        if _params.get('sort_by') is not None:  # noqa: E501
+            _query_params.append(('sortBy', _params['sort_by']))
+            _collection_formats['sortBy'] = 'multi'
+
+        if _params.get('portfolio_scope') is not None:  # noqa: E501
+            _query_params.append(('portfolioScope', _params['portfolio_scope']))
+
+        if _params.get('portfolio_code') is not None:  # noqa: E501
+            _query_params.append(('portfolioCode', _params['portfolio_code']))
+
+        # process the header parameters
+        _header_params = dict(_params.get('_headers', {}))
+        # process the form parameters
+        _form_params = []
+        _files = {}
+        # process the body parameter
+        _body_params = None
+        # set the HTTP header `Accept`
+        _header_params['Accept'] = self.api_client.select_header_accept(
+            ['text/plain', 'application/json', 'text/json'])  # noqa: E501
+
+        # authentication setting
+        _auth_settings = ['oauth2']  # noqa: E501
+
+        _response_types_map = {
+            '200': "PagedResourceListOfComplianceRunV3Info",
+            '400': "LusidValidationProblemDetails",
+        }
+
+        return self.api_client.call_api(
+            '/api/compliance/v3/runs', 'GET',
             _path_params,
             _query_params,
             _header_params,
@@ -3181,7 +4511,7 @@ class ComplianceApi:
 
     @validate_arguments
     def list_order_breach_history(self, as_at : Annotated[Optional[datetime], Field(description="Optional. The time at which to get results from. Default : latest")] = None, page : Annotated[Optional[StrictStr], Field( description="Optional. The pagination token to use to continue listing historical order breaches from a previous call to list historical order breaches.              This value is returned from the previous call. If a pagination token is provided the sortBy, filter, and asAt fields              must not have changed since the original request.")] = None, limit : Annotated[Optional[StrictInt], Field(description="Optional. When paginating, limit the number of returned results to this many.")] = None, filter : Annotated[Optional[StrictStr], Field( description="Optional. Expression to filter the result set. Read more about filtering results from LUSID here https://support.lusid.com/filtering-results-from-lusid.")] = None, sort_by : Annotated[Optional[List[StrictStr]], Field(description="Optional. A list of field names to sort by, each suffixed by \"ASC\" or \"DESC\"")] = None, async_req: Optional[bool]=None, **kwargs) -> Union[PagedResourceListOfOrderBreachHistory, Awaitable[PagedResourceListOfOrderBreachHistory]]:  # noqa: E501
-        """[EXPERIMENTAL] ListOrderBreachHistory: List Historical Order Breaches.  # noqa: E501
+        """[EARLY ACCESS] ListOrderBreachHistory: List Historical Order Breaches.  # noqa: E501
 
         Lists Order Ids and Run Ids of prior compliance runs, with the breached Rules Ids specified, or a subset with a filter.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
@@ -3220,7 +4550,7 @@ class ComplianceApi:
 
     @validate_arguments
     def list_order_breach_history_with_http_info(self, as_at : Annotated[Optional[datetime], Field(description="Optional. The time at which to get results from. Default : latest")] = None, page : Annotated[Optional[StrictStr], Field( description="Optional. The pagination token to use to continue listing historical order breaches from a previous call to list historical order breaches.              This value is returned from the previous call. If a pagination token is provided the sortBy, filter, and asAt fields              must not have changed since the original request.")] = None, limit : Annotated[Optional[StrictInt], Field(description="Optional. When paginating, limit the number of returned results to this many.")] = None, filter : Annotated[Optional[StrictStr], Field( description="Optional. Expression to filter the result set. Read more about filtering results from LUSID here https://support.lusid.com/filtering-results-from-lusid.")] = None, sort_by : Annotated[Optional[List[StrictStr]], Field(description="Optional. A list of field names to sort by, each suffixed by \"ASC\" or \"DESC\"")] = None, **kwargs) -> ApiResponse:  # noqa: E501
-        """[EXPERIMENTAL] ListOrderBreachHistory: List Historical Order Breaches.  # noqa: E501
+        """[EARLY ACCESS] ListOrderBreachHistory: List Historical Order Breaches.  # noqa: E501
 
         Lists Order Ids and Run Ids of prior compliance runs, with the breached Rules Ids specified, or a subset with a filter.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an

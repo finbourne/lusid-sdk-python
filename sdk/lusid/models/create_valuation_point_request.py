@@ -24,6 +24,7 @@ from pydantic.v1 import BaseModel, StrictStr, StrictInt, StrictBool, StrictFloat
 from datetime import datetime
 from lusid.models.bucket_set_seed_request import BucketSetSeedRequest
 from lusid.models.model_property import ModelProperty
+from lusid.models.resource_id import ResourceId
 
 class CreateValuationPointRequest(BaseModel):
     """
@@ -40,7 +41,8 @@ class CreateValuationPointRequest(BaseModel):
     valuations_as_at_override: Optional[datetime] = Field(default=None, description="The optional AsAt Override to use for performing valuations in the Valuation Point. Defaults to QueryAsAt.", alias="valuationsAsAtOverride")
     update_inclusion_date_nav_adjustments: Optional[StrictBool] = Field(default=None, description="Defaults to false. Set to true if you have the required licence and want the InclusionDate property values to be used to determine whether items should be automatically included in the post close activities.", alias="updateInclusionDateNavAdjustments")
     bucket_set_seeds: Optional[List[BucketSetSeedRequest]] = Field(default=None, description="Defaults to null. The closing balances to seed for bucket sets at this estimate valuation point, at most one per bucket set. While the valuation point is an estimate, each seeded bucket set's flow bucket values are its seed; finalising the valuation point stores them, and the next valuation point opens from them. A bucket set can only be seeded when the previous final valuation point has no values for it. The seed is trusted input: it is not reconciled to the share class NAVs.", alias="bucketSetSeeds")
-    __properties = ["valuationPointCode", "variant", "name", "effectiveAt", "queryAsAt", "properties", "applyClearDown", "holdingsAsAtOverride", "valuationsAsAtOverride", "updateInclusionDateNavAdjustments", "bucketSetSeeds"]
+    apply_deemed_disposals: Optional[List[ResourceId]] = Field(default=None, description="Defaults to none. The deemed disposal definitions, each given by scope and code, that this valuation point applies when it is struck, in the order they run. Each definition must exist and may be named once. Each estimate variant carries its own selection.", alias="applyDeemedDisposals")
+    __properties = ["valuationPointCode", "variant", "name", "effectiveAt", "queryAsAt", "properties", "applyClearDown", "holdingsAsAtOverride", "valuationsAsAtOverride", "updateInclusionDateNavAdjustments", "bucketSetSeeds", "applyDeemedDisposals"]
 
     class Config:
         """Pydantic configuration"""
@@ -88,6 +90,13 @@ class CreateValuationPointRequest(BaseModel):
                 if _item:
                     _items.append(_item.to_dict())
             _dict['bucketSetSeeds'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in apply_deemed_disposals (list)
+        _items = []
+        if self.apply_deemed_disposals:
+            for _item in self.apply_deemed_disposals:
+                if _item:
+                    _items.append(_item.to_dict())
+            _dict['applyDeemedDisposals'] = _items
         # set to None if variant (nullable) is None
         # and __fields_set__ contains the field
         if self.variant is None and "variant" in self.__fields_set__:
@@ -123,6 +132,11 @@ class CreateValuationPointRequest(BaseModel):
         if self.bucket_set_seeds is None and "bucket_set_seeds" in self.__fields_set__:
             _dict['bucketSetSeeds'] = None
 
+        # set to None if apply_deemed_disposals (nullable) is None
+        # and __fields_set__ contains the field
+        if self.apply_deemed_disposals is None and "apply_deemed_disposals" in self.__fields_set__:
+            _dict['applyDeemedDisposals'] = None
+
         return _dict
 
     @classmethod
@@ -150,7 +164,8 @@ class CreateValuationPointRequest(BaseModel):
             "holdings_as_at_override": obj.get("holdingsAsAtOverride"),
             "valuations_as_at_override": obj.get("valuationsAsAtOverride"),
             "update_inclusion_date_nav_adjustments": obj.get("updateInclusionDateNavAdjustments"),
-            "bucket_set_seeds": [BucketSetSeedRequest.from_dict(_item) for _item in obj.get("bucketSetSeeds")] if obj.get("bucketSetSeeds") is not None else None
+            "bucket_set_seeds": [BucketSetSeedRequest.from_dict(_item) for _item in obj.get("bucketSetSeeds")] if obj.get("bucketSetSeeds") is not None else None,
+            "apply_deemed_disposals": [ResourceId.from_dict(_item) for _item in obj.get("applyDeemedDisposals")] if obj.get("applyDeemedDisposals") is not None else None
         })
         return _obj
 

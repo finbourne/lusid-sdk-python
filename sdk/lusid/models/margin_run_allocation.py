@@ -25,12 +25,13 @@ from datetime import datetime
 
 class MarginRunAllocation(BaseModel):
     """
-    How far the allocation pass over a run's base calls got: whether it ran, how many calls it proposed collateral  for, and what it left out.  # noqa: E501
+    How far the allocation pass over a run's base calls got: whether it ran, how many calls it proposed collateral  for, how many swaps of posted collateral it found, and what it left out.  # noqa: E501
     """
     status:  StrictStr = Field(...,alias="status", description="How far the allocation pass got. One of Pending, Completed, Skipped or Failed.") 
     allocated_call_count: StrictInt = Field(description="How many calls the pass proposed collateral for.", alias="allocatedCallCount")
     detail:  Optional[StrictStr] = Field(None,alias="detail", description="Which calls the pass could not allocate and why, or why it failed. Null when every call that moves our collateral was allocated.") 
-    __properties = ["status", "allocatedCallCount", "detail"]
+    substitution_count: StrictInt = Field(description="How many swaps of posted collateral for cheaper free collateral the pass found. Zero when no agreement opted in or none had a worthwhile swap.", alias="substitutionCount")
+    __properties = ["status", "allocatedCallCount", "detail", "substitutionCount"]
 
     class Config:
         """Pydantic configuration"""
@@ -83,7 +84,8 @@ class MarginRunAllocation(BaseModel):
         _obj = MarginRunAllocation.parse_obj({
             "status": obj.get("status"),
             "allocated_call_count": obj.get("allocatedCallCount"),
-            "detail": obj.get("detail")
+            "detail": obj.get("detail"),
+            "substitution_count": obj.get("substitutionCount")
         })
         return _obj
 

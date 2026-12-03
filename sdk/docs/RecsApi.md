@@ -850,7 +850,7 @@ def main():
     scope = 'scope_example' # str | The scope of the rec definition.
     code = 'code_example' # str | The code of the rec definition. Together with the scope this uniquely identifies the rec definition.
     as_at = '2013-10-20T19:20:30+01:00' # datetime | The asAt datetime at which to retrieve the rec definition. Defaults to latest if not specified. (optional)
-    property_keys = ['property_keys_example'] # List[str] | A list of property keys from the 'RecDefinition' domain to decorate onto the rec              definition. These must have the format {domain}/{scope}/{code}, for example              'RecDefinition/Workflow/WorkflowId'. (optional)
+    property_keys = ['property_keys_example'] # List[str] | A list of property keys from the 'RecDefinition' domain to decorate onto the rec              definition. These must have the format {domain}/{scope}/{code}, for example              'RecDefinition/Workflow/WorkflowId'. If not supplied, all of the rec definition's properties are returned. (optional)
 
     try:
         # uncomment the below to set overrides at the request level
@@ -873,7 +873,7 @@ Name | Type | Description  | Notes
  **scope** | **str**| The scope of the rec definition. | 
  **code** | **str**| The code of the rec definition. Together with the scope this uniquely identifies the rec definition. | 
  **as_at** | **datetime**| The asAt datetime at which to retrieve the rec definition. Defaults to latest if not specified. | [optional] 
- **property_keys** | [**List[str]**](str.md)| A list of property keys from the &#39;RecDefinition&#39; domain to decorate onto the rec              definition. These must have the format {domain}/{scope}/{code}, for example              &#39;RecDefinition/Workflow/WorkflowId&#39;. | [optional] 
+ **property_keys** | [**List[str]**](str.md)| A list of property keys from the &#39;RecDefinition&#39; domain to decorate onto the rec              definition. These must have the format {domain}/{scope}/{code}, for example              &#39;RecDefinition/Workflow/WorkflowId&#39;. If not supplied, all of the rec definition&#39;s properties are returned. | [optional] 
 
 ### Return type
 

@@ -7,6 +7,7 @@ Method | HTTP request | Description
 [**create_processing_group**](ProcessingGroupApi.md#create_processing_group) | **POST** /api/processinggroups/{scope} | [EXPERIMENTAL] CreateProcessingGroup: Create a Processing Group.
 [**delete_processing_group**](ProcessingGroupApi.md#delete_processing_group) | **DELETE** /api/processinggroups/{scope}/{code} | [EXPERIMENTAL] DeleteProcessingGroup: Delete a Processing Group.
 [**get_processing_group**](ProcessingGroupApi.md#get_processing_group) | **GET** /api/processinggroups/{scope}/{code} | [EXPERIMENTAL] GetProcessingGroup: Get a Processing Group.
+[**get_processing_group_nav_points**](ProcessingGroupApi.md#get_processing_group_nav_points) | **GET** /api/processinggroups/{scope}/{code}/$navpoints | [EXPERIMENTAL] GetProcessingGroupNavPoints: Get the NAV points of a Processing Group with the members due at each.
 [**get_processing_group_next_scheduled_details**](ProcessingGroupApi.md#get_processing_group_next_scheduled_details) | **GET** /api/processinggroups/{scope}/{code}/schedule/$next | [EXPERIMENTAL] GetProcessingGroupNextScheduledDetails: Get the next scheduled date of a Processing Group.
 [**get_resolved_processing_group_schedule**](ProcessingGroupApi.md#get_resolved_processing_group_schedule) | **GET** /api/processinggroups/{scope}/{code}/schedule/$dates | [EXPERIMENTAL] GetResolvedProcessingGroupSchedule: Get the resolved schedule of a Processing Group.
 [**list_processing_groups**](ProcessingGroupApi.md#list_processing_groups) | **GET** /api/processinggroups | [EXPERIMENTAL] ListProcessingGroups: List Processing Groups.
@@ -304,12 +305,112 @@ Name | Type | Description  | Notes
 
 [Back to top](#) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to README](../README.md)
 
+# **get_processing_group_nav_points**
+> ProcessingGroupNavPoints get_processing_group_nav_points(scope, code, from_effective_at, to_effective_at, as_at=as_at)
+
+[EXPERIMENTAL] GetProcessingGroupNavPoints: Get the NAV points of a Processing Group with the members due at each.
+
+Resolve the Processing Group's NAV points in the given range, as GetResolvedProcessingGroupSchedule does, and the  members due at each: the fund list resolved at the NAV point, less the list exception filter, less funds whose  inception date is after the point, less member Removes, plus member Adds. A member Add at an instant with no other  NAV point is a point at which only the members added there are due. Each point also gives its NAV production  stage, its valuation date and the business day before it. Only funds the caller can read are returned. The  Processing Group's internal identifier is returned too, which runs and history are keyed on.  Fails if the reference list does not hold funds.
+
+### Example
+
+```python
+from lusid.exceptions import ApiException
+from lusid.extensions.configuration_options import ConfigurationOptions
+from lusid.models import *
+from pprint import pprint
+from lusid import (
+    SyncApiClientFactory,
+    ProcessingGroupApi
+)
+
+def main():
+
+    with open("secrets.json", "w") as file:
+        file.write('''
+    {
+        "api":
+        {
+            "tokenUrl":"<your-token-url>",
+            "lusidUrl":"https://<your-domain>.lusid.com/api",
+            "username":"<your-username>",
+            "password":"<your-password>",
+            "clientId":"<your-client-id>",
+            "clientSecret":"<your-client-secret>"
+        }
+    }''')
+
+    # Use the lusid SyncApiClientFactory to build Api instances with a configured api client
+    # By default this will read config from environment variables
+    # Then from a secrets.json file found in the current working directory
+
+    # uncomment the below to use configuration overrides
+    # opts = ConfigurationOptions();
+    # opts.total_timeout_ms = 30_000
+
+    # uncomment the below to use an api client factory with overrides
+    # api_client_factory = SyncApiClientFactory(opts=opts)
+
+    api_client_factory = SyncApiClientFactory()
+
+    # Enter a context with an instance of the SyncApiClientFactory to ensure the connection pool is closed after use
+    
+    # Create an instance of the API class
+    api_instance = api_client_factory.build(ProcessingGroupApi)
+    scope = 'scope_example' # str | The scope of the Processing Group.
+    code = 'code_example' # str | The code of the Processing Group.
+    from_effective_at = 'from_effective_at_example' # str | The inclusive start of the date range of the NAV points.
+    to_effective_at = 'to_effective_at_example' # str | The inclusive end of the date range of the NAV points. A date-only end on a group with times of day covers that whole day.
+    as_at = '2013-10-20T19:20:30+01:00' # datetime | The asAt datetime at which to read the Processing Group, its holiday calendars, its reference list and the funds. (optional)
+
+    try:
+        # uncomment the below to set overrides at the request level
+        # api_response =  api_instance.get_processing_group_nav_points(scope, code, from_effective_at, to_effective_at, as_at=as_at, opts=opts)
+
+        # [EXPERIMENTAL] GetProcessingGroupNavPoints: Get the NAV points of a Processing Group with the members due at each.
+        api_response = api_instance.get_processing_group_nav_points(scope, code, from_effective_at, to_effective_at, as_at=as_at)
+        pprint(api_response)
+
+    except ApiException as e:
+        print("Exception when calling ProcessingGroupApi->get_processing_group_nav_points: %s\n" % e)
+
+main()
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **scope** | **str**| The scope of the Processing Group. | 
+ **code** | **str**| The code of the Processing Group. | 
+ **from_effective_at** | **str**| The inclusive start of the date range of the NAV points. | 
+ **to_effective_at** | **str**| The inclusive end of the date range of the NAV points. A date-only end on a group with times of day covers that whole day. | 
+ **as_at** | **datetime**| The asAt datetime at which to read the Processing Group, its holiday calendars, its reference list and the funds. | [optional] 
+
+### Return type
+
+[**ProcessingGroupNavPoints**](ProcessingGroupNavPoints.md)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: text/plain, application/json, text/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | The NAV points within the range, each with the members due at it. |  -  |
+**400** | The details of the input related failure |  -  |
+**0** | Error response |  -  |
+
+[Back to top](#) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to README](../README.md)
+
 # **get_processing_group_next_scheduled_details**
 > ProcessingGroupNextScheduledDetails get_processing_group_next_scheduled_details(scope, code, effective_at, as_at=as_at)
 
 [EXPERIMENTAL] GetProcessingGroupNextScheduledDetails: Get the next scheduled date of a Processing Group.
 
-Return the first execution date strictly after the given date, bounded by the schedule's end,  together with the reference list resolved at that date.  Returns 404 if the schedule has no further dates or the referenced reference list no longer exists,  and fails rather than returning a date without a list if the list cannot be resolved.
+Return the first NAV point strictly after the given date, bounded by the ends of the schedule lines,  together with the reference list resolved at that point.  Returns 404 if the schedule has no further dates or the referenced reference list no longer exists,  and fails rather than returning a date without a list if the list cannot be resolved.
 
 ### Example
 
@@ -408,7 +509,7 @@ Name | Type | Description  | Notes
 
 [EXPERIMENTAL] GetResolvedProcessingGroupSchedule: Get the resolved schedule of a Processing Group.
 
-Resolve the Processing Group's schedule into the concrete set of execution dates that fall within the  given range, applying its tenor, roll convention, business-day convention and holiday calendars.
+Resolve the Processing Group's schedule lines into the NAV points that fall within the given range, applying  each line's tenor, roll convention, business-day convention, holiday calendars and times of day in the group's  time zone, then its date exceptions and extra NAV points. A group without times of day runs at UTC midnight on  each date; with times of day each point is its UTC instant, and a date-only end of the range covers that whole day.
 
 ### Example
 
@@ -610,7 +711,7 @@ Name | Type | Description  | Notes
 
 [EXPERIMENTAL] PatchProcessingGroup: Patch a Processing Group.
 
-Create or update certain fields (display name, description, schedule) for a particular Processing Group.  The behaviour is defined by the JSON Patch specification.    Currently supported fields are: DisplayName, Description, Schedule, WorkflowId, ListExceptionFilter.
+Create or update certain fields (display name, description, schedule or schedule lines, time zone, date exceptions,  extra NAV points, member overrides, workflow, run-as user, list exception filter) for a particular Processing Group.  The behaviour is defined by the JSON Patch specification.    Currently supported fields are: DisplayName, Description, Schedule, ScheduleLines, TimeZone, DateExceptions, ExtraNavPoints, MemberOverrides, WorkflowId, RunAsUserId, ListExceptionFilter.
 
 ### Example
 

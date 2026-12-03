@@ -30,10 +30,33 @@ class FundIdList(ReferenceList):
     FundIdList
     """
     values: List[ResourceId]
-    nav_type_codes_hint: Optional[List[StrictStr]] = Field(default=None, description="The NAV type codes this list nominates, in priority order; entries may contain '*' wildcards.  For each fund the first matching code the fund defines is picked, falling back to the fund's  primary (official) NAV type when the list is empty or nothing matches. Optional.", alias="navTypeCodesHint")
+    nav_type_codes_hint: Optional[List[StrictStr]] = Field(default=None, description="The NAV type codes this list nominates, in priority order; entries may contain '*' wildcards.  For each entry that names no NAV type of its own, the first matching code the fund defines is  picked. An empty hint picks the fund's primary (official) NAV type; when nothing matches,  NavTypeFallback decides. Optional.", alias="navTypeCodesHint")
+    entry_nav_type_codes: Optional[List[StrictStr]] = Field(default=None, description="The NAV type code each entry of Values runs on, by position, so the same fund can appear more than  once with different NAV types. An empty string leaves that entry to NavTypeCodesHint. Each other  code must be one the fund defines. Optional; when given it must have one element per entry of Values.", alias="entryNavTypeCodes")
+    nav_type_fallback:  Optional[StrictStr] = Field(None,alias="navTypeFallback", description="Available values: Primary, Exclude.") 
     reference_list_type:  StrictStr = Field(...,alias="referenceListType", description="The reference list values. Available values: PortfolioGroupIdList, PortfolioIdList, AddressKeyList, StringList, InstrumentList, DecimalList, PropertyList, FundIdList, FilteredFundIdList, FilteredPortfolioIdList, StringMapList.") 
     additional_properties: Dict[str, Any] = {}
-    __properties = ["referenceListType", "values", "navTypeCodesHint"]
+    __properties = ["referenceListType", "values", "navTypeCodesHint", "entryNavTypeCodes", "navTypeFallback"]
+
+    @validator('nav_type_fallback')
+    def nav_type_fallback_validate_enum(cls, value):
+        """Validates the enum"""
+
+        # Finbourne removed enum validation on all models except the
+        # oneOf-discriminator case: each oneOf variant declares a
+        # discriminator field (e.g. `type`, `launcherType`) whose enum has
+        # exactly one allowable value, which pydantic uses to route the
+        # union. We detect that shape here (single allowable value) — no
+        # manual class list, no hard-coded discriminator name.
+
+        if value is None:
+            return value
+
+        _allowed = ['Primary', 'Exclude']
+        if len(_allowed) != 1:
+            return value
+        if value not in _allowed:
+            raise ValueError(f"must be one of enum values {_allowed}")
+        return value
 
     @validator('reference_list_type')
     def reference_list_type_validate_enum(cls, value):
@@ -103,6 +126,11 @@ class FundIdList(ReferenceList):
         if self.nav_type_codes_hint is None and "nav_type_codes_hint" in self.__fields_set__:
             _dict['navTypeCodesHint'] = None
 
+        # set to None if entry_nav_type_codes (nullable) is None
+        # and __fields_set__ contains the field
+        if self.entry_nav_type_codes is None and "entry_nav_type_codes" in self.__fields_set__:
+            _dict['entryNavTypeCodes'] = None
+
         return _dict
 
     @classmethod
@@ -117,7 +145,9 @@ class FundIdList(ReferenceList):
         _obj = FundIdList.parse_obj({
             "reference_list_type": obj.get("referenceListType"),
             "values": [ResourceId.from_dict(_item) for _item in obj.get("values")] if obj.get("values") is not None else None,
-            "nav_type_codes_hint": obj.get("navTypeCodesHint")
+            "nav_type_codes_hint": obj.get("navTypeCodesHint"),
+            "entry_nav_type_codes": obj.get("entryNavTypeCodes"),
+            "nav_type_fallback": obj.get("navTypeFallback")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

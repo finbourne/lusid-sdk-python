@@ -32,9 +32,10 @@ class FlexibleLoanPricerOptions(ModelOptions):
     use_price_quote_for_clean_pv: Optional[StrictBool] = Field(default=None, description="If set to true the CleanPV calculation will be looking for a price quote (no default price is assumed). CleanPV will be calculated as Holding/Balance * priceQuote / quoteScaleFactor", alias="usePriceQuoteForCleanPV")
     exclude_income_from_pv: Optional[StrictBool] = Field(default=None, description="Read by a TotalReturnSwap whose asset leg has a ResetSchedule and whose underlying pays interest or coupons. If set to true the swap's PV leaves out the underlying's interest and coupon payments and adds the interest accrued on them to the valuation date instead, so CleanPV is the price return and PV is CleanPV + Accrued.", alias="excludeIncomeFromPV")
     funding_leg_accrued_only: Optional[StrictBool] = Field(default=None, description="Read by a TotalReturnSwap. If set to true the funding leg's PV is the interest it has accrued to the valuation date, in place of the coupons it has still to earn, so the swap carries no funding interest not yet earned: PV is the asset leg's PV plus the funding accrued, and CleanPV is PV less Accrued. A coupon already earned but not yet paid and a notional exchange keep the value they have with the option off. Under a funding notional reset the accrued is the re-struck one; an end-of-day valuation on a reset day whose reset is not yet stored re-strikes on the spot in its place, so the figure moves once that reset is stored. Supported by the price-return pricer (asset leg with a ResetSchedule) and by BondLookupPricer and FlexibleLoanPricer; refused for a swap without a ResetSchedule under ConstantTimeValueOfMoney or Discounting.", alias="fundingLegAccruedOnly")
+    apply_underlying_price_scale_factor: Optional[StrictBool] = Field(default=None, description="Read by a TotalReturnSwap whose asset leg has a ResetSchedule and whose asset is a FlexibleLoan. If set to true every price the swap reads for the loan (the spot, the stored resets, the cash flows and the events) that has no scale factor of its own on the quote is divided by the loan's TradingConventions PriceScaleFactor, whatever the UseInstrumentScaleFactorAsDefault pricing option. The swap's InitialPrice is then in the scaled units.", alias="applyUnderlyingPriceScaleFactor")
     model_options_type:  StrictStr = Field(...,alias="modelOptionsType", description="Available values: Invalid, OpaqueModelOptions, EmptyModelOptions, IndexModelOptions, FxForwardModelOptions, FundingLegModelOptions, EquityModelOptions, CdsModelOptions, FlexibleLoanPricerOptions, HullWhiteModelOptions, BondLookupModelOptions, BondForwardModelOptions, SimpleModelOptions, StripBondModelOptions.") 
     additional_properties: Dict[str, Any] = {}
-    __properties = ["modelOptionsType", "setCleanPVToZero", "usePriceQuoteForCleanPV", "excludeIncomeFromPV", "fundingLegAccruedOnly"]
+    __properties = ["modelOptionsType", "setCleanPVToZero", "usePriceQuoteForCleanPV", "excludeIncomeFromPV", "fundingLegAccruedOnly", "applyUnderlyingPriceScaleFactor"]
 
     @validator('model_options_type')
     def model_options_type_validate_enum(cls, value):
@@ -107,6 +108,11 @@ class FlexibleLoanPricerOptions(ModelOptions):
         if self.funding_leg_accrued_only is None and "funding_leg_accrued_only" in self.__fields_set__:
             _dict['fundingLegAccruedOnly'] = None
 
+        # set to None if apply_underlying_price_scale_factor (nullable) is None
+        # and __fields_set__ contains the field
+        if self.apply_underlying_price_scale_factor is None and "apply_underlying_price_scale_factor" in self.__fields_set__:
+            _dict['applyUnderlyingPriceScaleFactor'] = None
+
         return _dict
 
     @classmethod
@@ -123,7 +129,8 @@ class FlexibleLoanPricerOptions(ModelOptions):
             "set_clean_pvto_zero": obj.get("setCleanPVToZero"),
             "use_price_quote_for_clean_pv": obj.get("usePriceQuoteForCleanPV"),
             "exclude_income_from_pv": obj.get("excludeIncomeFromPV"),
-            "funding_leg_accrued_only": obj.get("fundingLegAccruedOnly")
+            "funding_leg_accrued_only": obj.get("fundingLegAccruedOnly"),
+            "apply_underlying_price_scale_factor": obj.get("applyUnderlyingPriceScaleFactor")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

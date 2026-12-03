@@ -18,6 +18,10 @@ Name | Type | Description | Notes
 **posting_id** | **str** | The identifier of the receipt posting on the investor&#39;s line. | [optional] 
 **settled_line_id** | **str** | The register line the receipt settled, as the booking posted it. Written by the booking, not by the caller; absent on a receipt recorded before the line was kept. | [optional] 
 **reference** | **str** | The caller&#39;s reference the receipt was recorded under, as sent. Absent on a receipt sent without one. | [optional] 
+**stands** | **bool** | Whether the receipt still stands. False once it has been reversed, which only a cure is: it then settles nothing. | [optional] 
+**is_cure** | **bool** | Whether the receipt cured a defaulted receivable: part of it settled what a Default moved to the defaulted state. | [optional] 
+**cured** | **float** | How much of what the receipt applied cured a defaulted receivable; 0 for any other receipt. | [optional] 
+**reversed_on** | **datetime** | The date the receipt&#39;s reversal was posted at, when it has been reversed. | [optional] 
 ## Example
 
 ```python
@@ -41,7 +45,13 @@ shortfall_written_off: Optional[Union[StrictFloat, StrictInt]] = # Replace with 
 posting_id: Optional[StrictStr] = "example_posting_id"
 settled_line_id: Optional[StrictStr] = "example_settled_line_id"
 reference: Optional[StrictStr] = "example_reference"
-allocation_event_receipt_instance = AllocationEventReceipt(investor_record_id=investor_record_id, amount=amount, receipt_date=receipt_date, applied=applied, refund=refund, payment_currency=payment_currency, payment_fx_rate=payment_fx_rate, fx_difference=fx_difference, bank_charge=bank_charge, bank_charge_bearer=bank_charge_bearer, shortfall_written_off=shortfall_written_off, posting_id=posting_id, settled_line_id=settled_line_id, reference=reference)
+stands: Optional[StrictBool] = # Replace with your value
+stands:Optional[StrictBool] = None
+is_cure: Optional[StrictBool] = # Replace with your value
+is_cure:Optional[StrictBool] = None
+cured: Optional[Union[StrictFloat, StrictInt]] = # Replace with your value
+reversed_on: Optional[datetime] = # Replace with your value
+allocation_event_receipt_instance = AllocationEventReceipt(investor_record_id=investor_record_id, amount=amount, receipt_date=receipt_date, applied=applied, refund=refund, payment_currency=payment_currency, payment_fx_rate=payment_fx_rate, fx_difference=fx_difference, bank_charge=bank_charge, bank_charge_bearer=bank_charge_bearer, shortfall_written_off=shortfall_written_off, posting_id=posting_id, settled_line_id=settled_line_id, reference=reference, stands=stands, is_cure=is_cure, cured=cured, reversed_on=reversed_on)
 
 ```
 

@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **nav_type_code** | **str** | The navTypeCode of the Fund Calendar Entry. This is the code of the NAV type that this Calendar Entry is associated with. | [optional] 
 **status** | **str** | The status of the Valuation Point. Available values: Undefined, Estimate, Final, Candidate, Rejected, Initialising, Unofficial. | 
 **apply_clear_down** | **bool** | Indicates whether a clear down was applied when the Valuation Point was created. | [optional] 
+**apply_deemed_disposals** | [**List[ResourceId]**](ResourceId.md) | The deemed disposal definitions this variant of the Valuation Point applies, in the order they run. Empty when it applies none. | [optional] 
 **effective_at** | **datetime** | The effective time of the Valuation Point. | 
 **previous** | [**PreviousValuationPoint**](PreviousValuationPoint.md) |  | [optional] 
 **variants** | [**List[EstimateVariant]**](EstimateVariant.md) | The variants of the Estimate Valuation Point.  | [optional] 
@@ -29,12 +30,13 @@ nav_type_code: Optional[StrictStr] = "example_nav_type_code"
 status: StrictStr = "example_status"
 apply_clear_down: Optional[StrictBool] = # Replace with your value
 apply_clear_down:Optional[StrictBool] = None
+apply_deemed_disposals: Optional[List[ResourceId]] = # Replace with your value
 effective_at: datetime = # Replace with your value
 previous: Optional[PreviousValuationPoint] = None
 variants: Optional[List[EstimateVariant]] = # Replace with your value
 staged_modifications: Optional[StagedModificationsInfo] = # Replace with your value
 links: Optional[List[Link]] = None
-revert_valuation_point_response_instance = RevertValuationPointResponse(href=href, valuation_point_code=valuation_point_code, nav_type_code=nav_type_code, status=status, apply_clear_down=apply_clear_down, effective_at=effective_at, previous=previous, variants=variants, staged_modifications=staged_modifications, links=links)
+revert_valuation_point_response_instance = RevertValuationPointResponse(href=href, valuation_point_code=valuation_point_code, nav_type_code=nav_type_code, status=status, apply_clear_down=apply_clear_down, apply_deemed_disposals=apply_deemed_disposals, effective_at=effective_at, previous=previous, variants=variants, staged_modifications=staged_modifications, links=links)
 
 ```
 

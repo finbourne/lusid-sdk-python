@@ -66,8 +66,9 @@ class OutputTransaction(BaseModel):
     cancel_date_time: Optional[datetime] = Field(default=None, description="If the transaction has been cancelled, the asAt datetime that the transaction was cancelled.", alias="cancelDateTime")
     realised_gain_loss: Optional[List[RealisedGainLoss]] = Field(default=None, description="The collection of realised gains or losses resulting from relevant transactions e.g. a sale transaction. The cost used in calculating the realised gain or loss is determined by the accounting method defined when the transaction portfolio is created.", alias="realisedGainLoss")
     holding_ids: Optional[List[StrictInt]] = Field(default=None, description="The collection of single identifiers for the holding within the portfolio. The holdingId is constructed from the LusidInstrumentId, sub-holding keys and currrency and is unique within the portfolio.", alias="holdingIds")
-    source_type:  Optional[StrictStr] = Field(None,alias="sourceType", description="The type of source that the transaction originated from. Available values: Unknown, InputTransaction, InstrumentEvent, HoldingAdjustment, OverriddenVirtualTransaction, Reversal.") 
+    source_type:  Optional[StrictStr] = Field(None,alias="sourceType", description="The type of source that the transaction originated from. Available values: Unknown, InputTransaction, InstrumentEvent, HoldingAdjustment, OverriddenVirtualTransaction, Reversal, HoldingEntitlement.") 
     source_instrument_event_id:  Optional[StrictStr] = Field(None,alias="sourceInstrumentEventId", description="The unique ID of the instrument event that the transaction is related to.") 
+    source_holding_entitlement_id:  Optional[StrictStr] = Field(None,alias="sourceHoldingEntitlementId", description="The unique ID of the holding entitlement that the transaction is from.") 
     custodian_account: Optional[CustodianAccount] = Field(default=None, alias="custodianAccount")
     transaction_group_id:  Optional[StrictStr] = Field(None,alias="transactionGroupId", description="The identifier for grouping economic events across multiple transactions") 
     resolved_transaction_type_details: Optional[TransactionTypeDetails] = Field(default=None, alias="resolvedTransactionTypeDetails")
@@ -89,7 +90,7 @@ class OutputTransaction(BaseModel):
     is_excluded: Optional[StrictBool] = Field(default=None, description="Whether the transaction was excluded from the portfolio's holdings by the portfolio's transaction exclusion filter.", alias="isExcluded")
     entity_links: Optional[List[TransactionEntityLink]] = Field(default=None, description="Links to the entities that manage this transaction.", alias="entityLinks")
     source_portfolio_id: Optional[ResourceId] = Field(default=None, alias="sourcePortfolioId")
-    __properties = ["transactionId", "type", "description", "instrumentIdentifiers", "instrumentScope", "instrumentUid", "transactionDate", "settlementDate", "units", "transactionAmount", "transactionPrice", "totalConsideration", "exchangeRate", "transactionToPortfolioRate", "transactionCurrency", "properties", "counterpartyId", "source", "transactionStatus", "entryDateTime", "cancelDateTime", "realisedGainLoss", "holdingIds", "sourceType", "sourceInstrumentEventId", "custodianAccount", "transactionGroupId", "resolvedTransactionTypeDetails", "grossTransactionAmount", "otcConfirmation", "orderId", "allocationId", "accountingDate", "economics", "dataModelMembership", "sequence", "sequencePriority", "settlementSummary", "version", "stagedModifications", "custodianEntries", "resolvedCustodianAccounts", "unresolvedCustodianAccounts", "isExcluded", "entityLinks", "sourcePortfolioId"]
+    __properties = ["transactionId", "type", "description", "instrumentIdentifiers", "instrumentScope", "instrumentUid", "transactionDate", "settlementDate", "units", "transactionAmount", "transactionPrice", "totalConsideration", "exchangeRate", "transactionToPortfolioRate", "transactionCurrency", "properties", "counterpartyId", "source", "transactionStatus", "entryDateTime", "cancelDateTime", "realisedGainLoss", "holdingIds", "sourceType", "sourceInstrumentEventId", "sourceHoldingEntitlementId", "custodianAccount", "transactionGroupId", "resolvedTransactionTypeDetails", "grossTransactionAmount", "otcConfirmation", "orderId", "allocationId", "accountingDate", "economics", "dataModelMembership", "sequence", "sequencePriority", "settlementSummary", "version", "stagedModifications", "custodianEntries", "resolvedCustodianAccounts", "unresolvedCustodianAccounts", "isExcluded", "entityLinks", "sourcePortfolioId"]
 
     @validator('transaction_status')
     def transaction_status_validate_enum(cls, value):
@@ -294,6 +295,11 @@ class OutputTransaction(BaseModel):
         if self.source_instrument_event_id is None and "source_instrument_event_id" in self.__fields_set__:
             _dict['sourceInstrumentEventId'] = None
 
+        # set to None if source_holding_entitlement_id (nullable) is None
+        # and __fields_set__ contains the field
+        if self.source_holding_entitlement_id is None and "source_holding_entitlement_id" in self.__fields_set__:
+            _dict['sourceHoldingEntitlementId'] = None
+
         # set to None if transaction_group_id (nullable) is None
         # and __fields_set__ contains the field
         if self.transaction_group_id is None and "transaction_group_id" in self.__fields_set__:
@@ -381,6 +387,7 @@ class OutputTransaction(BaseModel):
             "holding_ids": obj.get("holdingIds"),
             "source_type": obj.get("sourceType"),
             "source_instrument_event_id": obj.get("sourceInstrumentEventId"),
+            "source_holding_entitlement_id": obj.get("sourceHoldingEntitlementId"),
             "custodian_account": CustodianAccount.from_dict(obj.get("custodianAccount")) if obj.get("custodianAccount") is not None else None,
             "transaction_group_id": obj.get("transactionGroupId"),
             "resolved_transaction_type_details": TransactionTypeDetails.from_dict(obj.get("resolvedTransactionTypeDetails")) if obj.get("resolvedTransactionTypeDetails") is not None else None,

@@ -25,6 +25,7 @@ from datetime import datetime
 from lusid.models.estimate_variant import EstimateVariant
 from lusid.models.link import Link
 from lusid.models.previous_valuation_point import PreviousValuationPoint
+from lusid.models.resource_id import ResourceId
 from lusid.models.staged_modifications_info import StagedModificationsInfo
 
 class RevertValuationPointResponse(BaseModel):
@@ -36,12 +37,13 @@ class RevertValuationPointResponse(BaseModel):
     nav_type_code:  Optional[StrictStr] = Field(None,alias="navTypeCode", description="The navTypeCode of the Fund Calendar Entry. This is the code of the NAV type that this Calendar Entry is associated with.") 
     status:  StrictStr = Field(...,alias="status", description="The status of the Valuation Point. Available values: Undefined, Estimate, Final, Candidate, Rejected, Initialising, Unofficial.") 
     apply_clear_down: Optional[StrictBool] = Field(default=None, description="Indicates whether a clear down was applied when the Valuation Point was created.", alias="applyClearDown")
+    apply_deemed_disposals: Optional[List[ResourceId]] = Field(default=None, description="The deemed disposal definitions this variant of the Valuation Point applies, in the order they run. Empty when it applies none.", alias="applyDeemedDisposals")
     effective_at: datetime = Field(description="The effective time of the Valuation Point.", alias="effectiveAt")
     previous: Optional[PreviousValuationPoint] = None
     variants: Optional[List[EstimateVariant]] = Field(default=None, description="The variants of the Estimate Valuation Point. ")
     staged_modifications: Optional[StagedModificationsInfo] = Field(default=None, alias="stagedModifications")
     links: Optional[List[Link]] = None
-    __properties = ["href", "valuationPointCode", "navTypeCode", "status", "applyClearDown", "effectiveAt", "previous", "variants", "stagedModifications", "links"]
+    __properties = ["href", "valuationPointCode", "navTypeCode", "status", "applyClearDown", "applyDeemedDisposals", "effectiveAt", "previous", "variants", "stagedModifications", "links"]
 
     class Config:
         """Pydantic configuration"""
@@ -75,6 +77,13 @@ class RevertValuationPointResponse(BaseModel):
                           exclude={
                           },
                           exclude_none=True)
+        # override the default output from pydantic by calling `to_dict()` of each item in apply_deemed_disposals (list)
+        _items = []
+        if self.apply_deemed_disposals:
+            for _item in self.apply_deemed_disposals:
+                if _item:
+                    _items.append(_item.to_dict())
+            _dict['applyDeemedDisposals'] = _items
         # override the default output from pydantic by calling `to_dict()` of previous
         if self.previous:
             _dict['previous'] = self.previous.to_dict()
@@ -110,6 +119,11 @@ class RevertValuationPointResponse(BaseModel):
         if self.nav_type_code is None and "nav_type_code" in self.__fields_set__:
             _dict['navTypeCode'] = None
 
+        # set to None if apply_deemed_disposals (nullable) is None
+        # and __fields_set__ contains the field
+        if self.apply_deemed_disposals is None and "apply_deemed_disposals" in self.__fields_set__:
+            _dict['applyDeemedDisposals'] = None
+
         # set to None if variants (nullable) is None
         # and __fields_set__ contains the field
         if self.variants is None and "variants" in self.__fields_set__:
@@ -137,6 +151,7 @@ class RevertValuationPointResponse(BaseModel):
             "nav_type_code": obj.get("navTypeCode"),
             "status": obj.get("status"),
             "apply_clear_down": obj.get("applyClearDown"),
+            "apply_deemed_disposals": [ResourceId.from_dict(_item) for _item in obj.get("applyDeemedDisposals")] if obj.get("applyDeemedDisposals") is not None else None,
             "effective_at": obj.get("effectiveAt"),
             "previous": PreviousValuationPoint.from_dict(obj.get("previous")) if obj.get("previous") is not None else None,
             "variants": [EstimateVariant.from_dict(_item) for _item in obj.get("variants")] if obj.get("variants") is not None else None,

@@ -4,7 +4,7 @@ One child position or cash movement produced by a holding entitlement.
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**leg_id** | **str** | The identifier of this leg, unique within the entitlement and included in the identifiers of the transactions it produces | [optional] 
+**leg_id** | **str** | The identifier of this leg, unique within the entitlement and included in the identifiers of the transactions it produces. It must not contain &#39;-&#39; | [optional] 
 **instrument_scope** | **str** | The scope of the instrument this leg receives. Given together with the instrument identifier | [optional] 
 **instrument_id** | **str** | The LUSID instrument identifier of the instrument this leg receives. Required for CarryCost, ReceiveAndSell, ReceiveInterestInKind and ReceiveDividendInKind, optional for RealiseAtAmount where its absence settles the proceeds to cash, and absent for every treatment that produces no position | [optional] 
 **units** | **float** | The units this leg receives. Required where the leg names an instrument and absent where it does not | [optional] 

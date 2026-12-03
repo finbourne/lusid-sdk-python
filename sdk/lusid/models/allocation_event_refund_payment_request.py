@@ -29,9 +29,10 @@ class AllocationEventRefundPaymentRequest(BaseModel):
     """
     investor_record_id:  StrictStr = Field(...,alias="investorRecordId", description="The investor record the refund is paid to.") 
     amount: Union[StrictFloat, StrictInt] = Field(description="The amount paid, in the event currency. Must be positive, no finer than the currency's minor unit, and no more than the refund still payable to the investor record on the event.")
-    paid_date: datetime = Field(description="The date the cash was paid out. Not before the receipt that created the refund payable.", alias="paidDate")
+    paid_date: datetime = Field(description="The date the cash was paid out. Not before the receipt that created the refund payable, and not in a closed period (a Final or Candidate valuation point ending on or after it).", alias="paidDate")
     reference:  StrictStr = Field(...,alias="reference", description="The caller's reference for the payment, for instance a payment instruction id. Posting the same reference again returns the event unchanged and writes nothing.") 
-    __properties = ["investorRecordId", "amount", "paidDate", "reference"]
+    commitment_line_id:  Optional[StrictStr] = Field(None,alias="commitmentLineId", description="The commitment line whose refund is paid. Optional when only one of the investor record's lines has a refund owed on the event; required when several do.") 
+    __properties = ["investorRecordId", "amount", "paidDate", "reference", "commitmentLineId"]
 
     class Config:
         """Pydantic configuration"""
@@ -65,6 +66,11 @@ class AllocationEventRefundPaymentRequest(BaseModel):
                           exclude={
                           },
                           exclude_none=True)
+        # set to None if commitment_line_id (nullable) is None
+        # and __fields_set__ contains the field
+        if self.commitment_line_id is None and "commitment_line_id" in self.__fields_set__:
+            _dict['commitmentLineId'] = None
+
         return _dict
 
     @classmethod
@@ -80,7 +86,8 @@ class AllocationEventRefundPaymentRequest(BaseModel):
             "investor_record_id": obj.get("investorRecordId"),
             "amount": obj.get("amount"),
             "paid_date": obj.get("paidDate"),
-            "reference": obj.get("reference")
+            "reference": obj.get("reference"),
+            "commitment_line_id": obj.get("commitmentLineId")
         })
         return _obj
 

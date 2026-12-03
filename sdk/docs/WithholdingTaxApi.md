@@ -4,10 +4,13 @@ All URIs are relative to *https://fbn-prd.lusid.com/api*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**batch_delete_withholding_tax_claim_deadlines**](WithholdingTaxApi.md#batch_delete_withholding_tax_claim_deadlines) | **POST** /api/withholdingtax/claimdeadlines/{scope}/{code}/$batchDelete | [EARLY ACCESS] BatchDeleteWithholdingTaxClaimDeadlines: Batch delete Withholding Tax claim deadlines from a claim deadline dataset.
 [**batch_delete_withholding_tax_de_minimis_cut_offs**](WithholdingTaxApi.md#batch_delete_withholding_tax_de_minimis_cut_offs) | **POST** /api/withholdingtax/deminimiscutoffs/{scope}/{code}/$batchDelete | [EARLY ACCESS] BatchDeleteWithholdingTaxDeMinimisCutOffs: Batch delete Withholding Tax de minimis cut-offs from a cut-off dataset.
 [**batch_delete_withholding_tax_rates**](WithholdingTaxApi.md#batch_delete_withholding_tax_rates) | **POST** /api/withholdingtax/rates/{scope}/{code}/$batchDelete | [EARLY ACCESS] BatchDeleteWithholdingTaxRates: Batch delete Withholding Tax rate rows from a rate dataset.
+[**batch_upsert_withholding_tax_claim_deadlines**](WithholdingTaxApi.md#batch_upsert_withholding_tax_claim_deadlines) | **POST** /api/withholdingtax/claimdeadlines/{scope}/{code}/$batchUpsert | [EARLY ACCESS] BatchUpsertWithholdingTaxClaimDeadlines: Batch upsert Withholding Tax claim deadlines.
 [**batch_upsert_withholding_tax_de_minimis_cut_offs**](WithholdingTaxApi.md#batch_upsert_withholding_tax_de_minimis_cut_offs) | **POST** /api/withholdingtax/deminimiscutoffs/{scope}/{code}/$batchUpsert | [EARLY ACCESS] BatchUpsertWithholdingTaxDeMinimisCutOffs: Batch upsert Withholding Tax de minimis cut-offs.
 [**batch_upsert_withholding_tax_rates**](WithholdingTaxApi.md#batch_upsert_withholding_tax_rates) | **POST** /api/withholdingtax/rates/{scope}/{code}/$batchUpsert | [EARLY ACCESS] BatchUpsertWithholdingTaxRates: Batch upsert Withholding Tax rate rows, applying the write-time gates before any row lands.
+[**create_withholding_tax_claim_deadline_dataset_definition**](WithholdingTaxApi.md#create_withholding_tax_claim_deadline_dataset_definition) | **POST** /api/withholdingtax/datasetdefinitions/claimdeadline | [EARLY ACCESS] CreateWithholdingTaxClaimDeadlineDatasetDefinition: Create a Withholding Tax claim deadline dataset definition.
 [**create_withholding_tax_dataset_definitions**](WithholdingTaxApi.md#create_withholding_tax_dataset_definitions) | **POST** /api/withholdingtax/datasetdefinitions | [EARLY ACCESS] CreateWithholdingTaxDatasetDefinitions: Create the Withholding Tax dataset definitions.
 [**create_withholding_tax_de_minimis_cut_off_dataset_definition**](WithholdingTaxApi.md#create_withholding_tax_de_minimis_cut_off_dataset_definition) | **POST** /api/withholdingtax/datasetdefinitions/deminimiscutoff | [EARLY ACCESS] CreateWithholdingTaxDeMinimisCutOffDatasetDefinition: Create a Withholding Tax de minimis cut-off dataset definition.
 [**delete_withholding_tax_configuration**](WithholdingTaxApi.md#delete_withholding_tax_configuration) | **DELETE** /api/withholdingtax/configurations/{scope}/{code} | [EARLY ACCESS] DeleteWithholdingTaxConfiguration: Delete a Withholding Tax Configuration.
@@ -21,6 +24,104 @@ Method | HTTP request | Description
 [**resolve_withholding_tax**](WithholdingTaxApi.md#resolve_withholding_tax) | **POST** /api/withholdingtax/$resolve | [EARLY ACCESS] ResolveWithholdingTax: Resolve the Withholding Tax rate that booking would apply.
 [**upsert_withholding_tax_configuration**](WithholdingTaxApi.md#upsert_withholding_tax_configuration) | **POST** /api/withholdingtax/configurations/{scope}/{code} | [EARLY ACCESS] UpsertWithholdingTaxConfiguration: Upsert a Withholding Tax Configuration.
 
+
+# **batch_delete_withholding_tax_claim_deadlines**
+> BatchDeleteRelationalDataResponse batch_delete_withholding_tax_claim_deadlines(scope, code, request_body, success_mode=success_mode)
+
+[EARLY ACCESS] BatchDeleteWithholdingTaxClaimDeadlines: Batch delete Withholding Tax claim deadlines from a claim deadline dataset.
+
+Delete rows of a claim deadline dataset. A row is named by its fund, its tax market and its effectiveAt.  Leave out the fund to name the row that applies to every fund; no other row is deleted. There is no  effectiveTo field: a deadline stops when its row is deleted or superseded.                The dataset must have been created as a claim deadline dataset, and its fields must be unchanged since.  A batch holds at most 5,000 rows. Deletes are bitemporal, so rows stay readable at a prior asAt.
+
+### Example
+
+```python
+from lusid.exceptions import ApiException
+from lusid.extensions.configuration_options import ConfigurationOptions
+from lusid.models import *
+from pprint import pprint
+from lusid import (
+    SyncApiClientFactory,
+    WithholdingTaxApi
+)
+
+def main():
+
+    with open("secrets.json", "w") as file:
+        file.write('''
+    {
+        "api":
+        {
+            "tokenUrl":"<your-token-url>",
+            "lusidUrl":"https://<your-domain>.lusid.com/api",
+            "username":"<your-username>",
+            "password":"<your-password>",
+            "clientId":"<your-client-id>",
+            "clientSecret":"<your-client-secret>"
+        }
+    }''')
+
+    # Use the lusid SyncApiClientFactory to build Api instances with a configured api client
+    # By default this will read config from environment variables
+    # Then from a secrets.json file found in the current working directory
+
+    # uncomment the below to use configuration overrides
+    # opts = ConfigurationOptions();
+    # opts.total_timeout_ms = 30_000
+
+    # uncomment the below to use an api client factory with overrides
+    # api_client_factory = SyncApiClientFactory(opts=opts)
+
+    api_client_factory = SyncApiClientFactory()
+
+    # Enter a context with an instance of the SyncApiClientFactory to ensure the connection pool is closed after use
+    
+    # Create an instance of the API class
+    api_instance = api_client_factory.build(WithholdingTaxApi)
+    scope = 'scope_example' # str | The Scope of the claim deadline dataset's relational dataset definition.
+    code = 'code_example' # str | The Code of the claim deadline dataset's relational dataset definition.
+    request_body = {"gb-corporate-fund-ch":{"fund":{"scope":"Funds","code":"GBCorporateFund"},"taxMarket":"CH","effectiveAt":"2026-01-01T00:00:00.0000000+00:00"}} # Dict[str, DeleteWithholdingTaxClaimDeadlineRequest] | The claim deadlines to delete, keyed by a correlation id echoed back in the response. A               claim deadline is named by its fund, its tax market and its effectiveAt.
+    success_mode = 'Atomic' # str | Atomic or Partial; defaults to Atomic. In Partial mode failures are returned               in the response body with a 200 status. (optional) (default to 'Atomic')
+
+    try:
+        # uncomment the below to set overrides at the request level
+        # api_response =  api_instance.batch_delete_withholding_tax_claim_deadlines(scope, code, request_body, success_mode=success_mode, opts=opts)
+
+        # [EARLY ACCESS] BatchDeleteWithholdingTaxClaimDeadlines: Batch delete Withholding Tax claim deadlines from a claim deadline dataset.
+        api_response = api_instance.batch_delete_withholding_tax_claim_deadlines(scope, code, request_body, success_mode=success_mode)
+        pprint(api_response)
+
+    except ApiException as e:
+        print("Exception when calling WithholdingTaxApi->batch_delete_withholding_tax_claim_deadlines: %s\n" % e)
+
+main()
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **scope** | **str**| The Scope of the claim deadline dataset&#39;s relational dataset definition. | 
+ **code** | **str**| The Code of the claim deadline dataset&#39;s relational dataset definition. | 
+ **request_body** | [**Dict[str, DeleteWithholdingTaxClaimDeadlineRequest]**](DeleteWithholdingTaxClaimDeadlineRequest.md)| The claim deadlines to delete, keyed by a correlation id echoed back in the response. A               claim deadline is named by its fund, its tax market and its effectiveAt. | 
+ **success_mode** | **str**| Atomic or Partial; defaults to Atomic. In Partial mode failures are returned               in the response body with a 200 status. | [optional] [default to &#39;Atomic&#39;]
+
+### Return type
+
+[**BatchDeleteRelationalDataResponse**](BatchDeleteRelationalDataResponse.md)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json-patch+json, application/json, text/json, application/*+json
+ - **Accept**: text/plain, application/json, text/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | The asAt datetime of each Withholding Tax claim deadline that was deleted. |  -  |
+**400** | The details of the input related failure |  -  |
+**0** | Error response |  -  |
+
+[Back to top](#) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to README](../README.md)
 
 # **batch_delete_withholding_tax_de_minimis_cut_offs**
 > BatchDeleteRelationalDataResponse batch_delete_withholding_tax_de_minimis_cut_offs(scope, code, request_body, success_mode=success_mode)
@@ -220,6 +321,104 @@ Name | Type | Description  | Notes
 
 [Back to top](#) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to README](../README.md)
 
+# **batch_upsert_withholding_tax_claim_deadlines**
+> BatchUpsertWithholdingTaxClaimDeadlinesResponse batch_upsert_withholding_tax_claim_deadlines(scope, code, request_body, success_mode=success_mode)
+
+[EARLY ACCESS] BatchUpsertWithholdingTaxClaimDeadlines: Batch upsert Withholding Tax claim deadlines.
+
+Upsert rows of a claim deadline dataset. A row holds the whole number of months after which a Withholding Tax  reclaim claim expires, and the date the months count from: the pay date of the claim, or the end of the  calendar year of the pay date. Every row names a tax market. A row with no fund applies to every fund.                Row identity is the fund and the tax market plus effectiveAt; a deadline is superseded by loading a row with a  later effectiveAt for the same fund and tax market. The dataset must have been created as a claim deadline  dataset, and its fields must be unchanged since. A batch holds at most 5,000 rows. To read the rows, query the  relational dataset.
+
+### Example
+
+```python
+from lusid.exceptions import ApiException
+from lusid.extensions.configuration_options import ConfigurationOptions
+from lusid.models import *
+from pprint import pprint
+from lusid import (
+    SyncApiClientFactory,
+    WithholdingTaxApi
+)
+
+def main():
+
+    with open("secrets.json", "w") as file:
+        file.write('''
+    {
+        "api":
+        {
+            "tokenUrl":"<your-token-url>",
+            "lusidUrl":"https://<your-domain>.lusid.com/api",
+            "username":"<your-username>",
+            "password":"<your-password>",
+            "clientId":"<your-client-id>",
+            "clientSecret":"<your-client-secret>"
+        }
+    }''')
+
+    # Use the lusid SyncApiClientFactory to build Api instances with a configured api client
+    # By default this will read config from environment variables
+    # Then from a secrets.json file found in the current working directory
+
+    # uncomment the below to use configuration overrides
+    # opts = ConfigurationOptions();
+    # opts.total_timeout_ms = 30_000
+
+    # uncomment the below to use an api client factory with overrides
+    # api_client_factory = SyncApiClientFactory(opts=opts)
+
+    api_client_factory = SyncApiClientFactory()
+
+    # Enter a context with an instance of the SyncApiClientFactory to ensure the connection pool is closed after use
+    
+    # Create an instance of the API class
+    api_instance = api_client_factory.build(WithholdingTaxApi)
+    scope = 'scope_example' # str | The Scope of the claim deadline dataset's relational dataset definition.
+    code = 'code_example' # str | The Code of the claim deadline dataset's relational dataset definition.
+    request_body = {"ch":{"taxMarket":"CH","effectiveAt":"2026-01-01T00:00:00.0000000+00:00","deadlineMonths":36,"deadlineBasis":"EndOfPayDateYear"},"gb-corporate-fund-ch":{"fund":{"scope":"Funds","code":"GBCorporateFund"},"taxMarket":"CH","effectiveAt":"2026-01-01T00:00:00.0000000+00:00","deadlineMonths":24,"deadlineBasis":"PayDate"}} # Dict[str, UpsertWithholdingTaxClaimDeadlineRequest] | The claim deadlines to upsert, keyed by a correlation id echoed back in the response.
+    success_mode = 'Atomic' # str | Atomic or Partial; defaults to Atomic. In Partial mode failures are returned               in the response body with a 200 status. (optional) (default to 'Atomic')
+
+    try:
+        # uncomment the below to set overrides at the request level
+        # api_response =  api_instance.batch_upsert_withholding_tax_claim_deadlines(scope, code, request_body, success_mode=success_mode, opts=opts)
+
+        # [EARLY ACCESS] BatchUpsertWithholdingTaxClaimDeadlines: Batch upsert Withholding Tax claim deadlines.
+        api_response = api_instance.batch_upsert_withholding_tax_claim_deadlines(scope, code, request_body, success_mode=success_mode)
+        pprint(api_response)
+
+    except ApiException as e:
+        print("Exception when calling WithholdingTaxApi->batch_upsert_withholding_tax_claim_deadlines: %s\n" % e)
+
+main()
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **scope** | **str**| The Scope of the claim deadline dataset&#39;s relational dataset definition. | 
+ **code** | **str**| The Code of the claim deadline dataset&#39;s relational dataset definition. | 
+ **request_body** | [**Dict[str, UpsertWithholdingTaxClaimDeadlineRequest]**](UpsertWithholdingTaxClaimDeadlineRequest.md)| The claim deadlines to upsert, keyed by a correlation id echoed back in the response. | 
+ **success_mode** | **str**| Atomic or Partial; defaults to Atomic. In Partial mode failures are returned               in the response body with a 200 status. | [optional] [default to &#39;Atomic&#39;]
+
+### Return type
+
+[**BatchUpsertWithholdingTaxClaimDeadlinesResponse**](BatchUpsertWithholdingTaxClaimDeadlinesResponse.md)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json-patch+json, application/json, text/json, application/*+json
+ - **Accept**: text/plain, application/json, text/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | The Withholding Tax claim deadlines that were upserted. |  -  |
+**400** | The details of the input related failure |  -  |
+**0** | Error response |  -  |
+
+[Back to top](#) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to README](../README.md)
+
 # **batch_upsert_withholding_tax_de_minimis_cut_offs**
 > BatchUpsertWithholdingTaxDeMinimisCutOffsResponse batch_upsert_withholding_tax_de_minimis_cut_offs(scope, code, request_body, success_mode=success_mode)
 
@@ -413,6 +612,103 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | The Withholding Tax rate rows that were upserted. |  -  |
+**400** | The details of the input related failure |  -  |
+**0** | Error response |  -  |
+
+[Back to top](#) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to README](../README.md)
+
+# **create_withholding_tax_claim_deadline_dataset_definition**
+> WithholdingTaxDataset create_withholding_tax_claim_deadline_dataset_definition(create_withholding_tax_claim_deadline_dataset_request)
+
+[EARLY ACCESS] CreateWithholdingTaxClaimDeadlineDatasetDefinition: Create a Withholding Tax claim deadline dataset definition.
+
+Create one relational dataset definition that holds claim deadlines: the number of months after which a  Withholding Tax reclaim claim expires, by tax market and fund. The months count from the claim's pay date, or  from the end of the calendar year of its pay date.                The definition is constructed rather than accepted as given, and it has no customer-defined dimensions. LUSID  adds its fields: taxMarket as a required series identifier, fundScope and fundCode as optional series  identifiers, and deadlineMonths and deadlineBasis as required value fields. A row that leaves out fundScope  and fundCode applies to every fund. The tax market of a claim is the country of the instrument that paid the  income, not the tax country of the holder.
+
+### Example
+
+```python
+from lusid.exceptions import ApiException
+from lusid.extensions.configuration_options import ConfigurationOptions
+from lusid.models import *
+from pprint import pprint
+from lusid import (
+    SyncApiClientFactory,
+    WithholdingTaxApi
+)
+
+def main():
+
+    with open("secrets.json", "w") as file:
+        file.write('''
+    {
+        "api":
+        {
+            "tokenUrl":"<your-token-url>",
+            "lusidUrl":"https://<your-domain>.lusid.com/api",
+            "username":"<your-username>",
+            "password":"<your-password>",
+            "clientId":"<your-client-id>",
+            "clientSecret":"<your-client-secret>"
+        }
+    }''')
+
+    # Use the lusid SyncApiClientFactory to build Api instances with a configured api client
+    # By default this will read config from environment variables
+    # Then from a secrets.json file found in the current working directory
+
+    # uncomment the below to use configuration overrides
+    # opts = ConfigurationOptions();
+    # opts.total_timeout_ms = 30_000
+
+    # uncomment the below to use an api client factory with overrides
+    # api_client_factory = SyncApiClientFactory(opts=opts)
+
+    api_client_factory = SyncApiClientFactory()
+
+    # Enter a context with an instance of the SyncApiClientFactory to ensure the connection pool is closed after use
+    
+    # Create an instance of the API class
+    api_instance = api_client_factory.build(WithholdingTaxApi)
+
+    # Objects can be created either via the class constructor, or using the 'from_dict' or 'from_json' methods
+    # Change the lines below to switch approach
+    # create_withholding_tax_claim_deadline_dataset_request = CreateWithholdingTaxClaimDeadlineDatasetRequest.from_json("")
+    # create_withholding_tax_claim_deadline_dataset_request = CreateWithholdingTaxClaimDeadlineDatasetRequest.from_dict({})
+    create_withholding_tax_claim_deadline_dataset_request = CreateWithholdingTaxClaimDeadlineDatasetRequest()
+
+    try:
+        # uncomment the below to set overrides at the request level
+        # api_response =  api_instance.create_withholding_tax_claim_deadline_dataset_definition(create_withholding_tax_claim_deadline_dataset_request, opts=opts)
+
+        # [EARLY ACCESS] CreateWithholdingTaxClaimDeadlineDatasetDefinition: Create a Withholding Tax claim deadline dataset definition.
+        api_response = api_instance.create_withholding_tax_claim_deadline_dataset_definition(create_withholding_tax_claim_deadline_dataset_request)
+        pprint(api_response)
+
+    except ApiException as e:
+        print("Exception when calling WithholdingTaxApi->create_withholding_tax_claim_deadline_dataset_definition: %s\n" % e)
+
+main()
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_withholding_tax_claim_deadline_dataset_request** | [**CreateWithholdingTaxClaimDeadlineDatasetRequest**](CreateWithholdingTaxClaimDeadlineDatasetRequest.md)| The scope and code of the claim deadline dataset to create. | 
+
+### Return type
+
+[**WithholdingTaxDataset**](WithholdingTaxDataset.md)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json-patch+json, application/json, text/json, application/*+json
+ - **Accept**: text/plain, application/json, text/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**201** | The created claim deadline dataset definition. |  -  |
 **400** | The details of the input related failure |  -  |
 **0** | Error response |  -  |
 
@@ -711,7 +1007,7 @@ Name | Type | Description  | Notes
 
 [EARLY ACCESS] DeleteWithholdingTaxDatasetDefinition: Delete a Withholding Tax dataset definition.
 
-Delete one Withholding Tax relational dataset definition of any kind, subject to the platform's own rules on  what may be changed on a populated dataset.
+Delete one Withholding Tax relational dataset definition of any kind, subject to the platform's own rules on  what may be changed on a populated dataset.                The delete is rejected while a Withholding Tax Configuration names the dataset as its anomaly, main or claim  deadline dataset.
 
 ### Example
 
@@ -901,7 +1197,7 @@ Name | Type | Description  | Notes
 
 [EARLY ACCESS] GetWithholdingTaxDatasetDefinition: Get a Withholding Tax dataset definition.
 
-Retrieve one Withholding Tax dataset definition of any kind by scope and code, in the same shape its create  returns: the dataset type and the matching dimensions the caller supplied. A de minimis cut-off dataset has  fixed fields, so it returns no dimensions. The fields LUSID adds are not returned here; read the full field  schema from the relational dataset definition at the returned href.
+Retrieve one Withholding Tax dataset definition of any kind by scope and code, in the same shape its create  returns: the dataset type and the matching dimensions the caller supplied. A de minimis cut-off dataset and a  claim deadline dataset have fixed fields, so they return no dimensions. The fields LUSID adds are not returned  here; read the full field schema from the relational dataset definition at the returned href.
 
 ### Example
 
@@ -1197,7 +1493,7 @@ Name | Type | Description  | Notes
 
 [EARLY ACCESS] PatchWithholdingTaxDatasetDefinition: Patch a Withholding Tax dataset definition.
 
-Amend one Withholding Tax rate dataset definition, anomaly or main, adding a matching dimension being the  common case. Subject to the platform's own rules on what may be changed on a populated dataset. A de minimis  cut-off dataset has fixed fields and no matching dimensions, so a patch of one is rejected.                Only the matching dimensions the document addresses are affected; a dimension it does not address is left as  it is. Append a dimension with an add on \"/dimensions/-\", insert one at a position with an add on its index,  and remove one with a remove on its index. To amend a dimension, remove it and add it again.                A dimension whose name collides with a mandatory core field is rejected, as is any attempt to add a rate tier:  the tier set is fixed at four and cannot be extended by schema evolution, because the engine could never read  a tier it does not know by name. The mandatory core is not addressable by this endpoint at all.                The amended dataset is returned in the same shape the get and the list return: the matching dimensions alone.  Read the full field schema from the relational dataset definition at the returned href.  The behaviour is defined by the JSON Patch specification.    Currently supported fields are: Dimensions.
+Amend one Withholding Tax rate dataset definition, anomaly or main, adding a matching dimension being the  common case. Subject to the platform's own rules on what may be changed on a populated dataset. A de minimis  cut-off dataset and a claim deadline dataset have fixed fields and no matching dimensions, so a patch of one  is rejected.                Only the matching dimensions the document addresses are affected; a dimension it does not address is left as  it is. Append a dimension with an add on \"/dimensions/-\", insert one at a position with an add on its index,  and remove one with a remove on its index. To amend a dimension, remove it and add it again.                A dimension whose name collides with a mandatory core field is rejected, as is any attempt to add a rate tier:  the tier set is fixed at four and cannot be extended by schema evolution, because the engine could never read  a tier it does not know by name. The mandatory core is not addressable by this endpoint at all.                The amended dataset is returned in the same shape the get and the list return: the matching dimensions alone.  Read the full field schema from the relational dataset definition at the returned href.  The behaviour is defined by the JSON Patch specification.    Currently supported fields are: Dimensions.
 
 ### Example
 
@@ -1499,7 +1795,7 @@ Name | Type | Description  | Notes
 
 [EARLY ACCESS] UpsertWithholdingTaxConfiguration: Upsert a Withholding Tax Configuration.
 
-Create or replace the Withholding Tax Configuration at the given scope and code. The write is a full replace  on the object rather than a partial update, so the request must carry the complete configuration.                The write is rejected if either referenced dataset does not exist, if either is missing a mandatory core field  or has one in the wrong field category, if any customer-defined dimension in either dataset has no value source  declaration, or if a declaration names a dimension neither dataset has. Errors name the specific field.
+Create or replace the Withholding Tax Configuration at the given scope and code. The write is a full replace  on the object rather than a partial update, so the request must carry the complete configuration.                The write is rejected if either referenced dataset does not exist, if either is missing a mandatory core field  or has one in the wrong field category, if any customer-defined dimension in either dataset has no value source  declaration, or if a declaration names a dimension neither dataset has. Errors name the specific field.                A claim deadline dataset is optional. When one is given, the write is rejected if it does not exist or was not  created as a claim deadline dataset. A request that leaves it out clears it.
 
 ### Example
 

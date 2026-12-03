@@ -14,6 +14,7 @@ Name | Type | Description | Notes
 **holdings_as_at_override** | **datetime** | The optional AsAt Override to use for building holdings in the Valuation Point. Defaults to QueryAsAt. | [optional] 
 **valuations_as_at_override** | **datetime** | The optional AsAt Override to use for performing valuations in the Valuation Point. Defaults to QueryAsAt. | [optional] 
 **update_inclusion_date_nav_adjustments** | **bool** | Defaults to false. Set to true if you have the required licence and want the InclusionDate property values to be used to determine whether items should be automatically included in the post close activities. | [optional] 
+**apply_deemed_disposals** | [**List[ResourceId]**](ResourceId.md) | Defaults to none. The deemed disposal definitions, each given by scope and code, that this valuation point applies when it is struck, in the order they run. Each definition must exist and may be named once. | [optional] 
 ## Example
 
 ```python
@@ -35,7 +36,8 @@ holdings_as_at_override: Optional[datetime] = # Replace with your value
 valuations_as_at_override: Optional[datetime] = # Replace with your value
 update_inclusion_date_nav_adjustments: Optional[StrictBool] = # Replace with your value
 update_inclusion_date_nav_adjustments:Optional[StrictBool] = None
-upsert_valuation_point_request_instance = UpsertValuationPointRequest(diary_entry_code=diary_entry_code, diary_entry_variant=diary_entry_variant, name=name, effective_at=effective_at, query_as_at=query_as_at, properties=properties, apply_clear_down=apply_clear_down, holdings_as_at_override=holdings_as_at_override, valuations_as_at_override=valuations_as_at_override, update_inclusion_date_nav_adjustments=update_inclusion_date_nav_adjustments)
+apply_deemed_disposals: Optional[List[ResourceId]] = # Replace with your value
+upsert_valuation_point_request_instance = UpsertValuationPointRequest(diary_entry_code=diary_entry_code, diary_entry_variant=diary_entry_variant, name=name, effective_at=effective_at, query_as_at=query_as_at, properties=properties, apply_clear_down=apply_clear_down, holdings_as_at_override=holdings_as_at_override, valuations_as_at_override=valuations_as_at_override, update_inclusion_date_nav_adjustments=update_inclusion_date_nav_adjustments, apply_deemed_disposals=apply_deemed_disposals)
 
 ```
 

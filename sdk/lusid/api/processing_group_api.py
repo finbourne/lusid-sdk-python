@@ -27,6 +27,7 @@ from lusid.models.deleted_entity_response import DeletedEntityResponse
 from lusid.models.operation import Operation
 from lusid.models.paged_resource_list_of_processing_group import PagedResourceListOfProcessingGroup
 from lusid.models.processing_group import ProcessingGroup
+from lusid.models.processing_group_nav_points import ProcessingGroupNavPoints
 from lusid.models.processing_group_next_scheduled_details import ProcessingGroupNextScheduledDetails
 from lusid.models.processing_group_request import ProcessingGroupRequest
 
@@ -563,6 +564,193 @@ class ProcessingGroupApi:
 
 
     @overload
+    async def get_processing_group_nav_points(self, scope : Annotated[StrictStr, Field(..., description="The scope of the Processing Group.")], code : Annotated[StrictStr, Field(..., description="The code of the Processing Group.")], from_effective_at : Annotated[StrictStr, Field(..., description="The inclusive start of the date range of the NAV points.")], to_effective_at : Annotated[StrictStr, Field(..., description="The inclusive end of the date range of the NAV points. A date-only end on a group with times of day covers that whole day.")], as_at : Annotated[Optional[datetime], Field(description="The asAt datetime at which to read the Processing Group, its holiday calendars, its reference list and the funds.")] = None, **kwargs) -> ProcessingGroupNavPoints:  # noqa: E501
+        ...
+
+    @overload
+    def get_processing_group_nav_points(self, scope : Annotated[StrictStr, Field(..., description="The scope of the Processing Group.")], code : Annotated[StrictStr, Field(..., description="The code of the Processing Group.")], from_effective_at : Annotated[StrictStr, Field(..., description="The inclusive start of the date range of the NAV points.")], to_effective_at : Annotated[StrictStr, Field(..., description="The inclusive end of the date range of the NAV points. A date-only end on a group with times of day covers that whole day.")], as_at : Annotated[Optional[datetime], Field(description="The asAt datetime at which to read the Processing Group, its holiday calendars, its reference list and the funds.")] = None, async_req: Optional[bool]=True, **kwargs) -> ProcessingGroupNavPoints:  # noqa: E501
+        ...
+
+    @validate_arguments
+    def get_processing_group_nav_points(self, scope : Annotated[StrictStr, Field(..., description="The scope of the Processing Group.")], code : Annotated[StrictStr, Field(..., description="The code of the Processing Group.")], from_effective_at : Annotated[StrictStr, Field(..., description="The inclusive start of the date range of the NAV points.")], to_effective_at : Annotated[StrictStr, Field(..., description="The inclusive end of the date range of the NAV points. A date-only end on a group with times of day covers that whole day.")], as_at : Annotated[Optional[datetime], Field(description="The asAt datetime at which to read the Processing Group, its holiday calendars, its reference list and the funds.")] = None, async_req: Optional[bool]=None, **kwargs) -> Union[ProcessingGroupNavPoints, Awaitable[ProcessingGroupNavPoints]]:  # noqa: E501
+        """[EXPERIMENTAL] GetProcessingGroupNavPoints: Get the NAV points of a Processing Group with the members due at each.  # noqa: E501
+
+        Resolve the Processing Group's NAV points in the given range, as GetResolvedProcessingGroupSchedule does, and the  members due at each: the fund list resolved at the NAV point, less the list exception filter, less funds whose  inception date is after the point, less member Removes, plus member Adds. A member Add at an instant with no other  NAV point is a point at which only the members added there are due. Each point also gives its NAV production  stage, its valuation date and the business day before it. Only funds the caller can read are returned. The  Processing Group's internal identifier is returned too, which runs and history are keyed on.  Fails if the reference list does not hold funds.  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.get_processing_group_nav_points(scope, code, from_effective_at, to_effective_at, as_at, async_req=True)
+        >>> result = thread.get()
+
+        :param scope: The scope of the Processing Group. (required)
+        :type scope: str
+        :param code: The code of the Processing Group. (required)
+        :type code: str
+        :param from_effective_at: The inclusive start of the date range of the NAV points. (required)
+        :type from_effective_at: str
+        :param to_effective_at: The inclusive end of the date range of the NAV points. A date-only end on a group with times of day covers that whole day. (required)
+        :type to_effective_at: str
+        :param as_at: The asAt datetime at which to read the Processing Group, its holiday calendars, its reference list and the funds.
+        :type as_at: datetime
+        :param async_req: Whether to execute the request asynchronously.
+        :type async_req: bool, optional
+        :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
+        :param opts: Configuration options for this request
+        :type opts: ConfigurationOptions, optional
+        :return: Returns the result object.
+                 If the method is called asynchronously,
+                 returns the request thread.
+        :rtype: ProcessingGroupNavPoints
+        """
+        kwargs['_return_http_data_only'] = True
+        if '_preload_content' in kwargs:
+            message = "Error! Please call the get_processing_group_nav_points_with_http_info method with `_preload_content` instead and obtain raw data from ApiResponse.raw_data"  # noqa: E501
+            raise ValueError(message)
+        if async_req is not None:
+            kwargs['async_req'] = async_req
+        return self.get_processing_group_nav_points_with_http_info(scope, code, from_effective_at, to_effective_at, as_at, **kwargs)  # noqa: E501
+
+    @validate_arguments
+    def get_processing_group_nav_points_with_http_info(self, scope : Annotated[StrictStr, Field(..., description="The scope of the Processing Group.")], code : Annotated[StrictStr, Field(..., description="The code of the Processing Group.")], from_effective_at : Annotated[StrictStr, Field(..., description="The inclusive start of the date range of the NAV points.")], to_effective_at : Annotated[StrictStr, Field(..., description="The inclusive end of the date range of the NAV points. A date-only end on a group with times of day covers that whole day.")], as_at : Annotated[Optional[datetime], Field(description="The asAt datetime at which to read the Processing Group, its holiday calendars, its reference list and the funds.")] = None, **kwargs) -> ApiResponse:  # noqa: E501
+        """[EXPERIMENTAL] GetProcessingGroupNavPoints: Get the NAV points of a Processing Group with the members due at each.  # noqa: E501
+
+        Resolve the Processing Group's NAV points in the given range, as GetResolvedProcessingGroupSchedule does, and the  members due at each: the fund list resolved at the NAV point, less the list exception filter, less funds whose  inception date is after the point, less member Removes, plus member Adds. A member Add at an instant with no other  NAV point is a point at which only the members added there are due. Each point also gives its NAV production  stage, its valuation date and the business day before it. Only funds the caller can read are returned. The  Processing Group's internal identifier is returned too, which runs and history are keyed on.  Fails if the reference list does not hold funds.  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.get_processing_group_nav_points_with_http_info(scope, code, from_effective_at, to_effective_at, as_at, async_req=True)
+        >>> result = thread.get()
+
+        :param scope: The scope of the Processing Group. (required)
+        :type scope: str
+        :param code: The code of the Processing Group. (required)
+        :type code: str
+        :param from_effective_at: The inclusive start of the date range of the NAV points. (required)
+        :type from_effective_at: str
+        :param to_effective_at: The inclusive end of the date range of the NAV points. A date-only end on a group with times of day covers that whole day. (required)
+        :type to_effective_at: str
+        :param as_at: The asAt datetime at which to read the Processing Group, its holiday calendars, its reference list and the funds.
+        :type as_at: datetime
+        :param async_req: Whether to execute the request asynchronously.
+        :type async_req: bool, optional
+        :param _preload_content: if False, the ApiResponse.data will
+                                 be set to none and raw_data will store the
+                                 HTTP response body without reading/decoding.
+                                 Default is True.
+        :type _preload_content: bool, optional
+        :param _return_http_data_only: response data instead of ApiResponse
+                                       object with status code, headers, etc
+        :type _return_http_data_only: bool, optional
+        :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
+        :param opts: Configuration options for this request
+        :type opts: ConfigurationOptions, optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the authentication
+                              in the spec for a single request.
+        :type _request_auth: dict, optional
+        :type _content_type: string, optional: force content-type for the request
+        :return: Returns the result object.
+                 If the method is called asynchronously,
+                 returns the request thread.
+        :rtype: tuple(ProcessingGroupNavPoints, status_code(int), headers(HTTPHeaderDict))
+        """
+
+        _params = locals()
+
+        _all_params = [
+            'scope',
+            'code',
+            'from_effective_at',
+            'to_effective_at',
+            'as_at'
+        ]
+        _all_params.extend(
+            [
+                'async_req',
+                '_return_http_data_only',
+                '_preload_content',
+                '_request_timeout',
+                '_request_auth',
+                '_content_type',
+                '_headers',
+                'opts'
+            ]
+        )
+
+        # validate the arguments
+        for _key, _val in _params['kwargs'].items():
+            if _key not in _all_params:
+                raise ApiTypeError(
+                    "Got an unexpected keyword argument '%s'"
+                    " to method get_processing_group_nav_points" % _key
+                )
+            _params[_key] = _val
+        del _params['kwargs']
+
+        _collection_formats = {}
+
+        # process the path parameters
+        _path_params = {}
+        if _params['scope']:
+            _path_params['scope'] = _params['scope']
+
+        if _params['code']:
+            _path_params['code'] = _params['code']
+
+
+        # process the query parameters
+        _query_params = []
+        if _params.get('from_effective_at') is not None:  # noqa: E501
+            _query_params.append(('fromEffectiveAt', _params['from_effective_at']))
+
+        if _params.get('to_effective_at') is not None:  # noqa: E501
+            _query_params.append(('toEffectiveAt', _params['to_effective_at']))
+
+        if _params.get('as_at') is not None:  # noqa: E501
+            if isinstance(_params['as_at'], datetime):
+                _query_params.append(('asAt', _params['as_at'].strftime(self.api_client.configuration.datetime_format)))
+            else:
+                _query_params.append(('asAt', _params['as_at']))
+
+        # process the header parameters
+        _header_params = dict(_params.get('_headers', {}))
+        # process the form parameters
+        _form_params = []
+        _files = {}
+        # process the body parameter
+        _body_params = None
+        # set the HTTP header `Accept`
+        _header_params['Accept'] = self.api_client.select_header_accept(
+            ['text/plain', 'application/json', 'text/json'])  # noqa: E501
+
+        # authentication setting
+        _auth_settings = ['oauth2']  # noqa: E501
+
+        _response_types_map = {
+            '200': "ProcessingGroupNavPoints",
+            '400': "LusidValidationProblemDetails",
+        }
+
+        return self.api_client.call_api(
+            '/api/processinggroups/{scope}/{code}/$navpoints', 'GET',
+            _path_params,
+            _query_params,
+            _header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            response_types_map=_response_types_map,
+            auth_settings=_auth_settings,
+            async_req=_params.get('async_req'),
+            _return_http_data_only=_params.get('_return_http_data_only'),  # noqa: E501
+            _preload_content=_params.get('_preload_content', True),
+            _request_timeout=_params.get('_request_timeout'),
+            opts=_params.get('opts'),
+            collection_formats=_collection_formats,
+            _request_auth=_params.get('_request_auth'))
+
+
+    @overload
     async def get_processing_group_next_scheduled_details(self, scope : Annotated[StrictStr, Field(..., description="The scope of the Processing Group.")], code : Annotated[StrictStr, Field(..., description="The code of the Processing Group.")], effective_at : Annotated[StrictStr, Field(..., description="The date after which to find the next scheduled date.")], as_at : Annotated[Optional[datetime], Field(description="The asAt datetime at which to read the Processing Group and its holiday calendars.")] = None, **kwargs) -> ProcessingGroupNextScheduledDetails:  # noqa: E501
         ...
 
@@ -574,7 +762,7 @@ class ProcessingGroupApi:
     def get_processing_group_next_scheduled_details(self, scope : Annotated[StrictStr, Field(..., description="The scope of the Processing Group.")], code : Annotated[StrictStr, Field(..., description="The code of the Processing Group.")], effective_at : Annotated[StrictStr, Field(..., description="The date after which to find the next scheduled date.")], as_at : Annotated[Optional[datetime], Field(description="The asAt datetime at which to read the Processing Group and its holiday calendars.")] = None, async_req: Optional[bool]=None, **kwargs) -> Union[ProcessingGroupNextScheduledDetails, Awaitable[ProcessingGroupNextScheduledDetails]]:  # noqa: E501
         """[EXPERIMENTAL] GetProcessingGroupNextScheduledDetails: Get the next scheduled date of a Processing Group.  # noqa: E501
 
-        Return the first execution date strictly after the given date, bounded by the schedule's end,  together with the reference list resolved at that date.  Returns 404 if the schedule has no further dates or the referenced reference list no longer exists,  and fails rather than returning a date without a list if the list cannot be resolved.  # noqa: E501
+        Return the first NAV point strictly after the given date, bounded by the ends of the schedule lines,  together with the reference list resolved at that point.  Returns 404 if the schedule has no further dates or the referenced reference list no longer exists,  and fails rather than returning a date without a list if the list cannot be resolved.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
@@ -611,7 +799,7 @@ class ProcessingGroupApi:
     def get_processing_group_next_scheduled_details_with_http_info(self, scope : Annotated[StrictStr, Field(..., description="The scope of the Processing Group.")], code : Annotated[StrictStr, Field(..., description="The code of the Processing Group.")], effective_at : Annotated[StrictStr, Field(..., description="The date after which to find the next scheduled date.")], as_at : Annotated[Optional[datetime], Field(description="The asAt datetime at which to read the Processing Group and its holiday calendars.")] = None, **kwargs) -> ApiResponse:  # noqa: E501
         """[EXPERIMENTAL] GetProcessingGroupNextScheduledDetails: Get the next scheduled date of a Processing Group.  # noqa: E501
 
-        Return the first execution date strictly after the given date, bounded by the schedule's end,  together with the reference list resolved at that date.  Returns 404 if the schedule has no further dates or the referenced reference list no longer exists,  and fails rather than returning a date without a list if the list cannot be resolved.  # noqa: E501
+        Return the first NAV point strictly after the given date, bounded by the ends of the schedule lines,  together with the reference list resolved at that point.  Returns 404 if the schedule has no further dates or the referenced reference list no longer exists,  and fails rather than returning a date without a list if the list cannot be resolved.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
@@ -754,7 +942,7 @@ class ProcessingGroupApi:
     def get_resolved_processing_group_schedule(self, scope : Annotated[StrictStr, Field(..., description="The scope of the Processing Group.")], code : Annotated[StrictStr, Field(..., description="The code of the Processing Group.")], from_effective_at : Annotated[StrictStr, Field(..., description="The inclusive start of the date range over which to resolve the schedule.")], to_effective_at : Annotated[StrictStr, Field(..., description="The inclusive end of the date range over which to resolve the schedule.")], as_at : Annotated[Optional[datetime], Field(description="The asAt datetime at which to read the Processing Group and its holiday calendars.")] = None, async_req: Optional[bool]=None, **kwargs) -> Union[List[datetime], Awaitable[List[datetime]]]:  # noqa: E501
         """[EXPERIMENTAL] GetResolvedProcessingGroupSchedule: Get the resolved schedule of a Processing Group.  # noqa: E501
 
-        Resolve the Processing Group's schedule into the concrete set of execution dates that fall within the  given range, applying its tenor, roll convention, business-day convention and holiday calendars.  # noqa: E501
+        Resolve the Processing Group's schedule lines into the NAV points that fall within the given range, applying  each line's tenor, roll convention, business-day convention, holiday calendars and times of day in the group's  time zone, then its date exceptions and extra NAV points. A group without times of day runs at UTC midnight on  each date; with times of day each point is its UTC instant, and a date-only end of the range covers that whole day.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
@@ -793,7 +981,7 @@ class ProcessingGroupApi:
     def get_resolved_processing_group_schedule_with_http_info(self, scope : Annotated[StrictStr, Field(..., description="The scope of the Processing Group.")], code : Annotated[StrictStr, Field(..., description="The code of the Processing Group.")], from_effective_at : Annotated[StrictStr, Field(..., description="The inclusive start of the date range over which to resolve the schedule.")], to_effective_at : Annotated[StrictStr, Field(..., description="The inclusive end of the date range over which to resolve the schedule.")], as_at : Annotated[Optional[datetime], Field(description="The asAt datetime at which to read the Processing Group and its holiday calendars.")] = None, **kwargs) -> ApiResponse:  # noqa: E501
         """[EXPERIMENTAL] GetResolvedProcessingGroupSchedule: Get the resolved schedule of a Processing Group.  # noqa: E501
 
-        Resolve the Processing Group's schedule into the concrete set of execution dates that fall within the  given range, applying its tenor, roll convention, business-day convention and holiday calendars.  # noqa: E501
+        Resolve the Processing Group's schedule lines into the NAV points that fall within the given range, applying  each line's tenor, roll convention, business-day convention, holiday calendars and times of day in the group's  time zone, then its date exceptions and extra NAV points. A group without times of day runs at UTC midnight on  each date; with times of day each point is its UTC instant, and a date-only end of the range covers that whole day.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
@@ -1137,7 +1325,7 @@ class ProcessingGroupApi:
     def patch_processing_group(self, scope : Annotated[StrictStr, Field(..., description="The scope of the Processing Group.")], code : Annotated[StrictStr, Field(..., description="The code of the Processing Group. Together with the scope this uniquely identifies the Processing Group.")], operation : Annotated[List[Operation], Field(description="The json patch document. For more information see: https://datatracker.ietf.org/doc/html/rfc6902.")], async_req: Optional[bool]=None, **kwargs) -> Union[ProcessingGroup, Awaitable[ProcessingGroup]]:  # noqa: E501
         """[EXPERIMENTAL] PatchProcessingGroup: Patch a Processing Group.  # noqa: E501
 
-        Create or update certain fields (display name, description, schedule) for a particular Processing Group.  The behaviour is defined by the JSON Patch specification.    Currently supported fields are: DisplayName, Description, Schedule, WorkflowId, ListExceptionFilter.  # noqa: E501
+        Create or update certain fields (display name, description, schedule or schedule lines, time zone, date exceptions,  extra NAV points, member overrides, workflow, run-as user, list exception filter) for a particular Processing Group.  The behaviour is defined by the JSON Patch specification.    Currently supported fields are: DisplayName, Description, Schedule, ScheduleLines, TimeZone, DateExceptions, ExtraNavPoints, MemberOverrides, WorkflowId, RunAsUserId, ListExceptionFilter.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
@@ -1172,7 +1360,7 @@ class ProcessingGroupApi:
     def patch_processing_group_with_http_info(self, scope : Annotated[StrictStr, Field(..., description="The scope of the Processing Group.")], code : Annotated[StrictStr, Field(..., description="The code of the Processing Group. Together with the scope this uniquely identifies the Processing Group.")], operation : Annotated[List[Operation], Field(description="The json patch document. For more information see: https://datatracker.ietf.org/doc/html/rfc6902.")], **kwargs) -> ApiResponse:  # noqa: E501
         """[EXPERIMENTAL] PatchProcessingGroup: Patch a Processing Group.  # noqa: E501
 
-        Create or update certain fields (display name, description, schedule) for a particular Processing Group.  The behaviour is defined by the JSON Patch specification.    Currently supported fields are: DisplayName, Description, Schedule, WorkflowId, ListExceptionFilter.  # noqa: E501
+        Create or update certain fields (display name, description, schedule or schedule lines, time zone, date exceptions,  extra NAV points, member overrides, workflow, run-as user, list exception filter) for a particular Processing Group.  The behaviour is defined by the JSON Patch specification.    Currently supported fields are: DisplayName, Description, Schedule, ScheduleLines, TimeZone, DateExceptions, ExtraNavPoints, MemberOverrides, WorkflowId, RunAsUserId, ListExceptionFilter.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 

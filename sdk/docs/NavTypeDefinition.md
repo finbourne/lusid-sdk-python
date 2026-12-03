@@ -15,6 +15,7 @@ Name | Type | Description | Notes
 **accounting_method** | **str** | Determines the accounting treatment given to the simple position portfolio&#39;s tax lots. A non-default value is required. Available values: AverageCost, FirstInFirstOut, LastInFirstOut, HighestCostFirst, LowestCostFirst, ProRateByUnits, ProRateByCost, ProRateByCostPortfolioCurrency, IntraDayThenFirstInFirstOut, LongTermHighestCostFirst, LongTermHighestCostFirstPortfolioCurrency, HighestCostFirstPortfolioCurrency, LowestCostFirstPortfolioCurrency, MaximumLossMinimumGain, MaximumLossMinimumGainPortfolioCurrency. | 
 **sub_holding_keys** | **List[str]** | A set of unique transaction properties to group the derived transaction portfolio&#39;s holdings by, perhaps for strategy tagging. Each property must be from the &#39;Transaction&#39; domain and identified by a key in the format {domain}/{scope}/{code}, for example &#39;Transaction/strategies/quantsignal&#39;. See https://support.lusid.com/docs/how-do-i-register-sub-holding-keys-shks-with-a-portfolio for more information. | [optional] 
 **amortisation_method** | **str** | The amortisation method used by the portfolio for the calculation. Available values: NoAmortisation, StraightLine, EffectiveYield, StraightLineSettlementDate, EffectiveYieldSettlementDate. | 
+**amortisation_horizon** | [**AmortisationHorizon**](AmortisationHorizon.md) |  | [optional] 
 **transaction_type_scope** | **str** | The scope of the transaction types. | 
 **cash_gain_loss_calculation_date** | **str** | The option when the Cash Gain Loss to be calulated, TransactionDate/SettlementDate. A non-default value is required. Available values: SettlementDate, TransactionDate. | 
 **amortisation_rule_set_id** | [**ResourceId**](ResourceId.md) |  | [optional] 
@@ -48,6 +49,7 @@ holding_recipe_id: ResourceId = # Replace with your value
 accounting_method: StrictStr = "example_accounting_method"
 sub_holding_keys: Optional[List[StrictStr]] = # Replace with your value
 amortisation_method: StrictStr = "example_amortisation_method"
+amortisation_horizon: Optional[AmortisationHorizon] = # Replace with your value
 transaction_type_scope: StrictStr = "example_transaction_type_scope"
 cash_gain_loss_calculation_date: StrictStr = "example_cash_gain_loss_calculation_date"
 amortisation_rule_set_id: Optional[ResourceId] = # Replace with your value
@@ -60,7 +62,7 @@ notional_dealing_cost_table_id: Optional[ResourceId] = # Replace with your value
 valuation_template_id: Optional[ResourceId] = # Replace with your value
 chargeable_gains_regime: Optional[StrictStr] = "example_chargeable_gains_regime"
 cash_cost_relief_method: Optional[StrictStr] = "example_cash_cost_relief_method"
-nav_type_definition_instance = NavTypeDefinition(code=code, display_name=display_name, description=description, chart_of_accounts_id=chart_of_accounts_id, posting_module_codes=posting_module_codes, cleardown_module_codes=cleardown_module_codes, settlement_configuration=settlement_configuration, valuation_recipe_id=valuation_recipe_id, holding_recipe_id=holding_recipe_id, accounting_method=accounting_method, sub_holding_keys=sub_holding_keys, amortisation_method=amortisation_method, transaction_type_scope=transaction_type_scope, cash_gain_loss_calculation_date=cash_gain_loss_calculation_date, amortisation_rule_set_id=amortisation_rule_set_id, leader_nav_type_code=leader_nav_type_code, transaction_template_scope=transaction_template_scope, transaction_exclusion_filter=transaction_exclusion_filter, pricing_basis=pricing_basis, swing_pricing=swing_pricing, notional_dealing_cost_table_id=notional_dealing_cost_table_id, valuation_template_id=valuation_template_id, chargeable_gains_regime=chargeable_gains_regime, cash_cost_relief_method=cash_cost_relief_method)
+nav_type_definition_instance = NavTypeDefinition(code=code, display_name=display_name, description=description, chart_of_accounts_id=chart_of_accounts_id, posting_module_codes=posting_module_codes, cleardown_module_codes=cleardown_module_codes, settlement_configuration=settlement_configuration, valuation_recipe_id=valuation_recipe_id, holding_recipe_id=holding_recipe_id, accounting_method=accounting_method, sub_holding_keys=sub_holding_keys, amortisation_method=amortisation_method, amortisation_horizon=amortisation_horizon, transaction_type_scope=transaction_type_scope, cash_gain_loss_calculation_date=cash_gain_loss_calculation_date, amortisation_rule_set_id=amortisation_rule_set_id, leader_nav_type_code=leader_nav_type_code, transaction_template_scope=transaction_template_scope, transaction_exclusion_filter=transaction_exclusion_filter, pricing_basis=pricing_basis, swing_pricing=swing_pricing, notional_dealing_cost_table_id=notional_dealing_cost_table_id, valuation_template_id=valuation_template_id, chargeable_gains_regime=chargeable_gains_regime, cash_cost_relief_method=cash_cost_relief_method)
 
 ```
 

@@ -1,12 +1,13 @@
 # MarginRunAllocation
 
-How far the allocation pass over a run's base calls got: whether it ran, how many calls it proposed collateral  for, and what it left out.
+How far the allocation pass over a run's base calls got: whether it ran, how many calls it proposed collateral  for, how many swaps of posted collateral it found, and what it left out.
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **status** | **str** | How far the allocation pass got. One of Pending, Completed, Skipped or Failed. | 
 **allocated_call_count** | **int** | How many calls the pass proposed collateral for. | 
 **detail** | **str** | Which calls the pass could not allocate and why, or why it failed. Null when every call that moves our collateral was allocated. | [optional] 
+**substitution_count** | **int** | How many swaps of posted collateral for cheaper free collateral the pass found. Zero when no agreement opted in or none had a worthwhile swap. | 
 ## Example
 
 ```python
@@ -20,7 +21,9 @@ status: StrictStr = "example_status"
 allocated_call_count: StrictInt = # Replace with your value
 allocated_call_count: StrictInt = 42
 detail: Optional[StrictStr] = "example_detail"
-margin_run_allocation_instance = MarginRunAllocation(status=status, allocated_call_count=allocated_call_count, detail=detail)
+substitution_count: StrictInt = # Replace with your value
+substitution_count: StrictInt = 42
+margin_run_allocation_instance = MarginRunAllocation(status=status, allocated_call_count=allocated_call_count, detail=detail, substitution_count=substitution_count)
 
 ```
 

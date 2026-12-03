@@ -28,7 +28,7 @@ class EntitlementLegRequest(BaseModel):
     """
     One child position or cash movement produced by a holding entitlement.  # noqa: E501
     """
-    leg_id:  StrictStr = Field(...,alias="legId", description="The identifier of this leg, unique within the entitlement and included in the identifiers of the transactions it produces") 
+    leg_id:  StrictStr = Field(...,alias="legId", description="The identifier of this leg, unique within the entitlement and included in the identifiers of the transactions it produces. It must not contain '-'") 
     instrument_scope:  Optional[StrictStr] = Field(None,alias="instrumentScope", description="The scope of the instrument this leg receives. Given together with the instrument identifier") 
     instrument_id:  Optional[StrictStr] = Field(None,alias="instrumentId", description="The LUSID instrument identifier of the instrument this leg receives. Required for CarryCost, ReceiveAndSell, ReceiveInterestInKind and ReceiveDividendInKind, optional for RealiseAtAmount where its absence settles the proceeds to cash, and absent for every treatment that produces no position") 
     units: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The units this leg receives. Required where the leg names an instrument and absent where it does not")

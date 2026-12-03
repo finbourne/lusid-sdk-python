@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **complete** | **bool** |  | [optional] 
 **sent_at** | **datetime** |  | [optional] 
 **lines** | [**Dict[str, ExternalDealingEstimateLine]**](ExternalDealingEstimateLine.md) |  | 
+**mode** | **str** | Available values: Replace, Add. | [optional] 
 ## Example
 
 ```python
@@ -24,7 +25,8 @@ complete: Optional[StrictBool] = None
 complete:Optional[StrictBool] = None
 sent_at: Optional[datetime] = # Replace with your value
 lines: Dict[str, ExternalDealingEstimateLine]
-upsert_external_dealing_estimates_request_instance = UpsertExternalDealingEstimatesRequest(dealing_point=dealing_point, source=source, complete=complete, sent_at=sent_at, lines=lines)
+mode: Optional[StrictStr] = "example_mode"
+upsert_external_dealing_estimates_request_instance = UpsertExternalDealingEstimatesRequest(dealing_point=dealing_point, source=source, complete=complete, sent_at=sent_at, lines=lines, mode=mode)
 
 ```
 

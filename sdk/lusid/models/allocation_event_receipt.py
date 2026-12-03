@@ -41,7 +41,11 @@ class AllocationEventReceipt(BaseModel):
     posting_id:  Optional[StrictStr] = Field(None,alias="postingId", description="The identifier of the receipt posting on the investor's line.") 
     settled_line_id:  Optional[StrictStr] = Field(None,alias="settledLineId", description="The register line the receipt settled, as the booking posted it. Written by the booking, not by the caller; absent on a receipt recorded before the line was kept.") 
     reference:  Optional[StrictStr] = Field(None,alias="reference", description="The caller's reference the receipt was recorded under, as sent. Absent on a receipt sent without one.") 
-    __properties = ["investorRecordId", "amount", "receiptDate", "applied", "refund", "paymentCurrency", "paymentFxRate", "fxDifference", "bankCharge", "bankChargeBearer", "shortfallWrittenOff", "postingId", "settledLineId", "reference"]
+    stands: Optional[StrictBool] = Field(default=None, description="Whether the receipt still stands. False once it has been reversed, which only a cure is: it then settles nothing.")
+    is_cure: Optional[StrictBool] = Field(default=None, description="Whether the receipt cured a defaulted receivable: part of it settled what a Default moved to the defaulted state.", alias="isCure")
+    cured: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="How much of what the receipt applied cured a defaulted receivable; 0 for any other receipt.")
+    reversed_on: Optional[datetime] = Field(default=None, description="The date the receipt's reversal was posted at, when it has been reversed.", alias="reversedOn")
+    __properties = ["investorRecordId", "amount", "receiptDate", "applied", "refund", "paymentCurrency", "paymentFxRate", "fxDifference", "bankCharge", "bankChargeBearer", "shortfallWrittenOff", "postingId", "settledLineId", "reference", "stands", "isCure", "cured", "reversedOn"]
 
     class Config:
         """Pydantic configuration"""
@@ -110,6 +114,11 @@ class AllocationEventReceipt(BaseModel):
         if self.reference is None and "reference" in self.__fields_set__:
             _dict['reference'] = None
 
+        # set to None if reversed_on (nullable) is None
+        # and __fields_set__ contains the field
+        if self.reversed_on is None and "reversed_on" in self.__fields_set__:
+            _dict['reversedOn'] = None
+
         return _dict
 
     @classmethod
@@ -135,7 +144,11 @@ class AllocationEventReceipt(BaseModel):
             "shortfall_written_off": obj.get("shortfallWrittenOff"),
             "posting_id": obj.get("postingId"),
             "settled_line_id": obj.get("settledLineId"),
-            "reference": obj.get("reference")
+            "reference": obj.get("reference"),
+            "stands": obj.get("stands"),
+            "is_cure": obj.get("isCure"),
+            "cured": obj.get("cured"),
+            "reversed_on": obj.get("reversedOn")
         })
         return _obj
 

@@ -46,12 +46,13 @@ class FundCalendarEntry(BaseModel):
     apply_clear_down: StrictBool = Field(description="Set to true if that closed period should have the clear down applied.", alias="applyClearDown")
     holdings_as_at_override: Optional[datetime] = Field(default=None, description="The optional AsAt Override to use for building holdings in the Valuation Point. Defaults to QueryAsAt.", alias="holdingsAsAtOverride")
     valuations_as_at_override: Optional[datetime] = Field(default=None, description="The optional AsAt Override to use for performing valuations in the Valuation Point. Defaults to QueryAsAt.", alias="valuationsAsAtOverride")
+    apply_deemed_disposals: Optional[List[ResourceId]] = Field(default=None, description="The deemed disposal definitions the Valuation Point applies, in the order they run. Empty when it applies none.", alias="applyDeemedDisposals")
     properties: Optional[Dict[str, ModelProperty]] = Field(default=None, description="The properties for the Calendar Entry. These will be from the 'ClosedPeriod' domain.")
     version: Version
     href:  Optional[StrictStr] = Field(None,alias="href", description="The specific Uniform Resource Identifier (URI) for this resource at the requested asAt datetime.") 
     leader_nav_type_code:  Optional[StrictStr] = Field(None,alias="leaderNavTypeCode", description="The code of the Nav Type that this Nav Type will follow when set.") 
     staged_modifications: Optional[StagedModificationsInfo] = Field(default=None, alias="stagedModifications")
-    __properties = ["code", "variant", "displayName", "description", "navTypeCode", "timelineId", "previousEntry", "effectiveAt", "asAt", "entryType", "status", "applyClearDown", "holdingsAsAtOverride", "valuationsAsAtOverride", "properties", "version", "href", "leaderNavTypeCode", "stagedModifications"]
+    __properties = ["code", "variant", "displayName", "description", "navTypeCode", "timelineId", "previousEntry", "effectiveAt", "asAt", "entryType", "status", "applyClearDown", "holdingsAsAtOverride", "valuationsAsAtOverride", "applyDeemedDisposals", "properties", "version", "href", "leaderNavTypeCode", "stagedModifications"]
 
     @validator('entry_type')
     def entry_type_validate_enum(cls, value):
@@ -109,6 +110,13 @@ class FundCalendarEntry(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of previous_entry
         if self.previous_entry:
             _dict['previousEntry'] = self.previous_entry.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of each item in apply_deemed_disposals (list)
+        _items = []
+        if self.apply_deemed_disposals:
+            for _item in self.apply_deemed_disposals:
+                if _item:
+                    _items.append(_item.to_dict())
+            _dict['applyDeemedDisposals'] = _items
         # override the default output from pydantic by calling `to_dict()` of each value in properties (dict)
         _field_dict = {}
         if self.properties:
@@ -146,6 +154,11 @@ class FundCalendarEntry(BaseModel):
         # and __fields_set__ contains the field
         if self.valuations_as_at_override is None and "valuations_as_at_override" in self.__fields_set__:
             _dict['valuationsAsAtOverride'] = None
+
+        # set to None if apply_deemed_disposals (nullable) is None
+        # and __fields_set__ contains the field
+        if self.apply_deemed_disposals is None and "apply_deemed_disposals" in self.__fields_set__:
+            _dict['applyDeemedDisposals'] = None
 
         # set to None if properties (nullable) is None
         # and __fields_set__ contains the field
@@ -188,6 +201,7 @@ class FundCalendarEntry(BaseModel):
             "apply_clear_down": obj.get("applyClearDown"),
             "holdings_as_at_override": obj.get("holdingsAsAtOverride"),
             "valuations_as_at_override": obj.get("valuationsAsAtOverride"),
+            "apply_deemed_disposals": [ResourceId.from_dict(_item) for _item in obj.get("applyDeemedDisposals")] if obj.get("applyDeemedDisposals") is not None else None,
             "properties": dict(
                 (_k, ModelProperty.from_dict(_v))
                 for _k, _v in obj.get("properties").items()

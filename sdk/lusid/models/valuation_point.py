@@ -26,6 +26,7 @@ from lusid.models.bucket_set_seed import BucketSetSeed
 from lusid.models.link import Link
 from lusid.models.model_property import ModelProperty
 from lusid.models.previous_valuation_point import PreviousValuationPoint
+from lusid.models.resource_id import ResourceId
 from lusid.models.staged_modifications_info import StagedModificationsInfo
 from lusid.models.version import Version
 
@@ -48,8 +49,9 @@ class ValuationPoint(BaseModel):
     version: Optional[Version] = None
     staged_modifications: Optional[StagedModificationsInfo] = Field(default=None, alias="stagedModifications")
     bucket_set_seeds: Optional[List[BucketSetSeed]] = Field(default=None, description="The bucket set seeds set on this variant of the Valuation Point. Null when it has none.", alias="bucketSetSeeds")
+    apply_deemed_disposals: Optional[List[ResourceId]] = Field(default=None, description="The deemed disposal definitions this variant of the Valuation Point applies, in the order they run. Empty when it applies none.", alias="applyDeemedDisposals")
     links: Optional[List[Link]] = None
-    __properties = ["href", "valuationPointCode", "variant", "name", "status", "applyClearDown", "effectiveAt", "queryAsAt", "holdingsAsAt", "valuationAsAt", "previous", "properties", "version", "stagedModifications", "bucketSetSeeds", "links"]
+    __properties = ["href", "valuationPointCode", "variant", "name", "status", "applyClearDown", "effectiveAt", "queryAsAt", "holdingsAsAt", "valuationAsAt", "previous", "properties", "version", "stagedModifications", "bucketSetSeeds", "applyDeemedDisposals", "links"]
 
     class Config:
         """Pydantic configuration"""
@@ -106,6 +108,13 @@ class ValuationPoint(BaseModel):
                 if _item:
                     _items.append(_item.to_dict())
             _dict['bucketSetSeeds'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in apply_deemed_disposals (list)
+        _items = []
+        if self.apply_deemed_disposals:
+            for _item in self.apply_deemed_disposals:
+                if _item:
+                    _items.append(_item.to_dict())
+            _dict['applyDeemedDisposals'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in links (list)
         _items = []
         if self.links:
@@ -142,6 +151,11 @@ class ValuationPoint(BaseModel):
         # and __fields_set__ contains the field
         if self.bucket_set_seeds is None and "bucket_set_seeds" in self.__fields_set__:
             _dict['bucketSetSeeds'] = None
+
+        # set to None if apply_deemed_disposals (nullable) is None
+        # and __fields_set__ contains the field
+        if self.apply_deemed_disposals is None and "apply_deemed_disposals" in self.__fields_set__:
+            _dict['applyDeemedDisposals'] = None
 
         # set to None if links (nullable) is None
         # and __fields_set__ contains the field
@@ -180,6 +194,7 @@ class ValuationPoint(BaseModel):
             "version": Version.from_dict(obj.get("version")) if obj.get("version") is not None else None,
             "staged_modifications": StagedModificationsInfo.from_dict(obj.get("stagedModifications")) if obj.get("stagedModifications") is not None else None,
             "bucket_set_seeds": [BucketSetSeed.from_dict(_item) for _item in obj.get("bucketSetSeeds")] if obj.get("bucketSetSeeds") is not None else None,
+            "apply_deemed_disposals": [ResourceId.from_dict(_item) for _item in obj.get("applyDeemedDisposals")] if obj.get("applyDeemedDisposals") is not None else None,
             "links": [Link.from_dict(_item) for _item in obj.get("links")] if obj.get("links") is not None else None
         })
         return _obj
