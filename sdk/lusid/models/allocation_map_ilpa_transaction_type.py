@@ -27,7 +27,7 @@ class AllocationMapIlpaTransactionType(BaseModel):
     """
     The ILPA transaction type an Allocation Map reports one kind of allocation event under, overriding the default.  # noqa: E501
     """
-    event_type:  StrictStr = Field(...,alias="eventType", description="The kind of allocation event the ILPA transaction type applies to: CapitalCall, Distribution, FeeExpense, ValuationMove, Equalisation, RecallExpiry, Transfer, Default or Commitment. Available values: CapitalCall, Distribution, FeeExpense, ValuationMove, Commitment, Equalisation, RecallExpiry, Transfer, Default, DealFunding.") 
+    event_type:  StrictStr = Field(...,alias="eventType", description="The kind of allocation event the ILPA transaction type applies to: CapitalCall, Distribution, FeeExpense, ValuationMove, Equalisation, RecallExpiry, Transfer, Default or Commitment. Available values: CapitalCall, Distribution, FeeExpense, ValuationMove, Commitment, Equalisation, RecallExpiry, Transfer, Default, DealFunding, PartnerReallocation.") 
     ilpa_transaction_type:  StrictStr = Field(...,alias="ilpaTransactionType", description="The ILPA transaction type events of this kind are reported under, for example 'Capital Call: Investments' or 'Distribution: Recallable'. Must be a value of the system IlpaTransactionType data type.") 
     component:  Optional[StrictStr] = Field(None,alias="component", description="The component of the event the ILPA transaction type applies to, for example MgmtFee or ROC. Absent means the entry is the default for every component of the event type without an entry of its own.") 
     __properties = ["eventType", "ilpaTransactionType", "component"]

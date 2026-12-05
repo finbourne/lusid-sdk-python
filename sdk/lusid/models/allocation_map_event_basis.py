@@ -28,7 +28,7 @@ class AllocationMapEventBasis(BaseModel):
     """
     The basis an Allocation Map applies to one kind of allocation event.  # noqa: E501
     """
-    event_type:  StrictStr = Field(...,alias="eventType", description="The kind of allocation event the basis applies to: CapitalCall, Distribution, FeeExpense, ValuationMove, Equalisation, RecallExpiry, Transfer, Default, Commitment or DealFunding. Available values: CapitalCall, Distribution, FeeExpense, ValuationMove, Commitment, Equalisation, RecallExpiry, Transfer, Default, DealFunding.") 
+    event_type:  StrictStr = Field(...,alias="eventType", description="The kind of allocation event the basis applies to: CapitalCall, Distribution, FeeExpense, ValuationMove, Equalisation, RecallExpiry, Transfer, Default, Commitment or DealFunding. Available values: CapitalCall, Distribution, FeeExpense, ValuationMove, Commitment, Equalisation, RecallExpiry, Transfer, Default, DealFunding, PartnerReallocation.") 
     basis: AllocationMapBasis
     component:  Optional[StrictStr] = Field(None,alias="component", description="The component of the event the basis applies to, for example MgmtFee or OrgCost. Absent means the entry is the default for every component of the event type without an entry of its own.") 
     __properties = ["eventType", "basis", "component"]
