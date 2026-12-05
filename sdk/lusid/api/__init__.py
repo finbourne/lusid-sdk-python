@@ -38,6 +38,7 @@ from lusid.api.eligible_collateral_schedules_api import EligibleCollateralSchedu
 from lusid.api.entities_api import EntitiesApi
 from lusid.api.entity_resolvers_api import EntityResolversApi
 from lusid.api.executions_api import ExecutionsApi
+from lusid.api.expressions_api import ExpressionsApi
 from lusid.api.fee_types_api import FeeTypesApi
 from lusid.api.fund_configuration_api import FundConfigurationApi
 from lusid.api.fund_structures_api import FundStructuresApi
@@ -144,6 +145,7 @@ __all__ = [
     "EntitiesApi",
     "EntityResolversApi",
     "ExecutionsApi",
+    "ExpressionsApi",
     "FeeTypesApi",
     "FundConfigurationApi",
     "FundStructuresApi",

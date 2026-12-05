@@ -8,10 +8,9 @@ Name | Type | Description | Notes
 **luid** | **str** | The LUSID instrument identifier of the classified instrument. | 
 **instrument_name** | **str** | The name of the classified instrument. | [optional] 
 **instrument_type** | **str** | The LUSID instrument type of the classified instrument, where known. | [optional] 
-**within_blagab** | **bool** | Whether the instrument is held within the basic life assurance and general annuity business of the fund. Absent when the input has not been set. | [optional] 
 **inputs** | [**TaxClassificationInputs**](TaxClassificationInputs.md) |  | 
-**treatment_override** | **str** | The user-supplied treatment leaf that replaces the system-derived one, if any. Available values: OutsideBlagab, LoanRelationship, IndexLinkedGilt, PrivateEquity, RealEstate, FinancialFuture, PooledDerivative, DerivativeProfitAndLoss, NonTransparentScheme, BondFund, TransparentScheme, StandardEquity, Exempt. | [optional] 
-**leaf** | **str** | The treatment leaf the decision tree arrived at. Absent when the instrument could not be classified. Available values: OutsideBlagab, LoanRelationship, IndexLinkedGilt, PrivateEquity, RealEstate, FinancialFuture, PooledDerivative, DerivativeProfitAndLoss, NonTransparentScheme, BondFund, TransparentScheme, StandardEquity, Exempt. | [optional] 
+**treatment_override** | **str** | The user-supplied treatment leaf that replaces the system-derived one, if any. Available values: LoanRelationship, IndexLinkedGilt, PrivateEquity, RealEstate, FinancialFuture, PooledDerivative, DerivativeProfitAndLoss, NonTransparentScheme, BondFund, TransparentScheme, StandardEquity, Exempt. | [optional] 
+**leaf** | **str** | The treatment leaf the decision tree arrived at. Absent when the instrument could not be classified. Available values: LoanRelationship, IndexLinkedGilt, PrivateEquity, RealEstate, FinancialFuture, PooledDerivative, DerivativeProfitAndLoss, NonTransparentScheme, BondFund, TransparentScheme, StandardEquity, Exempt. | [optional] 
 **treatment** | **str** | The tax treatment class implied by the leaf: ChargeableGains, LoanRelationship, Excluded or Unclassified. Available values: ChargeableGains, LoanRelationship, Excluded, Unclassified. | 
 **status** | **str** | Classified, Overridden, Rejected or Unclassified. Available values: Classified, Overridden, Rejected, Unclassified. | 
 **source** | **str** | Whether the leaf came from the System decision tree or a User override. Available values: System, User. | 
@@ -34,8 +33,6 @@ href: Optional[StrictStr] = "example_href"
 luid: StrictStr = "example_luid"
 instrument_name: Optional[StrictStr] = "example_instrument_name"
 instrument_type: Optional[StrictStr] = "example_instrument_type"
-within_blagab: Optional[StrictBool] = # Replace with your value
-within_blagab:Optional[StrictBool] = None
 inputs: TaxClassificationInputs
 treatment_override: Optional[StrictStr] = "example_treatment_override"
 leaf: Optional[StrictStr] = "example_leaf"
@@ -48,7 +45,7 @@ exception: Optional[TaxClassificationException] = None
 effective_at: datetime = # Replace with your value
 as_at: datetime = # Replace with your value
 links: Optional[List[Link]] = None
-tax_classification_instance = TaxClassification(href=href, luid=luid, instrument_name=instrument_name, instrument_type=instrument_type, within_blagab=within_blagab, inputs=inputs, treatment_override=treatment_override, leaf=leaf, treatment=treatment, status=status, source=source, rule_fired=rule_fired, trace=trace, exception=exception, effective_at=effective_at, as_at=as_at, links=links)
+tax_classification_instance = TaxClassification(href=href, luid=luid, instrument_name=instrument_name, instrument_type=instrument_type, inputs=inputs, treatment_override=treatment_override, leaf=leaf, treatment=treatment, status=status, source=source, rule_fired=rule_fired, trace=trace, exception=exception, effective_at=effective_at, as_at=as_at, links=links)
 
 ```
 

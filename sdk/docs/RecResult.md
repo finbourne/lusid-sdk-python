@@ -33,6 +33,7 @@ Name | Type | Description | Notes
 **properties** | [**Dict[str, PerpetualProperty]**](PerpetualProperty.md) | Properties in the RecResult domain. Filterable and sortable. Always includes the properties the matching ruleset populates, with a null value where the result holds none yet. | [optional] 
 **assigned_user** | **str** | The LUSID user id assigned to the result. | [optional] 
 **assigned_role** | **str** | The LUSID IAM role id assigned to the result. | [optional] 
+**current_user_capabilities** | [**Dict[str, RecCapability]**](RecCapability.md) | The review operations that the calling user can try on the result, keyed by name: provideReviewDecision, assign and annotate. Every key is always present. Evaluated for the calling user at the asAt of the response, so it cannot be filtered or sorted on. A batch response uses the latest asAt. The endpoint for each operation checks its gates again. | 
 **href** | **str** | The specific Uniform Resource Identifier (URI) for this resource at the requested effective and asAt datetime. | [optional] 
 **version** | [**Version**](Version.md) |  | [optional] 
 **links** | [**List[Link]**](Link.md) |  | [optional] 
@@ -77,10 +78,11 @@ streak: Optional[RecResultStreak] = None
 properties: Optional[Dict[str, PerpetualProperty]] = # Replace with your value
 assigned_user: Optional[StrictStr] = "example_assigned_user"
 assigned_role: Optional[StrictStr] = "example_assigned_role"
+current_user_capabilities: Dict[str, RecCapability] = # Replace with your value
 href: Optional[StrictStr] = "example_href"
 version: Optional[Version] = None
 links: Optional[List[Link]] = None
-rec_result_instance = RecResult(id=id, result_number=result_number, first_run_seen=first_run_seen, as_at_first_seen=as_at_first_seen, rec_type=rec_type, external_rec_type_name=external_rec_type_name, custom_entity_type=custom_entity_type, instance_id=instance_id, as_at_instantiated=as_at_instantiated, rec_definition_id=rec_definition_id, rec_definition_display_name=rec_definition_display_name, run_number=run_number, run_as_at=run_as_at, dates_reconciled=dates_reconciled, result_type=result_type, result_cardinality=result_cardinality, result_life_cycle=result_life_cycle, exception=exception, review=review, core_rules=core_rules, aggregate_rules=aggregate_rules, supplemental_attributes=supplemental_attributes, items=items, linked_results=linked_results, comments=comments, streak=streak, properties=properties, assigned_user=assigned_user, assigned_role=assigned_role, href=href, version=version, links=links)
+rec_result_instance = RecResult(id=id, result_number=result_number, first_run_seen=first_run_seen, as_at_first_seen=as_at_first_seen, rec_type=rec_type, external_rec_type_name=external_rec_type_name, custom_entity_type=custom_entity_type, instance_id=instance_id, as_at_instantiated=as_at_instantiated, rec_definition_id=rec_definition_id, rec_definition_display_name=rec_definition_display_name, run_number=run_number, run_as_at=run_as_at, dates_reconciled=dates_reconciled, result_type=result_type, result_cardinality=result_cardinality, result_life_cycle=result_life_cycle, exception=exception, review=review, core_rules=core_rules, aggregate_rules=aggregate_rules, supplemental_attributes=supplemental_attributes, items=items, linked_results=linked_results, comments=comments, streak=streak, properties=properties, assigned_user=assigned_user, assigned_role=assigned_role, current_user_capabilities=current_user_capabilities, href=href, version=version, links=links)
 
 ```
 

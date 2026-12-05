@@ -31,9 +31,9 @@ class RecResultReview(BaseModel):
     status:  StrictStr = Field(...,alias="status", description="The review workflow state: NotRequired, Required or Reviewed. The review configuration sets it. A run sets it to Required when a Force Match no longer holds. Available values: NotRequired, Required, Reviewed.") 
     decision:  Optional[StrictStr] = Field(None,alias="decision", description="The recorded review decision. Null until a decision is made. Available values: Acknowledge, FixAtSource, FixAsGroup, Accept, ForceMatch, Tolerate.") 
     decision_group: Optional[RecResultDecisionGroup] = Field(default=None, alias="decisionGroup")
-    as_at_decided: Optional[datetime] = Field(default=None, description="When the decision was last recorded or affirmed. Null while there is no decision, and on results decided before this field was introduced until they are next decided or affirmed.", alias="asAtDecided")
-    propagate_until: Optional[datetime] = Field(default=None, description="The propagation date given with the decision, or null if none was given.", alias="propagateUntil")
-    propagated: StrictBool = Field(description="Whether the decision was propagated from the previous instance rather than recorded by a person.")
+    as_at_decided: Optional[datetime] = Field(default=None, description="When the decision was last recorded or affirmed. Null while there is no decision, and on results decided before this field was introduced until they are next decided or affirmed. Filterable and sortable. A null sorts last in either direction.", alias="asAtDecided")
+    propagate_until: Optional[datetime] = Field(default=None, description="The propagation date given with the decision, or null if none was given. Filterable and sortable. A null sorts last in either direction.", alias="propagateUntil")
+    propagated: StrictBool = Field(description="Whether the decision was propagated from the previous instance rather than recorded by a person. Filterable and sortable.")
     __properties = ["status", "decision", "decisionGroup", "asAtDecided", "propagateUntil", "propagated"]
 
     class Config:

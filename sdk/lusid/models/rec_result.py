@@ -26,6 +26,7 @@ from lusid.models.aggregate_rule_values import AggregateRuleValues
 from lusid.models.core_rule_values import CoreRuleValues
 from lusid.models.link import Link
 from lusid.models.perpetual_property import PerpetualProperty
+from lusid.models.rec_capability import RecCapability
 from lusid.models.rec_dates_reconciled import RecDatesReconciled
 from lusid.models.rec_instance_id import RecInstanceId
 from lusid.models.rec_linked_result import RecLinkedResult
@@ -71,10 +72,11 @@ class RecResult(BaseModel):
     properties: Optional[Dict[str, PerpetualProperty]] = Field(default=None, description="Properties in the RecResult domain. Filterable and sortable. Always includes the properties the matching ruleset populates, with a null value where the result holds none yet.")
     assigned_user:  Optional[StrictStr] = Field(None,alias="assignedUser", description="The LUSID user id assigned to the result.") 
     assigned_role:  Optional[StrictStr] = Field(None,alias="assignedRole", description="The LUSID IAM role id assigned to the result.") 
+    current_user_capabilities: Dict[str, RecCapability] = Field(description="The review operations that the calling user can try on the result, keyed by name: provideReviewDecision, assign and annotate. Every key is always present. Evaluated for the calling user at the asAt of the response, so it cannot be filtered or sorted on. A batch response uses the latest asAt. The endpoint for each operation checks its gates again.", alias="currentUserCapabilities")
     href:  Optional[StrictStr] = Field(None,alias="href", description="The specific Uniform Resource Identifier (URI) for this resource at the requested effective and asAt datetime.") 
     version: Optional[Version] = None
     links: Optional[List[Link]] = None
-    __properties = ["id", "resultNumber", "firstRunSeen", "asAtFirstSeen", "recType", "externalRecTypeName", "customEntityType", "instanceId", "asAtInstantiated", "recDefinitionId", "recDefinitionDisplayName", "runNumber", "runAsAt", "datesReconciled", "resultType", "resultCardinality", "resultLifeCycle", "exception", "review", "coreRules", "aggregateRules", "supplementalAttributes", "items", "linkedResults", "comments", "streak", "properties", "assignedUser", "assignedRole", "href", "version", "links"]
+    __properties = ["id", "resultNumber", "firstRunSeen", "asAtFirstSeen", "recType", "externalRecTypeName", "customEntityType", "instanceId", "asAtInstantiated", "recDefinitionId", "recDefinitionDisplayName", "runNumber", "runAsAt", "datesReconciled", "resultType", "resultCardinality", "resultLifeCycle", "exception", "review", "coreRules", "aggregateRules", "supplementalAttributes", "items", "linkedResults", "comments", "streak", "properties", "assignedUser", "assignedRole", "currentUserCapabilities", "href", "version", "links"]
 
     class Config:
         """Pydantic configuration"""
@@ -171,6 +173,13 @@ class RecResult(BaseModel):
                 if self.properties[_key]:
                     _field_dict[_key] = self.properties[_key].to_dict()
             _dict['properties'] = _field_dict
+        # override the default output from pydantic by calling `to_dict()` of each value in current_user_capabilities (dict)
+        _field_dict = {}
+        if self.current_user_capabilities:
+            for _key in self.current_user_capabilities:
+                if self.current_user_capabilities[_key]:
+                    _field_dict[_key] = self.current_user_capabilities[_key].to_dict()
+            _dict['currentUserCapabilities'] = _field_dict
         # override the default output from pydantic by calling `to_dict()` of version
         if self.version:
             _dict['version'] = self.version.to_dict()
@@ -262,6 +271,12 @@ class RecResult(BaseModel):
             else None,
             "assigned_user": obj.get("assignedUser"),
             "assigned_role": obj.get("assignedRole"),
+            "current_user_capabilities": dict(
+                (_k, RecCapability.from_dict(_v))
+                for _k, _v in obj.get("currentUserCapabilities").items()
+            )
+            if obj.get("currentUserCapabilities") is not None
+            else None,
             "href": obj.get("href"),
             "version": Version.from_dict(obj.get("version")) if obj.get("version") is not None else None,
             "links": [Link.from_dict(_item) for _item in obj.get("links")] if obj.get("links") is not None else None

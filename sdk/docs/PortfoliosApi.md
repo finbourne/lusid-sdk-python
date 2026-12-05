@@ -34,6 +34,7 @@ Method | HTTP request | Description
 [**list_portfolios_for_scope**](PortfoliosApi.md#list_portfolios_for_scope) | **GET** /api/portfolios/{scope} | ListPortfoliosForScope: List portfolios for scope
 [**patch_portfolio**](PortfoliosApi.md#patch_portfolio) | **PATCH** /api/portfolios/{scope}/{code} | PatchPortfolio: Patch portfolio.
 [**patch_portfolio_access_metadata**](PortfoliosApi.md#patch_portfolio_access_metadata) | **PATCH** /api/portfolios/{scope}/{code}/metadata | [EARLY ACCESS] PatchPortfolioAccessMetadata: Patch Access Metadata rules for a Portfolio.
+[**query_applicable_holding_entitlements**](PortfoliosApi.md#query_applicable_holding_entitlements) | **POST** /api/portfolios/{scope}/{code}/holdingentitlements/$queryApplicable | [EARLY ACCESS] QueryApplicableHoldingEntitlements: [EARLY ACCESS] Query Applicable Holding Entitlements
 [**update_portfolio**](PortfoliosApi.md#update_portfolio) | **PUT** /api/portfolios/{scope}/{code} | UpdatePortfolio: Update portfolio
 [**upsert_holding_entitlements**](PortfoliosApi.md#upsert_holding_entitlements) | **POST** /api/portfolios/{scope}/{code}/holdingentitlements | [EARLY ACCESS] UpsertHoldingEntitlements: [EARLY ACCESS] Upsert Holding Entitlements
 [**upsert_instrument_event_instructions**](PortfoliosApi.md#upsert_instrument_event_instructions) | **POST** /api/portfolios/{scope}/{code}/instrumenteventinstructions | [EARLY ACCESS] UpsertInstrumentEventInstructions: Upsert Instrument Event Instructions
@@ -3134,6 +3135,113 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | The successfully patched items. |  -  |
+**400** | The details of the input related failure |  -  |
+**0** | Error response |  -  |
+
+[Back to top](#) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to README](../README.md)
+
+# **query_applicable_holding_entitlements**
+> ResourceListOfApplicableHoldingEntitlement query_applicable_holding_entitlements(scope, code, as_at=as_at, limit=limit, page=page, query_applicable_holding_entitlements_request=query_applicable_holding_entitlements_request)
+
+[EARLY ACCESS] QueryApplicableHoldingEntitlements: [EARLY ACCESS] Query Applicable Holding Entitlements
+
+Returns, for each holding entitlement of a particular portfolio and its hierarchy with an ex date in the window, the  transactions it booked, or why it booked nothing.
+
+### Example
+
+```python
+from lusid.exceptions import ApiException
+from lusid.extensions.configuration_options import ConfigurationOptions
+from lusid.models import *
+from pprint import pprint
+from lusid import (
+    SyncApiClientFactory,
+    PortfoliosApi
+)
+
+def main():
+
+    with open("secrets.json", "w") as file:
+        file.write('''
+    {
+        "api":
+        {
+            "tokenUrl":"<your-token-url>",
+            "lusidUrl":"https://<your-domain>.lusid.com/api",
+            "username":"<your-username>",
+            "password":"<your-password>",
+            "clientId":"<your-client-id>",
+            "clientSecret":"<your-client-secret>"
+        }
+    }''')
+
+    # Use the lusid SyncApiClientFactory to build Api instances with a configured api client
+    # By default this will read config from environment variables
+    # Then from a secrets.json file found in the current working directory
+
+    # uncomment the below to use configuration overrides
+    # opts = ConfigurationOptions();
+    # opts.total_timeout_ms = 30_000
+
+    # uncomment the below to use an api client factory with overrides
+    # api_client_factory = SyncApiClientFactory(opts=opts)
+
+    api_client_factory = SyncApiClientFactory()
+
+    # Enter a context with an instance of the SyncApiClientFactory to ensure the connection pool is closed after use
+    
+    # Create an instance of the API class
+    api_instance = api_client_factory.build(PortfoliosApi)
+    scope = 'scope_example' # str | The scope of the portfolio.
+    code = 'code_example' # str | The code of the portfolio. Together with the scope this uniquely identifies the portfolio.
+    as_at = '2013-10-20T19:20:30+01:00' # datetime | The as at time to use. Defaults to latest if not specified. (optional)
+    limit = 100 # int | Optional. When paginating, limit the number of returned results to this many. If not specified, a default  of 100 is used. (optional) (default to 100)
+    page = 'page_example' # str | Optional. The pagination token to use to continue listing items from a previous call. Page values are  returned from list calls, and must be supplied exactly as returned. (optional)
+
+    # Objects can be created either via the class constructor, or using the 'from_dict' or 'from_json' methods
+    # Change the lines below to switch approach
+    # query_applicable_holding_entitlements_request = QueryApplicableHoldingEntitlementsRequest.from_json("")
+    # query_applicable_holding_entitlements_request = QueryApplicableHoldingEntitlementsRequest.from_dict({})
+    query_applicable_holding_entitlements_request = QueryApplicableHoldingEntitlementsRequest()
+
+    try:
+        # uncomment the below to set overrides at the request level
+        # api_response =  api_instance.query_applicable_holding_entitlements(scope, code, as_at=as_at, limit=limit, page=page, query_applicable_holding_entitlements_request=query_applicable_holding_entitlements_request, opts=opts)
+
+        # [EARLY ACCESS] QueryApplicableHoldingEntitlements: [EARLY ACCESS] Query Applicable Holding Entitlements
+        api_response = api_instance.query_applicable_holding_entitlements(scope, code, as_at=as_at, limit=limit, page=page, query_applicable_holding_entitlements_request=query_applicable_holding_entitlements_request)
+        pprint(api_response)
+
+    except ApiException as e:
+        print("Exception when calling PortfoliosApi->query_applicable_holding_entitlements: %s\n" % e)
+
+main()
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **scope** | **str**| The scope of the portfolio. | 
+ **code** | **str**| The code of the portfolio. Together with the scope this uniquely identifies the portfolio. | 
+ **as_at** | **datetime**| The as at time to use. Defaults to latest if not specified. | [optional] 
+ **limit** | **int**| Optional. When paginating, limit the number of returned results to this many. If not specified, a default  of 100 is used. | [optional] [default to 100]
+ **page** | **str**| Optional. The pagination token to use to continue listing items from a previous call. Page values are  returned from list calls, and must be supplied exactly as returned. | [optional] 
+ **query_applicable_holding_entitlements_request** | [**QueryApplicableHoldingEntitlementsRequest**](QueryApplicableHoldingEntitlementsRequest.md)| The window of ex dates, and the optional timeline, to report on. | [optional] 
+
+### Return type
+
+[**ResourceListOfApplicableHoldingEntitlement**](ResourceListOfApplicableHoldingEntitlement.md)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json-patch+json, application/json, text/json, application/*+json
+ - **Accept**: text/plain, application/json, text/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Applicable holding entitlements |  -  |
 **400** | The details of the input related failure |  -  |
 **0** | Error response |  -  |
 

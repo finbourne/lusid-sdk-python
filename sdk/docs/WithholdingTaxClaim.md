@@ -25,6 +25,9 @@ Name | Type | Description | Notes
 **held** | **float** | The cash that the claim holds beyond its amount, in the claim currency, with the sign of the claim amount. Zero when it holds none. | [optional] 
 **overreceived_by** | **float** | The part of the held cash that a correction caused, in the claim currency, with the sign of the claim amount: the amount by which the claim is now below the claim amount at booking that a receipt states, up to the held cash. It has no value when no correction caused held cash. | [optional] 
 **windfall** | **float** | The held cash that confirmations took as windfall, in the claim currency, with the sign of the claim amount. Zero when none is confirmed. | [optional] 
+**tax_market** | **str** | The tax market of the claim: the country of the instrument that paid the dividend, as the withholding tax calculation read it. Null when it read none. | [optional] 
+**deadline** | **datetime** | The last day on which the claim is in time, at midnight UTC: the claim is in time for the whole of that UTC day. It comes from the claim deadline dataset of the withholding tax configuration of the portfolio, or of its fund when the portfolio has no withholding tax parameters of its own. Null when that configuration names no claim deadline dataset, or when no deadline applies to the claim. | [optional] 
+**no_deadline_reason** | **str** | Why a claim that still owes money has no deadline although its portfolio has a claim deadline dataset: NoDeadlineRow when no claim deadline was in force on the pay date for the tax market of the claim, or NoTaxMarket when the claim has no tax market. The rows of one claim id owe money together, so a row can show a reason when another row of its claim owes. Null for any other claim. Available values: NoDeadlineRow, NoTaxMarket. | [optional] 
 ## Example
 
 ```python
@@ -57,7 +60,10 @@ corrected_up_by: Optional[Union[StrictFloat, StrictInt]] = # Replace with your v
 held: Optional[Union[StrictFloat, StrictInt]] = # Replace with your value
 overreceived_by: Optional[Union[StrictFloat, StrictInt]] = # Replace with your value
 windfall: Optional[Union[StrictFloat, StrictInt]] = # Replace with your value
-withholding_tax_claim_instance = WithholdingTaxClaim(claim_id=claim_id, portfolio_id=portfolio_id, fund_id=fund_id, lusid_instrument_id=lusid_instrument_id, sub_holding_keys=sub_holding_keys, currency=currency, claim_amount=claim_amount, base_currency=base_currency, base_amount_at_creation=base_amount_at_creation, base_outstanding_at_creation=base_outstanding_at_creation, trade_date=trade_date, pay_date=pay_date, status=status, received=received, written_off=written_off, outstanding=outstanding, age_in_days=age_in_days, instruction_ids=instruction_ids, corrected_up_by=corrected_up_by, held=held, overreceived_by=overreceived_by, windfall=windfall)
+tax_market: Optional[StrictStr] = "example_tax_market"
+deadline: Optional[datetime] = # Replace with your value
+no_deadline_reason: Optional[StrictStr] = "example_no_deadline_reason"
+withholding_tax_claim_instance = WithholdingTaxClaim(claim_id=claim_id, portfolio_id=portfolio_id, fund_id=fund_id, lusid_instrument_id=lusid_instrument_id, sub_holding_keys=sub_holding_keys, currency=currency, claim_amount=claim_amount, base_currency=base_currency, base_amount_at_creation=base_amount_at_creation, base_outstanding_at_creation=base_outstanding_at_creation, trade_date=trade_date, pay_date=pay_date, status=status, received=received, written_off=written_off, outstanding=outstanding, age_in_days=age_in_days, instruction_ids=instruction_ids, corrected_up_by=corrected_up_by, held=held, overreceived_by=overreceived_by, windfall=windfall, tax_market=tax_market, deadline=deadline, no_deadline_reason=no_deadline_reason)
 
 ```
 

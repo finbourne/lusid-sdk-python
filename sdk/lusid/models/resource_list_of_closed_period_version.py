@@ -22,16 +22,19 @@ from typing import List, Dict, Optional, Any, Union, TYPE_CHECKING
 from typing_extensions import Annotated
 from pydantic.v1 import BaseModel, StrictStr, StrictInt, StrictBool, StrictFloat, StrictBytes, Field, validator, ValidationError, conlist, constr
 from datetime import datetime
-from lusid.models.compliance_rule_v3_rule_result import ComplianceRuleV3RuleResult
+from lusid.models.closed_period_version import ClosedPeriodVersion
 from lusid.models.link import Link
 
-class ComplianceRunV3Response(BaseModel):
+class ResourceListOfClosedPeriodVersion(BaseModel):
     """
-    The outcome of a V3 compliance run: the result of each rule that was run.  # noqa: E501
+    ResourceListOfClosedPeriodVersion
     """
-    rule_results: Optional[List[ComplianceRuleV3RuleResult]] = Field(default=None, alias="ruleResults")
+    values: List[ClosedPeriodVersion]
+    href:  Optional[StrictStr] = Field(None,alias="href") 
     links: Optional[List[Link]] = None
-    __properties = ["ruleResults", "links"]
+    next_page:  Optional[StrictStr] = Field(None,alias="nextPage") 
+    previous_page:  Optional[StrictStr] = Field(None,alias="previousPage") 
+    __properties = ["values", "href", "links", "nextPage", "previousPage"]
 
     class Config:
         """Pydantic configuration"""
@@ -55,8 +58,8 @@ class ComplianceRunV3Response(BaseModel):
         return json.dumps(self.to_dict())
 
     @classmethod
-    def from_json(cls, json_str: str) -> ComplianceRunV3Response:
-        """Create an instance of ComplianceRunV3Response from a JSON string"""
+    def from_json(cls, json_str: str) -> ResourceListOfClosedPeriodVersion:
+        """Create an instance of ResourceListOfClosedPeriodVersion from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
     def to_dict(self):
@@ -65,13 +68,13 @@ class ComplianceRunV3Response(BaseModel):
                           exclude={
                           },
                           exclude_none=True)
-        # override the default output from pydantic by calling `to_dict()` of each item in rule_results (list)
+        # override the default output from pydantic by calling `to_dict()` of each item in values (list)
         _items = []
-        if self.rule_results:
-            for _item in self.rule_results:
+        if self.values:
+            for _item in self.values:
                 if _item:
                     _items.append(_item.to_dict())
-            _dict['ruleResults'] = _items
+            _dict['values'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in links (list)
         _items = []
         if self.links:
@@ -79,31 +82,44 @@ class ComplianceRunV3Response(BaseModel):
                 if _item:
                     _items.append(_item.to_dict())
             _dict['links'] = _items
-        # set to None if rule_results (nullable) is None
+        # set to None if href (nullable) is None
         # and __fields_set__ contains the field
-        if self.rule_results is None and "rule_results" in self.__fields_set__:
-            _dict['ruleResults'] = None
+        if self.href is None and "href" in self.__fields_set__:
+            _dict['href'] = None
 
         # set to None if links (nullable) is None
         # and __fields_set__ contains the field
         if self.links is None and "links" in self.__fields_set__:
             _dict['links'] = None
 
+        # set to None if next_page (nullable) is None
+        # and __fields_set__ contains the field
+        if self.next_page is None and "next_page" in self.__fields_set__:
+            _dict['nextPage'] = None
+
+        # set to None if previous_page (nullable) is None
+        # and __fields_set__ contains the field
+        if self.previous_page is None and "previous_page" in self.__fields_set__:
+            _dict['previousPage'] = None
+
         return _dict
 
     @classmethod
-    def from_dict(cls, obj: dict) -> ComplianceRunV3Response:
-        """Create an instance of ComplianceRunV3Response from a dict"""
+    def from_dict(cls, obj: dict) -> ResourceListOfClosedPeriodVersion:
+        """Create an instance of ResourceListOfClosedPeriodVersion from a dict"""
         if obj is None:
             return None
 
         if not isinstance(obj, dict):
-            return ComplianceRunV3Response.parse_obj(obj)
+            return ResourceListOfClosedPeriodVersion.parse_obj(obj)
 
-        _obj = ComplianceRunV3Response.parse_obj({
-            "rule_results": [ComplianceRuleV3RuleResult.from_dict(_item) for _item in obj.get("ruleResults")] if obj.get("ruleResults") is not None else None,
-            "links": [Link.from_dict(_item) for _item in obj.get("links")] if obj.get("links") is not None else None
+        _obj = ResourceListOfClosedPeriodVersion.parse_obj({
+            "values": [ClosedPeriodVersion.from_dict(_item) for _item in obj.get("values")] if obj.get("values") is not None else None,
+            "href": obj.get("href"),
+            "links": [Link.from_dict(_item) for _item in obj.get("links")] if obj.get("links") is not None else None,
+            "next_page": obj.get("nextPage"),
+            "previous_page": obj.get("previousPage")
         })
         return _obj
 
-ComplianceRunV3Response.update_forward_refs()
+ResourceListOfClosedPeriodVersion.update_forward_refs()

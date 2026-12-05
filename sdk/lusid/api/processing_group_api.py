@@ -30,6 +30,7 @@ from lusid.models.processing_group import ProcessingGroup
 from lusid.models.processing_group_nav_points import ProcessingGroupNavPoints
 from lusid.models.processing_group_next_scheduled_details import ProcessingGroupNextScheduledDetails
 from lusid.models.processing_group_request import ProcessingGroupRequest
+from lusid.models.processing_group_workflow_link_status import ProcessingGroupWorkflowLinkStatus
 
 from lusid.api_client import ApiClient
 from lusid.api_response import ApiResponse
@@ -931,6 +932,166 @@ class ProcessingGroupApi:
 
 
     @overload
+    async def get_processing_group_workflow_link(self, scope : Annotated[StrictStr, Field(..., description="The scope of the Processing Group.")], code : Annotated[StrictStr, Field(..., description="The code of the Processing Group.")], **kwargs) -> ProcessingGroupWorkflowLinkStatus:  # noqa: E501
+        ...
+
+    @overload
+    def get_processing_group_workflow_link(self, scope : Annotated[StrictStr, Field(..., description="The scope of the Processing Group.")], code : Annotated[StrictStr, Field(..., description="The code of the Processing Group.")], async_req: Optional[bool]=True, **kwargs) -> ProcessingGroupWorkflowLinkStatus:  # noqa: E501
+        ...
+
+    @validate_arguments
+    def get_processing_group_workflow_link(self, scope : Annotated[StrictStr, Field(..., description="The scope of the Processing Group.")], code : Annotated[StrictStr, Field(..., description="The code of the Processing Group.")], async_req: Optional[bool]=None, **kwargs) -> Union[ProcessingGroupWorkflowLinkStatus, Awaitable[ProcessingGroupWorkflowLinkStatus]]:  # noqa: E501
+        """[EXPERIMENTAL] GetProcessingGroupWorkflowLink: Get the state of the launcher that starts a Processing Group's workflow.  # noqa: E501
+
+        Compare the launcher on the Processing Group's workflow with the Processing Group, without changing anything.  A Processing Group that names a workflow has one launcher on it, which starts the workflow at the group's times  of day. The state is NotLinked when the group names no workflow, WorkflowMissing when the workflow cannot be  found, LauncherMissing when the workflow has no launcher for the group, LauncherOutOfStep when the launcher  differs from the group, and InStep otherwise.  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.get_processing_group_workflow_link(scope, code, async_req=True)
+        >>> result = thread.get()
+
+        :param scope: The scope of the Processing Group. (required)
+        :type scope: str
+        :param code: The code of the Processing Group. (required)
+        :type code: str
+        :param async_req: Whether to execute the request asynchronously.
+        :type async_req: bool, optional
+        :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
+        :param opts: Configuration options for this request
+        :type opts: ConfigurationOptions, optional
+        :return: Returns the result object.
+                 If the method is called asynchronously,
+                 returns the request thread.
+        :rtype: ProcessingGroupWorkflowLinkStatus
+        """
+        kwargs['_return_http_data_only'] = True
+        if '_preload_content' in kwargs:
+            message = "Error! Please call the get_processing_group_workflow_link_with_http_info method with `_preload_content` instead and obtain raw data from ApiResponse.raw_data"  # noqa: E501
+            raise ValueError(message)
+        if async_req is not None:
+            kwargs['async_req'] = async_req
+        return self.get_processing_group_workflow_link_with_http_info(scope, code, **kwargs)  # noqa: E501
+
+    @validate_arguments
+    def get_processing_group_workflow_link_with_http_info(self, scope : Annotated[StrictStr, Field(..., description="The scope of the Processing Group.")], code : Annotated[StrictStr, Field(..., description="The code of the Processing Group.")], **kwargs) -> ApiResponse:  # noqa: E501
+        """[EXPERIMENTAL] GetProcessingGroupWorkflowLink: Get the state of the launcher that starts a Processing Group's workflow.  # noqa: E501
+
+        Compare the launcher on the Processing Group's workflow with the Processing Group, without changing anything.  A Processing Group that names a workflow has one launcher on it, which starts the workflow at the group's times  of day. The state is NotLinked when the group names no workflow, WorkflowMissing when the workflow cannot be  found, LauncherMissing when the workflow has no launcher for the group, LauncherOutOfStep when the launcher  differs from the group, and InStep otherwise.  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.get_processing_group_workflow_link_with_http_info(scope, code, async_req=True)
+        >>> result = thread.get()
+
+        :param scope: The scope of the Processing Group. (required)
+        :type scope: str
+        :param code: The code of the Processing Group. (required)
+        :type code: str
+        :param async_req: Whether to execute the request asynchronously.
+        :type async_req: bool, optional
+        :param _preload_content: if False, the ApiResponse.data will
+                                 be set to none and raw_data will store the
+                                 HTTP response body without reading/decoding.
+                                 Default is True.
+        :type _preload_content: bool, optional
+        :param _return_http_data_only: response data instead of ApiResponse
+                                       object with status code, headers, etc
+        :type _return_http_data_only: bool, optional
+        :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
+        :param opts: Configuration options for this request
+        :type opts: ConfigurationOptions, optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the authentication
+                              in the spec for a single request.
+        :type _request_auth: dict, optional
+        :type _content_type: string, optional: force content-type for the request
+        :return: Returns the result object.
+                 If the method is called asynchronously,
+                 returns the request thread.
+        :rtype: tuple(ProcessingGroupWorkflowLinkStatus, status_code(int), headers(HTTPHeaderDict))
+        """
+
+        _params = locals()
+
+        _all_params = [
+            'scope',
+            'code'
+        ]
+        _all_params.extend(
+            [
+                'async_req',
+                '_return_http_data_only',
+                '_preload_content',
+                '_request_timeout',
+                '_request_auth',
+                '_content_type',
+                '_headers',
+                'opts'
+            ]
+        )
+
+        # validate the arguments
+        for _key, _val in _params['kwargs'].items():
+            if _key not in _all_params:
+                raise ApiTypeError(
+                    "Got an unexpected keyword argument '%s'"
+                    " to method get_processing_group_workflow_link" % _key
+                )
+            _params[_key] = _val
+        del _params['kwargs']
+
+        _collection_formats = {}
+
+        # process the path parameters
+        _path_params = {}
+        if _params['scope']:
+            _path_params['scope'] = _params['scope']
+
+        if _params['code']:
+            _path_params['code'] = _params['code']
+
+
+        # process the query parameters
+        _query_params = []
+        # process the header parameters
+        _header_params = dict(_params.get('_headers', {}))
+        # process the form parameters
+        _form_params = []
+        _files = {}
+        # process the body parameter
+        _body_params = None
+        # set the HTTP header `Accept`
+        _header_params['Accept'] = self.api_client.select_header_accept(
+            ['text/plain', 'application/json', 'text/json'])  # noqa: E501
+
+        # authentication setting
+        _auth_settings = ['oauth2']  # noqa: E501
+
+        _response_types_map = {
+            '200': "ProcessingGroupWorkflowLinkStatus",
+            '400': "LusidValidationProblemDetails",
+        }
+
+        return self.api_client.call_api(
+            '/api/processinggroups/{scope}/{code}/$workflowlink', 'GET',
+            _path_params,
+            _query_params,
+            _header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            response_types_map=_response_types_map,
+            auth_settings=_auth_settings,
+            async_req=_params.get('async_req'),
+            _return_http_data_only=_params.get('_return_http_data_only'),  # noqa: E501
+            _preload_content=_params.get('_preload_content', True),
+            _request_timeout=_params.get('_request_timeout'),
+            opts=_params.get('opts'),
+            collection_formats=_collection_formats,
+            _request_auth=_params.get('_request_auth'))
+
+
+    @overload
     async def get_resolved_processing_group_schedule(self, scope : Annotated[StrictStr, Field(..., description="The scope of the Processing Group.")], code : Annotated[StrictStr, Field(..., description="The code of the Processing Group.")], from_effective_at : Annotated[StrictStr, Field(..., description="The inclusive start of the date range over which to resolve the schedule.")], to_effective_at : Annotated[StrictStr, Field(..., description="The inclusive end of the date range over which to resolve the schedule.")], as_at : Annotated[Optional[datetime], Field(description="The asAt datetime at which to read the Processing Group and its holiday calendars.")] = None, **kwargs) -> List[datetime]:  # noqa: E501
         ...
 
@@ -1471,6 +1632,166 @@ class ProcessingGroupApi:
 
         return self.api_client.call_api(
             '/api/processinggroups/{scope}/{code}', 'PATCH',
+            _path_params,
+            _query_params,
+            _header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            response_types_map=_response_types_map,
+            auth_settings=_auth_settings,
+            async_req=_params.get('async_req'),
+            _return_http_data_only=_params.get('_return_http_data_only'),  # noqa: E501
+            _preload_content=_params.get('_preload_content', True),
+            _request_timeout=_params.get('_request_timeout'),
+            opts=_params.get('opts'),
+            collection_formats=_collection_formats,
+            _request_auth=_params.get('_request_auth'))
+
+
+    @overload
+    async def repair_processing_group_workflow_link(self, scope : Annotated[StrictStr, Field(..., description="The scope of the Processing Group.")], code : Annotated[StrictStr, Field(..., description="The code of the Processing Group.")], **kwargs) -> ProcessingGroupWorkflowLinkStatus:  # noqa: E501
+        ...
+
+    @overload
+    def repair_processing_group_workflow_link(self, scope : Annotated[StrictStr, Field(..., description="The scope of the Processing Group.")], code : Annotated[StrictStr, Field(..., description="The code of the Processing Group.")], async_req: Optional[bool]=True, **kwargs) -> ProcessingGroupWorkflowLinkStatus:  # noqa: E501
+        ...
+
+    @validate_arguments
+    def repair_processing_group_workflow_link(self, scope : Annotated[StrictStr, Field(..., description="The scope of the Processing Group.")], code : Annotated[StrictStr, Field(..., description="The code of the Processing Group.")], async_req: Optional[bool]=None, **kwargs) -> Union[ProcessingGroupWorkflowLinkStatus, Awaitable[ProcessingGroupWorkflowLinkStatus]]:  # noqa: E501
+        """[EXPERIMENTAL] RepairProcessingGroupWorkflowLink: Bring the launcher that starts a Processing Group's workflow back in step with the group.  # noqa: E501
+
+        Create the launcher on the Processing Group's workflow when it is missing, or update it when it differs from  the Processing Group, and return its state afterwards. Nothing is written when the launcher already matches or  the group names no workflow. The Processing Group itself is not changed.  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.repair_processing_group_workflow_link(scope, code, async_req=True)
+        >>> result = thread.get()
+
+        :param scope: The scope of the Processing Group. (required)
+        :type scope: str
+        :param code: The code of the Processing Group. (required)
+        :type code: str
+        :param async_req: Whether to execute the request asynchronously.
+        :type async_req: bool, optional
+        :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
+        :param opts: Configuration options for this request
+        :type opts: ConfigurationOptions, optional
+        :return: Returns the result object.
+                 If the method is called asynchronously,
+                 returns the request thread.
+        :rtype: ProcessingGroupWorkflowLinkStatus
+        """
+        kwargs['_return_http_data_only'] = True
+        if '_preload_content' in kwargs:
+            message = "Error! Please call the repair_processing_group_workflow_link_with_http_info method with `_preload_content` instead and obtain raw data from ApiResponse.raw_data"  # noqa: E501
+            raise ValueError(message)
+        if async_req is not None:
+            kwargs['async_req'] = async_req
+        return self.repair_processing_group_workflow_link_with_http_info(scope, code, **kwargs)  # noqa: E501
+
+    @validate_arguments
+    def repair_processing_group_workflow_link_with_http_info(self, scope : Annotated[StrictStr, Field(..., description="The scope of the Processing Group.")], code : Annotated[StrictStr, Field(..., description="The code of the Processing Group.")], **kwargs) -> ApiResponse:  # noqa: E501
+        """[EXPERIMENTAL] RepairProcessingGroupWorkflowLink: Bring the launcher that starts a Processing Group's workflow back in step with the group.  # noqa: E501
+
+        Create the launcher on the Processing Group's workflow when it is missing, or update it when it differs from  the Processing Group, and return its state afterwards. Nothing is written when the launcher already matches or  the group names no workflow. The Processing Group itself is not changed.  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.repair_processing_group_workflow_link_with_http_info(scope, code, async_req=True)
+        >>> result = thread.get()
+
+        :param scope: The scope of the Processing Group. (required)
+        :type scope: str
+        :param code: The code of the Processing Group. (required)
+        :type code: str
+        :param async_req: Whether to execute the request asynchronously.
+        :type async_req: bool, optional
+        :param _preload_content: if False, the ApiResponse.data will
+                                 be set to none and raw_data will store the
+                                 HTTP response body without reading/decoding.
+                                 Default is True.
+        :type _preload_content: bool, optional
+        :param _return_http_data_only: response data instead of ApiResponse
+                                       object with status code, headers, etc
+        :type _return_http_data_only: bool, optional
+        :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
+        :param opts: Configuration options for this request
+        :type opts: ConfigurationOptions, optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the authentication
+                              in the spec for a single request.
+        :type _request_auth: dict, optional
+        :type _content_type: string, optional: force content-type for the request
+        :return: Returns the result object.
+                 If the method is called asynchronously,
+                 returns the request thread.
+        :rtype: tuple(ProcessingGroupWorkflowLinkStatus, status_code(int), headers(HTTPHeaderDict))
+        """
+
+        _params = locals()
+
+        _all_params = [
+            'scope',
+            'code'
+        ]
+        _all_params.extend(
+            [
+                'async_req',
+                '_return_http_data_only',
+                '_preload_content',
+                '_request_timeout',
+                '_request_auth',
+                '_content_type',
+                '_headers',
+                'opts'
+            ]
+        )
+
+        # validate the arguments
+        for _key, _val in _params['kwargs'].items():
+            if _key not in _all_params:
+                raise ApiTypeError(
+                    "Got an unexpected keyword argument '%s'"
+                    " to method repair_processing_group_workflow_link" % _key
+                )
+            _params[_key] = _val
+        del _params['kwargs']
+
+        _collection_formats = {}
+
+        # process the path parameters
+        _path_params = {}
+        if _params['scope']:
+            _path_params['scope'] = _params['scope']
+
+        if _params['code']:
+            _path_params['code'] = _params['code']
+
+
+        # process the query parameters
+        _query_params = []
+        # process the header parameters
+        _header_params = dict(_params.get('_headers', {}))
+        # process the form parameters
+        _form_params = []
+        _files = {}
+        # process the body parameter
+        _body_params = None
+        # set the HTTP header `Accept`
+        _header_params['Accept'] = self.api_client.select_header_accept(
+            ['text/plain', 'application/json', 'text/json'])  # noqa: E501
+
+        # authentication setting
+        _auth_settings = ['oauth2']  # noqa: E501
+
+        _response_types_map = {
+            '200': "ProcessingGroupWorkflowLinkStatus",
+            '400': "LusidValidationProblemDetails",
+        }
+
+        return self.api_client.call_api(
+            '/api/processinggroups/{scope}/{code}/$workflowlink/$repair', 'POST',
             _path_params,
             _query_params,
             _header_params,

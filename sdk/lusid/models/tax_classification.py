@@ -35,10 +35,9 @@ class TaxClassification(BaseModel):
     luid:  StrictStr = Field(...,alias="luid", description="The LUSID instrument identifier of the classified instrument.") 
     instrument_name:  Optional[StrictStr] = Field(None,alias="instrumentName", description="The name of the classified instrument.") 
     instrument_type:  Optional[StrictStr] = Field(None,alias="instrumentType", description="The LUSID instrument type of the classified instrument, where known.") 
-    within_blagab: Optional[StrictBool] = Field(default=None, description="Whether the instrument is held within the basic life assurance and general annuity business of the fund. Absent when the input has not been set.", alias="withinBlagab")
     inputs: TaxClassificationInputs
-    treatment_override:  Optional[StrictStr] = Field(None,alias="treatmentOverride", description="The user-supplied treatment leaf that replaces the system-derived one, if any. Available values: OutsideBlagab, LoanRelationship, IndexLinkedGilt, PrivateEquity, RealEstate, FinancialFuture, PooledDerivative, DerivativeProfitAndLoss, NonTransparentScheme, BondFund, TransparentScheme, StandardEquity, Exempt.") 
-    leaf:  Optional[StrictStr] = Field(None,alias="leaf", description="The treatment leaf the decision tree arrived at. Absent when the instrument could not be classified. Available values: OutsideBlagab, LoanRelationship, IndexLinkedGilt, PrivateEquity, RealEstate, FinancialFuture, PooledDerivative, DerivativeProfitAndLoss, NonTransparentScheme, BondFund, TransparentScheme, StandardEquity, Exempt.") 
+    treatment_override:  Optional[StrictStr] = Field(None,alias="treatmentOverride", description="The user-supplied treatment leaf that replaces the system-derived one, if any. Available values: LoanRelationship, IndexLinkedGilt, PrivateEquity, RealEstate, FinancialFuture, PooledDerivative, DerivativeProfitAndLoss, NonTransparentScheme, BondFund, TransparentScheme, StandardEquity, Exempt.") 
+    leaf:  Optional[StrictStr] = Field(None,alias="leaf", description="The treatment leaf the decision tree arrived at. Absent when the instrument could not be classified. Available values: LoanRelationship, IndexLinkedGilt, PrivateEquity, RealEstate, FinancialFuture, PooledDerivative, DerivativeProfitAndLoss, NonTransparentScheme, BondFund, TransparentScheme, StandardEquity, Exempt.") 
     treatment:  StrictStr = Field(...,alias="treatment", description="The tax treatment class implied by the leaf: ChargeableGains, LoanRelationship, Excluded or Unclassified. Available values: ChargeableGains, LoanRelationship, Excluded, Unclassified.") 
     status:  StrictStr = Field(...,alias="status", description="Classified, Overridden, Rejected or Unclassified. Available values: Classified, Overridden, Rejected, Unclassified.") 
     source:  StrictStr = Field(...,alias="source", description="Whether the leaf came from the System decision tree or a User override. Available values: System, User.") 
@@ -48,7 +47,7 @@ class TaxClassification(BaseModel):
     effective_at: datetime = Field(description="The effective date the classification was evaluated at.", alias="effectiveAt")
     as_at: datetime = Field(description="The asAt time the classification was evaluated at.", alias="asAt")
     links: Optional[List[Link]] = None
-    __properties = ["href", "luid", "instrumentName", "instrumentType", "withinBlagab", "inputs", "treatmentOverride", "leaf", "treatment", "status", "source", "ruleFired", "trace", "exception", "effectiveAt", "asAt", "links"]
+    __properties = ["href", "luid", "instrumentName", "instrumentType", "inputs", "treatmentOverride", "leaf", "treatment", "status", "source", "ruleFired", "trace", "exception", "effectiveAt", "asAt", "links"]
 
     class Config:
         """Pydantic configuration"""
@@ -117,11 +116,6 @@ class TaxClassification(BaseModel):
         if self.instrument_type is None and "instrument_type" in self.__fields_set__:
             _dict['instrumentType'] = None
 
-        # set to None if within_blagab (nullable) is None
-        # and __fields_set__ contains the field
-        if self.within_blagab is None and "within_blagab" in self.__fields_set__:
-            _dict['withinBlagab'] = None
-
         # set to None if treatment_override (nullable) is None
         # and __fields_set__ contains the field
         if self.treatment_override is None and "treatment_override" in self.__fields_set__:
@@ -158,7 +152,6 @@ class TaxClassification(BaseModel):
             "luid": obj.get("luid"),
             "instrument_name": obj.get("instrumentName"),
             "instrument_type": obj.get("instrumentType"),
-            "within_blagab": obj.get("withinBlagab"),
             "inputs": TaxClassificationInputs.from_dict(obj.get("inputs")) if obj.get("inputs") is not None else None,
             "treatment_override": obj.get("treatmentOverride"),
             "leaf": obj.get("leaf"),

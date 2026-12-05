@@ -21,6 +21,7 @@ Name | Type | Description | Notes
 **tax_lot_selection_cost_basis** | **str** | The cost figure that cost-referencing accounting methods evaluate when selecting tax lots for a disposal. This can be: Cost or AmortisedCost. Defaults to Cost if not specified. Supply Default to explicitly reset it; a reset or never-configured basis reads back as absent. Available values: Default, Cost, AmortisedCost. | [optional] 
 **fractional_units_true_up_configuration** | [**FractionalUnitsTrueUpConfiguration**](FractionalUnitsTrueUpConfiguration.md) |  | [optional] 
 **holdings_fungibility** | **str** | Whether the portfolio&#39;s holdings are fungible across the currencies of a currency group. This can be: Default or Enabled. Defaults to Default if not specified, which currently means holdings fungibility is not applied. Supply Default to explicitly reset it; a reset or never-configured flag reads back as absent. Available values: Default, Enabled. | [optional] 
+**time_zone_conventions** | [**PortfolioTimeZoneConventions**](PortfolioTimeZoneConventions.md) |  | [optional] 
 ## Example
 
 ```python
@@ -48,7 +49,8 @@ transaction_exclusion_filter: Optional[StrictStr] = "example_transaction_exclusi
 tax_lot_selection_cost_basis: Optional[StrictStr] = "example_tax_lot_selection_cost_basis"
 fractional_units_true_up_configuration: Optional[FractionalUnitsTrueUpConfiguration] = # Replace with your value
 holdings_fungibility: Optional[StrictStr] = "example_holdings_fungibility"
-create_composite_portfolio_request_instance = CreateCompositePortfolioRequest(display_name=display_name, description=description, code=code, constituents=constituents, created=created, enablement_date=enablement_date, base_currency=base_currency, accounting_method=accounting_method, sub_holding_keys=sub_holding_keys, properties=properties, amortisation_method=amortisation_method, cash_gain_loss_calculation_date=cash_gain_loss_calculation_date, amortisation_rule_set_id=amortisation_rule_set_id, instrument_event_configuration=instrument_event_configuration, transaction_exclusion_filter=transaction_exclusion_filter, tax_lot_selection_cost_basis=tax_lot_selection_cost_basis, fractional_units_true_up_configuration=fractional_units_true_up_configuration, holdings_fungibility=holdings_fungibility)
+time_zone_conventions: Optional[PortfolioTimeZoneConventions] = # Replace with your value
+create_composite_portfolio_request_instance = CreateCompositePortfolioRequest(display_name=display_name, description=description, code=code, constituents=constituents, created=created, enablement_date=enablement_date, base_currency=base_currency, accounting_method=accounting_method, sub_holding_keys=sub_holding_keys, properties=properties, amortisation_method=amortisation_method, cash_gain_loss_calculation_date=cash_gain_loss_calculation_date, amortisation_rule_set_id=amortisation_rule_set_id, instrument_event_configuration=instrument_event_configuration, transaction_exclusion_filter=transaction_exclusion_filter, tax_lot_selection_cost_basis=tax_lot_selection_cost_basis, fractional_units_true_up_configuration=fractional_units_true_up_configuration, holdings_fungibility=holdings_fungibility, time_zone_conventions=time_zone_conventions)
 
 ```
 

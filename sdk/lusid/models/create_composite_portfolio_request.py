@@ -26,6 +26,7 @@ from lusid.models.composite_portfolio_constituent_request import CompositePortfo
 from lusid.models.fractional_units_true_up_configuration import FractionalUnitsTrueUpConfiguration
 from lusid.models.instrument_event_configuration import InstrumentEventConfiguration
 from lusid.models.model_property import ModelProperty
+from lusid.models.portfolio_time_zone_conventions import PortfolioTimeZoneConventions
 from lusid.models.resource_id import ResourceId
 
 class CreateCompositePortfolioRequest(BaseModel):
@@ -50,7 +51,8 @@ class CreateCompositePortfolioRequest(BaseModel):
     tax_lot_selection_cost_basis:  Optional[StrictStr] = Field(None,alias="taxLotSelectionCostBasis", description="The cost figure that cost-referencing accounting methods evaluate when selecting tax lots for a disposal. This can be: Cost or AmortisedCost. Defaults to Cost if not specified. Supply Default to explicitly reset it; a reset or never-configured basis reads back as absent. Available values: Default, Cost, AmortisedCost.") 
     fractional_units_true_up_configuration: Optional[FractionalUnitsTrueUpConfiguration] = Field(default=None, alias="fractionalUnitsTrueUpConfiguration")
     holdings_fungibility:  Optional[StrictStr] = Field(None,alias="holdingsFungibility", description="Whether the portfolio's holdings are fungible across the currencies of a currency group. This can be: Default or Enabled. Defaults to Default if not specified, which currently means holdings fungibility is not applied. Supply Default to explicitly reset it; a reset or never-configured flag reads back as absent. Available values: Default, Enabled.") 
-    __properties = ["displayName", "description", "code", "constituents", "created", "enablementDate", "baseCurrency", "accountingMethod", "subHoldingKeys", "properties", "amortisationMethod", "cashGainLossCalculationDate", "amortisationRuleSetId", "instrumentEventConfiguration", "transactionExclusionFilter", "taxLotSelectionCostBasis", "fractionalUnitsTrueUpConfiguration", "holdingsFungibility"]
+    time_zone_conventions: Optional[PortfolioTimeZoneConventions] = Field(default=None, alias="timeZoneConventions")
+    __properties = ["displayName", "description", "code", "constituents", "created", "enablementDate", "baseCurrency", "accountingMethod", "subHoldingKeys", "properties", "amortisationMethod", "cashGainLossCalculationDate", "amortisationRuleSetId", "instrumentEventConfiguration", "transactionExclusionFilter", "taxLotSelectionCostBasis", "fractionalUnitsTrueUpConfiguration", "holdingsFungibility", "timeZoneConventions"]
 
     class Config:
         """Pydantic configuration"""
@@ -107,6 +109,9 @@ class CreateCompositePortfolioRequest(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of fractional_units_true_up_configuration
         if self.fractional_units_true_up_configuration:
             _dict['fractionalUnitsTrueUpConfiguration'] = self.fractional_units_true_up_configuration.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of time_zone_conventions
+        if self.time_zone_conventions:
+            _dict['timeZoneConventions'] = self.time_zone_conventions.to_dict()
         # set to None if description (nullable) is None
         # and __fields_set__ contains the field
         if self.description is None and "description" in self.__fields_set__:
@@ -196,7 +201,8 @@ class CreateCompositePortfolioRequest(BaseModel):
             "transaction_exclusion_filter": obj.get("transactionExclusionFilter"),
             "tax_lot_selection_cost_basis": obj.get("taxLotSelectionCostBasis"),
             "fractional_units_true_up_configuration": FractionalUnitsTrueUpConfiguration.from_dict(obj.get("fractionalUnitsTrueUpConfiguration")) if obj.get("fractionalUnitsTrueUpConfiguration") is not None else None,
-            "holdings_fungibility": obj.get("holdingsFungibility")
+            "holdings_fungibility": obj.get("holdingsFungibility"),
+            "time_zone_conventions": PortfolioTimeZoneConventions.from_dict(obj.get("timeZoneConventions")) if obj.get("timeZoneConventions") is not None else None
         })
         return _obj
 

@@ -168,6 +168,7 @@ class InstrumentEventType(str, Enum):
     FULLCALLEVENT = 'FullCallEvent'
     PARTIALCALLEVENT = 'PartialCallEvent'
     CASHONACCOUNTEVENT = 'CashOnAccountEvent'
+    INFORMATIONNOTICEEVENT = 'InformationNoticeEvent'
 
     @classmethod
     def from_json(cls, json_str: str) -> InstrumentEventType:

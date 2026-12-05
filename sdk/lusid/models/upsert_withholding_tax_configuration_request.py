@@ -34,7 +34,9 @@ class UpsertWithholdingTaxConfigurationRequest(BaseModel):
     source_priority: Optional[List[StrictStr]] = Field(default=None, description="The rule sources in priority order, most preferred first. Optional: a single-source customer configures none and loads its rate rows without a ruleSource, in which case no source filter is applied and specificity alone decides.", alias="sourcePriority")
     value_sources: Optional[List[WithholdingTaxValueSource]] = Field(default=None, description="One declaration per customer-defined matching dimension across both datasets, naming where the engine reads that dimension's value from. A dataset column name cannot imply a storage location, so a declaration is required for every customer dimension: an unmapped dimension is never supplied by the matching request, so no row ever matches on it and the customer silently gets a broader rate than they configured. No declaration is required for taxCountry or profileType, which the engine fills from the waterfall, nor for ruleSource, which is compared against SourcePriority.", alias="valueSources")
     claim_deadline_dataset: Optional[ResourceId] = Field(default=None, alias="claimDeadlineDataset")
-    __properties = ["anomalyDataset", "mainDataset", "sourcePriority", "valueSources", "claimDeadlineDataset"]
+    default_review_team:  Optional[StrictStr] = Field(None,alias="defaultReviewTeam", description="The team that owns a new withholding tax reclaim review. Optional. A team is a label of at most 64 characters. It starts with a letter or a digit, and after that it has only letters, digits, single spaces and the characters & . _ - ( ). A letter or a digit can carry combining marks, such as an accent written as a separate mark. A name cannot end with a space, and characters above U+FFFF are not accepted.") 
+    other_review_teams: Optional[List[StrictStr]] = Field(default=None, description="The other teams that a withholding tax reclaim review can be assigned to. Optional, and at most 50. Each name keeps the rules of the default review team's name. They need a default review team, and no team may appear twice across the two, whatever the case of its letters or the form of its accents.", alias="otherReviewTeams")
+    __properties = ["anomalyDataset", "mainDataset", "sourcePriority", "valueSources", "claimDeadlineDataset", "defaultReviewTeam", "otherReviewTeams"]
 
     class Config:
         """Pydantic configuration"""
@@ -94,6 +96,16 @@ class UpsertWithholdingTaxConfigurationRequest(BaseModel):
         if self.value_sources is None and "value_sources" in self.__fields_set__:
             _dict['valueSources'] = None
 
+        # set to None if default_review_team (nullable) is None
+        # and __fields_set__ contains the field
+        if self.default_review_team is None and "default_review_team" in self.__fields_set__:
+            _dict['defaultReviewTeam'] = None
+
+        # set to None if other_review_teams (nullable) is None
+        # and __fields_set__ contains the field
+        if self.other_review_teams is None and "other_review_teams" in self.__fields_set__:
+            _dict['otherReviewTeams'] = None
+
         return _dict
 
     @classmethod
@@ -110,7 +122,9 @@ class UpsertWithholdingTaxConfigurationRequest(BaseModel):
             "main_dataset": ResourceId.from_dict(obj.get("mainDataset")) if obj.get("mainDataset") is not None else None,
             "source_priority": obj.get("sourcePriority"),
             "value_sources": [WithholdingTaxValueSource.from_dict(_item) for _item in obj.get("valueSources")] if obj.get("valueSources") is not None else None,
-            "claim_deadline_dataset": ResourceId.from_dict(obj.get("claimDeadlineDataset")) if obj.get("claimDeadlineDataset") is not None else None
+            "claim_deadline_dataset": ResourceId.from_dict(obj.get("claimDeadlineDataset")) if obj.get("claimDeadlineDataset") is not None else None,
+            "default_review_team": obj.get("defaultReviewTeam"),
+            "other_review_teams": obj.get("otherReviewTeams")
         })
         return _obj
 

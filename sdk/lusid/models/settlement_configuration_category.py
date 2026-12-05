@@ -23,6 +23,7 @@ from typing_extensions import Annotated
 from pydantic.v1 import BaseModel, StrictStr, StrictInt, StrictBool, StrictFloat, StrictBytes, Field, validator, ValidationError, conlist, constr
 from datetime import datetime
 from lusid.models.settlement_configuration_method_override import SettlementConfigurationMethodOverride
+from lusid.models.settlement_configuration_tolerance import SettlementConfigurationTolerance
 
 class SettlementConfigurationCategory(BaseModel):
     """
@@ -33,7 +34,9 @@ class SettlementConfigurationCategory(BaseModel):
     calculate_in_lieu_settlement_amount: Optional[StrictBool] = Field(default=None, description="An optional flag that allows for the calculation of the in lieu amount for instructions with settlement category CashSettlement or DeferredCashReceipt, if it is not provided on the settlement instruction. Defaults to false if not specified.", alias="calculateInLieuSettlementAmount")
     method_override: Optional[SettlementConfigurationMethodOverride] = Field(default=None, alias="methodOverride")
     calculate_trade_date_to_settlement_fx_pn_l: Optional[StrictBool] = Field(default=None, description="An optional flag that allows for the calculation of the in lieu amount for instructions with settlement category CashSettlement or DeferredCashReceipt, if it is not provided on the settlement instruction. Defaults to false if not specified.", alias="calculateTradeDateToSettlementFxPnL")
-    __properties = ["method", "calculateInstructionToPortfolioRate", "calculateInLieuSettlementAmount", "methodOverride", "calculateTradeDateToSettlementFxPnL"]
+    tolerance: Optional[SettlementConfigurationTolerance] = None
+    differences_handled_by:  Optional[StrictStr] = Field(None,alias="differencesHandledBy", description="What handles a difference between the amount due and the amount settled. Can be set on DeferredCashReceipt only. Defaults to SettlementTolerance if not specified. A tolerance cannot be set with a value of WhtReclaimLifecycle. A value given when the portfolio is created is recorded as chosen. On an update, a value is recorded as chosen only if it differs from the one in force. Available values: SettlementTolerance, WhtReclaimLifecycle.") 
+    __properties = ["method", "calculateInstructionToPortfolioRate", "calculateInLieuSettlementAmount", "methodOverride", "calculateTradeDateToSettlementFxPnL", "tolerance", "differencesHandledBy"]
 
     class Config:
         """Pydantic configuration"""
@@ -70,10 +73,18 @@ class SettlementConfigurationCategory(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of method_override
         if self.method_override:
             _dict['methodOverride'] = self.method_override.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of tolerance
+        if self.tolerance:
+            _dict['tolerance'] = self.tolerance.to_dict()
         # set to None if method (nullable) is None
         # and __fields_set__ contains the field
         if self.method is None and "method" in self.__fields_set__:
             _dict['method'] = None
+
+        # set to None if differences_handled_by (nullable) is None
+        # and __fields_set__ contains the field
+        if self.differences_handled_by is None and "differences_handled_by" in self.__fields_set__:
+            _dict['differencesHandledBy'] = None
 
         return _dict
 
@@ -91,7 +102,9 @@ class SettlementConfigurationCategory(BaseModel):
             "calculate_instruction_to_portfolio_rate": obj.get("calculateInstructionToPortfolioRate"),
             "calculate_in_lieu_settlement_amount": obj.get("calculateInLieuSettlementAmount"),
             "method_override": SettlementConfigurationMethodOverride.from_dict(obj.get("methodOverride")) if obj.get("methodOverride") is not None else None,
-            "calculate_trade_date_to_settlement_fx_pn_l": obj.get("calculateTradeDateToSettlementFxPnL")
+            "calculate_trade_date_to_settlement_fx_pn_l": obj.get("calculateTradeDateToSettlementFxPnL"),
+            "tolerance": SettlementConfigurationTolerance.from_dict(obj.get("tolerance")) if obj.get("tolerance") is not None else None,
+            "differences_handled_by": obj.get("differencesHandledBy")
         })
         return _obj
 

@@ -128,7 +128,7 @@ Name | Type | Description  | Notes
 
 [EARLY ACCESS] BatchDeleteWithholdingTaxDeMinimisCutOffs: Batch delete Withholding Tax de minimis cut-offs from a cut-off dataset.
 
-Delete rows of a de minimis cut-off dataset. A row is named by its fund, its tax market, its instrument type  and its effectiveAt. Leave out the fund, the tax market or the instrument type to name the row that applies to  every fund, every tax market or every instrument type; no other row is deleted. There is no effectiveTo field:  a cut-off stops when its row is deleted or superseded.                The dataset must have been created as a de minimis cut-off dataset, and its fields must be unchanged since.  A batch holds at most 5,000 rows. Deletes are bitemporal, so rows stay readable at a prior asAt.
+Delete rows of a de minimis cut-off dataset. A row is named by its portfolio, its tax market, its instrument  type, its base currency and its effectiveAt. Leave out the portfolio, the tax market or the instrument type to  name the row that applies to every portfolio, every tax market or every instrument type; no other row is  deleted. There is no effectiveTo field: a cut-off stops when its row is deleted or superseded.                The dataset must have been created as a de minimis cut-off dataset, and its fields must be unchanged since.  A batch holds at most 5,000 rows. Deletes are bitemporal, so rows stay readable at a prior asAt.
 
 ### Example
 
@@ -177,7 +177,7 @@ def main():
     api_instance = api_client_factory.build(WithholdingTaxApi)
     scope = 'scope_example' # str | The Scope of the cut-off dataset's relational dataset definition.
     code = 'code_example' # str | The Code of the cut-off dataset's relational dataset definition.
-    request_body = {"gb-corporate-fund-ch":{"fund":{"scope":"Funds","code":"GBCorporateFund"},"taxMarket":"CH","effectiveAt":"2026-01-01T00:00:00.0000000+00:00"}} # Dict[str, DeleteWithholdingTaxDeMinimisCutOffRequest] | The cut-offs to delete, keyed by a correlation id echoed back in the response. A               cut-off is named by its fund, its tax market, its instrument type and its effectiveAt.
+    request_body = {"uk-equity-portfolio-ch":{"portfolio":{"scope":"Portfolios","code":"UkEquityPortfolio"},"taxMarket":"CH","effectiveAt":"2026-01-01T00:00:00.0000000+00:00","baseCurrency":"GBP"}} # Dict[str, DeleteWithholdingTaxDeMinimisCutOffRequest] | The cut-offs to delete, keyed by a correlation id echoed back in the response. A               cut-off is named by its portfolio, its tax market, its instrument type, its base currency and its               effectiveAt.
     success_mode = 'Atomic' # str | Atomic or Partial; defaults to Atomic. In Partial mode failures are returned               in the response body with a 200 status. (optional) (default to 'Atomic')
 
     try:
@@ -200,7 +200,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **scope** | **str**| The Scope of the cut-off dataset&#39;s relational dataset definition. | 
  **code** | **str**| The Code of the cut-off dataset&#39;s relational dataset definition. | 
- **request_body** | [**Dict[str, DeleteWithholdingTaxDeMinimisCutOffRequest]**](DeleteWithholdingTaxDeMinimisCutOffRequest.md)| The cut-offs to delete, keyed by a correlation id echoed back in the response. A               cut-off is named by its fund, its tax market, its instrument type and its effectiveAt. | 
+ **request_body** | [**Dict[str, DeleteWithholdingTaxDeMinimisCutOffRequest]**](DeleteWithholdingTaxDeMinimisCutOffRequest.md)| The cut-offs to delete, keyed by a correlation id echoed back in the response. A               cut-off is named by its portfolio, its tax market, its instrument type, its base currency and its               effectiveAt. | 
  **success_mode** | **str**| Atomic or Partial; defaults to Atomic. In Partial mode failures are returned               in the response body with a 200 status. | [optional] [default to &#39;Atomic&#39;]
 
 ### Return type
@@ -275,7 +275,7 @@ def main():
     api_instance = api_client_factory.build(WithholdingTaxApi)
     scope = 'scope_example' # str | The Scope of the rate dataset's relational dataset definition.
     code = 'code_example' # str | The Code of the rate dataset's relational dataset definition.
-    request_body = {"gb-equity-custodian-b":{"seriesIdentifiers":{"taxCountry":"GB","profileType":"CorporateFund","assetClass":"Equity","custodian":"CustodianB"},"effectiveAt":"2026-01-01T00:00:00.0000000+00:00"}} # Dict[str, DeleteWithholdingTaxRateRequest] | The rate rows to delete, keyed by a correlation id echoed back in the response.
+    request_body = {"gb-equity-custodian-b":{"seriesIdentifiers":{"taxCountry":"GB","profileType":"CorporateFund","instrumentType":"Equity","custodian":"CustodianB"},"effectiveAt":"2026-01-01T00:00:00.0000000+00:00"}} # Dict[str, DeleteWithholdingTaxRateRequest] | The rate rows to delete, keyed by a correlation id echoed back in the response.
     success_mode = 'Atomic' # str | Atomic or Partial; defaults to Atomic. In Partial mode failures are returned              in the response body with a 200 status. (optional) (default to 'Atomic')
     rule_source = 'rule_source_example' # str | The source of the rows to delete, since it is part of each row's identity. Omit it              to delete rows that apply at every source; a source's rows are only deleted when it is given. A row may not              carry ruleSource in its own series identifiers. (optional)
 
@@ -424,7 +424,7 @@ Name | Type | Description  | Notes
 
 [EARLY ACCESS] BatchUpsertWithholdingTaxDeMinimisCutOffs: Batch upsert Withholding Tax de minimis cut-offs.
 
-Upsert rows of a de minimis cut-off dataset. A row holds the cut-off amount, in the base currency of the  claim's fund. A Withholding Tax reclaim claim is de minimis when its outstanding amount, in base currency at  the trade-date rate, is at or below it. A row with no fund applies to every fund: its amount is read in the  base currency of each fund. A row with no tax market applies to every tax market, and a row with no instrument  type applies to every instrument type.                Row identity is the fund, the tax market and the instrument type plus effectiveAt; a cut-off is superseded by  loading a row with a later effectiveAt for the same fund, tax market and instrument type. The dataset must have  been created as a de minimis cut-off dataset, and its fields must be unchanged since. A batch holds at most  5,000 rows. To read the rows, query the relational dataset.
+Upsert rows of a de minimis cut-off dataset. A row holds the cut-off amount and its base currency. It applies  only to portfolios with that base currency, and the amount is never converted. A Withholding Tax reclaim claim  is de minimis when its outstanding amount, in base currency at the trade-date rate, is at or below it. A row  with no portfolio applies to every portfolio with the row's base currency. A row with no tax market applies to  every tax market, and a row with no instrument type applies to every instrument type.                Row identity is the portfolio, the tax market, the instrument type and the base currency plus effectiveAt; a  cut-off is superseded by loading a row with a later effectiveAt for the same portfolio, tax market, instrument  type and base currency. Two rows with the same identity in one request are both refused. The dataset must have  been created as a de minimis cut-off dataset, and its fields must be unchanged since. A batch holds at most  5,000 rows. To read the rows, query the relational dataset.
 
 ### Example
 
@@ -473,7 +473,7 @@ def main():
     api_instance = api_client_factory.build(WithholdingTaxApi)
     scope = 'scope_example' # str | The Scope of the cut-off dataset's relational dataset definition.
     code = 'code_example' # str | The Code of the cut-off dataset's relational dataset definition.
-    request_body = {"gb-corporate-fund":{"fund":{"scope":"Funds","code":"GBCorporateFund"},"effectiveAt":"2026-01-01T00:00:00.0000000+00:00","cutOffAmount":50},"gb-corporate-fund-ch":{"fund":{"scope":"Funds","code":"GBCorporateFund"},"taxMarket":"CH","effectiveAt":"2026-01-01T00:00:00.0000000+00:00","cutOffAmount":30},"gb-corporate-fund-ch-equity":{"fund":{"scope":"Funds","code":"GBCorporateFund"},"taxMarket":"CH","instrumentType":"Equity","effectiveAt":"2026-01-01T00:00:00.0000000+00:00","cutOffAmount":20}} # Dict[str, UpsertWithholdingTaxDeMinimisCutOffRequest] | The cut-offs to upsert, keyed by a correlation id echoed back in the response.
+    request_body = {"uk-equity-portfolio":{"portfolio":{"scope":"Portfolios","code":"UkEquityPortfolio"},"effectiveAt":"2026-01-01T00:00:00.0000000+00:00","cutOffAmount":50,"baseCurrency":"GBP"},"uk-equity-portfolio-ch":{"portfolio":{"scope":"Portfolios","code":"UkEquityPortfolio"},"taxMarket":"CH","effectiveAt":"2026-01-01T00:00:00.0000000+00:00","cutOffAmount":30,"baseCurrency":"GBP"},"uk-equity-portfolio-ch-equity":{"portfolio":{"scope":"Portfolios","code":"UkEquityPortfolio"},"taxMarket":"CH","instrumentType":"Equity","effectiveAt":"2026-01-01T00:00:00.0000000+00:00","cutOffAmount":20,"baseCurrency":"GBP"}} # Dict[str, UpsertWithholdingTaxDeMinimisCutOffRequest] | The cut-offs to upsert, keyed by a correlation id echoed back in the response.
     success_mode = 'Atomic' # str | Atomic or Partial; defaults to Atomic. In Partial mode failures are returned               in the response body with a 200 status. (optional) (default to 'Atomic')
 
     try:
@@ -571,7 +571,7 @@ def main():
     api_instance = api_client_factory.build(WithholdingTaxApi)
     scope = 'scope_example' # str | The Scope of the rate dataset's relational dataset definition.
     code = 'code_example' # str | The Code of the rate dataset's relational dataset definition.
-    request_body = {"gb-equity":{"seriesIdentifiers":{"taxCountry":"GB","profileType":"CorporateFund","assetClass":"Equity"},"effectiveAt":"2026-01-01T00:00:00.0000000+00:00","valueFields":{"countryRate":0.35,"treatyRate":0.15,"treatyRAS":true}},"gb-equity-custodian-b":{"seriesIdentifiers":{"taxCountry":"GB","profileType":"CorporateFund","assetClass":"Equity","custodian":"CustodianB"},"effectiveAt":"2026-01-01T00:00:00.0000000+00:00","valueFields":{"countryRate":0.35,"treatyRate":0.15,"treatyRAS":false}}} # Dict[str, UpsertWithholdingTaxRateRequest] | The rate rows to upsert, keyed by a correlation id echoed back in the response.
+    request_body = {"gb-equity":{"seriesIdentifiers":{"taxCountry":"GB","profileType":"CorporateFund","instrumentType":"Equity"},"effectiveAt":"2026-01-01T00:00:00.0000000+00:00","valueFields":{"countryRate":0.35,"treatyRate":0.15,"treatyRAS":true}},"gb-equity-custodian-b":{"seriesIdentifiers":{"taxCountry":"GB","profileType":"CorporateFund","instrumentType":"Equity","custodian":"CustodianB"},"effectiveAt":"2026-01-01T00:00:00.0000000+00:00","valueFields":{"countryRate":0.35,"treatyRate":0.15,"treatyRAS":false}}} # Dict[str, UpsertWithholdingTaxRateRequest] | The rate rows to upsert, keyed by a correlation id echoed back in the response.
     success_mode = 'Atomic' # str | Atomic or Partial; defaults to Atomic, because a partly loaded feed silently              under-withholds. In Partial mode failures are returned in the response body with a 200 status. (optional) (default to 'Atomic')
     rule_source = 'rule_source_example' # str | The source every row in the batch is attributed to, compared against the              configuration's source priority. Omit it for rows that apply at every source. A row may not carry ruleSource              in its own series identifiers. (optional)
 
@@ -816,7 +816,7 @@ Name | Type | Description  | Notes
 
 [EARLY ACCESS] CreateWithholdingTaxDeMinimisCutOffDatasetDefinition: Create a Withholding Tax de minimis cut-off dataset definition.
 
-Create one relational dataset definition that holds de minimis cut-offs: the amounts at or below which a  Withholding Tax reclaim claim is de minimis, by fund, tax market and instrument type. A cut-off is in the base  currency of the claim's fund. It is compared with the claim's outstanding amount in base currency at the  trade-date rate.                The definition is constructed rather than accepted as given, and it has no customer-defined dimensions. LUSID  adds its fields: fundScope, fundCode, taxMarket and instrumentType as optional series identifiers, and  cutOffAmount as a required value field. A row that leaves out fundScope and fundCode applies to every fund, a  row that leaves out taxMarket applies to every tax market, and a row that leaves out instrumentType applies to  every instrument type. The tax market of a claim is the country of the instrument that paid the income, not the  tax country of the holder. Its instrument type is the LUSID instrument type of that instrument.
+Create one relational dataset definition that holds de minimis cut-offs: the amounts at or below which a  Withholding Tax reclaim claim is de minimis, by portfolio, tax market, instrument type and portfolio base  currency. A cut-off is in its own base currency, and it applies only to portfolios with that base currency. It  is compared with the claim's outstanding amount in base currency at the trade-date rate, and it is never  converted.                The definition is constructed rather than accepted as given, and it has no customer-defined dimensions. LUSID  adds its fields: portfolioScope, portfolioCode, taxMarket and instrumentType as optional series identifiers,  baseCurrency as a required series identifier, and cutOffAmount as a required value field. A row that leaves out  portfolioScope and portfolioCode applies to every portfolio, a row that leaves out taxMarket applies to every  tax market, and a row that leaves out instrumentType applies to every instrument type. The tax market of a  claim is the country of the instrument that paid the income, not the tax country of the holder. Its instrument  type is your own class of that instrument, the same value as in your withholding tax rate datasets.
 
 ### Example
 
@@ -1589,7 +1589,7 @@ Name | Type | Description  | Notes
 
 [EARLY ACCESS] QueryWithholdingTaxClaims: Query the Withholding Tax reclaim claims of portfolios.
 
-Lists the reclaim claims of the dividends that trade in the given portfolios and portfolio groups, one row per  claim: the amount to reclaim, what was received and written off, what is still owed, and the status and age of  the claim. Each claim is shown as it stands at the effective datetime. The claims are in the order of the  portfolios in the request, then by trade date and claim id.                The request is refused if the caller may not read one of the portfolios. To read the next page, send the same  request body with the page token of the previous response. The token keeps the effective datetime and the asAt  datetime of the first page, so every page reads the same claims.
+Lists the reclaim claims of the dividends that trade in the given portfolios and portfolio groups, one row per  claim: the amount to reclaim, what was received and written off, what is still owed, and the status and age of  the claim. Each claim also shows its tax market, its deadline, and why it has no deadline when it still owes  money. Each claim is shown as it stands at the effective datetime. The claims are in the order of the  portfolios in the request, then by trade date and claim id.                The request is refused if the caller may not read one of the portfolios, the withholding tax configuration of  a portfolio, or the claim deadline dataset that the configuration names. To read the next page, send the same  request body with the page token of the previous response. The token keeps the effective datetime and the asAt  datetime of the first page, so every page reads the same claims.
 
 ### Example
 
@@ -1795,7 +1795,7 @@ Name | Type | Description  | Notes
 
 [EARLY ACCESS] UpsertWithholdingTaxConfiguration: Upsert a Withholding Tax Configuration.
 
-Create or replace the Withholding Tax Configuration at the given scope and code. The write is a full replace  on the object rather than a partial update, so the request must carry the complete configuration.                The write is rejected if either referenced dataset does not exist, if either is missing a mandatory core field  or has one in the wrong field category, if any customer-defined dimension in either dataset has no value source  declaration, or if a declaration names a dimension neither dataset has. Errors name the specific field.                A claim deadline dataset is optional. When one is given, the write is rejected if it does not exist or was not  created as a claim deadline dataset. A request that leaves it out clears it.
+Create or replace the Withholding Tax Configuration at the given scope and code. The write is a full replace  on the object rather than a partial update, so the request must carry the complete configuration.                The write is rejected if either referenced dataset does not exist, if either is missing a mandatory core field  or has one in the wrong field category, if any customer-defined dimension in either dataset has no value source  declaration, or if a declaration names a dimension neither dataset has. Errors name the specific field.                A claim deadline dataset is optional. When one is given, the write is rejected if it does not exist or was not  created as a claim deadline dataset. A request that leaves it out clears it.                The reclaim review teams are optional, and a request that leaves them out clears them. A team name is stored  as it is given and is not trimmed. The write is rejected if a team name breaks a naming rule, if a team  appears twice, or if there are other teams and no default team.
 
 ### Example
 

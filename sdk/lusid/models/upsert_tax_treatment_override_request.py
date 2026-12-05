@@ -27,7 +27,7 @@ class UpsertTaxTreatmentOverrideRequest(BaseModel):
     """
     Pins an instrument to a treatment leaf in place of the system-derived one.  # noqa: E501
     """
-    treatment:  StrictStr = Field(...,alias="treatment", description="The treatment leaf to pin the instrument to, replacing the system-derived one. Available values: OutsideBlagab, LoanRelationship, IndexLinkedGilt, PrivateEquity, RealEstate, FinancialFuture, PooledDerivative, DerivativeProfitAndLoss, NonTransparentScheme, BondFund, TransparentScheme, StandardEquity, Exempt.") 
+    treatment:  StrictStr = Field(...,alias="treatment", description="The treatment leaf to pin the instrument to, replacing the system-derived one. Available values: LoanRelationship, IndexLinkedGilt, PrivateEquity, RealEstate, FinancialFuture, PooledDerivative, DerivativeProfitAndLoss, NonTransparentScheme, BondFund, TransparentScheme, StandardEquity, Exempt.") 
     effective_at: Optional[datetime] = Field(default=None, description="The effective date the override applies from. Defaults to the start of time if not specified.", alias="effectiveAt")
     __properties = ["treatment", "effectiveAt"]
 

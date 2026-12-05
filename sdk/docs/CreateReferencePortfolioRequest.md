@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **properties** | [**Dict[str, ModelProperty]**](ModelProperty.md) | Portfolio properties to add to the portfolio. | [optional] 
 **instrument_scopes** | **List[str]** | Instrument Scopes. | [optional] 
 **base_currency** | **str** | The base currency of the transaction portfolio in ISO 4217 currency code format. | [optional] 
+**time_zone_conventions** | [**PortfolioTimeZoneConventions**](PortfolioTimeZoneConventions.md) |  | [optional] 
 ## Example
 
 ```python
@@ -26,7 +27,8 @@ created: Optional[datetime] = # Replace with your value
 properties: Optional[Dict[str, ModelProperty]] = # Replace with your value
 instrument_scopes: Optional[List[StrictStr]] = # Replace with your value
 base_currency: Optional[StrictStr] = "example_base_currency"
-create_reference_portfolio_request_instance = CreateReferencePortfolioRequest(display_name=display_name, description=description, code=code, created=created, properties=properties, instrument_scopes=instrument_scopes, base_currency=base_currency)
+time_zone_conventions: Optional[PortfolioTimeZoneConventions] = # Replace with your value
+create_reference_portfolio_request_instance = CreateReferencePortfolioRequest(display_name=display_name, description=description, code=code, created=created, properties=properties, instrument_scopes=instrument_scopes, base_currency=base_currency, time_zone_conventions=time_zone_conventions)
 
 ```
 

@@ -8,6 +8,8 @@ Name | Type | Description | Notes
 **calculate_in_lieu_settlement_amount** | **bool** | An optional flag that allows for the calculation of the in lieu amount for instructions with settlement category CashSettlement or DeferredCashReceipt, if it is not provided on the settlement instruction. Defaults to false if not specified. | [optional] 
 **method_override** | [**SettlementConfigurationMethodOverride**](SettlementConfigurationMethodOverride.md) |  | [optional] 
 **calculate_trade_date_to_settlement_fx_pn_l** | **bool** | An optional flag that allows for the calculation of the in lieu amount for instructions with settlement category CashSettlement or DeferredCashReceipt, if it is not provided on the settlement instruction. Defaults to false if not specified. | [optional] 
+**tolerance** | [**SettlementConfigurationTolerance**](SettlementConfigurationTolerance.md) |  | [optional] 
+**differences_handled_by** | **str** | What handles a difference between the amount due and the amount settled. Can be set on DeferredCashReceipt only. Defaults to SettlementTolerance if not specified. A tolerance cannot be set with a value of WhtReclaimLifecycle. A value given when the portfolio is created is recorded as chosen. On an update, a value is recorded as chosen only if it differs from the one in force. Available values: SettlementTolerance, WhtReclaimLifecycle. | [optional] 
 ## Example
 
 ```python
@@ -25,7 +27,9 @@ calculate_in_lieu_settlement_amount:Optional[StrictBool] = None
 method_override: Optional[SettlementConfigurationMethodOverride] = # Replace with your value
 calculate_trade_date_to_settlement_fx_pn_l: Optional[StrictBool] = # Replace with your value
 calculate_trade_date_to_settlement_fx_pn_l:Optional[StrictBool] = None
-settlement_configuration_category_instance = SettlementConfigurationCategory(method=method, calculate_instruction_to_portfolio_rate=calculate_instruction_to_portfolio_rate, calculate_in_lieu_settlement_amount=calculate_in_lieu_settlement_amount, method_override=method_override, calculate_trade_date_to_settlement_fx_pn_l=calculate_trade_date_to_settlement_fx_pn_l)
+tolerance: Optional[SettlementConfigurationTolerance] = None
+differences_handled_by: Optional[StrictStr] = "example_differences_handled_by"
+settlement_configuration_category_instance = SettlementConfigurationCategory(method=method, calculate_instruction_to_portfolio_rate=calculate_instruction_to_portfolio_rate, calculate_in_lieu_settlement_amount=calculate_in_lieu_settlement_amount, method_override=method_override, calculate_trade_date_to_settlement_fx_pn_l=calculate_trade_date_to_settlement_fx_pn_l, tolerance=tolerance, differences_handled_by=differences_handled_by)
 
 ```
 

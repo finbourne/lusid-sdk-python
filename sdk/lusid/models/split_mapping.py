@@ -32,7 +32,8 @@ class SplitMapping(BaseModel):
     bucket_set:  StrictStr = Field(...,alias="bucketSet") 
     components: Dict[str, Optional[StrictStr]]
     total_rate_rounding: Optional[SplitRateRounding] = Field(default=None, alias="totalRateRounding")
-    __properties = ["transactionClasses", "bucketSet", "components", "totalRateRounding"]
+    post_dilution_to_fund: Optional[StrictBool] = Field(default=None, alias="postDilutionToFund")
+    __properties = ["transactionClasses", "bucketSet", "components", "totalRateRounding", "postDilutionToFund"]
 
     class Config:
         """Pydantic configuration"""
@@ -69,6 +70,11 @@ class SplitMapping(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of total_rate_rounding
         if self.total_rate_rounding:
             _dict['totalRateRounding'] = self.total_rate_rounding.to_dict()
+        # set to None if post_dilution_to_fund (nullable) is None
+        # and __fields_set__ contains the field
+        if self.post_dilution_to_fund is None and "post_dilution_to_fund" in self.__fields_set__:
+            _dict['postDilutionToFund'] = None
+
         return _dict
 
     @classmethod
@@ -84,7 +90,8 @@ class SplitMapping(BaseModel):
             "transaction_classes": obj.get("transactionClasses"),
             "bucket_set": obj.get("bucketSet"),
             "components": obj.get("components"),
-            "total_rate_rounding": SplitRateRounding.from_dict(obj.get("totalRateRounding")) if obj.get("totalRateRounding") is not None else None
+            "total_rate_rounding": SplitRateRounding.from_dict(obj.get("totalRateRounding")) if obj.get("totalRateRounding") is not None else None,
+            "post_dilution_to_fund": obj.get("postDilutionToFund")
         })
         return _obj
 

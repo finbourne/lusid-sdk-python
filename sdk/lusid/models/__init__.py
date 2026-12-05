@@ -172,6 +172,7 @@ from lusid.models.append_market_data import AppendMarketData
 from lusid.models.append_market_data_type import AppendMarketDataType
 from lusid.models.applicable_entity import ApplicableEntity
 from lusid.models.applicable_entity_types import ApplicableEntityTypes
+from lusid.models.applicable_holding_entitlement import ApplicableHoldingEntitlement
 from lusid.models.applicable_instrument_event import ApplicableInstrumentEvent
 from lusid.models.applied_scenario_shift import AppliedScenarioShift
 from lusid.models.apportionment_breakdown import ApportionmentBreakdown
@@ -357,6 +358,8 @@ from lusid.models.close_compliance_breaches_v3_response import CloseComplianceBr
 from lusid.models.close_event import CloseEvent
 from lusid.models.close_period_diary_entry_request import ClosePeriodDiaryEntryRequest
 from lusid.models.closed_period import ClosedPeriod
+from lusid.models.closed_period_cut_offs import ClosedPeriodCutOffs
+from lusid.models.closed_period_version import ClosedPeriodVersion
 from lusid.models.collateral import Collateral
 from lusid.models.collateral_agreement import CollateralAgreement
 from lusid.models.collateral_agreement_applicability import CollateralAgreementApplicability
@@ -419,10 +422,8 @@ from lusid.models.compliance_rule_v3_computed_filter import ComplianceRuleV3Comp
 from lusid.models.compliance_rule_v3_decimal_bound import ComplianceRuleV3DecimalBound
 from lusid.models.compliance_rule_v3_describe_response import ComplianceRuleV3DescribeResponse
 from lusid.models.compliance_rule_v3_filter_node import ComplianceRuleV3FilterNode
-from lusid.models.compliance_rule_v3_group_result import ComplianceRuleV3GroupResult
 from lusid.models.compliance_rule_v3_measure import ComplianceRuleV3Measure
 from lusid.models.compliance_rule_v3_response import ComplianceRuleV3Response
-from lusid.models.compliance_rule_v3_rule_result import ComplianceRuleV3RuleResult
 from lusid.models.compliance_run_configuration import ComplianceRunConfiguration
 from lusid.models.compliance_run_info import ComplianceRunInfo
 from lusid.models.compliance_run_info_v2 import ComplianceRunInfoV2
@@ -432,7 +433,6 @@ from lusid.models.compliance_run_v3_portfolio_group_result import ComplianceRunV
 from lusid.models.compliance_run_v3_portfolio_outcome import ComplianceRunV3PortfolioOutcome
 from lusid.models.compliance_run_v3_portfolio_result_info import ComplianceRunV3PortfolioResultInfo
 from lusid.models.compliance_run_v3_portfolio_rule_result import ComplianceRunV3PortfolioRuleResult
-from lusid.models.compliance_run_v3_response import ComplianceRunV3Response
 from lusid.models.compliance_step import ComplianceStep
 from lusid.models.compliance_step_request import ComplianceStepRequest
 from lusid.models.compliance_step_type import ComplianceStepType
@@ -710,6 +710,7 @@ from lusid.models.exercise_event import ExerciseEvent
 from lusid.models.exotic_instrument import ExoticInstrument
 from lusid.models.expanded_group import ExpandedGroup
 from lusid.models.expiry_event import ExpiryEvent
+from lusid.models.expression_error import ExpressionError
 from lusid.models.external_dealing_estimate_amount import ExternalDealingEstimateAmount
 from lusid.models.external_dealing_estimate_line import ExternalDealingEstimateLine
 from lusid.models.external_dealing_estimate_source import ExternalDealingEstimateSource
@@ -866,6 +867,7 @@ from lusid.models.get_cds_flow_conventions_response import GetCdsFlowConventions
 from lusid.models.get_complex_market_data_response import GetComplexMarketDataResponse
 from lusid.models.get_counterparty_agreement_response import GetCounterpartyAgreementResponse
 from lusid.models.get_credit_support_annex_response import GetCreditSupportAnnexResponse
+from lusid.models.get_custodian_accounts_by_portfolio_ids_response import GetCustodianAccountsByPortfolioIdsResponse
 from lusid.models.get_data_map_response import GetDataMapResponse
 from lusid.models.get_flow_conventions_response import GetFlowConventionsResponse
 from lusid.models.get_index_convention_response import GetIndexConventionResponse
@@ -958,6 +960,7 @@ from lusid.models.inflation_indexation_event import InflationIndexationEvent
 from lusid.models.inflation_leg import InflationLeg
 from lusid.models.inflation_linked_bond import InflationLinkedBond
 from lusid.models.inflation_swap import InflationSwap
+from lusid.models.information_notice_event import InformationNoticeEvent
 from lusid.models.informational_error_event import InformationalErrorEvent
 from lusid.models.informational_event import InformationalEvent
 from lusid.models.initial_margin_change import InitialMarginChange
@@ -1084,6 +1087,7 @@ from lusid.models.margin_run_optimisation import MarginRunOptimisation
 from lusid.models.margin_run_request import MarginRunRequest
 from lusid.models.margin_run_shard import MarginRunShard
 from lusid.models.margin_settlement_lag import MarginSettlementLag
+from lusid.models.mark_compliance_run_v3_incomplete_request import MarkComplianceRunV3IncompleteRequest
 from lusid.models.mark_to_market_conventions import MarkToMarketConventions
 from lusid.models.market_context import MarketContext
 from lusid.models.market_context_suppliers import MarketContextSuppliers
@@ -1387,6 +1391,7 @@ from lusid.models.pik_election import PikElection
 from lusid.models.pik_schedule import PikSchedule
 from lusid.models.place_blocks_request import PlaceBlocksRequest
 from lusid.models.placement import Placement
+from lusid.models.placement_allocations_to_save import PlacementAllocationsToSave
 from lusid.models.placement_request import PlacementRequest
 from lusid.models.placement_set_request import PlacementSetRequest
 from lusid.models.placement_update_request import PlacementUpdateRequest
@@ -1445,6 +1450,7 @@ from lusid.models.preferred_share import PreferredShare
 from lusid.models.preferred_share_all_of_identifiers import PreferredShareAllOfIdentifiers
 from lusid.models.premium import Premium
 from lusid.models.presentation_configuration import PresentationConfiguration
+from lusid.models.preview_allocations_request import PreviewAllocationsRequest
 from lusid.models.preview_blocks_request import PreviewBlocksRequest
 from lusid.models.previous_fund_calendar_entry import PreviousFundCalendarEntry
 from lusid.models.previous_fund_valuation_point_data import PreviousFundValuationPointData
@@ -1475,6 +1481,7 @@ from lusid.models.processing_group_nav_points import ProcessingGroupNavPoints
 from lusid.models.processing_group_next_scheduled_details import ProcessingGroupNextScheduledDetails
 from lusid.models.processing_group_request import ProcessingGroupRequest
 from lusid.models.processing_group_schedule import ProcessingGroupSchedule
+from lusid.models.processing_group_workflow_link_status import ProcessingGroupWorkflowLinkStatus
 from lusid.models.property_definition import PropertyDefinition
 from lusid.models.property_definition_entity import PropertyDefinitionEntity
 from lusid.models.property_definition_search_result import PropertyDefinitionSearchResult
@@ -1503,6 +1510,7 @@ from lusid.models.qualifying_investments_crossing import QualifyingInvestmentsCr
 from lusid.models.qualifying_investments_history import QualifyingInvestmentsHistory
 from lusid.models.qualifying_investments_observation import QualifyingInvestmentsObservation
 from lusid.models.quantity_instructed import QuantityInstructed
+from lusid.models.query_applicable_holding_entitlements_request import QueryApplicableHoldingEntitlementsRequest
 from lusid.models.query_applicable_instrument_events_request import QueryApplicableInstrumentEventsRequest
 from lusid.models.query_bucket_cash_flow_drill_down_request import QueryBucketCashFlowDrillDownRequest
 from lusid.models.query_bucketed_cash_flows_request import QueryBucketedCashFlowsRequest
@@ -1542,6 +1550,7 @@ from lusid.models.rec_aged_result import RecAgedResult
 from lusid.models.rec_approval_decision import RecApprovalDecision
 from lusid.models.rec_as_at_policy import RecAsAtPolicy
 from lusid.models.rec_business_day_lookback_side import RecBusinessDayLookbackSide
+from lusid.models.rec_capability import RecCapability
 from lusid.models.rec_closed_exception_counts import RecClosedExceptionCounts
 from lusid.models.rec_closed_period_reference import RecClosedPeriodReference
 from lusid.models.rec_closed_periods import RecClosedPeriods
@@ -1611,6 +1620,9 @@ from lusid.models.recipe_block import RecipeBlock
 from lusid.models.recipe_composer import RecipeComposer
 from lusid.models.recipe_provenance import RecipeProvenance
 from lusid.models.recipe_value import RecipeValue
+from lusid.models.reclose_closed_period_request import RecloseClosedPeriodRequest
+from lusid.models.reclose_closed_period_response import RecloseClosedPeriodResponse
+from lusid.models.reclosed_closed_period import ReclosedClosedPeriod
 from lusid.models.recombine_step import RecombineStep
 from lusid.models.recommended_sort_by import RecommendedSortBy
 from lusid.models.reconcile_date_time_rule import ReconcileDateTimeRule
@@ -1677,6 +1689,7 @@ from lusid.models.resource_list_of_aggregation_query import ResourceListOfAggreg
 from lusid.models.resource_list_of_allocation import ResourceListOfAllocation
 from lusid.models.resource_list_of_allocation_event_notice import ResourceListOfAllocationEventNotice
 from lusid.models.resource_list_of_allocation_payment_hold import ResourceListOfAllocationPaymentHold
+from lusid.models.resource_list_of_applicable_holding_entitlement import ResourceListOfApplicableHoldingEntitlement
 from lusid.models.resource_list_of_applicable_instrument_event import ResourceListOfApplicableInstrumentEvent
 from lusid.models.resource_list_of_block import ResourceListOfBlock
 from lusid.models.resource_list_of_block_and_orders import ResourceListOfBlockAndOrders
@@ -1686,6 +1699,7 @@ from lusid.models.resource_list_of_change_history import ResourceListOfChangeHis
 from lusid.models.resource_list_of_change_interval import ResourceListOfChangeInterval
 from lusid.models.resource_list_of_change_interval_with_order_management_detail import ResourceListOfChangeIntervalWithOrderManagementDetail
 from lusid.models.resource_list_of_closed_period import ResourceListOfClosedPeriod
+from lusid.models.resource_list_of_closed_period_version import ResourceListOfClosedPeriodVersion
 from lusid.models.resource_list_of_compliance_breached_order_info import ResourceListOfComplianceBreachedOrderInfo
 from lusid.models.resource_list_of_compliance_rule import ResourceListOfComplianceRule
 from lusid.models.resource_list_of_compliance_rule_result import ResourceListOfComplianceRuleResult
@@ -1806,6 +1820,7 @@ from lusid.models.rules_interval import RulesInterval
 from lusid.models.run_check_request import RunCheckRequest
 from lusid.models.run_check_response import RunCheckResponse
 from lusid.models.run_compliance_v3_request import RunComplianceV3Request
+from lusid.models.save_allocations_request import SaveAllocationsRequest
 from lusid.models.scaling_methodology import ScalingMethodology
 from lusid.models.scenario_definition import ScenarioDefinition
 from lusid.models.scenario_diagnostics import ScenarioDiagnostics
@@ -1854,6 +1869,7 @@ from lusid.models.settlement_activity import SettlementActivity
 from lusid.models.settlement_activity_query import SettlementActivityQuery
 from lusid.models.settlement_configuration_category import SettlementConfigurationCategory
 from lusid.models.settlement_configuration_method_override import SettlementConfigurationMethodOverride
+from lusid.models.settlement_configuration_tolerance import SettlementConfigurationTolerance
 from lusid.models.settlement_cycle import SettlementCycle
 from lusid.models.settlement_fx import SettlementFx
 from lusid.models.settlement_in_lieu import SettlementInLieu
@@ -2205,6 +2221,8 @@ from lusid.models.upsert_withholding_tax_configuration_request import UpsertWith
 from lusid.models.upsert_withholding_tax_de_minimis_cut_off_request import UpsertWithholdingTaxDeMinimisCutOffRequest
 from lusid.models.upsert_withholding_tax_rate_request import UpsertWithholdingTaxRateRequest
 from lusid.models.user import User
+from lusid.models.validate_expression_request import ValidateExpressionRequest
+from lusid.models.validate_expression_response import ValidateExpressionResponse
 from lusid.models.valuation_address_key_template import ValuationAddressKeyTemplate
 from lusid.models.valuation_point import ValuationPoint
 from lusid.models.valuation_point_data_query_parameters import ValuationPointDataQueryParameters
@@ -2457,6 +2475,7 @@ __all__ = [
     "AppendMarketDataType",
     "ApplicableEntity",
     "ApplicableEntityTypes",
+    "ApplicableHoldingEntitlement",
     "ApplicableInstrumentEvent",
     "AppliedScenarioShift",
     "ApportionmentBreakdown",
@@ -2642,6 +2661,8 @@ __all__ = [
     "CloseEvent",
     "ClosePeriodDiaryEntryRequest",
     "ClosedPeriod",
+    "ClosedPeriodCutOffs",
+    "ClosedPeriodVersion",
     "Collateral",
     "CollateralAgreement",
     "CollateralAgreementApplicability",
@@ -2704,10 +2725,8 @@ __all__ = [
     "ComplianceRuleV3DecimalBound",
     "ComplianceRuleV3DescribeResponse",
     "ComplianceRuleV3FilterNode",
-    "ComplianceRuleV3GroupResult",
     "ComplianceRuleV3Measure",
     "ComplianceRuleV3Response",
-    "ComplianceRuleV3RuleResult",
     "ComplianceRunConfiguration",
     "ComplianceRunInfo",
     "ComplianceRunInfoV2",
@@ -2717,7 +2736,6 @@ __all__ = [
     "ComplianceRunV3PortfolioOutcome",
     "ComplianceRunV3PortfolioResultInfo",
     "ComplianceRunV3PortfolioRuleResult",
-    "ComplianceRunV3Response",
     "ComplianceStep",
     "ComplianceStepRequest",
     "ComplianceStepType",
@@ -2995,6 +3013,7 @@ __all__ = [
     "ExoticInstrument",
     "ExpandedGroup",
     "ExpiryEvent",
+    "ExpressionError",
     "ExternalDealingEstimateAmount",
     "ExternalDealingEstimateLine",
     "ExternalDealingEstimateSource",
@@ -3151,6 +3170,7 @@ __all__ = [
     "GetComplexMarketDataResponse",
     "GetCounterpartyAgreementResponse",
     "GetCreditSupportAnnexResponse",
+    "GetCustodianAccountsByPortfolioIdsResponse",
     "GetDataMapResponse",
     "GetFlowConventionsResponse",
     "GetIndexConventionResponse",
@@ -3243,6 +3263,7 @@ __all__ = [
     "InflationLeg",
     "InflationLinkedBond",
     "InflationSwap",
+    "InformationNoticeEvent",
     "InformationalErrorEvent",
     "InformationalEvent",
     "InitialMarginChange",
@@ -3369,6 +3390,7 @@ __all__ = [
     "MarginRunRequest",
     "MarginRunShard",
     "MarginSettlementLag",
+    "MarkComplianceRunV3IncompleteRequest",
     "MarkToMarketConventions",
     "MarketContext",
     "MarketContextSuppliers",
@@ -3672,6 +3694,7 @@ __all__ = [
     "PikSchedule",
     "PlaceBlocksRequest",
     "Placement",
+    "PlacementAllocationsToSave",
     "PlacementRequest",
     "PlacementSetRequest",
     "PlacementUpdateRequest",
@@ -3730,6 +3753,7 @@ __all__ = [
     "PreferredShareAllOfIdentifiers",
     "Premium",
     "PresentationConfiguration",
+    "PreviewAllocationsRequest",
     "PreviewBlocksRequest",
     "PreviousFundCalendarEntry",
     "PreviousFundValuationPointData",
@@ -3760,6 +3784,7 @@ __all__ = [
     "ProcessingGroupNextScheduledDetails",
     "ProcessingGroupRequest",
     "ProcessingGroupSchedule",
+    "ProcessingGroupWorkflowLinkStatus",
     "PropertyDefinition",
     "PropertyDefinitionEntity",
     "PropertyDefinitionSearchResult",
@@ -3788,6 +3813,7 @@ __all__ = [
     "QualifyingInvestmentsHistory",
     "QualifyingInvestmentsObservation",
     "QuantityInstructed",
+    "QueryApplicableHoldingEntitlementsRequest",
     "QueryApplicableInstrumentEventsRequest",
     "QueryBucketCashFlowDrillDownRequest",
     "QueryBucketedCashFlowsRequest",
@@ -3827,6 +3853,7 @@ __all__ = [
     "RecApprovalDecision",
     "RecAsAtPolicy",
     "RecBusinessDayLookbackSide",
+    "RecCapability",
     "RecClosedExceptionCounts",
     "RecClosedPeriodReference",
     "RecClosedPeriods",
@@ -3896,6 +3923,9 @@ __all__ = [
     "RecipeComposer",
     "RecipeProvenance",
     "RecipeValue",
+    "RecloseClosedPeriodRequest",
+    "RecloseClosedPeriodResponse",
+    "ReclosedClosedPeriod",
     "RecombineStep",
     "RecommendedSortBy",
     "ReconcileDateTimeRule",
@@ -3962,6 +3992,7 @@ __all__ = [
     "ResourceListOfAllocation",
     "ResourceListOfAllocationEventNotice",
     "ResourceListOfAllocationPaymentHold",
+    "ResourceListOfApplicableHoldingEntitlement",
     "ResourceListOfApplicableInstrumentEvent",
     "ResourceListOfBlock",
     "ResourceListOfBlockAndOrders",
@@ -3971,6 +4002,7 @@ __all__ = [
     "ResourceListOfChangeInterval",
     "ResourceListOfChangeIntervalWithOrderManagementDetail",
     "ResourceListOfClosedPeriod",
+    "ResourceListOfClosedPeriodVersion",
     "ResourceListOfComplianceBreachedOrderInfo",
     "ResourceListOfComplianceRule",
     "ResourceListOfComplianceRuleResult",
@@ -4091,6 +4123,7 @@ __all__ = [
     "RunCheckRequest",
     "RunCheckResponse",
     "RunComplianceV3Request",
+    "SaveAllocationsRequest",
     "ScalingMethodology",
     "ScenarioDefinition",
     "ScenarioDiagnostics",
@@ -4139,6 +4172,7 @@ __all__ = [
     "SettlementActivityQuery",
     "SettlementConfigurationCategory",
     "SettlementConfigurationMethodOverride",
+    "SettlementConfigurationTolerance",
     "SettlementCycle",
     "SettlementFx",
     "SettlementInLieu",
@@ -4490,6 +4524,8 @@ __all__ = [
     "UpsertWithholdingTaxDeMinimisCutOffRequest",
     "UpsertWithholdingTaxRateRequest",
     "User",
+    "ValidateExpressionRequest",
+    "ValidateExpressionResponse",
     "ValuationAddressKeyTemplate",
     "ValuationPoint",
     "ValuationPointDataQueryParameters",

@@ -26,12 +26,13 @@ from lusid.models.resource_id import ResourceId
 
 class SweepBlocksRequest(BaseModel):
     """
-    A request to sweep specified blocks.  # noqa: E501
+    A request to sweep blocks, either those specified or all unswept blocks.  # noqa: E501
     """
-    block_ids: List[ResourceId] = Field(description="The identifiers of the blocks to sweep.", alias="blockIds")
-    latest_allowable_modification_time:  StrictStr = Field(...,alias="latestAllowableModificationTime", description="Timestamp, cut label or tenor. A block can only be swept if none of its executions or allocations were modified after this time. A tenor is relative to the current time, for example '1D' means one day ago. A business day tenor, for example '1BD', requires calendarId. A tenor cannot go back further than 1 January 1900. For more information on tenors, see [Specifying tenors in LUSID](https://support.lusid.com/docs/specifying-tenors-in-lusid)") 
+    block_ids: Optional[List[ResourceId]] = Field(default=None, description="The identifiers of the blocks to sweep. Required unless sweepAll is true, and must not be provided when it is.", alias="blockIds")
+    sweep_all: Optional[StrictBool] = Field(default=None, description="When true, sweep all unswept blocks. It cannot be set to true when blockIds are set.", alias="sweepAll")
+    latest_allowable_modification_time:  StrictStr = Field(...,alias="latestAllowableModificationTime", description="Timestamp, cut label or tenor. A block can only be swept if it was created, and none of its executions or allocations were modified, at or before this time. A tenor is relative to the current time, for example '1D' means one day ago. A business day tenor, for example '1BD', requires calendarId. A tenor cannot go back further than 1 January 1900. For more information on tenors, see [Specifying tenors in LUSID](https://support.lusid.com/docs/specifying-tenors-in-lusid)") 
     calendar_id: Optional[ResourceId] = Field(default=None, alias="calendarId")
-    __properties = ["blockIds", "latestAllowableModificationTime", "calendarId"]
+    __properties = ["blockIds", "sweepAll", "latestAllowableModificationTime", "calendarId"]
 
     class Config:
         """Pydantic configuration"""
@@ -75,6 +76,16 @@ class SweepBlocksRequest(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of calendar_id
         if self.calendar_id:
             _dict['calendarId'] = self.calendar_id.to_dict()
+        # set to None if block_ids (nullable) is None
+        # and __fields_set__ contains the field
+        if self.block_ids is None and "block_ids" in self.__fields_set__:
+            _dict['blockIds'] = None
+
+        # set to None if sweep_all (nullable) is None
+        # and __fields_set__ contains the field
+        if self.sweep_all is None and "sweep_all" in self.__fields_set__:
+            _dict['sweepAll'] = None
+
         return _dict
 
     @classmethod
@@ -88,6 +99,7 @@ class SweepBlocksRequest(BaseModel):
 
         _obj = SweepBlocksRequest.parse_obj({
             "block_ids": [ResourceId.from_dict(_item) for _item in obj.get("blockIds")] if obj.get("blockIds") is not None else None,
+            "sweep_all": obj.get("sweepAll"),
             "latest_allowable_modification_time": obj.get("latestAllowableModificationTime"),
             "calendar_id": ResourceId.from_dict(obj.get("calendarId")) if obj.get("calendarId") is not None else None
         })

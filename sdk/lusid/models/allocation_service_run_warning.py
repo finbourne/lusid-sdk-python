@@ -29,7 +29,7 @@ class AllocationServiceRunWarning(BaseModel):
     AllocationServiceRunWarning
     """
     placement_id: Optional[ResourceId] = Field(default=None, alias="placementId")
-    code:  Optional[StrictStr] = Field(None,alias="code", description="The kind of warning. One of: OffMinimumIncrement (an allocation's quantity is not a multiple of the  instrument's minimum increment), SkippedBooked (an allocation was not changed because transactions are  already booked against it), ExecutionNotAllocated (an execution was excluded from the run).") 
+    code:  Optional[StrictStr] = Field(None,alias="code", description="The kind of warning. One of: OffMinimumIncrement (an allocation's quantity is not a multiple of the  instrument's minimum increment), SkippedBooked (an allocation was not changed because transactions are  already booked against it), ExecutionNotAllocated (an execution was excluded from the run),  ExecutionUnderAllocated (the allocations given to SaveAllocations take less than was executed).") 
     message:  Optional[StrictStr] = Field(None,alias="message", description="A description of the warning and, where known, why it arose.") 
     allocation_id: Optional[ResourceId] = Field(default=None, alias="allocationId")
     portfolio_id: Optional[ResourceId] = Field(default=None, alias="portfolioId")

@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 **bucket_set** | **str** |  | 
 **components** | **Dict[str, Optional[str]]** |  | 
 **total_rate_rounding** | [**SplitRateRounding**](SplitRateRounding.md) |  | [optional] 
+**post_dilution_to_fund** | **bool** |  | [optional] 
 ## Example
 
 ```python
@@ -20,7 +21,9 @@ transaction_classes: List[StrictStr] = # Replace with your value
 bucket_set: StrictStr = "example_bucket_set"
 components: Dict[str, Optional[StrictStr]]
 total_rate_rounding: Optional[SplitRateRounding] = # Replace with your value
-split_mapping_instance = SplitMapping(transaction_classes=transaction_classes, bucket_set=bucket_set, components=components, total_rate_rounding=total_rate_rounding)
+post_dilution_to_fund: Optional[StrictBool] = # Replace with your value
+post_dilution_to_fund:Optional[StrictBool] = None
+split_mapping_instance = SplitMapping(transaction_classes=transaction_classes, bucket_set=bucket_set, components=components, total_rate_rounding=total_rate_rounding, post_dilution_to_fund=post_dilution_to_fund)
 
 ```
 

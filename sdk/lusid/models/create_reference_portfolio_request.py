@@ -23,6 +23,7 @@ from typing_extensions import Annotated
 from pydantic.v1 import BaseModel, StrictStr, StrictInt, StrictBool, StrictFloat, StrictBytes, Field, validator, ValidationError, conlist, constr
 from datetime import datetime
 from lusid.models.model_property import ModelProperty
+from lusid.models.portfolio_time_zone_conventions import PortfolioTimeZoneConventions
 
 class CreateReferencePortfolioRequest(BaseModel):
     """
@@ -35,7 +36,8 @@ class CreateReferencePortfolioRequest(BaseModel):
     properties: Optional[Dict[str, ModelProperty]] = Field(default=None, description="Portfolio properties to add to the portfolio.")
     instrument_scopes: Optional[List[StrictStr]] = Field(default=None, description="Instrument Scopes.", alias="instrumentScopes")
     base_currency:  Optional[StrictStr] = Field(None,alias="baseCurrency", description="The base currency of the transaction portfolio in ISO 4217 currency code format.") 
-    __properties = ["displayName", "description", "code", "created", "properties", "instrumentScopes", "baseCurrency"]
+    time_zone_conventions: Optional[PortfolioTimeZoneConventions] = Field(default=None, alias="timeZoneConventions")
+    __properties = ["displayName", "description", "code", "created", "properties", "instrumentScopes", "baseCurrency", "timeZoneConventions"]
 
     class Config:
         """Pydantic configuration"""
@@ -76,6 +78,9 @@ class CreateReferencePortfolioRequest(BaseModel):
                 if self.properties[_key]:
                     _field_dict[_key] = self.properties[_key].to_dict()
             _dict['properties'] = _field_dict
+        # override the default output from pydantic by calling `to_dict()` of time_zone_conventions
+        if self.time_zone_conventions:
+            _dict['timeZoneConventions'] = self.time_zone_conventions.to_dict()
         # set to None if description (nullable) is None
         # and __fields_set__ contains the field
         if self.description is None and "description" in self.__fields_set__:
@@ -124,7 +129,8 @@ class CreateReferencePortfolioRequest(BaseModel):
             if obj.get("properties") is not None
             else None,
             "instrument_scopes": obj.get("instrumentScopes"),
-            "base_currency": obj.get("baseCurrency")
+            "base_currency": obj.get("baseCurrency"),
+            "time_zone_conventions": PortfolioTimeZoneConventions.from_dict(obj.get("timeZoneConventions")) if obj.get("timeZoneConventions") is not None else None
         })
         return _obj
 

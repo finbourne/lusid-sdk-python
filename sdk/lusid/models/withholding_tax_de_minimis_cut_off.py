@@ -30,14 +30,15 @@ class WithholdingTaxDeMinimisCutOff(BaseModel):
     WithholdingTaxDeMinimisCutOff
     """
     relational_dataset_definition_id: ResourceId = Field(alias="relationalDatasetDefinitionId")
-    fund: Optional[ResourceId] = None
+    portfolio: Optional[ResourceId] = None
     tax_market:  Optional[StrictStr] = Field(None,alias="taxMarket", description="The tax market the cut-off applies to: the country of the instrument that paid the income, not the tax country of the holder. It is compared exactly and case-sensitively, and it is not trimmed. Omitted for a cut-off that applies to every tax market.") 
-    instrument_type:  Optional[StrictStr] = Field(None,alias="instrumentType", description="The instrument type the cut-off applies to: the LUSID instrument type of the instrument that paid the income. It is compared exactly and case-sensitively. Omitted for a cut-off that applies to every instrument type.") 
+    instrument_type:  Optional[StrictStr] = Field(None,alias="instrumentType", description="The instrument type the cut-off applies to: your own class of the instrument that paid the income, the same value as in your withholding tax rate datasets. It is compared exactly and case-sensitively, and it is not trimmed. Omitted for a cut-off that applies to every instrument type.") 
     effective_at: datetime = Field(description="The effective datetime from which the cut-off applies.", alias="effectiveAt")
-    cut_off_amount: Union[StrictFloat, StrictInt] = Field(description="The cut-off amount, in the base currency of the claim's fund. A withholding tax reclaim claim is de minimis when its outstanding amount, in base currency at the trade-date rate, is at or below this amount. It must not be negative. At zero, no claim with an amount outstanding is de minimis.", alias="cutOffAmount")
+    cut_off_amount: Union[StrictFloat, StrictInt] = Field(description="The cut-off amount, in the cut-off's base currency. A withholding tax reclaim claim is de minimis when its outstanding amount, in the base currency of its portfolio at the trade-date rate, is at or below this amount. It must not be negative. At zero, no claim with an amount outstanding is de minimis.", alias="cutOffAmount")
     effective_at_entered:  StrictStr = Field(...,alias="effectiveAtEntered", description="The effectiveAt datetime as entered when the DataPoint was created.") 
     data_point_version: Optional[DataPointVersion] = Field(default=None, alias="dataPointVersion")
-    __properties = ["relationalDatasetDefinitionId", "fund", "taxMarket", "instrumentType", "effectiveAt", "cutOffAmount", "effectiveAtEntered", "dataPointVersion"]
+    base_currency:  StrictStr = Field(...,alias="baseCurrency", description="The base currency of the portfolios the cut-off applies to, which is the currency of the cut-off amount. The cut-off applies only to a portfolio with this base currency, and its amount is never converted. It is compared exactly and case-sensitively.") 
+    __properties = ["relationalDatasetDefinitionId", "portfolio", "taxMarket", "instrumentType", "effectiveAt", "cutOffAmount", "effectiveAtEntered", "dataPointVersion", "baseCurrency"]
 
     class Config:
         """Pydantic configuration"""
@@ -74,9 +75,9 @@ class WithholdingTaxDeMinimisCutOff(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of relational_dataset_definition_id
         if self.relational_dataset_definition_id:
             _dict['relationalDatasetDefinitionId'] = self.relational_dataset_definition_id.to_dict()
-        # override the default output from pydantic by calling `to_dict()` of fund
-        if self.fund:
-            _dict['fund'] = self.fund.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of portfolio
+        if self.portfolio:
+            _dict['portfolio'] = self.portfolio.to_dict()
         # override the default output from pydantic by calling `to_dict()` of data_point_version
         if self.data_point_version:
             _dict['dataPointVersion'] = self.data_point_version.to_dict()
@@ -103,13 +104,14 @@ class WithholdingTaxDeMinimisCutOff(BaseModel):
 
         _obj = WithholdingTaxDeMinimisCutOff.parse_obj({
             "relational_dataset_definition_id": ResourceId.from_dict(obj.get("relationalDatasetDefinitionId")) if obj.get("relationalDatasetDefinitionId") is not None else None,
-            "fund": ResourceId.from_dict(obj.get("fund")) if obj.get("fund") is not None else None,
+            "portfolio": ResourceId.from_dict(obj.get("portfolio")) if obj.get("portfolio") is not None else None,
             "tax_market": obj.get("taxMarket"),
             "instrument_type": obj.get("instrumentType"),
             "effective_at": obj.get("effectiveAt"),
             "cut_off_amount": obj.get("cutOffAmount"),
             "effective_at_entered": obj.get("effectiveAtEntered"),
-            "data_point_version": DataPointVersion.from_dict(obj.get("dataPointVersion")) if obj.get("dataPointVersion") is not None else None
+            "data_point_version": DataPointVersion.from_dict(obj.get("dataPointVersion")) if obj.get("dataPointVersion") is not None else None,
+            "base_currency": obj.get("baseCurrency")
         })
         return _obj
 
