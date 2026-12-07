@@ -37,9 +37,16 @@ class MarketContext(BaseModel):
     options: Optional[MarketOptions] = None
     specific_rules: Optional[List[MarketDataSpecificRule]] = Field(default=None, description="Extends market data key rules to be able to catch dependencies depending on where the dependency comes from, as opposed to what the dependency is asking for.  Using two specific rules, one could instruct rates curves requested by bonds to be retrieved from a different scope than rates curves requested by swaps.  WARNING: The use of specific rules impacts performance. Where possible, one should use MarketDataKeyRules only.", alias="specificRules")
     grouped_market_rules: Optional[List[GroupOfMarketDataKeyRules]] = Field(default=None, description="The list of groups of rules that will be used in market data resolution.  Rules given within a group will, if the group is being used to resolve data,  all be applied with the results of those individual resolution attempts combined into a single result.  The method for combining results is determined by the operation detailed in the GroupOfMarketDataKeyRules.                Notes:  - When resolving MarketData, MarketRules will be applied first followed by GroupedMarketRules  if data could not be found using only the MarketRules provided.  - GroupedMarketRules can only be used for resolving data from the QuoteStore.                Caution: As every rule in a given group will be applied in resolution if the group is applied,  groups are computationally expensive for market data resolution.  Therefore, heuristically, rule groups should be kept as small as possible.", alias="groupedMarketRules")
-    bid_market_rules: Optional[List[MarketDataKeyRule]] = Field(default=None, description="An optional, separate set of market data key rules for the bid side of a valuation, used when a bid  result is requested (a Valuation/PV address key with the PricingBasis option set to Bid) or the recipe's  pricing basis (MarketOptions.PricingBasis) is Bid. When supplied,  instrument prices (Price, DirtyPrice and ForwardPrice quotes) are resolved from these rules only, and are  reported as missing if none of them finds the price; rates curves and volatility surfaces are taken from  these rules where one of them matches, and from the market rules otherwise; FX rates, fixings and resets  always come from the market rules. Each rule reads the quote field it is written with. When omitted, the  bid side re-targets the instrument price rules in MarketRules onto the bid field, as before.", alias="bidMarketRules")
+    bid_market_rules: Optional[List[MarketDataKeyRule]] = Field(default=None, description="An optional, separate set of market data key rules for the bid side of a valuation, used when a bid  result is requested (a Valuation/PV address key with the PricingBasis option set to Bid) or the recipe's  pricing basis (MarketOptions.PricingBasis) is Bid. When supplied,  instrument prices (Price, DirtyPrice and ForwardPrice quotes) are resolved from these rules only, and are  reported as missing if none of them finds the price; rates curves and volatility surfaces are taken from  these rules where one of them matches, and from the market rules otherwise; FX rates, fixings and resets  always come from the market rules. Each rule reads the quote field it is written with. When omitted, the  bid side re-targets the instrument price rules in MarketRules onto the bid field, as before.  A rule whose quote type is Spread derives the price instead of reading it: where such a rule finds a quote for the instrument, the bid price is the mid price less that quote's value, taken as a fraction of the mid price (0.005 is 0.5%), and the offer price is the mid price plus it. The quote is the half spread, the distance from mid to one side, and not the whole spread from bid to offer. It is found through the rule's quote interval as any other quote is, so a spread loaded once is used on later days for as long as the interval reaches back to it.", alias="bidMarketRules")
     offer_market_rules: Optional[List[MarketDataKeyRule]] = Field(default=None, description="An optional, separate set of market data key rules for the offer (ask) side of a valuation, used when an  ask result is requested (a Valuation/PV address key with the PricingBasis option set to Ask) or the recipe's  pricing basis (MarketOptions.PricingBasis) is Ask. Resolved in the  same way as BidMarketRules. When omitted, the offer side re-targets the instrument price rules in  MarketRules onto the ask field, as before.", alias="offerMarketRules")
-    __properties = ["marketRules", "suppliers", "options", "specificRules", "groupedMarketRules", "bidMarketRules", "offerMarketRules"]
+    bid_missing_price_policy:  Optional[StrictStr] = Field(None,alias="bidMissingPricePolicy", description="What the bid side does with an instrument price that none of the BidMarketRules finds. Fail (the default): the bid side has no price for that instrument, and so no bid value for the holding. UseMid: the bid side takes the instrument's mid price from the same valuation; a fund's valuation point then lists each holding priced this way on its pricing methodology audit. A mid rule written in BidMarketRules itself still applies first. Only instrument prices are affected: curves and volatility surfaces already fall back to the market rules. Available values: Fail, UseMid.") 
+    offer_missing_price_policy:  Optional[StrictStr] = Field(None,alias="offerMissingPricePolicy", description="What the offer (ask) side does with an instrument price that none of the OfferMarketRules finds. Fail (the default) or UseMid, as for BidMissingPricePolicy. Available values: Fail, UseMid.") 
+    short_position_side_policy:  Optional[StrictStr] = Field(None,alias="shortPositionSidePolicy", description="How a fund's bid and offer prices treat a short instrument position. SuppressSides (the default): no bid or offer price is published while the fund holds a short instrument position. OppositeSide: each short takes the side of the trade that would close or grow it, so the bid (exit) side values a short at its ask value and charges it the buy notional dealing cost, and the offer (entry) side values it at its bid value and charges it the sell notional dealing cost. Long positions, cash and pending settlements are unaffected, and so is the swing direction, which follows the net capital flow. The policy also applies to a valuation struck on one side of the quote (a recipe or fund NAV type whose pricing basis is Bid or Ask): under SuppressSides such a strike is refused while the fund holds a short instrument position, and under OppositeSide each short is priced at the other side, ask on a bid strike and bid on an ask strike. Only the price moves, so the short's market value and unrealised gain follow it, while its accrued interest and FX rates are unchanged. A bid or offer specific rule filtered to short positions can still be written by hand to change the field a short's side price is read from, but it does not replace this policy: under SuppressSides no bid or offer price is published while the fund holds a short, whatever the rules read. Available values: SuppressSides, OppositeSide.") 
+    bid_grouped_market_rules: Optional[List[GroupOfMarketDataKeyRules]] = Field(default=None, description="Groups of market data key rules for the bid side of a valuation, resolved after the BidMarketRules in the way GroupedMarketRules are resolved after MarketRules: every rule in a group is applied and the results combined by the group's operation, so FirstMaximum across two data scopes gives the best bid. Each rule reads the quote field it is written with. Like GroupedMarketRules, they can only resolve data from the quote store. The bid side has its own rules when either BidMarketRules or BidGroupedMarketRules is given.", alias="bidGroupedMarketRules")
+    offer_grouped_market_rules: Optional[List[GroupOfMarketDataKeyRules]] = Field(default=None, description="Groups of market data key rules for the offer (ask) side of a valuation, resolved after the OfferMarketRules. As for BidGroupedMarketRules; FirstMinimum across two data scopes gives the best offer.", alias="offerGroupedMarketRules")
+    bid_specific_rules: Optional[List[MarketDataSpecificRule]] = Field(default=None, description="Market data specific rules for the bid side of a valuation: rules of the bid side that apply only to dependencies requested by instruments matching the rule's filter, such as an instrument type. They are tried before the BidMarketRules for an instrument they are filtered to, as SpecificRules are tried before MarketRules, and each reads the quote field it is written with, so a rule filtered to one instrument type can read the mid field while every other holding stays on the bid. The use of specific rules impacts performance.", alias="bidSpecificRules")
+    offer_specific_rules: Optional[List[MarketDataSpecificRule]] = Field(default=None, description="Market data specific rules for the offer (ask) side of a valuation. As for BidSpecificRules.", alias="offerSpecificRules")
+    __properties = ["marketRules", "suppliers", "options", "specificRules", "groupedMarketRules", "bidMarketRules", "offerMarketRules", "bidMissingPricePolicy", "offerMissingPricePolicy", "shortPositionSidePolicy", "bidGroupedMarketRules", "offerGroupedMarketRules", "bidSpecificRules", "offerSpecificRules"]
 
     class Config:
         """Pydantic configuration"""
@@ -114,6 +121,34 @@ class MarketContext(BaseModel):
                 if _item:
                     _items.append(_item.to_dict())
             _dict['offerMarketRules'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in bid_grouped_market_rules (list)
+        _items = []
+        if self.bid_grouped_market_rules:
+            for _item in self.bid_grouped_market_rules:
+                if _item:
+                    _items.append(_item.to_dict())
+            _dict['bidGroupedMarketRules'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in offer_grouped_market_rules (list)
+        _items = []
+        if self.offer_grouped_market_rules:
+            for _item in self.offer_grouped_market_rules:
+                if _item:
+                    _items.append(_item.to_dict())
+            _dict['offerGroupedMarketRules'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in bid_specific_rules (list)
+        _items = []
+        if self.bid_specific_rules:
+            for _item in self.bid_specific_rules:
+                if _item:
+                    _items.append(_item.to_dict())
+            _dict['bidSpecificRules'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in offer_specific_rules (list)
+        _items = []
+        if self.offer_specific_rules:
+            for _item in self.offer_specific_rules:
+                if _item:
+                    _items.append(_item.to_dict())
+            _dict['offerSpecificRules'] = _items
         # set to None if market_rules (nullable) is None
         # and __fields_set__ contains the field
         if self.market_rules is None and "market_rules" in self.__fields_set__:
@@ -144,6 +179,41 @@ class MarketContext(BaseModel):
         if self.offer_market_rules is None and "offer_market_rules" in self.__fields_set__:
             _dict['offerMarketRules'] = None
 
+        # set to None if bid_missing_price_policy (nullable) is None
+        # and __fields_set__ contains the field
+        if self.bid_missing_price_policy is None and "bid_missing_price_policy" in self.__fields_set__:
+            _dict['bidMissingPricePolicy'] = None
+
+        # set to None if offer_missing_price_policy (nullable) is None
+        # and __fields_set__ contains the field
+        if self.offer_missing_price_policy is None and "offer_missing_price_policy" in self.__fields_set__:
+            _dict['offerMissingPricePolicy'] = None
+
+        # set to None if short_position_side_policy (nullable) is None
+        # and __fields_set__ contains the field
+        if self.short_position_side_policy is None and "short_position_side_policy" in self.__fields_set__:
+            _dict['shortPositionSidePolicy'] = None
+
+        # set to None if bid_grouped_market_rules (nullable) is None
+        # and __fields_set__ contains the field
+        if self.bid_grouped_market_rules is None and "bid_grouped_market_rules" in self.__fields_set__:
+            _dict['bidGroupedMarketRules'] = None
+
+        # set to None if offer_grouped_market_rules (nullable) is None
+        # and __fields_set__ contains the field
+        if self.offer_grouped_market_rules is None and "offer_grouped_market_rules" in self.__fields_set__:
+            _dict['offerGroupedMarketRules'] = None
+
+        # set to None if bid_specific_rules (nullable) is None
+        # and __fields_set__ contains the field
+        if self.bid_specific_rules is None and "bid_specific_rules" in self.__fields_set__:
+            _dict['bidSpecificRules'] = None
+
+        # set to None if offer_specific_rules (nullable) is None
+        # and __fields_set__ contains the field
+        if self.offer_specific_rules is None and "offer_specific_rules" in self.__fields_set__:
+            _dict['offerSpecificRules'] = None
+
         return _dict
 
     @classmethod
@@ -162,7 +232,14 @@ class MarketContext(BaseModel):
             "specific_rules": [MarketDataSpecificRule.from_dict(_item) for _item in obj.get("specificRules")] if obj.get("specificRules") is not None else None,
             "grouped_market_rules": [GroupOfMarketDataKeyRules.from_dict(_item) for _item in obj.get("groupedMarketRules")] if obj.get("groupedMarketRules") is not None else None,
             "bid_market_rules": [MarketDataKeyRule.from_dict(_item) for _item in obj.get("bidMarketRules")] if obj.get("bidMarketRules") is not None else None,
-            "offer_market_rules": [MarketDataKeyRule.from_dict(_item) for _item in obj.get("offerMarketRules")] if obj.get("offerMarketRules") is not None else None
+            "offer_market_rules": [MarketDataKeyRule.from_dict(_item) for _item in obj.get("offerMarketRules")] if obj.get("offerMarketRules") is not None else None,
+            "bid_missing_price_policy": obj.get("bidMissingPricePolicy"),
+            "offer_missing_price_policy": obj.get("offerMissingPricePolicy"),
+            "short_position_side_policy": obj.get("shortPositionSidePolicy"),
+            "bid_grouped_market_rules": [GroupOfMarketDataKeyRules.from_dict(_item) for _item in obj.get("bidGroupedMarketRules")] if obj.get("bidGroupedMarketRules") is not None else None,
+            "offer_grouped_market_rules": [GroupOfMarketDataKeyRules.from_dict(_item) for _item in obj.get("offerGroupedMarketRules")] if obj.get("offerGroupedMarketRules") is not None else None,
+            "bid_specific_rules": [MarketDataSpecificRule.from_dict(_item) for _item in obj.get("bidSpecificRules")] if obj.get("bidSpecificRules") is not None else None,
+            "offer_specific_rules": [MarketDataSpecificRule.from_dict(_item) for _item in obj.get("offerSpecificRules")] if obj.get("offerSpecificRules") is not None else None
         })
         return _obj
 

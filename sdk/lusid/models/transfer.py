@@ -33,7 +33,7 @@ class Transfer(BaseModel):
     A transfer and both of the transactions it booked.  # noqa: E501
     """
     transfer_id: Optional[ResourceId] = Field(default=None, alias="transferId")
-    transfer_type:  Optional[StrictStr] = Field(None,alias="transferType", description="The derived type of the transfer: 'Transfer' when the position moves between portfolios, 'Switch' when one instrument is exchanged for another within a portfolio, and 'Twitch' when the position moves between portfolios and changes instrument at the same time.") 
+    transfer_type:  Optional[StrictStr] = Field(None,alias="transferType", description="The derived type of the transfer: 'Transfer' when the position moves between portfolios, custodian accounts or counterparties, 'Switch' when one instrument is exchanged for another within a portfolio, and 'Twitch' when the position moves between portfolios and changes instrument at the same time.") 
     portfolio_id_out: Optional[ResourceId] = Field(default=None, alias="portfolioIdOut")
     portfolio_id_in: Optional[ResourceId] = Field(default=None, alias="portfolioIdIn")
     pricing_method:  Optional[StrictStr] = Field(None,alias="pricingMethod", description="How the legs were priced: 'AtCost' or 'AtPrice'.") 

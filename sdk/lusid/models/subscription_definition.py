@@ -44,7 +44,8 @@ class SubscriptionDefinition(BaseModel):
     effective_forward_days: Optional[StrictInt] = Field(default=None, description="How far forward the subscription reports, as a number of calendar days past the live  edge — a rolling forward view that advances as time passes.", alias="effectiveForwardDays")
     instrument_identifiers: Optional[List[StrictStr]] = Field(default=None, description="The instrument identifiers each published change carries, as Instrument/default/{type} property keys, for  example Instrument/default/ClientInternal. Each must name an instrument identifier type. At most 5.", alias="instrumentIdentifiers")
     report_currency:  Optional[StrictStr] = Field(None,alias="reportCurrency", description="The currency the report-currency values are given in, as a three-letter ISO code stored upper-case. Required  when addressKeys names any key other than the quantity, cost, current face, notional cost, variation margin  and currency keys: Holding/Units, Holding/SettledUnits, Holding/Cost/Dom, Holding/Cost/Pfolio,  Holding/CurrentFace, Holding/NotionalCost, Holding/VariationMargin, Holding/VariationMarginInPortfolioCcy,  Holding/HoldingType, Holding/DomCcy and Holding/PortfolioCcy. Not valid for a transactions subscription.") 
-    __properties = ["scope", "code", "displayName", "description", "portfolioId", "timelineId", "timelineProperty", "portfolioFilter", "addressKeys", "byTaxLots", "subscriptionType", "startEffectiveAt", "endEffectiveAt", "effectiveForwardDays", "instrumentIdentifiers", "reportCurrency"]
+    transaction_properties: Optional[List[StrictStr]] = Field(default=None, description="The property keys each published transaction carries, as for propertyKeys on the transactions API, for example  Transaction/MyScope/Broker or Instrument/MyScope/Sector. Each must be defined, in the Transaction, Instrument,  Leg or Portfolio domain, and readable by the caller; a derived property is supported. Each transaction  carries these keys as well as its stored properties and the system properties, each key once. At most 20.  Only valid for a transactions subscription.", alias="transactionProperties")
+    __properties = ["scope", "code", "displayName", "description", "portfolioId", "timelineId", "timelineProperty", "portfolioFilter", "addressKeys", "byTaxLots", "subscriptionType", "startEffectiveAt", "endEffectiveAt", "effectiveForwardDays", "instrumentIdentifiers", "reportCurrency", "transactionProperties"]
 
     class Config:
         """Pydantic configuration"""
@@ -134,6 +135,11 @@ class SubscriptionDefinition(BaseModel):
         if self.report_currency is None and "report_currency" in self.__fields_set__:
             _dict['reportCurrency'] = None
 
+        # set to None if transaction_properties (nullable) is None
+        # and __fields_set__ contains the field
+        if self.transaction_properties is None and "transaction_properties" in self.__fields_set__:
+            _dict['transactionProperties'] = None
+
         return _dict
 
     @classmethod
@@ -161,7 +167,8 @@ class SubscriptionDefinition(BaseModel):
             "end_effective_at": obj.get("endEffectiveAt"),
             "effective_forward_days": obj.get("effectiveForwardDays"),
             "instrument_identifiers": obj.get("instrumentIdentifiers"),
-            "report_currency": obj.get("reportCurrency")
+            "report_currency": obj.get("reportCurrency"),
+            "transaction_properties": obj.get("transactionProperties")
         })
         return _obj
 

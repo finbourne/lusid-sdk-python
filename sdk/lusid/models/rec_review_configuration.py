@@ -24,18 +24,16 @@ from pydantic.v1 import BaseModel, StrictStr, StrictInt, StrictBool, StrictFloat
 from datetime import datetime
 from lusid.models.rec_review_required_approval import RecReviewRequiredApproval
 from lusid.models.rec_review_requirement_rule import RecReviewRequirementRule
-from lusid.models.rec_review_submission import RecReviewSubmission
 
 class RecReviewConfiguration(BaseModel):
     """
-    How the results of a rec definition's runs are reviewed and approved: what needs reviewing, when the  reviewer may submit, and who has to approve the submission.  # noqa: E501
+    How the results of a rec definition's runs are reviewed and approved: what needs reviewing, and who has  to approve the submission.  # noqa: E501
     """
     open_exceptions: Optional[RecReviewRequirementRule] = Field(default=None, alias="openExceptions")
     closed_exceptions: Optional[RecReviewRequirementRule] = Field(default=None, alias="closedExceptions")
     matches: Optional[RecReviewRequirementRule] = None
-    review_submission: Optional[RecReviewSubmission] = Field(default=None, alias="reviewSubmission")
     required_approvals: Optional[List[RecReviewRequiredApproval]] = Field(default=None, description="The approvals a submitted review has to collect. All are required and may be given in any order, and no user may give more than one of them. Empty means no approvals are required and the reviewer self-approves on submission.", alias="requiredApprovals")
-    __properties = ["openExceptions", "closedExceptions", "matches", "reviewSubmission", "requiredApprovals"]
+    __properties = ["openExceptions", "closedExceptions", "matches", "requiredApprovals"]
 
     class Config:
         """Pydantic configuration"""
@@ -78,9 +76,6 @@ class RecReviewConfiguration(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of matches
         if self.matches:
             _dict['matches'] = self.matches.to_dict()
-        # override the default output from pydantic by calling `to_dict()` of review_submission
-        if self.review_submission:
-            _dict['reviewSubmission'] = self.review_submission.to_dict()
         # override the default output from pydantic by calling `to_dict()` of each item in required_approvals (list)
         _items = []
         if self.required_approvals:
@@ -108,7 +103,6 @@ class RecReviewConfiguration(BaseModel):
             "open_exceptions": RecReviewRequirementRule.from_dict(obj.get("openExceptions")) if obj.get("openExceptions") is not None else None,
             "closed_exceptions": RecReviewRequirementRule.from_dict(obj.get("closedExceptions")) if obj.get("closedExceptions") is not None else None,
             "matches": RecReviewRequirementRule.from_dict(obj.get("matches")) if obj.get("matches") is not None else None,
-            "review_submission": RecReviewSubmission.from_dict(obj.get("reviewSubmission")) if obj.get("reviewSubmission") is not None else None,
             "required_approvals": [RecReviewRequiredApproval.from_dict(_item) for _item in obj.get("requiredApprovals")] if obj.get("requiredApprovals") is not None else None
         })
         return _obj

@@ -22,6 +22,7 @@ from typing import List, Dict, Optional, Any, Union, TYPE_CHECKING
 from typing_extensions import Annotated
 from pydantic.v1 import BaseModel, StrictStr, StrictInt, StrictBool, StrictFloat, StrictBytes, Field, validator, ValidationError, conlist, constr
 from datetime import datetime
+from lusid.models.additional_recipe_result_of_list_aggregation_block import AdditionalRecipeResultOfListAggregationBlock
 from lusid.models.aggregation_measure_failure_detail import AggregationMeasureFailureDetail
 from lusid.models.link import Link
 from lusid.models.recipe_provenance import RecipeProvenance
@@ -46,7 +47,8 @@ class ListAggregationResponse(BaseModel):
     recipe_provenance: Optional[RecipeProvenance] = Field(default=None, alias="recipeProvenance")
     warnings: Optional[List[Warning]] = None
     links: Optional[List[Link]] = None
-    __properties = ["aggregationEffectiveAt", "aggregationAsAt", "href", "data", "aggregationCurrency", "dataSchema", "aggregationFailures", "recipeId", "scenarioDiagnostics", "recipeProvenance", "warnings", "links"]
+    additional_results: Optional[List[AdditionalRecipeResultOfListAggregationBlock]] = Field(default=None, description="One entry per element of the request's additionalRecipes, in request order. Absent when none was requested.  Blocks are alternatives: join them by the groupBy key values and never by row position.", alias="additionalResults")
+    __properties = ["aggregationEffectiveAt", "aggregationAsAt", "href", "data", "aggregationCurrency", "dataSchema", "aggregationFailures", "recipeId", "scenarioDiagnostics", "recipeProvenance", "warnings", "links", "additionalResults"]
 
     class Config:
         """Pydantic configuration"""
@@ -113,6 +115,13 @@ class ListAggregationResponse(BaseModel):
                 if _item:
                     _items.append(_item.to_dict())
             _dict['links'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in additional_results (list)
+        _items = []
+        if self.additional_results:
+            for _item in self.additional_results:
+                if _item:
+                    _items.append(_item.to_dict())
+            _dict['additionalResults'] = _items
         # set to None if href (nullable) is None
         # and __fields_set__ contains the field
         if self.href is None and "href" in self.__fields_set__:
@@ -143,6 +152,11 @@ class ListAggregationResponse(BaseModel):
         if self.links is None and "links" in self.__fields_set__:
             _dict['links'] = None
 
+        # set to None if additional_results (nullable) is None
+        # and __fields_set__ contains the field
+        if self.additional_results is None and "additional_results" in self.__fields_set__:
+            _dict['additionalResults'] = None
+
         return _dict
 
     @classmethod
@@ -166,7 +180,8 @@ class ListAggregationResponse(BaseModel):
             "scenario_diagnostics": ScenarioDiagnostics.from_dict(obj.get("scenarioDiagnostics")) if obj.get("scenarioDiagnostics") is not None else None,
             "recipe_provenance": RecipeProvenance.from_dict(obj.get("recipeProvenance")) if obj.get("recipeProvenance") is not None else None,
             "warnings": [Warning.from_dict(_item) for _item in obj.get("warnings")] if obj.get("warnings") is not None else None,
-            "links": [Link.from_dict(_item) for _item in obj.get("links")] if obj.get("links") is not None else None
+            "links": [Link.from_dict(_item) for _item in obj.get("links")] if obj.get("links") is not None else None,
+            "additional_results": [AdditionalRecipeResultOfListAggregationBlock.from_dict(_item) for _item in obj.get("additionalResults")] if obj.get("additionalResults") is not None else None
         })
         return _obj
 

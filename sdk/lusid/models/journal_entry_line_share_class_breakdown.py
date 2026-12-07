@@ -28,7 +28,7 @@ class JournalEntryLineShareClassBreakdown(BaseModel):
     The apportionment from overall fund level journal entry Line to the share class.  # noqa: E501
     """
     short_code:  Optional[StrictStr] = Field(None,alias="shortCode", description="The share class identifier.") 
-    apportionment_factor: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The share class apportionment factor (capital ratio).", alias="apportionmentFactor")
+    apportionment_factor: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The share of the journal entry line attributed to the share class: its capital ratio on a fund level line, its allocation group factor on a group line, or 1 on a line of the share class's own.", alias="apportionmentFactor")
     local_value: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="This journal entry line's local value amount after apportionment is applied.", alias="localValue")
     base_value: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="This journal entry line's base value amount after apportionment is applied", alias="baseValue")
     __properties = ["shortCode", "apportionmentFactor", "localValue", "baseValue"]

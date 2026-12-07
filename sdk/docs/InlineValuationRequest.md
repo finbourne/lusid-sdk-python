@@ -18,6 +18,7 @@ Name | Type | Description | Notes
 **market_data_overrides** | [**MarketDataOverrides**](MarketDataOverrides.md) |  | [optional] 
 **corporate_action_source_id** | [**ResourceId**](ResourceId.md) |  | [optional] 
 **scenario** | [**ScenarioReference**](ScenarioReference.md) |  | [optional] 
+**additional_recipes** | [**List[AdditionalRecipeReference]**](AdditionalRecipeReference.md) | Not supported on inline valuations: a request that holds any additional recipe is rejected. | [optional] 
 ## Example
 
 ```python
@@ -43,7 +44,8 @@ instruments: List[WeightedInstrument] = # Replace with your value
 market_data_overrides: Optional[MarketDataOverrides] = # Replace with your value
 corporate_action_source_id: Optional[ResourceId] = # Replace with your value
 scenario: Optional[ScenarioReference] = None
-inline_valuation_request_instance = InlineValuationRequest(recipe_id=recipe_id, as_at=as_at, metrics=metrics, group_by=group_by, filters=filters, sort=sort, report_currency=report_currency, equip_with_subtotals=equip_with_subtotals, return_result_as_expanded_types=return_result_as_expanded_types, valuation_schedule=valuation_schedule, instruments=instruments, market_data_overrides=market_data_overrides, corporate_action_source_id=corporate_action_source_id, scenario=scenario)
+additional_recipes: Optional[List[AdditionalRecipeReference]] = # Replace with your value
+inline_valuation_request_instance = InlineValuationRequest(recipe_id=recipe_id, as_at=as_at, metrics=metrics, group_by=group_by, filters=filters, sort=sort, report_currency=report_currency, equip_with_subtotals=equip_with_subtotals, return_result_as_expanded_types=return_result_as_expanded_types, valuation_schedule=valuation_schedule, instruments=instruments, market_data_overrides=market_data_overrides, corporate_action_source_id=corporate_action_source_id, scenario=scenario, additional_recipes=additional_recipes)
 
 ```
 

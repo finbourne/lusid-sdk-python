@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **portfolio_id_out** | [**ResourceId**](ResourceId.md) |  | 
 **portfolio_id_in** | [**ResourceId**](ResourceId.md) |  | 
 **instrument_identifier_out** | **str** | The LUSID instrument id of the instrument moving out. A position in this instrument must exist in the outgoing portfolio on the outgoing trade date. | 
-**instrument_identifier_in** | **str** | The LUSID instrument id of the instrument moving in. Equal to InstrumentIdentifierOut for a transfer between portfolios. | 
+**instrument_identifier_in** | **str** | The LUSID instrument id of the instrument moving in. Equal to InstrumentIdentifierOut for a transfer between portfolios, custodian accounts or counterparties. | 
 **pricing_method** | **str** | How the legs are priced. &#39;AtCost&#39; uses the cost per unit of the outgoing holding; &#39;AtPrice&#39; uses the supplied TransactionPriceOut, which is then required. Available values: AtCost, AtPrice. | 
 **tax_lot_structure** | **str** | What happens to the tax lots of the outgoing position. Defaults to &#39;Consolidate&#39;. &#39;Preserve&#39; carries each outgoing lot onto the incoming position; it is not supported when the incoming portfolio uses the AverageCost or Default accounting method, or across share classes in different currencies. Available values: Consolidate, Preserve. | [optional] 
 **units_out** | **float** | The number of units to move out. Must be greater than zero. | 
@@ -22,9 +22,9 @@ Name | Type | Description | Notes
 **exchange_rate_out** | **float** | The FX rate to apply to the outgoing leg. | [optional] 
 **exchange_rate_in** | **float** | The FX rate to apply to the incoming leg. | [optional] 
 **transaction_price_out** | **float** | The unit price of the outgoing leg. Required when PricingMethod is &#39;AtPrice&#39;, and ignored when it is &#39;AtCost&#39;. | [optional] 
-**transaction_price_in** | **float** | The unit price of the incoming leg. Not accepted for a transfer of one instrument between portfolios, which carries the outgoing price across. For a switch, required when PricingMethod is &#39;AtPrice&#39; and defaults to the outgoing price otherwise. | [optional] 
+**transaction_price_in** | **float** | The unit price of the incoming leg. Not accepted for a transfer of one instrument between portfolios, custodian accounts or counterparties, which carries the outgoing price across. For a switch, required when PricingMethod is &#39;AtPrice&#39; and defaults to the outgoing price otherwise. | [optional] 
 **counterparty_id_out** | **str** | The counterparty identifier of the outgoing leg. | [optional] 
-**counterparty_id_in** | **str** | The counterparty identifier of the incoming leg. Defaults to CounterpartyIdOut. | [optional] 
+**counterparty_id_in** | **str** | The counterparty identifier of the incoming leg. The incoming leg has no counterparty when this is not supplied. | [optional] 
 **custodian_account_id_out** | [**ResourceId**](ResourceId.md) |  | [optional] 
 **custodian_account_id_in** | [**ResourceId**](ResourceId.md) |  | [optional] 
 **source_out** | **str** | The transaction source the outgoing leg is booked against, and the incoming leg too when SourceIn is not supplied. Defaults to &#39;default&#39;. | [optional] 

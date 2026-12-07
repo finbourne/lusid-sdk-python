@@ -22,6 +22,7 @@ from typing import List, Dict, Optional, Any, Union, TYPE_CHECKING
 from typing_extensions import Annotated
 from pydantic.v1 import BaseModel, StrictStr, StrictInt, StrictBool, StrictFloat, StrictBytes, Field, validator, ValidationError, conlist, constr
 from datetime import datetime
+from lusid.models.additional_recipe_reference import AdditionalRecipeReference
 from lusid.models.aggregate_spec import AggregateSpec
 from lusid.models.market_data_overrides import MarketDataOverrides
 from lusid.models.order_by_spec import OrderBySpec
@@ -49,7 +50,8 @@ class InlineValuationRequest(BaseModel):
     market_data_overrides: Optional[MarketDataOverrides] = Field(default=None, alias="marketDataOverrides")
     corporate_action_source_id: Optional[ResourceId] = Field(default=None, alias="corporateActionSourceId")
     scenario: Optional[ScenarioReference] = None
-    __properties = ["recipeId", "asAt", "metrics", "groupBy", "filters", "sort", "reportCurrency", "equipWithSubtotals", "returnResultAsExpandedTypes", "valuationSchedule", "instruments", "marketDataOverrides", "corporateActionSourceId", "scenario"]
+    additional_recipes: Optional[List[AdditionalRecipeReference]] = Field(default=None, description="Not supported on inline valuations: a request that holds any additional recipe is rejected.", alias="additionalRecipes")
+    __properties = ["recipeId", "asAt", "metrics", "groupBy", "filters", "sort", "reportCurrency", "equipWithSubtotals", "returnResultAsExpandedTypes", "valuationSchedule", "instruments", "marketDataOverrides", "corporateActionSourceId", "scenario", "additionalRecipes"]
 
     class Config:
         """Pydantic configuration"""
@@ -126,6 +128,13 @@ class InlineValuationRequest(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of scenario
         if self.scenario:
             _dict['scenario'] = self.scenario.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of each item in additional_recipes (list)
+        _items = []
+        if self.additional_recipes:
+            for _item in self.additional_recipes:
+                if _item:
+                    _items.append(_item.to_dict())
+            _dict['additionalRecipes'] = _items
         # set to None if as_at (nullable) is None
         # and __fields_set__ contains the field
         if self.as_at is None and "as_at" in self.__fields_set__:
@@ -150,6 +159,11 @@ class InlineValuationRequest(BaseModel):
         # and __fields_set__ contains the field
         if self.report_currency is None and "report_currency" in self.__fields_set__:
             _dict['reportCurrency'] = None
+
+        # set to None if additional_recipes (nullable) is None
+        # and __fields_set__ contains the field
+        if self.additional_recipes is None and "additional_recipes" in self.__fields_set__:
+            _dict['additionalRecipes'] = None
 
         return _dict
 
@@ -176,7 +190,8 @@ class InlineValuationRequest(BaseModel):
             "instruments": [WeightedInstrument.from_dict(_item) for _item in obj.get("instruments")] if obj.get("instruments") is not None else None,
             "market_data_overrides": MarketDataOverrides.from_dict(obj.get("marketDataOverrides")) if obj.get("marketDataOverrides") is not None else None,
             "corporate_action_source_id": ResourceId.from_dict(obj.get("corporateActionSourceId")) if obj.get("corporateActionSourceId") is not None else None,
-            "scenario": ScenarioReference.from_dict(obj.get("scenario")) if obj.get("scenario") is not None else None
+            "scenario": ScenarioReference.from_dict(obj.get("scenario")) if obj.get("scenario") is not None else None,
+            "additional_recipes": [AdditionalRecipeReference.from_dict(_item) for _item in obj.get("additionalRecipes")] if obj.get("additionalRecipes") is not None else None
         })
         return _obj
 

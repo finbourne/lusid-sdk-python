@@ -47,6 +47,9 @@ from lusid.models.action_id import ActionId
 from lusid.models.add_business_days_to_date_request import AddBusinessDaysToDateRequest
 from lusid.models.add_business_days_to_date_response import AddBusinessDaysToDateResponse
 from lusid.models.additional_payment import AdditionalPayment
+from lusid.models.additional_recipe_failure import AdditionalRecipeFailure
+from lusid.models.additional_recipe_reference import AdditionalRecipeReference
+from lusid.models.additional_recipe_result_of_list_aggregation_block import AdditionalRecipeResultOfListAggregationBlock
 from lusid.models.address_definition import AddressDefinition
 from lusid.models.address_key_alias import AddressKeyAlias
 from lusid.models.address_key_compliance_parameter import AddressKeyComplianceParameter
@@ -1036,6 +1039,7 @@ from lusid.models.life_cycle_event_value import LifeCycleEventValue
 from lusid.models.lineage_member import LineageMember
 from lusid.models.link import Link
 from lusid.models.liquidation_payment_event import LiquidationPaymentEvent
+from lusid.models.list_aggregation_block import ListAggregationBlock
 from lusid.models.list_aggregation_reconciliation import ListAggregationReconciliation
 from lusid.models.list_aggregation_response import ListAggregationResponse
 from lusid.models.list_complex_market_data_with_meta_data_response import ListComplexMarketDataWithMetaDataResponse
@@ -1608,7 +1612,6 @@ from lusid.models.rec_review import RecReview
 from lusid.models.rec_review_configuration import RecReviewConfiguration
 from lusid.models.rec_review_required_approval import RecReviewRequiredApproval
 from lusid.models.rec_review_requirement_rule import RecReviewRequirementRule
-from lusid.models.rec_review_submission import RecReviewSubmission
 from lusid.models.rec_run_log import RecRunLog
 from lusid.models.rec_run_log_entry import RecRunLogEntry
 from lusid.models.rec_submission import RecSubmission
@@ -1895,6 +1898,9 @@ from lusid.models.side_configuration_data import SideConfigurationData
 from lusid.models.side_configuration_data_request import SideConfigurationDataRequest
 from lusid.models.side_definition import SideDefinition
 from lusid.models.side_definition_request import SideDefinitionRequest
+from lusid.models.side_holding_not_priced import SideHoldingNotPriced
+from lusid.models.side_holding_read_at_mid import SideHoldingReadAtMid
+from lusid.models.side_market_data_read_at_mid import SideMarketDataReadAtMid
 from lusid.models.sides_definition_request import SidesDefinitionRequest
 from lusid.models.simple_cash_flow_loan import SimpleCashFlowLoan
 from lusid.models.simple_instrument import SimpleInstrument
@@ -2350,6 +2356,9 @@ __all__ = [
     "AddBusinessDaysToDateRequest",
     "AddBusinessDaysToDateResponse",
     "AdditionalPayment",
+    "AdditionalRecipeFailure",
+    "AdditionalRecipeReference",
+    "AdditionalRecipeResultOfListAggregationBlock",
     "AddressDefinition",
     "AddressKeyAlias",
     "AddressKeyComplianceParameter",
@@ -3339,6 +3348,7 @@ __all__ = [
     "LineageMember",
     "Link",
     "LiquidationPaymentEvent",
+    "ListAggregationBlock",
     "ListAggregationReconciliation",
     "ListAggregationResponse",
     "ListComplexMarketDataWithMetaDataResponse",
@@ -3911,7 +3921,6 @@ __all__ = [
     "RecReviewConfiguration",
     "RecReviewRequiredApproval",
     "RecReviewRequirementRule",
-    "RecReviewSubmission",
     "RecRunLog",
     "RecRunLogEntry",
     "RecSubmission",
@@ -4198,6 +4207,9 @@ __all__ = [
     "SideConfigurationDataRequest",
     "SideDefinition",
     "SideDefinitionRequest",
+    "SideHoldingNotPriced",
+    "SideHoldingReadAtMid",
+    "SideMarketDataReadAtMid",
     "SidesDefinitionRequest",
     "SimpleCashFlowLoan",
     "SimpleInstrument",

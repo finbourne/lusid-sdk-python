@@ -29,6 +29,9 @@ from lusid.models.dilution_of_nav_measurement import DilutionOfNavMeasurement
 from lusid.models.estimate_valuation import EstimateValuation
 from lusid.models.pricing_methodology_engine_proposal import PricingMethodologyEngineProposal
 from lusid.models.pricing_methodology_override import PricingMethodologyOverride
+from lusid.models.side_holding_not_priced import SideHoldingNotPriced
+from lusid.models.side_holding_read_at_mid import SideHoldingReadAtMid
+from lusid.models.side_market_data_read_at_mid import SideMarketDataReadAtMid
 from lusid.models.swing_spread_applied import SwingSpreadApplied
 from lusid.models.swing_trigger_evaluation import SwingTriggerEvaluation
 
@@ -45,11 +48,15 @@ class PricingMethodologyAudit(BaseModel):
     outflow_trigger: Optional[SwingTriggerEvaluation] = Field(default=None, alias="outflowTrigger")
     dealing_flows: Optional[DealingFlowSummary] = Field(default=None, alias="dealingFlows")
     estimate_valuation: Optional[EstimateValuation] = Field(default=None, alias="estimateValuation")
-    approval_status:  Optional[StrictStr] = Field(None,alias="approvalStatus", description="Where a manually approved swing decision stands. Pending until a manager approves or overrides the engine's proposal, or when the proposal has changed since the decision was taken; Approved when the decision equals the proposal; Overridden when it differs. Absent when the swing policy approves automatically.") 
-    dealing_lines_not_valued: Optional[List[DealingLineNotValued]] = Field(default=None, description="The dealing lines read for the swing decision that could not be valued into the share class currency: an amount in a currency that is neither the fund's nor any share class's, or a weight-only line. While any are present and no pricingMethodologyOverride has been submitted, no swing decision is taken, the dealing price is absent and the valuation point cannot be finalised; under an override the override's price stands and the lines remain listed here. Absent when every line was valued or the methodology does not swing.", alias="dealingLinesNotValued")
+    approval_status:  Optional[StrictStr] = Field(None,alias="approvalStatus", description="Where a manually approved swing decision stands. Pending until a manager approves or overrides the engine's proposal, or when the proposal has changed since the decision was taken; Approved when the decision equals the proposal; Overridden when it differs. Under an Instructed swing policy, Pending until an instruction is recorded and Instructed once it is. Absent when the swing policy approves automatically.") 
+    dealing_lines_not_valued: Optional[List[DealingLineNotValued]] = Field(default=None, description="The dealing lines read for the swing decision that could not be valued into the share class currency: an amount in a currency that is neither the fund's nor any share class's, or a weight-only line. While any are present and no pricingMethodologyOverride has been submitted, no swing decision is taken, the dealing price is absent and the valuation point cannot be finalised; under an override the override's price stands and the lines remain listed here. Under an Instructed swing policy the lines are listed for information and withhold nothing, as no decision is taken from the net cashflow they are missing from. Absent when every line was valued or the methodology does not swing.", alias="dealingLinesNotValued")
     completeness: Optional[DealingBookCompleteness] = None
     dilution_of_nav: Optional[DilutionOfNavMeasurement] = Field(default=None, alias="dilutionOfNav")
-    __properties = ["netCashflow", "netCashflowPctOfNav", "spreadsApplied", "engineProposal", "override", "inflowTrigger", "outflowTrigger", "dealingFlows", "estimateValuation", "approvalStatus", "dealingLinesNotValued", "completeness", "dilutionOfNav"]
+    decision_basis:  Optional[StrictStr] = Field(None,alias="decisionBasis", description="Instructed when the fund's swing policy is instructed, so the engine made no proposal and the dealing price moves only on a manager's instruction. Absent when the engine decides by the fund's rules.") 
+    side_holdings_not_priced: Optional[List[SideHoldingNotPriced]] = Field(default=None, description="The holdings the bid or offer side could not price, for each side the NAV type's recipe has its own market rules for. One unpriced holding leaves that side's price absent for every share class, so each entry names the holding, its units, the side, the recipe rules it was looked for in and the market data that was missing. A short position, which leaves both sides unpublished, is listed too. Absent when every holding was priced on both sides.", alias="sideHoldingsNotPriced")
+    side_holdings_read_at_mid: Optional[List[SideHoldingReadAtMid]] = Field(default=None, description="The holdings whose own price the bid or offer side read at mid or derived from mid, for each side the NAV type's recipe has its own market rules for: the side's missing price policy took the mid price, a rule in the side's market rules itself reads the mid field, or a Spread rule derived the price from mid. Curves, volatility surfaces and yield quotes read at mid are listed in sideMarketDataReadAtMid, not here. Absent when no holding's price on a side was the mid price or derived from it.", alias="sideHoldingsReadAtMid")
+    side_market_data_read_at_mid: Optional[List[SideMarketDataReadAtMid]] = Field(default=None, description="The curves, volatility surfaces and yield or rate quotes the bid or offer side read at their mid values, for each side the NAV type's recipe has its own market rules for. Each is listed once for the side, with how many holdings depend on it, however many those are. A holding that depends on one is valued on that side with mid market data behind its price, so its value there is not wholly a side value. Absent when neither side read any at mid.", alias="sideMarketDataReadAtMid")
+    __properties = ["netCashflow", "netCashflowPctOfNav", "spreadsApplied", "engineProposal", "override", "inflowTrigger", "outflowTrigger", "dealingFlows", "estimateValuation", "approvalStatus", "dealingLinesNotValued", "completeness", "dilutionOfNav", "decisionBasis", "sideHoldingsNotPriced", "sideHoldingsReadAtMid", "sideMarketDataReadAtMid"]
 
     class Config:
         """Pydantic configuration"""
@@ -117,6 +124,27 @@ class PricingMethodologyAudit(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of dilution_of_nav
         if self.dilution_of_nav:
             _dict['dilutionOfNav'] = self.dilution_of_nav.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of each item in side_holdings_not_priced (list)
+        _items = []
+        if self.side_holdings_not_priced:
+            for _item in self.side_holdings_not_priced:
+                if _item:
+                    _items.append(_item.to_dict())
+            _dict['sideHoldingsNotPriced'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in side_holdings_read_at_mid (list)
+        _items = []
+        if self.side_holdings_read_at_mid:
+            for _item in self.side_holdings_read_at_mid:
+                if _item:
+                    _items.append(_item.to_dict())
+            _dict['sideHoldingsReadAtMid'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in side_market_data_read_at_mid (list)
+        _items = []
+        if self.side_market_data_read_at_mid:
+            for _item in self.side_market_data_read_at_mid:
+                if _item:
+                    _items.append(_item.to_dict())
+            _dict['sideMarketDataReadAtMid'] = _items
         # set to None if net_cashflow_pct_of_nav (nullable) is None
         # and __fields_set__ contains the field
         if self.net_cashflow_pct_of_nav is None and "net_cashflow_pct_of_nav" in self.__fields_set__:
@@ -131,6 +159,26 @@ class PricingMethodologyAudit(BaseModel):
         # and __fields_set__ contains the field
         if self.dealing_lines_not_valued is None and "dealing_lines_not_valued" in self.__fields_set__:
             _dict['dealingLinesNotValued'] = None
+
+        # set to None if decision_basis (nullable) is None
+        # and __fields_set__ contains the field
+        if self.decision_basis is None and "decision_basis" in self.__fields_set__:
+            _dict['decisionBasis'] = None
+
+        # set to None if side_holdings_not_priced (nullable) is None
+        # and __fields_set__ contains the field
+        if self.side_holdings_not_priced is None and "side_holdings_not_priced" in self.__fields_set__:
+            _dict['sideHoldingsNotPriced'] = None
+
+        # set to None if side_holdings_read_at_mid (nullable) is None
+        # and __fields_set__ contains the field
+        if self.side_holdings_read_at_mid is None and "side_holdings_read_at_mid" in self.__fields_set__:
+            _dict['sideHoldingsReadAtMid'] = None
+
+        # set to None if side_market_data_read_at_mid (nullable) is None
+        # and __fields_set__ contains the field
+        if self.side_market_data_read_at_mid is None and "side_market_data_read_at_mid" in self.__fields_set__:
+            _dict['sideMarketDataReadAtMid'] = None
 
         return _dict
 
@@ -156,7 +204,11 @@ class PricingMethodologyAudit(BaseModel):
             "approval_status": obj.get("approvalStatus"),
             "dealing_lines_not_valued": [DealingLineNotValued.from_dict(_item) for _item in obj.get("dealingLinesNotValued")] if obj.get("dealingLinesNotValued") is not None else None,
             "completeness": DealingBookCompleteness.from_dict(obj.get("completeness")) if obj.get("completeness") is not None else None,
-            "dilution_of_nav": DilutionOfNavMeasurement.from_dict(obj.get("dilutionOfNav")) if obj.get("dilutionOfNav") is not None else None
+            "dilution_of_nav": DilutionOfNavMeasurement.from_dict(obj.get("dilutionOfNav")) if obj.get("dilutionOfNav") is not None else None,
+            "decision_basis": obj.get("decisionBasis"),
+            "side_holdings_not_priced": [SideHoldingNotPriced.from_dict(_item) for _item in obj.get("sideHoldingsNotPriced")] if obj.get("sideHoldingsNotPriced") is not None else None,
+            "side_holdings_read_at_mid": [SideHoldingReadAtMid.from_dict(_item) for _item in obj.get("sideHoldingsReadAtMid")] if obj.get("sideHoldingsReadAtMid") is not None else None,
+            "side_market_data_read_at_mid": [SideMarketDataReadAtMid.from_dict(_item) for _item in obj.get("sideMarketDataReadAtMid")] if obj.get("sideMarketDataReadAtMid") is not None else None
         })
         return _obj
 

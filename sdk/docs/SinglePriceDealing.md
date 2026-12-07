@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **swing_from** | **str** | The baseline the price swung away from. Absent when it did not swing. | [optional] 
 **per_valuation_source** | **str** | Bid or Offer when the dealing price is that side&#39;s share class price read as published, from a Bid or Offer baseline or a Market swing. Absent when the price is the mid or a stored spread was applied to it. | [optional] 
 **spread_bps** | **float** | The stored spread applied, in basis points. Absent when the price did not swing or swung to a market price. | [optional] 
+**per_valuation_includes_ndc** | **bool** | Whether the Bid or Offer price in perValuationSource was read including notional dealing costs. Absent when perValuationSource is. | [optional] 
 ## Example
 
 ```python
@@ -26,7 +27,9 @@ swing_direction: Optional[StrictStr] = "example_swing_direction"
 swing_from: Optional[StrictStr] = "example_swing_from"
 per_valuation_source: Optional[StrictStr] = "example_per_valuation_source"
 spread_bps: Optional[Union[StrictFloat, StrictInt]] = # Replace with your value
-single_price_dealing_instance = SinglePriceDealing(dealing_price=dealing_price, swung=swung, swing_direction=swing_direction, swing_from=swing_from, per_valuation_source=per_valuation_source, spread_bps=spread_bps)
+per_valuation_includes_ndc: Optional[StrictBool] = # Replace with your value
+per_valuation_includes_ndc:Optional[StrictBool] = None
+single_price_dealing_instance = SinglePriceDealing(dealing_price=dealing_price, swung=swung, swing_direction=swing_direction, swing_from=swing_from, per_valuation_source=per_valuation_source, spread_bps=spread_bps, per_valuation_includes_ndc=per_valuation_includes_ndc)
 
 ```
 
