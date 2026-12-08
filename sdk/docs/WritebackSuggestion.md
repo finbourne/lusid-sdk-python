@@ -58,7 +58,8 @@ settle_expected_activity_writeback_suggestion_instance = lusid.models.settle_exp
                             properties = [
                                 lusid.models.perpetual_property.PerpetualProperty(
                                     key = '', )
-                                ], ), 
+                                ], 
+                            apply_tolerance = True, ), 
                         writeback_type = '', )
 
 writeback_suggestion_instance = WritebackSuggestion(settle_expected_activity_writeback_suggestion_instance)

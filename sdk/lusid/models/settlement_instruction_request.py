@@ -43,7 +43,8 @@ class SettlementInstructionRequest(BaseModel):
     instruction_to_portfolio_rate: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, alias="instructionToPortfolioRate")
     settlement_in_lieu: Optional[SettlementInLieu] = Field(default=None, alias="settlementInLieu")
     properties: Optional[List[PerpetualProperty]] = None
-    __properties = ["settlementInstructionId", "transactionId", "settlementCategory", "instructionType", "instrumentIdentifiers", "contractualSettlementDate", "actualSettlementDate", "units", "subHoldingKeyOverrides", "custodianAccountOverride", "instructionToPortfolioRate", "settlementInLieu", "properties"]
+    apply_tolerance: Optional[StrictBool] = Field(default=None, alias="applyTolerance")
+    __properties = ["settlementInstructionId", "transactionId", "settlementCategory", "instructionType", "instrumentIdentifiers", "contractualSettlementDate", "actualSettlementDate", "units", "subHoldingKeyOverrides", "custodianAccountOverride", "instructionToPortfolioRate", "settlementInLieu", "properties", "applyTolerance"]
 
     class Config:
         """Pydantic configuration"""
@@ -122,6 +123,11 @@ class SettlementInstructionRequest(BaseModel):
         if self.properties is None and "properties" in self.__fields_set__:
             _dict['properties'] = None
 
+        # set to None if apply_tolerance (nullable) is None
+        # and __fields_set__ contains the field
+        if self.apply_tolerance is None and "apply_tolerance" in self.__fields_set__:
+            _dict['applyTolerance'] = None
+
         return _dict
 
     @classmethod
@@ -151,7 +157,8 @@ class SettlementInstructionRequest(BaseModel):
             "custodian_account_override": ResourceId.from_dict(obj.get("custodianAccountOverride")) if obj.get("custodianAccountOverride") is not None else None,
             "instruction_to_portfolio_rate": obj.get("instructionToPortfolioRate"),
             "settlement_in_lieu": SettlementInLieu.from_dict(obj.get("settlementInLieu")) if obj.get("settlementInLieu") is not None else None,
-            "properties": [PerpetualProperty.from_dict(_item) for _item in obj.get("properties")] if obj.get("properties") is not None else None
+            "properties": [PerpetualProperty.from_dict(_item) for _item in obj.get("properties")] if obj.get("properties") is not None else None,
+            "apply_tolerance": obj.get("applyTolerance")
         })
         return _obj
 

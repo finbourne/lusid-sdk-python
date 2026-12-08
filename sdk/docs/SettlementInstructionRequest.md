@@ -16,6 +16,7 @@ Name | Type | Description | Notes
 **instruction_to_portfolio_rate** | **float** |  | [optional] 
 **settlement_in_lieu** | [**SettlementInLieu**](SettlementInLieu.md) |  | [optional] 
 **properties** | [**List[PerpetualProperty]**](PerpetualProperty.md) |  | [optional] 
+**apply_tolerance** | **bool** |  | [optional] 
 ## Example
 
 ```python
@@ -38,7 +39,9 @@ custodian_account_override: Optional[ResourceId] = # Replace with your value
 instruction_to_portfolio_rate: Optional[Union[StrictFloat, StrictInt]] = # Replace with your value
 settlement_in_lieu: Optional[SettlementInLieu] = # Replace with your value
 properties: Optional[List[PerpetualProperty]] = None
-settlement_instruction_request_instance = SettlementInstructionRequest(settlement_instruction_id=settlement_instruction_id, transaction_id=transaction_id, settlement_category=settlement_category, instruction_type=instruction_type, instrument_identifiers=instrument_identifiers, contractual_settlement_date=contractual_settlement_date, actual_settlement_date=actual_settlement_date, units=units, sub_holding_key_overrides=sub_holding_key_overrides, custodian_account_override=custodian_account_override, instruction_to_portfolio_rate=instruction_to_portfolio_rate, settlement_in_lieu=settlement_in_lieu, properties=properties)
+apply_tolerance: Optional[StrictBool] = # Replace with your value
+apply_tolerance:Optional[StrictBool] = None
+settlement_instruction_request_instance = SettlementInstructionRequest(settlement_instruction_id=settlement_instruction_id, transaction_id=transaction_id, settlement_category=settlement_category, instruction_type=instruction_type, instrument_identifiers=instrument_identifiers, contractual_settlement_date=contractual_settlement_date, actual_settlement_date=actual_settlement_date, units=units, sub_holding_key_overrides=sub_holding_key_overrides, custodian_account_override=custodian_account_override, instruction_to_portfolio_rate=instruction_to_portfolio_rate, settlement_in_lieu=settlement_in_lieu, properties=properties, apply_tolerance=apply_tolerance)
 
 ```
 
