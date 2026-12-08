@@ -53,7 +53,7 @@ class ValuationRequest(BaseModel):
     corporate_action_source_id: Optional[ResourceId] = Field(default=None, alias="corporateActionSourceId")
     scenario: Optional[ScenarioReference] = None
     notional_dealing_cost_table_id: Optional[ResourceId] = Field(default=None, alias="notionalDealingCostTableId")
-    additional_recipes: Optional[List[AdditionalRecipeReference]] = Field(default=None, description="Further recipes to value the same request under, one after another. Each is valued as if it were the recipe  of a separate request and returned as one block of additionalResults. Early access: off unless enabled for the client.", alias="additionalRecipes")
+    additional_recipes: Optional[List[AdditionalRecipeReference]] = Field(default=None, description="Further recipes to value the same request under, one after another, each returned as one block of additionalResults as if it were the recipe of a separate request. Early access: off unless enabled for the client.  Each must match the recipe on every setting that changes which rows exist, and groupBy, sort and filters may only use keys whose value is the same under every recipe.", alias="additionalRecipes")
     __properties = ["recipeId", "asAt", "metrics", "groupBy", "filters", "sort", "reportCurrency", "equipWithSubtotals", "returnResultAsExpandedTypes", "includeOrderFlow", "portfolioEntityIds", "valuationSchedule", "marketDataOverrides", "corporateActionSourceId", "scenario", "notionalDealingCostTableId", "additionalRecipes"]
 
     class Config:

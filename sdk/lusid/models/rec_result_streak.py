@@ -23,6 +23,7 @@ from typing_extensions import Annotated
 from pydantic.v1 import BaseModel, StrictStr, StrictInt, StrictBool, StrictFloat, StrictBytes, Field, validator, ValidationError, conlist, constr
 from datetime import datetime
 from lusid.models.rec_aged_result import RecAgedResult
+from lusid.models.rec_result_streak_comment import RecResultStreakComment
 from lusid.models.rec_result_streak_predecessor import RecResultStreakPredecessor
 from lusid.models.rec_result_sub_streak import RecResultSubStreak
 
@@ -36,7 +37,9 @@ class RecResultStreak(BaseModel):
     start_result: RecAgedResult = Field(alias="startResult")
     difference_streak: RecResultSubStreak = Field(alias="differenceStreak")
     open_streak: RecResultSubStreak = Field(alias="openStreak")
-    __properties = ["predecessor", "age", "countInstances", "startResult", "differenceStreak", "openStreak"]
+    count_comments: StrictInt = Field(description="The number of comments on all earlier members of the streak, open or closed, as they stood at this result's latest run. Comments on a member whose result has since been cleared are not counted. Read from the members' current comments at the run, so a comment added, edited or deleted later shows when this instance is re-run.", alias="countComments")
+    latest_comment: Optional[RecResultStreakComment] = Field(default=None, alias="latestComment")
+    __properties = ["predecessor", "age", "countInstances", "startResult", "differenceStreak", "openStreak", "countComments", "latestComment"]
 
     class Config:
         """Pydantic configuration"""
@@ -82,6 +85,9 @@ class RecResultStreak(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of open_streak
         if self.open_streak:
             _dict['openStreak'] = self.open_streak.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of latest_comment
+        if self.latest_comment:
+            _dict['latestComment'] = self.latest_comment.to_dict()
         return _dict
 
     @classmethod
@@ -99,7 +105,9 @@ class RecResultStreak(BaseModel):
             "count_instances": obj.get("countInstances"),
             "start_result": RecAgedResult.from_dict(obj.get("startResult")) if obj.get("startResult") is not None else None,
             "difference_streak": RecResultSubStreak.from_dict(obj.get("differenceStreak")) if obj.get("differenceStreak") is not None else None,
-            "open_streak": RecResultSubStreak.from_dict(obj.get("openStreak")) if obj.get("openStreak") is not None else None
+            "open_streak": RecResultSubStreak.from_dict(obj.get("openStreak")) if obj.get("openStreak") is not None else None,
+            "count_comments": obj.get("countComments"),
+            "latest_comment": RecResultStreakComment.from_dict(obj.get("latestComment")) if obj.get("latestComment") is not None else None
         })
         return _obj
 

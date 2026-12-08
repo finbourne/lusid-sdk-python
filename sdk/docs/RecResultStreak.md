@@ -10,6 +10,8 @@ Name | Type | Description | Notes
 **start_result** | [**RecAgedResult**](RecAgedResult.md) |  | 
 **difference_streak** | [**RecResultSubStreak**](RecResultSubStreak.md) |  | 
 **open_streak** | [**RecResultSubStreak**](RecResultSubStreak.md) |  | 
+**count_comments** | **int** | The number of comments on all earlier members of the streak, open or closed, as they stood at this result&#39;s latest run. Comments on a member whose result has since been cleared are not counted. Read from the members&#39; current comments at the run, so a comment added, edited or deleted later shows when this instance is re-run. | 
+**latest_comment** | [**RecResultStreakComment**](RecResultStreakComment.md) |  | [optional] 
 ## Example
 
 ```python
@@ -26,7 +28,10 @@ count_instances: StrictInt = 42
 start_result: RecAgedResult = # Replace with your value
 difference_streak: RecResultSubStreak = # Replace with your value
 open_streak: RecResultSubStreak = # Replace with your value
-rec_result_streak_instance = RecResultStreak(predecessor=predecessor, age=age, count_instances=count_instances, start_result=start_result, difference_streak=difference_streak, open_streak=open_streak)
+count_comments: StrictInt = # Replace with your value
+count_comments: StrictInt = 42
+latest_comment: Optional[RecResultStreakComment] = # Replace with your value
+rec_result_streak_instance = RecResultStreak(predecessor=predecessor, age=age, count_instances=count_instances, start_result=start_result, difference_streak=difference_streak, open_streak=open_streak, count_comments=count_comments, latest_comment=latest_comment)
 
 ```
 

@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 **age** | **str** | The ISO 8601 duration from the startResult&#39;s asAtFirstSeen to the runAsAt of this result&#39;s latest run. Zero when the predecessor does not extend the sub-streak. | 
 **count_instances** | **int** | The number of instances in the sub-streak, including this one. Null when the predecessor does not extend the sub-streak; otherwise 2 or more. | [optional] 
 **start_result** | [**RecAgedResult**](RecAgedResult.md) |  | [optional] 
+**count_comments** | **int** | The number of comments on the earlier members of the sub-streak, as they stood at this result&#39;s latest run. 0 when the predecessor does not extend the sub-streak. | 
 ## Example
 
 ```python
@@ -20,7 +21,9 @@ age: StrictStr = "example_age"
 count_instances: Optional[StrictInt] = # Replace with your value
 count_instances: Optional[StrictInt] = None
 start_result: Optional[RecAgedResult] = # Replace with your value
-rec_result_sub_streak_instance = RecResultSubStreak(age=age, count_instances=count_instances, start_result=start_result)
+count_comments: StrictInt = # Replace with your value
+count_comments: StrictInt = 42
+rec_result_sub_streak_instance = RecResultSubStreak(age=age, count_instances=count_instances, start_result=start_result, count_comments=count_comments)
 
 ```
 

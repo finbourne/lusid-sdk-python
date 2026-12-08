@@ -4,13 +4,13 @@ All URIs are relative to *https://fbn-prd.lusid.com/api*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**query_settlement_activity**](SettlementActivityApi.md#query_settlement_activity) | **POST** /api/settlementactivities/$query | [EARLY ACCESS] QuerySettlementActivity: Query Settlement Activity
+[**query_settlement_activity**](SettlementActivityApi.md#query_settlement_activity) | **POST** /api/settlementactivities/$query | QuerySettlementActivity: Query Settlement Activity
 
 
 # **query_settlement_activity**
 > ResourceListWithPostBodiesOfSettlementActivityToSettlementActivityQuery query_settlement_activity(settlement_activity_query)
 
-[EARLY ACCESS] QuerySettlementActivity: Query Settlement Activity
+QuerySettlementActivity: Query Settlement Activity
 
 Queries settlement activity (Expected and Settled) for the specified portfolios and/or portfolio groups.
 
@@ -70,7 +70,7 @@ def main():
         # uncomment the below to set overrides at the request level
         # api_response =  api_instance.query_settlement_activity(settlement_activity_query, opts=opts)
 
-        # [EARLY ACCESS] QuerySettlementActivity: Query Settlement Activity
+        # QuerySettlementActivity: Query Settlement Activity
         api_response = api_instance.query_settlement_activity(settlement_activity_query)
         pprint(api_response)
 

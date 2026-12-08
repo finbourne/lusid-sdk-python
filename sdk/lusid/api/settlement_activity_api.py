@@ -60,7 +60,7 @@ class SettlementActivityApi:
 
     @validate_arguments
     def query_settlement_activity(self, settlement_activity_query : Annotated[SettlementActivityQuery, Field(description="The query parameters controlling which settlement activity is returned.")], async_req: Optional[bool]=None, **kwargs) -> Union[ResourceListWithPostBodiesOfSettlementActivityToSettlementActivityQuery, Awaitable[ResourceListWithPostBodiesOfSettlementActivityToSettlementActivityQuery]]:  # noqa: E501
-        """[EARLY ACCESS] QuerySettlementActivity: Query Settlement Activity  # noqa: E501
+        """QuerySettlementActivity: Query Settlement Activity  # noqa: E501
 
         Queries settlement activity (Expected and Settled) for the specified portfolios and/or portfolio groups.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
@@ -91,7 +91,7 @@ class SettlementActivityApi:
 
     @validate_arguments
     def query_settlement_activity_with_http_info(self, settlement_activity_query : Annotated[SettlementActivityQuery, Field(description="The query parameters controlling which settlement activity is returned.")], **kwargs) -> ApiResponse:  # noqa: E501
-        """[EARLY ACCESS] QuerySettlementActivity: Query Settlement Activity  # noqa: E501
+        """QuerySettlementActivity: Query Settlement Activity  # noqa: E501
 
         Queries settlement activity (Expected and Settled) for the specified portfolios and/or portfolio groups.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an

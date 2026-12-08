@@ -31,7 +31,8 @@ class RecResultSubStreak(BaseModel):
     age:  StrictStr = Field(...,alias="age", description="The ISO 8601 duration from the startResult's asAtFirstSeen to the runAsAt of this result's latest run. Zero when the predecessor does not extend the sub-streak.") 
     count_instances: Optional[StrictInt] = Field(default=None, description="The number of instances in the sub-streak, including this one. Null when the predecessor does not extend the sub-streak; otherwise 2 or more.", alias="countInstances")
     start_result: Optional[RecAgedResult] = Field(default=None, alias="startResult")
-    __properties = ["age", "countInstances", "startResult"]
+    count_comments: StrictInt = Field(description="The number of comments on the earlier members of the sub-streak, as they stood at this result's latest run. 0 when the predecessor does not extend the sub-streak.", alias="countComments")
+    __properties = ["age", "countInstances", "startResult", "countComments"]
 
     class Config:
         """Pydantic configuration"""
@@ -87,7 +88,8 @@ class RecResultSubStreak(BaseModel):
         _obj = RecResultSubStreak.parse_obj({
             "age": obj.get("age"),
             "count_instances": obj.get("countInstances"),
-            "start_result": RecAgedResult.from_dict(obj.get("startResult")) if obj.get("startResult") is not None else None
+            "start_result": RecAgedResult.from_dict(obj.get("startResult")) if obj.get("startResult") is not None else None,
+            "count_comments": obj.get("countComments")
         })
         return _obj
 

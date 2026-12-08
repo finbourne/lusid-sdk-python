@@ -1604,6 +1604,7 @@ from lusid.models.rec_result_set import RecResultSet
 from lusid.models.rec_result_set_approval_decision_request import RecResultSetApprovalDecisionRequest
 from lusid.models.rec_result_settlement_activity_item import RecResultSettlementActivityItem
 from lusid.models.rec_result_streak import RecResultStreak
+from lusid.models.rec_result_streak_comment import RecResultStreakComment
 from lusid.models.rec_result_streak_member import RecResultStreakMember
 from lusid.models.rec_result_streak_predecessor import RecResultStreakPredecessor
 from lusid.models.rec_result_sub_streak import RecResultSubStreak
@@ -3913,6 +3914,7 @@ __all__ = [
     "RecResultSetApprovalDecisionRequest",
     "RecResultSettlementActivityItem",
     "RecResultStreak",
+    "RecResultStreakComment",
     "RecResultStreakMember",
     "RecResultStreakPredecessor",
     "RecResultSubStreak",
