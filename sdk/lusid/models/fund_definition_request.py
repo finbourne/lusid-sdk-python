@@ -31,6 +31,7 @@ from lusid.models.pricing_methodology import PricingMethodology
 from lusid.models.reporting_price import ReportingPrice
 from lusid.models.resource_id import ResourceId
 from lusid.models.share_class_definition import ShareClassDefinition
+from lusid.models.time_zone_conventions import TimeZoneConventions
 from lusid.models.wht_parameters import WhtParameters
 
 class FundDefinitionRequest(BaseModel):
@@ -63,7 +64,8 @@ class FundDefinitionRequest(BaseModel):
     wht_parameters: Optional[WhtParameters] = Field(default=None, alias="whtParameters")
     valuation_template_id: Optional[ResourceId] = Field(default=None, alias="valuationTemplateId")
     partnership_accounting_portfolio_id: Optional[ResourceId] = Field(default=None, alias="partnershipAccountingPortfolioId")
-    __properties = ["code", "shortCode", "displayName", "description", "baseCurrency", "investorStructure", "portfolioIds", "fundConfigurationId", "shareClassInstrumentScopes", "shareClassInstruments", "type", "taxTransparency", "inceptionDate", "decimalPlaces", "primaryNavType", "additionalNavTypes", "properties", "createInstrument", "instrumentScope", "shareClasses", "pricingMethodology", "reportingPrices", "dealingEstimates", "whtParameters", "valuationTemplateId", "partnershipAccountingPortfolioId"]
+    time_zone_conventions: Optional[TimeZoneConventions] = Field(default=None, alias="timeZoneConventions")
+    __properties = ["code", "shortCode", "displayName", "description", "baseCurrency", "investorStructure", "portfolioIds", "fundConfigurationId", "shareClassInstrumentScopes", "shareClassInstruments", "type", "taxTransparency", "inceptionDate", "decimalPlaces", "primaryNavType", "additionalNavTypes", "properties", "createInstrument", "instrumentScope", "shareClasses", "pricingMethodology", "reportingPrices", "dealingEstimates", "whtParameters", "valuationTemplateId", "partnershipAccountingPortfolioId", "timeZoneConventions"]
 
     class Config:
         """Pydantic configuration"""
@@ -160,6 +162,9 @@ class FundDefinitionRequest(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of partnership_accounting_portfolio_id
         if self.partnership_accounting_portfolio_id:
             _dict['partnershipAccountingPortfolioId'] = self.partnership_accounting_portfolio_id.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of time_zone_conventions
+        if self.time_zone_conventions:
+            _dict['timeZoneConventions'] = self.time_zone_conventions.to_dict()
         # set to None if short_code (nullable) is None
         # and __fields_set__ contains the field
         if self.short_code is None and "short_code" in self.__fields_set__:
@@ -267,7 +272,8 @@ class FundDefinitionRequest(BaseModel):
             "dealing_estimates": DealingEstimates.from_dict(obj.get("dealingEstimates")) if obj.get("dealingEstimates") is not None else None,
             "wht_parameters": WhtParameters.from_dict(obj.get("whtParameters")) if obj.get("whtParameters") is not None else None,
             "valuation_template_id": ResourceId.from_dict(obj.get("valuationTemplateId")) if obj.get("valuationTemplateId") is not None else None,
-            "partnership_accounting_portfolio_id": ResourceId.from_dict(obj.get("partnershipAccountingPortfolioId")) if obj.get("partnershipAccountingPortfolioId") is not None else None
+            "partnership_accounting_portfolio_id": ResourceId.from_dict(obj.get("partnershipAccountingPortfolioId")) if obj.get("partnershipAccountingPortfolioId") is not None else None,
+            "time_zone_conventions": TimeZoneConventions.from_dict(obj.get("timeZoneConventions")) if obj.get("timeZoneConventions") is not None else None
         })
         return _obj
 

@@ -30,6 +30,7 @@ Name | Type | Description | Notes
 **wht_parameters** | [**WhtParameters**](WhtParameters.md) |  | [optional] 
 **valuation_template_id** | [**ResourceId**](ResourceId.md) |  | [optional] 
 **partnership_accounting_portfolio_id** | [**ResourceId**](ResourceId.md) |  | [optional] 
+**time_zone_conventions** | [**TimeZoneConventions**](TimeZoneConventions.md) |  | [optional] 
 ## Example
 
 ```python
@@ -67,7 +68,8 @@ dealing_estimates: Optional[DealingEstimates] = # Replace with your value
 wht_parameters: Optional[WhtParameters] = # Replace with your value
 valuation_template_id: Optional[ResourceId] = # Replace with your value
 partnership_accounting_portfolio_id: Optional[ResourceId] = # Replace with your value
-fund_definition_request_instance = FundDefinitionRequest(code=code, short_code=short_code, display_name=display_name, description=description, base_currency=base_currency, investor_structure=investor_structure, portfolio_ids=portfolio_ids, fund_configuration_id=fund_configuration_id, share_class_instrument_scopes=share_class_instrument_scopes, share_class_instruments=share_class_instruments, type=type, tax_transparency=tax_transparency, inception_date=inception_date, decimal_places=decimal_places, primary_nav_type=primary_nav_type, additional_nav_types=additional_nav_types, properties=properties, create_instrument=create_instrument, instrument_scope=instrument_scope, share_classes=share_classes, pricing_methodology=pricing_methodology, reporting_prices=reporting_prices, dealing_estimates=dealing_estimates, wht_parameters=wht_parameters, valuation_template_id=valuation_template_id, partnership_accounting_portfolio_id=partnership_accounting_portfolio_id)
+time_zone_conventions: Optional[TimeZoneConventions] = # Replace with your value
+fund_definition_request_instance = FundDefinitionRequest(code=code, short_code=short_code, display_name=display_name, description=description, base_currency=base_currency, investor_structure=investor_structure, portfolio_ids=portfolio_ids, fund_configuration_id=fund_configuration_id, share_class_instrument_scopes=share_class_instrument_scopes, share_class_instruments=share_class_instruments, type=type, tax_transparency=tax_transparency, inception_date=inception_date, decimal_places=decimal_places, primary_nav_type=primary_nav_type, additional_nav_types=additional_nav_types, properties=properties, create_instrument=create_instrument, instrument_scope=instrument_scope, share_classes=share_classes, pricing_methodology=pricing_methodology, reporting_prices=reporting_prices, dealing_estimates=dealing_estimates, wht_parameters=wht_parameters, valuation_template_id=valuation_template_id, partnership_accounting_portfolio_id=partnership_accounting_portfolio_id, time_zone_conventions=time_zone_conventions)
 
 ```
 
