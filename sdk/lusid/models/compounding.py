@@ -34,7 +34,8 @@ class Compounding(BaseModel):
     shift: Optional[StrictInt] = Field(default=None, description="Defines the number of days to lockout or shift observation period by - should be a non-negative integer.  Defaults to 0 if not set.")
     spread_compounding_method:  Optional[StrictStr] = Field(None,alias="spreadCompoundingMethod", description="Defines how the computed leg spread is applied to compounded rate.  It applies only when CompoundingMethod = ‘Compounding‘ or ‘CompoundedIndex‘.    Available compounding methods:    | Method | Description |  | ------ | ----------- |  | Straight | Compounding rate in each compound period includes the spread. |  | Flat | Compounding rate does not include the spread, and the spread is used for simple interest in each compound period. |  | SpreadExclusive | Compounding rate does not include the spread, and the spread is used for simple interest for whole accrual period. |    The values \"IsdaCompounding\", \"NoCompounding\", \"IsdaFlatCompounding\", and \"None\" are accepted for compatibility  with existing instruments and their use is discouraged.    Supported string (enumeration) values are: [Straight, IsdaCompounding, NoCompounding, SpreadExclusive, IsdaFlatCompounding, Flat, None].  Defaults to \"None\" if not set.") 
     rounding_precision: Optional[StrictInt] = Field(default=None, description="Defines the number of decimal places the compounded rate (expressed as a decimal) should be rounded to.  This is an optional field, leaving it blank will mean no rounding takes place in Compounding.", alias="roundingPrecision")
-    __properties = ["averagingMethod", "calculationShiftMethod", "compoundingMethod", "resetFrequency", "shift", "spreadCompoundingMethod", "roundingPrecision"]
+    reset_grid_anchor:  Optional[StrictStr] = Field(None,alias="resetGridAnchor", description="Where the grid of reset dates starts when the reset frequency is longer than one day.  PaymentPeriodStart restarts the grid at each payment period. LegStart runs it on from the leg's start date  by whole multiples of the reset frequency, so a payment period's first and last reset periods can be  stubs of a grid period, each fixing on the grid date (for example weekly CNY FR007 resets).  LegStart cannot be used with CompoundingMethod 'CompoundedIndex' or annualised direct rates.    Default value: PaymentPeriodStart. Available values: PaymentPeriodStart, LegStart.") 
+    __properties = ["averagingMethod", "calculationShiftMethod", "compoundingMethod", "resetFrequency", "shift", "spreadCompoundingMethod", "roundingPrecision", "resetGridAnchor"]
 
     class Config:
         """Pydantic configuration"""
@@ -88,6 +89,11 @@ class Compounding(BaseModel):
         if self.rounding_precision is None and "rounding_precision" in self.__fields_set__:
             _dict['roundingPrecision'] = None
 
+        # set to None if reset_grid_anchor (nullable) is None
+        # and __fields_set__ contains the field
+        if self.reset_grid_anchor is None and "reset_grid_anchor" in self.__fields_set__:
+            _dict['resetGridAnchor'] = None
+
         return _dict
 
     @classmethod
@@ -106,7 +112,8 @@ class Compounding(BaseModel):
             "reset_frequency": obj.get("resetFrequency"),
             "shift": obj.get("shift"),
             "spread_compounding_method": obj.get("spreadCompoundingMethod"),
-            "rounding_precision": obj.get("roundingPrecision")
+            "rounding_precision": obj.get("roundingPrecision"),
+            "reset_grid_anchor": obj.get("resetGridAnchor")
         })
         return _obj
 
