@@ -1,11 +1,11 @@
 # ComplianceBreachV3RunResponse
 
-One compliance run that saw a breach: the run, when it completed, and the result it had for the breach's rule and  portfolio.
+One compliance run that saw a breach: the run, the instant it evaluated at, and the result it had for the breach's  rule and portfolio.
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **run_id** | [**ResourceId**](ResourceId.md) |  | [optional] 
-**completed_at** | **datetime** |  | [optional] 
+**evaluated_at** | **datetime** |  | [optional] 
 **result** | **str** | Available values: Success, Warning, Failure. | [optional] 
 ## Example
 
@@ -17,9 +17,9 @@ from pydantic.v1 import BaseModel, StrictStr, StrictInt, StrictBool, StrictFloat
 from datetime import datetime
 
 run_id: Optional[ResourceId] = # Replace with your value
-completed_at: Optional[datetime] = # Replace with your value
+evaluated_at: Optional[datetime] = # Replace with your value
 result: Optional[StrictStr] = "example_result"
-compliance_breach_v3_run_response_instance = ComplianceBreachV3RunResponse(run_id=run_id, completed_at=completed_at, result=result)
+compliance_breach_v3_run_response_instance = ComplianceBreachV3RunResponse(run_id=run_id, evaluated_at=evaluated_at, result=result)
 
 ```
 
