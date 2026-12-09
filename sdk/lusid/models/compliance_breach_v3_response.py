@@ -30,11 +30,12 @@ from lusid.models.version import Version
 
 class ComplianceBreachV3Response(BaseModel):
     """
-    A post-trade compliance breach as returned by the API: one episode of a V3 compliance rule breaching for one  portfolio, from the instant it was first raised, with every run that has seen it, oldest first.  # noqa: E501
+    A post-trade compliance breach as returned by the API: one episode of a V3 compliance rule breaching for one  portfolio and one group of the rule's grouping, from the instant it was first raised, with every run that has seen it, oldest first.  # noqa: E501
     """
     id: Optional[ResourceId] = None
     rule_id: Optional[ResourceId] = Field(default=None, alias="ruleId")
     portfolio_id: Optional[ResourceId] = Field(default=None, alias="portfolioId")
+    group:  Optional[StrictStr] = Field(None,alias="group") 
     type:  Optional[StrictStr] = Field(None,alias="type", description="Available values: Warning, Failure.") 
     status:  Optional[StrictStr] = Field(None,alias="status", description="Available values: Open, Resolved, Closed.") 
     effective_at: Optional[datetime] = Field(default=None, alias="effectiveAt")
@@ -48,7 +49,7 @@ class ComplianceBreachV3Response(BaseModel):
     properties: Optional[Dict[str, PerpetualProperty]] = None
     version: Optional[Version] = None
     links: Optional[List[Link]] = None
-    __properties = ["id", "ruleId", "portfolioId", "type", "status", "effectiveAt", "asAt", "runs", "closedAt", "closeReason", "description", "workflowTaskDefinitionId", "workflowTaskId", "properties", "version", "links"]
+    __properties = ["id", "ruleId", "portfolioId", "group", "type", "status", "effectiveAt", "asAt", "runs", "closedAt", "closeReason", "description", "workflowTaskDefinitionId", "workflowTaskId", "properties", "version", "links"]
 
     class Config:
         """Pydantic configuration"""
@@ -118,6 +119,11 @@ class ComplianceBreachV3Response(BaseModel):
                 if _item:
                     _items.append(_item.to_dict())
             _dict['links'] = _items
+        # set to None if group (nullable) is None
+        # and __fields_set__ contains the field
+        if self.group is None and "group" in self.__fields_set__:
+            _dict['group'] = None
+
         # set to None if type (nullable) is None
         # and __fields_set__ contains the field
         if self.type is None and "type" in self.__fields_set__:
@@ -178,6 +184,7 @@ class ComplianceBreachV3Response(BaseModel):
             "id": ResourceId.from_dict(obj.get("id")) if obj.get("id") is not None else None,
             "rule_id": ResourceId.from_dict(obj.get("ruleId")) if obj.get("ruleId") is not None else None,
             "portfolio_id": ResourceId.from_dict(obj.get("portfolioId")) if obj.get("portfolioId") is not None else None,
+            "group": obj.get("group"),
             "type": obj.get("type"),
             "status": obj.get("status"),
             "effective_at": obj.get("effectiveAt"),

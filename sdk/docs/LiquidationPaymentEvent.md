@@ -4,6 +4,7 @@ A liquidation payment event (LIQU).
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**accrued_interest_per_unit** | **float** | Optional per-unit interest paid within the distribution, on the same basis as the cash offer price, which  then carries the principal part only. Taken from the distribution notice and never calculated. If supplied  and above zero, one additional cash transaction per holding of eligible units multiplied by this value is  booked as income, for both partial and final distributions. Bond and complex bond instrument types only.  Must be 0 or more. If left empty or 0, no interest is booked. | [optional] 
 **announcement_date** | **datetime** | The announcement date. Optional; informational only. | [optional] 
 **cash_offer_elections** | [**List[CashOfferElection]**](CashOfferElection.md) | The cash offer elections for this event. | 
 **ex_date** | **datetime** | The ex-date. Optional; informational only — entitlement uses RecordDate. | [optional] 
@@ -20,6 +21,7 @@ from typing_extensions import Annotated
 from pydantic.v1 import BaseModel, StrictStr, StrictInt, StrictBool, StrictFloat, StrictBytes, Field, validator, ValidationError, conlist, constr
 from datetime import datetime
 
+accrued_interest_per_unit: Optional[Union[StrictFloat, StrictInt]] = # Replace with your value
 announcement_date: Optional[datetime] = # Replace with your value
 cash_offer_elections: List[CashOfferElection] = # Replace with your value
 ex_date: Optional[datetime] = # Replace with your value
@@ -28,7 +30,7 @@ is_final:StrictBool = True
 payment_date: Optional[datetime] = # Replace with your value
 record_date: Optional[datetime] = # Replace with your value
 instrument_event_type: StrictStr = "example_instrument_event_type"
-liquidation_payment_event_instance = LiquidationPaymentEvent(announcement_date=announcement_date, cash_offer_elections=cash_offer_elections, ex_date=ex_date, is_final=is_final, payment_date=payment_date, record_date=record_date, instrument_event_type=instrument_event_type)
+liquidation_payment_event_instance = LiquidationPaymentEvent(accrued_interest_per_unit=accrued_interest_per_unit, announcement_date=announcement_date, cash_offer_elections=cash_offer_elections, ex_date=ex_date, is_final=is_final, payment_date=payment_date, record_date=record_date, instrument_event_type=instrument_event_type)
 
 ```
 

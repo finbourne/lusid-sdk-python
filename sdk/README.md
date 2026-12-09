@@ -2587,6 +2587,7 @@ Class | Method | HTTP request | Description
  - [RecExecution](docs/RecExecution.md)
  - [RecInstance](docs/RecInstance.md)
  - [RecInstanceId](docs/RecInstanceId.md)
+ - [RecInstanceNextAbsent](docs/RecInstanceNextAbsent.md)
  - [RecInstanceSummary](docs/RecInstanceSummary.md)
  - [RecLinkedBy](docs/RecLinkedBy.md)
  - [RecLinkedResult](docs/RecLinkedResult.md)

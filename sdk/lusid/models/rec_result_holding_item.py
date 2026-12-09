@@ -33,13 +33,14 @@ class RecResultHoldingItem(BaseModel):
     portfolio_display_name:  Optional[StrictStr] = Field(None,alias="portfolioDisplayName", description="The display name of the item's portfolio, as it stood at the asAt the run read its data. Null where the run did not read it.") 
     holding_id:  Optional[StrictStr] = Field(None,alias="holdingId", description="The holding identifier, at holding level: the same id whichever granularity the holding was read at, so that items of different rec types over one holding name it alike.") 
     tax_lot_id:  Optional[StrictStr] = Field(None,alias="taxLotId", description="The tax lot the item is, where the source row was a single lot: a lot of a position read by tax lot, or a cash commitment. Null for an aggregated position and for a cash balance. Opaque: compare it whole, do not parse it.") 
+    holding_type:  Optional[StrictStr] = Field(None,alias="holdingType", description="The holding type code of the source row, for example P for a position, B for a cash balance and C for a cash commitment. Null where the source row does not state one.") 
     holding_instrument_scope:  Optional[StrictStr] = Field(None,alias="holdingInstrumentScope", description="The scope of the holding's instrument. Null where the source does not state one.") 
     holding_lusid_instrument_id:  Optional[StrictStr] = Field(None,alias="holdingLusidInstrumentId", description="The LUID of the holding's instrument. Null where the source does not state it.") 
     holding_instrument_name:  Optional[StrictStr] = Field(None,alias="holdingInstrumentName", description="The name of the holding's instrument, as it stood at the asAt the run read its data. Null where the run did not resolve it.") 
     item_type:  StrictStr = Field(...,alias="itemType", description="The polymorphic item-type discriminator: Holding, ValuedHolding, Transaction, SettlementActivity, RelationalDataPoint or the entity type of a LusidEntity rec. Names the item rather than the rec type: Holding and CashHolding recs produce Holding items, a Valuation rec produces ValuedHolding items, both transaction rec types produce Transaction items, and a relational dataset side produces RelationalDataPoint items whatever the rec type. A LusidEntity rec produces items of its entity type, for example Instrument items. Available values: SettlementActivity, Holding, Transaction, ValuedHolding, RelationalDataPoint, Instrument, LegalEntity, Portfolio, CustomEntity, Person.") 
     rule_and_attribute_values: Optional[Dict[str, Optional[StrictStr]]] = Field(default=None, description="The core rule, aggregate rule and supplemental attribute values for the item, keyed by name.", alias="ruleAndAttributeValues")
     writeback_suggestions: List[WritebackSuggestion] = Field(description="The writebacks suggested against this item, as configured by the matching ruleset's writebackConfigurations. Only ever populated on target-side items. Suggestions only: a user is expected to review them before acting. Required, but may be empty.", alias="writebackSuggestions")
-    __properties = ["portfolioId", "portfolioDisplayName", "holdingId", "taxLotId", "holdingInstrumentScope", "holdingLusidInstrumentId", "holdingInstrumentName", "itemType", "ruleAndAttributeValues", "writebackSuggestions"]
+    __properties = ["portfolioId", "portfolioDisplayName", "holdingId", "taxLotId", "holdingType", "holdingInstrumentScope", "holdingLusidInstrumentId", "holdingInstrumentName", "itemType", "ruleAndAttributeValues", "writebackSuggestions"]
 
     class Config:
         """Pydantic configuration"""
@@ -99,6 +100,11 @@ class RecResultHoldingItem(BaseModel):
         if self.tax_lot_id is None and "tax_lot_id" in self.__fields_set__:
             _dict['taxLotId'] = None
 
+        # set to None if holding_type (nullable) is None
+        # and __fields_set__ contains the field
+        if self.holding_type is None and "holding_type" in self.__fields_set__:
+            _dict['holdingType'] = None
+
         # set to None if holding_instrument_scope (nullable) is None
         # and __fields_set__ contains the field
         if self.holding_instrument_scope is None and "holding_instrument_scope" in self.__fields_set__:
@@ -135,6 +141,7 @@ class RecResultHoldingItem(BaseModel):
             "portfolio_display_name": obj.get("portfolioDisplayName"),
             "holding_id": obj.get("holdingId"),
             "tax_lot_id": obj.get("taxLotId"),
+            "holding_type": obj.get("holdingType"),
             "holding_instrument_scope": obj.get("holdingInstrumentScope"),
             "holding_lusid_instrument_id": obj.get("holdingLusidInstrumentId"),
             "holding_instrument_name": obj.get("holdingInstrumentName"),

@@ -1,6 +1,6 @@
 # ComplianceBreachV3RunResponse
 
-One compliance run that saw a breach: the run, the instant it evaluated at, and the result it had for the breach's  rule and portfolio.
+One compliance run that saw a breach: the run, the instant it evaluated at, and the result it had for the breach's  rule, portfolio and group.
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------

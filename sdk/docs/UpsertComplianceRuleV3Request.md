@@ -15,6 +15,8 @@ Name | Type | Description | Notes
 **check** | [**ComplianceRuleV3Check**](ComplianceRuleV3Check.md) |  | 
 **computed_filter** | [**ComplianceRuleV3ComputedFilter**](ComplianceRuleV3ComputedFilter.md) |  | [optional] 
 **schedule** | **str** | Available values: PreTrade, PostTrade, PreAndPostTrade. | [optional] 
+**effective_from** | **datetime** |  | [optional] 
+**effective_until** | **datetime** |  | [optional] 
 ## Example
 
 ```python
@@ -36,7 +38,9 @@ measure: ComplianceRuleV3Measure
 check: ComplianceRuleV3Check
 computed_filter: Optional[ComplianceRuleV3ComputedFilter] = # Replace with your value
 schedule: Optional[StrictStr] = "example_schedule"
-upsert_compliance_rule_v3_request_instance = UpsertComplianceRuleV3Request(id=id, name=name, description=description, active=active, subject=subject, filter=filter, group_by=group_by, measure=measure, check=check, computed_filter=computed_filter, schedule=schedule)
+effective_from: Optional[datetime] = # Replace with your value
+effective_until: Optional[datetime] = # Replace with your value
+upsert_compliance_rule_v3_request_instance = UpsertComplianceRuleV3Request(id=id, name=name, description=description, active=active, subject=subject, filter=filter, group_by=group_by, measure=measure, check=check, computed_filter=computed_filter, schedule=schedule, effective_from=effective_from, effective_until=effective_until)
 
 ```
 

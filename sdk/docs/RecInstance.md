@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **dates_locked** | [**RecDatesReconciled**](RecDatesReconciled.md) |  | [optional] 
 **closed_periods** | [**RecClosedPeriods**](RecClosedPeriods.md) |  | [optional] 
 **run_logs** | [**Dict[str, RecRunLog]**](RecRunLog.md) | The instance&#39;s run history, keyed by rec type. Contains an entry for each rec type that has produced a result set, so a run appears only once it has completed or failed. Empty while the instance&#39;s first run is still in flight. | 
+**current_user_capabilities** | [**Dict[str, RecCapability]**](RecCapability.md) | The lifecycle transitions that the calling user can try on the instance, keyed by name: reRun, lock and unlock. Every key is always present. Evaluated for the calling user at the asAt of the response, so it cannot be filtered or sorted on. The transition endpoint checks the gates again. | 
 **href** | **str** | The specific Uniform Resource Identifier (URI) for this resource at the requested effective and asAt datetime. | [optional] 
 **version** | [**Version**](Version.md) |  | [optional] 
 **links** | [**List[Link]**](Link.md) |  | [optional] 
@@ -34,10 +35,11 @@ as_at_locked: Optional[datetime] = # Replace with your value
 dates_locked: Optional[RecDatesReconciled] = # Replace with your value
 closed_periods: Optional[RecClosedPeriods] = # Replace with your value
 run_logs: Dict[str, RecRunLog] = # Replace with your value
+current_user_capabilities: Dict[str, RecCapability] = # Replace with your value
 href: Optional[StrictStr] = "example_href"
 version: Optional[Version] = None
 links: Optional[List[Link]] = None
-rec_instance_instance = RecInstance(id=id, rec_definition_id=rec_definition_id, rec_definition_display_name=rec_definition_display_name, as_at_instantiated=as_at_instantiated, status=status, as_at_locked=as_at_locked, dates_locked=dates_locked, closed_periods=closed_periods, run_logs=run_logs, href=href, version=version, links=links)
+rec_instance_instance = RecInstance(id=id, rec_definition_id=rec_definition_id, rec_definition_display_name=rec_definition_display_name, as_at_instantiated=as_at_instantiated, status=status, as_at_locked=as_at_locked, dates_locked=dates_locked, closed_periods=closed_periods, run_logs=run_logs, current_user_capabilities=current_user_capabilities, href=href, version=version, links=links)
 
 ```
 

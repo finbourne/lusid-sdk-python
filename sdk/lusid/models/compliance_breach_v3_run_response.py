@@ -26,7 +26,7 @@ from lusid.models.resource_id import ResourceId
 
 class ComplianceBreachV3RunResponse(BaseModel):
     """
-    One compliance run that saw a breach: the run, the instant it evaluated at, and the result it had for the breach's  rule and portfolio.  # noqa: E501
+    One compliance run that saw a breach: the run, the instant it evaluated at, and the result it had for the breach's  rule, portfolio and group.  # noqa: E501
     """
     run_id: Optional[ResourceId] = Field(default=None, alias="runId")
     evaluated_at: Optional[datetime] = Field(default=None, alias="evaluatedAt")

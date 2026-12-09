@@ -1695,6 +1695,7 @@ from lusid.models.rec_exception_count_by_result_type import RecExceptionCountByR
 from lusid.models.rec_execution import RecExecution
 from lusid.models.rec_instance import RecInstance
 from lusid.models.rec_instance_id import RecInstanceId
+from lusid.models.rec_instance_next_absent import RecInstanceNextAbsent
 from lusid.models.rec_instance_summary import RecInstanceSummary
 from lusid.models.rec_linked_by import RecLinkedBy
 from lusid.models.rec_linked_result import RecLinkedResult
@@ -4125,6 +4126,7 @@ __all__ = [
     "RecExecution",
     "RecInstance",
     "RecInstanceId",
+    "RecInstanceNextAbsent",
     "RecInstanceSummary",
     "RecLinkedBy",
     "RecLinkedResult",

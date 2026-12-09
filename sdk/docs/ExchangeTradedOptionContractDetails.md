@@ -20,6 +20,7 @@ Name | Type | Description | Notes
 **delivery_days** | **int** | Number of business days between exercise date and settlement of the option payoff or underlying.  Defaults to 0 if not set. | [optional] 
 **business_day_convention** | **str** | The adjustment type to apply to dates that fall upon a non-business day, e.g. modified following or following.  Default value: F. Available values: NoAdjustment, None, Previous, P, Following, F, ModifiedPrevious, MP, ModifiedFollowing, MF, HalfMonthModifiedFollowing, Nearest, Invalid. | [optional] 
 **settlement_calendars** | **List[str]** | An array of strings denoting calendars used in calculating the option settlement date. | [optional] 
+**underlying_future_point_value** | **float** | The value of one point of the underlying future&#39;s quoted price, per contract of the future, in the option&#39;s currency. Optional.  The option&#39;s contract size counts futures, so a point of the option&#39;s price is only an amount of money once it is multiplied by this.  If set, PV, gross trade amount and exposure are scaled by it as well as by the contract size.  If omitted, the option&#39;s own contract size alone scales its price. Set it only on an option whose underlying is a future. | [optional] 
 ## Example
 
 ```python
@@ -46,7 +47,8 @@ delivery_days: Optional[StrictInt] = # Replace with your value
 delivery_days: Optional[StrictInt] = None
 business_day_convention: Optional[StrictStr] = "example_business_day_convention"
 settlement_calendars: Optional[List[StrictStr]] = # Replace with your value
-exchange_traded_option_contract_details_instance = ExchangeTradedOptionContractDetails(dom_ccy=dom_ccy, strike=strike, contract_size=contract_size, country=country, delivery_type=delivery_type, description=description, exchange_code=exchange_code, exercise_date=exercise_date, exercise_type=exercise_type, option_code=option_code, option_type=option_type, underlying=underlying, underlying_code=underlying_code, delivery_days=delivery_days, business_day_convention=business_day_convention, settlement_calendars=settlement_calendars)
+underlying_future_point_value: Optional[Union[StrictFloat, StrictInt]] = # Replace with your value
+exchange_traded_option_contract_details_instance = ExchangeTradedOptionContractDetails(dom_ccy=dom_ccy, strike=strike, contract_size=contract_size, country=country, delivery_type=delivery_type, description=description, exchange_code=exchange_code, exercise_date=exercise_date, exercise_type=exercise_type, option_code=option_code, option_type=option_type, underlying=underlying, underlying_code=underlying_code, delivery_days=delivery_days, business_day_convention=business_day_convention, settlement_calendars=settlement_calendars, underlying_future_point_value=underlying_future_point_value)
 
 ```
 

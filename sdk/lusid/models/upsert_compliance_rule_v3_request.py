@@ -43,7 +43,9 @@ class UpsertComplianceRuleV3Request(BaseModel):
     check: ComplianceRuleV3Check
     computed_filter: Optional[ComplianceRuleV3ComputedFilter] = Field(default=None, alias="computedFilter")
     schedule:  Optional[StrictStr] = Field(None,alias="schedule", description="Available values: PreTrade, PostTrade, PreAndPostTrade.") 
-    __properties = ["id", "name", "description", "active", "subject", "filter", "groupBy", "measure", "check", "computedFilter", "schedule"]
+    effective_from: Optional[datetime] = Field(default=None, alias="effectiveFrom")
+    effective_until: Optional[datetime] = Field(default=None, alias="effectiveUntil")
+    __properties = ["id", "name", "description", "active", "subject", "filter", "groupBy", "measure", "check", "computedFilter", "schedule", "effectiveFrom", "effectiveUntil"]
 
     class Config:
         """Pydantic configuration"""
@@ -112,6 +114,16 @@ class UpsertComplianceRuleV3Request(BaseModel):
         if self.schedule is None and "schedule" in self.__fields_set__:
             _dict['schedule'] = None
 
+        # set to None if effective_from (nullable) is None
+        # and __fields_set__ contains the field
+        if self.effective_from is None and "effective_from" in self.__fields_set__:
+            _dict['effectiveFrom'] = None
+
+        # set to None if effective_until (nullable) is None
+        # and __fields_set__ contains the field
+        if self.effective_until is None and "effective_until" in self.__fields_set__:
+            _dict['effectiveUntil'] = None
+
         return _dict
 
     @classmethod
@@ -134,7 +146,9 @@ class UpsertComplianceRuleV3Request(BaseModel):
             "measure": ComplianceRuleV3Measure.from_dict(obj.get("measure")) if obj.get("measure") is not None else None,
             "check": ComplianceRuleV3Check.from_dict(obj.get("check")) if obj.get("check") is not None else None,
             "computed_filter": ComplianceRuleV3ComputedFilter.from_dict(obj.get("computedFilter")) if obj.get("computedFilter") is not None else None,
-            "schedule": obj.get("schedule")
+            "schedule": obj.get("schedule"),
+            "effective_from": obj.get("effectiveFrom"),
+            "effective_until": obj.get("effectiveUntil")
         })
         return _obj
 

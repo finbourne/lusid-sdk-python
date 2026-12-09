@@ -1,12 +1,13 @@
 # ComplianceBreachV3Response
 
-A post-trade compliance breach as returned by the API: one episode of a V3 compliance rule breaching for one  portfolio, from the instant it was first raised, with every run that has seen it, oldest first.
+A post-trade compliance breach as returned by the API: one episode of a V3 compliance rule breaching for one  portfolio and one group of the rule's grouping, from the instant it was first raised, with every run that has seen it, oldest first.
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | [**ResourceId**](ResourceId.md) |  | [optional] 
 **rule_id** | [**ResourceId**](ResourceId.md) |  | [optional] 
 **portfolio_id** | [**ResourceId**](ResourceId.md) |  | [optional] 
+**group** | **str** |  | [optional] 
 **type** | **str** | Available values: Warning, Failure. | [optional] 
 **status** | **str** | Available values: Open, Resolved, Closed. | [optional] 
 **effective_at** | **datetime** |  | [optional] 
@@ -32,6 +33,7 @@ from datetime import datetime
 id: Optional[ResourceId] = None
 rule_id: Optional[ResourceId] = # Replace with your value
 portfolio_id: Optional[ResourceId] = # Replace with your value
+group: Optional[StrictStr] = "example_group"
 type: Optional[StrictStr] = "example_type"
 status: Optional[StrictStr] = "example_status"
 effective_at: Optional[datetime] = # Replace with your value
@@ -45,7 +47,7 @@ workflow_task_id: Optional[StrictStr] = "example_workflow_task_id"
 properties: Optional[Dict[str, PerpetualProperty]] = None
 version: Optional[Version] = None
 links: Optional[List[Link]] = None
-compliance_breach_v3_response_instance = ComplianceBreachV3Response(id=id, rule_id=rule_id, portfolio_id=portfolio_id, type=type, status=status, effective_at=effective_at, as_at=as_at, runs=runs, closed_at=closed_at, close_reason=close_reason, description=description, workflow_task_definition_id=workflow_task_definition_id, workflow_task_id=workflow_task_id, properties=properties, version=version, links=links)
+compliance_breach_v3_response_instance = ComplianceBreachV3Response(id=id, rule_id=rule_id, portfolio_id=portfolio_id, group=group, type=type, status=status, effective_at=effective_at, as_at=as_at, runs=runs, closed_at=closed_at, close_reason=close_reason, description=description, workflow_task_definition_id=workflow_task_definition_id, workflow_task_id=workflow_task_id, properties=properties, version=version, links=links)
 
 ```
 
