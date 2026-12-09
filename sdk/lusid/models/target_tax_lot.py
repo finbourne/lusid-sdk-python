@@ -41,7 +41,9 @@ class TargetTaxLot(BaseModel):
     amortised_cost: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The amortised cost of the tax-lot in the settlement currency, for example a supplied amortised cost at migration. If supplied, this value seeds the tax-lot's amortised cost at the adjustment date and amortisation continues forward from it; if not supplied, the amortised cost defaults to the cost of the tax-lot.", alias="amortisedCost")
     current_face: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The current face of the tax-lot, i.e. its outstanding notional after any reduction by the instrument's pool factor. If supplied, this value seeds the tax-lot's current face, so that later paydowns on an asset-backed instrument reduce the cost against it; if not supplied, a tax-lot that already has a current face keeps its pool factor as its units change.", alias="currentFace")
     chargeable_gains_take_on: Optional[ChargeableGainsTakeOn] = Field(default=None, alias="chargeableGainsTakeOn")
-    __properties = ["units", "cost", "portfolioCost", "price", "purchaseDate", "settlementDate", "notionalCost", "variationMargin", "variationMarginPortfolioCcy", "amortisedCost", "currentFace", "chargeableGainsTakeOn"]
+    variation_margin_accrued: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The accrued interest already settled through variation margin on the tax-lot, in the settlement currency.", alias="variationMarginAccrued")
+    variation_margin_accrued_portfolio_ccy: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The accrued interest already settled through variation margin on the tax-lot, in the portfolio currency.", alias="variationMarginAccruedPortfolioCcy")
+    __properties = ["units", "cost", "portfolioCost", "price", "purchaseDate", "settlementDate", "notionalCost", "variationMargin", "variationMarginPortfolioCcy", "amortisedCost", "currentFace", "chargeableGainsTakeOn", "variationMarginAccrued", "variationMarginAccruedPortfolioCcy"]
 
     class Config:
         """Pydantic configuration"""
@@ -126,6 +128,16 @@ class TargetTaxLot(BaseModel):
         if self.current_face is None and "current_face" in self.__fields_set__:
             _dict['currentFace'] = None
 
+        # set to None if variation_margin_accrued (nullable) is None
+        # and __fields_set__ contains the field
+        if self.variation_margin_accrued is None and "variation_margin_accrued" in self.__fields_set__:
+            _dict['variationMarginAccrued'] = None
+
+        # set to None if variation_margin_accrued_portfolio_ccy (nullable) is None
+        # and __fields_set__ contains the field
+        if self.variation_margin_accrued_portfolio_ccy is None and "variation_margin_accrued_portfolio_ccy" in self.__fields_set__:
+            _dict['variationMarginAccruedPortfolioCcy'] = None
+
         return _dict
 
     @classmethod
@@ -149,7 +161,9 @@ class TargetTaxLot(BaseModel):
             "variation_margin_portfolio_ccy": obj.get("variationMarginPortfolioCcy"),
             "amortised_cost": obj.get("amortisedCost"),
             "current_face": obj.get("currentFace"),
-            "chargeable_gains_take_on": ChargeableGainsTakeOn.from_dict(obj.get("chargeableGainsTakeOn")) if obj.get("chargeableGainsTakeOn") is not None else None
+            "chargeable_gains_take_on": ChargeableGainsTakeOn.from_dict(obj.get("chargeableGainsTakeOn")) if obj.get("chargeableGainsTakeOn") is not None else None,
+            "variation_margin_accrued": obj.get("variationMarginAccrued"),
+            "variation_margin_accrued_portfolio_ccy": obj.get("variationMarginAccruedPortfolioCcy")
         })
         return _obj
 
