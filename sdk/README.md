@@ -198,6 +198,7 @@ Class | Method | HTTP request | Description
 *ComplianceApi* | [**get_compliance_rule_v3**](docs/ComplianceApi.md#get_compliance_rule_v3) | **GET** /api/compliance/v3/rules/{scope}/{code} | [EXPERIMENTAL] GetComplianceRuleV3: [EXPERIMENTAL] Get a V3 compliance rule.
 *ComplianceApi* | [**get_compliance_run_v3**](docs/ComplianceApi.md#get_compliance_run_v3) | **GET** /api/compliance/v3/runs/{scope}/{code} | [EXPERIMENTAL] GetComplianceRunV3: [EXPERIMENTAL] Get a saved V3 compliance run.
 *ComplianceApi* | [**get_compliance_template**](docs/ComplianceApi.md#get_compliance_template) | **GET** /api/compliance/templates/{scope}/{code} | [EARLY ACCESS] GetComplianceTemplate: Get the requested compliance template.
+*ComplianceApi* | [**get_compliance_v3_portfolio_assignment**](docs/ComplianceApi.md#get_compliance_v3_portfolio_assignment) | **GET** /api/compliance/v3/portfolioassignments/{portfolioScope}/{portfolioCode} | [EXPERIMENTAL] GetComplianceV3PortfolioAssignment: [EXPERIMENTAL] Get the V3 compliance rules attached to a portfolio.
 *ComplianceApi* | [**get_decorated_compliance_run_summary**](docs/ComplianceApi.md#get_decorated_compliance_run_summary) | **GET** /api/compliance/runs/summary/{scope}/{code}/$decorate | [EARLY ACCESS] GetDecoratedComplianceRunSummary: Get decorated summary results for a specific compliance run.
 *ComplianceApi* | [**get_filtered_decorated_compliance_run_summary**](docs/ComplianceApi.md#get_filtered_decorated_compliance_run_summary) | **POST** /api/compliance/runs/summary/$decorate | [EARLY ACCESS] GetFilteredDecoratedComplianceRunSummary: Get decorated summary results for a specific compliance run, optionally restricted to a set of portfolios or portfolio groups.
 *ComplianceApi* | [**get_latest_compliance_run_v3_portfolio_result**](docs/ComplianceApi.md#get_latest_compliance_run_v3_portfolio_result) | **GET** /api/compliance/v3/runs/portfolioresults/{portfolioScope}/{portfolioCode}/$latest | [EXPERIMENTAL] GetLatestComplianceRunV3PortfolioResult: [EXPERIMENTAL] Get the latest Standard pre-trade V3 compliance result for a portfolio.
@@ -210,9 +211,11 @@ Class | Method | HTTP request | Description
 *ComplianceApi* | [**list_compliance_templates**](docs/ComplianceApi.md#list_compliance_templates) | **GET** /api/compliance/templates | [EARLY ACCESS] ListComplianceTemplates: List compliance templates.
 *ComplianceApi* | [**list_order_breach_history**](docs/ComplianceApi.md#list_order_breach_history) | **GET** /api/compliance/runs/breaches | [EARLY ACCESS] ListOrderBreachHistory: List Historical Order Breaches.
 *ComplianceApi* | [**mark_compliance_run_v3_incomplete**](docs/ComplianceApi.md#mark_compliance_run_v3_incomplete) | **POST** /api/compliance/v3/runs/{scope}/{code}/$markincomplete | [EXPERIMENTAL] MarkComplianceRunV3Incomplete: [EXPERIMENTAL] Mark a stalled V3 compliance run Incomplete.
+*ComplianceApi* | [**resolve_compliance_v3_portfolio_rules**](docs/ComplianceApi.md#resolve_compliance_v3_portfolio_rules) | **GET** /api/compliance/v3/portfolioassignments/{portfolioScope}/{portfolioCode}/$resolve | [EXPERIMENTAL] ResolveComplianceV3PortfolioRules: [EXPERIMENTAL] Resolve the V3 compliance rules that apply to a portfolio.
 *ComplianceApi* | [**run_compliance**](docs/ComplianceApi.md#run_compliance) | **POST** /api/compliance/runs | [EARLY ACCESS] RunCompliance: Run a compliance check.
 *ComplianceApi* | [**run_compliance_preview**](docs/ComplianceApi.md#run_compliance_preview) | **POST** /api/compliance/preview/runs | [EARLY ACCESS] RunCompliancePreview: Run a compliance check.
 *ComplianceApi* | [**run_compliance_v3_test**](docs/ComplianceApi.md#run_compliance_v3_test) | **POST** /api/compliance/v3/runs/$test | [EXPERIMENTAL] RunComplianceV3Test: [EXPERIMENTAL] Start a Test run of V3 compliance rules against one or more individual portfolios.
+*ComplianceApi* | [**set_compliance_v3_portfolio_assignment**](docs/ComplianceApi.md#set_compliance_v3_portfolio_assignment) | **PUT** /api/compliance/v3/portfolioassignments/{portfolioScope}/{portfolioCode} | [EXPERIMENTAL] SetComplianceV3PortfolioAssignment: [EXPERIMENTAL] Set the V3 compliance rules attached to a portfolio.
 *ComplianceApi* | [**update_compliance_template**](docs/ComplianceApi.md#update_compliance_template) | **PUT** /api/compliance/templates/{scope}/{code} | [EARLY ACCESS] UpdateComplianceTemplate: Update a ComplianceRuleTemplate
 *ComplianceApi* | [**upsert_compliance_rule**](docs/ComplianceApi.md#upsert_compliance_rule) | **POST** /api/compliance/rules | [EARLY ACCESS] UpsertComplianceRule: Upsert a compliance rule.
 *ComplianceApi* | [**upsert_compliance_rule_group_v3**](docs/ComplianceApi.md#upsert_compliance_rule_group_v3) | **POST** /api/compliance/v3/rulegroups | [EXPERIMENTAL] UpsertComplianceRuleGroupV3: [EXPERIMENTAL] Upsert a V3 compliance rule group.
@@ -1454,6 +1457,9 @@ Class | Method | HTTP request | Description
  - [ComplianceTemplateVariation](docs/ComplianceTemplateVariation.md)
  - [ComplianceTemplateVariationDto](docs/ComplianceTemplateVariationDto.md)
  - [ComplianceTemplateVariationRequest](docs/ComplianceTemplateVariationRequest.md)
+ - [ComplianceV3PortfolioAssignmentResponse](docs/ComplianceV3PortfolioAssignmentResponse.md)
+ - [ComplianceV3ResolvedPortfolioRule](docs/ComplianceV3ResolvedPortfolioRule.md)
+ - [ComplianceV3ResolvedPortfolioRulesResponse](docs/ComplianceV3ResolvedPortfolioRulesResponse.md)
  - [ComponentFilter](docs/ComponentFilter.md)
  - [ComponentTransaction](docs/ComponentTransaction.md)
  - [CompositeBreakdown](docs/CompositeBreakdown.md)
@@ -2861,6 +2867,7 @@ Class | Method | HTTP request | Description
  - [SeriesIdentifierField](docs/SeriesIdentifierField.md)
  - [ServiceApiEndpoints](docs/ServiceApiEndpoints.md)
  - [SetAmortisationRulesRequest](docs/SetAmortisationRulesRequest.md)
+ - [SetComplianceV3PortfolioAssignmentRequest](docs/SetComplianceV3PortfolioAssignmentRequest.md)
  - [SetExternalDealingEstimatesCompletenessRequest](docs/SetExternalDealingEstimatesCompletenessRequest.md)
  - [SetExternalDealingEstimatesCompletenessResponse](docs/SetExternalDealingEstimatesCompletenessResponse.md)
  - [SetHoldingsForNavTypesRequest](docs/SetHoldingsForNavTypesRequest.md)

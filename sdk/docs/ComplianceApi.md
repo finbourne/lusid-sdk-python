@@ -19,6 +19,7 @@ Method | HTTP request | Description
 [**get_compliance_rule_v3**](ComplianceApi.md#get_compliance_rule_v3) | **GET** /api/compliance/v3/rules/{scope}/{code} | [EXPERIMENTAL] GetComplianceRuleV3: [EXPERIMENTAL] Get a V3 compliance rule.
 [**get_compliance_run_v3**](ComplianceApi.md#get_compliance_run_v3) | **GET** /api/compliance/v3/runs/{scope}/{code} | [EXPERIMENTAL] GetComplianceRunV3: [EXPERIMENTAL] Get a saved V3 compliance run.
 [**get_compliance_template**](ComplianceApi.md#get_compliance_template) | **GET** /api/compliance/templates/{scope}/{code} | [EARLY ACCESS] GetComplianceTemplate: Get the requested compliance template.
+[**get_compliance_v3_portfolio_assignment**](ComplianceApi.md#get_compliance_v3_portfolio_assignment) | **GET** /api/compliance/v3/portfolioassignments/{portfolioScope}/{portfolioCode} | [EXPERIMENTAL] GetComplianceV3PortfolioAssignment: [EXPERIMENTAL] Get the V3 compliance rules attached to a portfolio.
 [**get_decorated_compliance_run_summary**](ComplianceApi.md#get_decorated_compliance_run_summary) | **GET** /api/compliance/runs/summary/{scope}/{code}/$decorate | [EARLY ACCESS] GetDecoratedComplianceRunSummary: Get decorated summary results for a specific compliance run.
 [**get_filtered_decorated_compliance_run_summary**](ComplianceApi.md#get_filtered_decorated_compliance_run_summary) | **POST** /api/compliance/runs/summary/$decorate | [EARLY ACCESS] GetFilteredDecoratedComplianceRunSummary: Get decorated summary results for a specific compliance run, optionally restricted to a set of portfolios or portfolio groups.
 [**get_latest_compliance_run_v3_portfolio_result**](ComplianceApi.md#get_latest_compliance_run_v3_portfolio_result) | **GET** /api/compliance/v3/runs/portfolioresults/{portfolioScope}/{portfolioCode}/$latest | [EXPERIMENTAL] GetLatestComplianceRunV3PortfolioResult: [EXPERIMENTAL] Get the latest Standard pre-trade V3 compliance result for a portfolio.
@@ -31,9 +32,11 @@ Method | HTTP request | Description
 [**list_compliance_templates**](ComplianceApi.md#list_compliance_templates) | **GET** /api/compliance/templates | [EARLY ACCESS] ListComplianceTemplates: List compliance templates.
 [**list_order_breach_history**](ComplianceApi.md#list_order_breach_history) | **GET** /api/compliance/runs/breaches | [EARLY ACCESS] ListOrderBreachHistory: List Historical Order Breaches.
 [**mark_compliance_run_v3_incomplete**](ComplianceApi.md#mark_compliance_run_v3_incomplete) | **POST** /api/compliance/v3/runs/{scope}/{code}/$markincomplete | [EXPERIMENTAL] MarkComplianceRunV3Incomplete: [EXPERIMENTAL] Mark a stalled V3 compliance run Incomplete.
+[**resolve_compliance_v3_portfolio_rules**](ComplianceApi.md#resolve_compliance_v3_portfolio_rules) | **GET** /api/compliance/v3/portfolioassignments/{portfolioScope}/{portfolioCode}/$resolve | [EXPERIMENTAL] ResolveComplianceV3PortfolioRules: [EXPERIMENTAL] Resolve the V3 compliance rules that apply to a portfolio.
 [**run_compliance**](ComplianceApi.md#run_compliance) | **POST** /api/compliance/runs | [EARLY ACCESS] RunCompliance: Run a compliance check.
 [**run_compliance_preview**](ComplianceApi.md#run_compliance_preview) | **POST** /api/compliance/preview/runs | [EARLY ACCESS] RunCompliancePreview: Run a compliance check.
 [**run_compliance_v3_test**](ComplianceApi.md#run_compliance_v3_test) | **POST** /api/compliance/v3/runs/$test | [EXPERIMENTAL] RunComplianceV3Test: [EXPERIMENTAL] Start a Test run of V3 compliance rules against one or more individual portfolios.
+[**set_compliance_v3_portfolio_assignment**](ComplianceApi.md#set_compliance_v3_portfolio_assignment) | **PUT** /api/compliance/v3/portfolioassignments/{portfolioScope}/{portfolioCode} | [EXPERIMENTAL] SetComplianceV3PortfolioAssignment: [EXPERIMENTAL] Set the V3 compliance rules attached to a portfolio.
 [**update_compliance_template**](ComplianceApi.md#update_compliance_template) | **PUT** /api/compliance/templates/{scope}/{code} | [EARLY ACCESS] UpdateComplianceTemplate: Update a ComplianceRuleTemplate
 [**upsert_compliance_rule**](ComplianceApi.md#upsert_compliance_rule) | **POST** /api/compliance/rules | [EARLY ACCESS] UpsertComplianceRule: Upsert a compliance rule.
 [**upsert_compliance_rule_group_v3**](ComplianceApi.md#upsert_compliance_rule_group_v3) | **POST** /api/compliance/v3/rulegroups | [EXPERIMENTAL] UpsertComplianceRuleGroupV3: [EXPERIMENTAL] Upsert a V3 compliance rule group.
@@ -1486,6 +1489,102 @@ Name | Type | Description  | Notes
 
 [Back to top](#) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to README](../README.md)
 
+# **get_compliance_v3_portfolio_assignment**
+> ComplianceV3PortfolioAssignmentResponse get_compliance_v3_portfolio_assignment(portfolio_scope, portfolio_code, as_at=as_at)
+
+[EXPERIMENTAL] GetComplianceV3PortfolioAssignment: [EXPERIMENTAL] Get the V3 compliance rules attached to a portfolio.
+
+Use this endpoint to retrieve the ids of the V3 compliance rules attached to a portfolio. The caller must be  entitled to read the portfolio.
+
+### Example
+
+```python
+from lusid.exceptions import ApiException
+from lusid.extensions.configuration_options import ConfigurationOptions
+from lusid.models import *
+from pprint import pprint
+from lusid import (
+    SyncApiClientFactory,
+    ComplianceApi
+)
+
+def main():
+
+    with open("secrets.json", "w") as file:
+        file.write('''
+    {
+        "api":
+        {
+            "tokenUrl":"<your-token-url>",
+            "lusidUrl":"https://<your-domain>.lusid.com/api",
+            "username":"<your-username>",
+            "password":"<your-password>",
+            "clientId":"<your-client-id>",
+            "clientSecret":"<your-client-secret>"
+        }
+    }''')
+
+    # Use the lusid SyncApiClientFactory to build Api instances with a configured api client
+    # By default this will read config from environment variables
+    # Then from a secrets.json file found in the current working directory
+
+    # uncomment the below to use configuration overrides
+    # opts = ConfigurationOptions();
+    # opts.total_timeout_ms = 30_000
+
+    # uncomment the below to use an api client factory with overrides
+    # api_client_factory = SyncApiClientFactory(opts=opts)
+
+    api_client_factory = SyncApiClientFactory()
+
+    # Enter a context with an instance of the SyncApiClientFactory to ensure the connection pool is closed after use
+    
+    # Create an instance of the API class
+    api_instance = api_client_factory.build(ComplianceApi)
+    portfolio_scope = 'portfolio_scope_example' # str | The portfolio's scope.
+    portfolio_code = 'portfolio_code_example' # str | The portfolio's code.
+    as_at = '2013-10-20T19:20:30+01:00' # datetime | Optional. The asAt datetime at which to retrieve the attached rules. Default: latest. (optional)
+
+    try:
+        # uncomment the below to set overrides at the request level
+        # api_response =  api_instance.get_compliance_v3_portfolio_assignment(portfolio_scope, portfolio_code, as_at=as_at, opts=opts)
+
+        # [EXPERIMENTAL] GetComplianceV3PortfolioAssignment: [EXPERIMENTAL] Get the V3 compliance rules attached to a portfolio.
+        api_response = api_instance.get_compliance_v3_portfolio_assignment(portfolio_scope, portfolio_code, as_at=as_at)
+        pprint(api_response)
+
+    except ApiException as e:
+        print("Exception when calling ComplianceApi->get_compliance_v3_portfolio_assignment: %s\n" % e)
+
+main()
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **portfolio_scope** | **str**| The portfolio&#39;s scope. | 
+ **portfolio_code** | **str**| The portfolio&#39;s code. | 
+ **as_at** | **datetime**| Optional. The asAt datetime at which to retrieve the attached rules. Default: latest. | [optional] 
+
+### Return type
+
+[**ComplianceV3PortfolioAssignmentResponse**](ComplianceV3PortfolioAssignmentResponse.md)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: text/plain, application/json, text/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | The V3 compliance rules attached to the portfolio. |  -  |
+**400** | The details of the input related failure |  -  |
+**0** | Error response |  -  |
+
+[Back to top](#) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to README](../README.md)
+
 # **get_decorated_compliance_run_summary**
 > DecoratedComplianceRunSummary get_decorated_compliance_run_summary(scope, code, property_keys=property_keys)
 
@@ -2690,6 +2789,102 @@ Name | Type | Description  | Notes
 
 [Back to top](#) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to README](../README.md)
 
+# **resolve_compliance_v3_portfolio_rules**
+> ComplianceV3ResolvedPortfolioRulesResponse resolve_compliance_v3_portfolio_rules(portfolio_scope, portfolio_code, as_at=as_at)
+
+[EXPERIMENTAL] ResolveComplianceV3PortfolioRules: [EXPERIMENTAL] Resolve the V3 compliance rules that apply to a portfolio.
+
+Use this endpoint to retrieve each V3 compliance rule that applies to a portfolio, once, with its definition and  how it came to apply. A rule attached to the portfolio that no longer exists is left out. The caller must be  entitled to read the portfolio.
+
+### Example
+
+```python
+from lusid.exceptions import ApiException
+from lusid.extensions.configuration_options import ConfigurationOptions
+from lusid.models import *
+from pprint import pprint
+from lusid import (
+    SyncApiClientFactory,
+    ComplianceApi
+)
+
+def main():
+
+    with open("secrets.json", "w") as file:
+        file.write('''
+    {
+        "api":
+        {
+            "tokenUrl":"<your-token-url>",
+            "lusidUrl":"https://<your-domain>.lusid.com/api",
+            "username":"<your-username>",
+            "password":"<your-password>",
+            "clientId":"<your-client-id>",
+            "clientSecret":"<your-client-secret>"
+        }
+    }''')
+
+    # Use the lusid SyncApiClientFactory to build Api instances with a configured api client
+    # By default this will read config from environment variables
+    # Then from a secrets.json file found in the current working directory
+
+    # uncomment the below to use configuration overrides
+    # opts = ConfigurationOptions();
+    # opts.total_timeout_ms = 30_000
+
+    # uncomment the below to use an api client factory with overrides
+    # api_client_factory = SyncApiClientFactory(opts=opts)
+
+    api_client_factory = SyncApiClientFactory()
+
+    # Enter a context with an instance of the SyncApiClientFactory to ensure the connection pool is closed after use
+    
+    # Create an instance of the API class
+    api_instance = api_client_factory.build(ComplianceApi)
+    portfolio_scope = 'portfolio_scope_example' # str | The portfolio's scope.
+    portfolio_code = 'portfolio_code_example' # str | The portfolio's code.
+    as_at = '2013-10-20T19:20:30+01:00' # datetime | Optional. The asAt datetime at which to resolve the rules. Default: latest. (optional)
+
+    try:
+        # uncomment the below to set overrides at the request level
+        # api_response =  api_instance.resolve_compliance_v3_portfolio_rules(portfolio_scope, portfolio_code, as_at=as_at, opts=opts)
+
+        # [EXPERIMENTAL] ResolveComplianceV3PortfolioRules: [EXPERIMENTAL] Resolve the V3 compliance rules that apply to a portfolio.
+        api_response = api_instance.resolve_compliance_v3_portfolio_rules(portfolio_scope, portfolio_code, as_at=as_at)
+        pprint(api_response)
+
+    except ApiException as e:
+        print("Exception when calling ComplianceApi->resolve_compliance_v3_portfolio_rules: %s\n" % e)
+
+main()
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **portfolio_scope** | **str**| The portfolio&#39;s scope. | 
+ **portfolio_code** | **str**| The portfolio&#39;s code. | 
+ **as_at** | **datetime**| Optional. The asAt datetime at which to resolve the rules. Default: latest. | [optional] 
+
+### Return type
+
+[**ComplianceV3ResolvedPortfolioRulesResponse**](ComplianceV3ResolvedPortfolioRulesResponse.md)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: text/plain, application/json, text/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | The V3 compliance rules that apply to the portfolio. |  -  |
+**400** | The details of the input related failure |  -  |
+**0** | Error response |  -  |
+
+[Back to top](#) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to README](../README.md)
+
 # **run_compliance**
 > ComplianceRunInfoV2 run_compliance(run_scope, rule_scope, is_pre_trade, recipe_id_scope, recipe_id_code)
 
@@ -2987,6 +3182,107 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **202** | The run as created, Pending. |  -  |
+**400** | The details of the input related failure |  -  |
+**0** | Error response |  -  |
+
+[Back to top](#) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to README](../README.md)
+
+# **set_compliance_v3_portfolio_assignment**
+> ComplianceV3PortfolioAssignmentResponse set_compliance_v3_portfolio_assignment(portfolio_scope, portfolio_code, set_compliance_v3_portfolio_assignment_request)
+
+[EXPERIMENTAL] SetComplianceV3PortfolioAssignment: [EXPERIMENTAL] Set the V3 compliance rules attached to a portfolio.
+
+Use this endpoint to replace the V3 compliance rules attached to a portfolio with the rules given. An empty list  detaches them all. Every rule must exist. The caller must be entitled to update the portfolio.
+
+### Example
+
+```python
+from lusid.exceptions import ApiException
+from lusid.extensions.configuration_options import ConfigurationOptions
+from lusid.models import *
+from pprint import pprint
+from lusid import (
+    SyncApiClientFactory,
+    ComplianceApi
+)
+
+def main():
+
+    with open("secrets.json", "w") as file:
+        file.write('''
+    {
+        "api":
+        {
+            "tokenUrl":"<your-token-url>",
+            "lusidUrl":"https://<your-domain>.lusid.com/api",
+            "username":"<your-username>",
+            "password":"<your-password>",
+            "clientId":"<your-client-id>",
+            "clientSecret":"<your-client-secret>"
+        }
+    }''')
+
+    # Use the lusid SyncApiClientFactory to build Api instances with a configured api client
+    # By default this will read config from environment variables
+    # Then from a secrets.json file found in the current working directory
+
+    # uncomment the below to use configuration overrides
+    # opts = ConfigurationOptions();
+    # opts.total_timeout_ms = 30_000
+
+    # uncomment the below to use an api client factory with overrides
+    # api_client_factory = SyncApiClientFactory(opts=opts)
+
+    api_client_factory = SyncApiClientFactory()
+
+    # Enter a context with an instance of the SyncApiClientFactory to ensure the connection pool is closed after use
+    
+    # Create an instance of the API class
+    api_instance = api_client_factory.build(ComplianceApi)
+    portfolio_scope = 'portfolio_scope_example' # str | The portfolio's scope.
+    portfolio_code = 'portfolio_code_example' # str | The portfolio's code.
+
+    # Objects can be created either via the class constructor, or using the 'from_dict' or 'from_json' methods
+    # Change the lines below to switch approach
+    # set_compliance_v3_portfolio_assignment_request = SetComplianceV3PortfolioAssignmentRequest.from_json("")
+    # set_compliance_v3_portfolio_assignment_request = SetComplianceV3PortfolioAssignmentRequest.from_dict({})
+    set_compliance_v3_portfolio_assignment_request = SetComplianceV3PortfolioAssignmentRequest()
+
+    try:
+        # uncomment the below to set overrides at the request level
+        # api_response =  api_instance.set_compliance_v3_portfolio_assignment(portfolio_scope, portfolio_code, set_compliance_v3_portfolio_assignment_request, opts=opts)
+
+        # [EXPERIMENTAL] SetComplianceV3PortfolioAssignment: [EXPERIMENTAL] Set the V3 compliance rules attached to a portfolio.
+        api_response = api_instance.set_compliance_v3_portfolio_assignment(portfolio_scope, portfolio_code, set_compliance_v3_portfolio_assignment_request)
+        pprint(api_response)
+
+    except ApiException as e:
+        print("Exception when calling ComplianceApi->set_compliance_v3_portfolio_assignment: %s\n" % e)
+
+main()
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **portfolio_scope** | **str**| The portfolio&#39;s scope. | 
+ **portfolio_code** | **str**| The portfolio&#39;s code. | 
+ **set_compliance_v3_portfolio_assignment_request** | [**SetComplianceV3PortfolioAssignmentRequest**](SetComplianceV3PortfolioAssignmentRequest.md)| The rules to attach to the portfolio. | 
+
+### Return type
+
+[**ComplianceV3PortfolioAssignmentResponse**](ComplianceV3PortfolioAssignmentResponse.md)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json-patch+json, application/json, text/json, application/*+json
+ - **Accept**: text/plain, application/json, text/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | The V3 compliance rules now attached to the portfolio. |  -  |
 **400** | The details of the input related failure |  -  |
 **0** | Error response |  -  |
 

@@ -448,6 +448,9 @@ from lusid.models.compliance_template_parameter import ComplianceTemplateParamet
 from lusid.models.compliance_template_variation import ComplianceTemplateVariation
 from lusid.models.compliance_template_variation_dto import ComplianceTemplateVariationDto
 from lusid.models.compliance_template_variation_request import ComplianceTemplateVariationRequest
+from lusid.models.compliance_v3_portfolio_assignment_response import ComplianceV3PortfolioAssignmentResponse
+from lusid.models.compliance_v3_resolved_portfolio_rule import ComplianceV3ResolvedPortfolioRule
+from lusid.models.compliance_v3_resolved_portfolio_rules_response import ComplianceV3ResolvedPortfolioRulesResponse
 from lusid.models.component_filter import ComponentFilter
 from lusid.models.component_transaction import ComponentTransaction
 from lusid.models.composite_breakdown import CompositeBreakdown
@@ -1855,6 +1858,7 @@ from lusid.models.series_definition_request import SeriesDefinitionRequest
 from lusid.models.series_identifier_field import SeriesIdentifierField
 from lusid.models.service_api_endpoints import ServiceApiEndpoints
 from lusid.models.set_amortisation_rules_request import SetAmortisationRulesRequest
+from lusid.models.set_compliance_v3_portfolio_assignment_request import SetComplianceV3PortfolioAssignmentRequest
 from lusid.models.set_external_dealing_estimates_completeness_request import SetExternalDealingEstimatesCompletenessRequest
 from lusid.models.set_external_dealing_estimates_completeness_response import SetExternalDealingEstimatesCompletenessResponse
 from lusid.models.set_holdings_for_nav_types_request import SetHoldingsForNavTypesRequest
@@ -2758,6 +2762,9 @@ __all__ = [
     "ComplianceTemplateVariation",
     "ComplianceTemplateVariationDto",
     "ComplianceTemplateVariationRequest",
+    "ComplianceV3PortfolioAssignmentResponse",
+    "ComplianceV3ResolvedPortfolioRule",
+    "ComplianceV3ResolvedPortfolioRulesResponse",
     "ComponentFilter",
     "ComponentTransaction",
     "CompositeBreakdown",
@@ -4165,6 +4172,7 @@ __all__ = [
     "SeriesIdentifierField",
     "ServiceApiEndpoints",
     "SetAmortisationRulesRequest",
+    "SetComplianceV3PortfolioAssignmentRequest",
     "SetExternalDealingEstimatesCompletenessRequest",
     "SetExternalDealingEstimatesCompletenessResponse",
     "SetHoldingsForNavTypesRequest",
