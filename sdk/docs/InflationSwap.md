@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **fixed_leg** | [**FixedLeg**](FixedLeg.md) |  | [optional] 
 **additional_payments** | [**List[AdditionalPayment]**](AdditionalPayment.md) | Optional additional payments at a given date e.g. to level off an uneven inflation swap.  The dates must be distinct and either all payments are Pay or all payments are Receive. | [optional] 
 **time_zone_conventions** | [**TimeZoneConventions**](TimeZoneConventions.md) |  | [optional] 
+**trading_conventions** | [**TradingConventions**](TradingConventions.md) |  | [optional] 
 **legs** | [**List[LusidInstrument]**](LusidInstrument.md) | The legs of the swap: exactly two, exactly one of them an InflationLeg and the other a FixedLeg or a  FloatingLeg, one paid and one received, each starting on or after the swap and maturing on or before it.  The legs may be in different currencies; the first leg&#39;s currency is the swap&#39;s domestic currency.  Not set together with InflationLeg and FixedLeg. In this shape capRate and floorRate are accepted only on  a YearOnYear inflation leg. | [optional] 
 **instrument_type** | **str** | Available values: QuotedSecurity, InterestRateSwap, FxForward, Future, ExoticInstrument, FxOption, CreditDefaultSwap, InterestRateSwaption, Bond, EquityOption, FixedLeg, FloatingLeg, BespokeCashFlowsLeg, Unknown, TermDeposit, ContractForDifference, EquitySwap, CashPerpetual, CapFloor, CashSettled, CdsIndex, Basket, FundingLeg, FxSwap, ForwardRateAgreement, SimpleInstrument, Repo, Equity, ExchangeTradedOption, ReferenceInstrument, ComplexBond, InflationLinkedBond, InflationSwap, SimpleCashFlowLoan, TotalReturnSwap, InflationLeg, FundShareClass, FlexibleLoan, UnsettledCash, Cash, MasteredInstrument, LoanFacility, FlexibleDeposit, FlexibleRepo, ToBeAnnounced, VolatilitySwap, ToBeAnnouncedOption, CommodityForward, BondOption, CdsOption, CommodityCalendarSwap, BondForward, PreferredShare, CapitalInterest, WholeLoanFacility, StripBond. | 
 ## Example
@@ -27,9 +28,10 @@ inflation_leg: Optional[InflationLeg] = # Replace with your value
 fixed_leg: Optional[FixedLeg] = # Replace with your value
 additional_payments: Optional[List[AdditionalPayment]] = # Replace with your value
 time_zone_conventions: Optional[TimeZoneConventions] = # Replace with your value
+trading_conventions: Optional[TradingConventions] = # Replace with your value
 legs: Optional[List[LusidInstrument]] = # Replace with your value
 instrument_type: StrictStr = "example_instrument_type"
-inflation_swap_instance = InflationSwap(start_date=start_date, maturity_date=maturity_date, inflation_leg=inflation_leg, fixed_leg=fixed_leg, additional_payments=additional_payments, time_zone_conventions=time_zone_conventions, legs=legs, instrument_type=instrument_type)
+inflation_swap_instance = InflationSwap(start_date=start_date, maturity_date=maturity_date, inflation_leg=inflation_leg, fixed_leg=fixed_leg, additional_payments=additional_payments, time_zone_conventions=time_zone_conventions, trading_conventions=trading_conventions, legs=legs, instrument_type=instrument_type)
 
 ```
 

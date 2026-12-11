@@ -9,6 +9,7 @@ Method | HTTP request | Description
 [**get_sequence**](SequencesApi.md#get_sequence) | **GET** /api/sequences/{scope}/{code} | [EARLY ACCESS] GetSequence: Get a specified sequence
 [**list_sequences**](SequencesApi.md#list_sequences) | **GET** /api/sequences | [EARLY ACCESS] ListSequences: List Sequences
 [**next**](SequencesApi.md#next) | **GET** /api/sequences/{scope}/{code}/next | [EARLY ACCESS] Next: Get next values from sequence
+[**set_sequence_purpose**](SequencesApi.md#set_sequence_purpose) | **PUT** /api/sequences/{scope}/{code}/purpose | [EARLY ACCESS] SetSequencePurpose: Set the purpose of a sequence
 
 
 # **create_sequence**
@@ -485,6 +486,107 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | The response containing next available values in specified sequence. |  -  |
+**400** | The details of the input related failure |  -  |
+**0** | Error response |  -  |
+
+[Back to top](#) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to README](../README.md)
+
+# **set_sequence_purpose**
+> SequenceDefinition set_sequence_purpose(scope, code, set_sequence_purpose_request)
+
+[EARLY ACCESS] SetSequencePurpose: Set the purpose of a sequence
+
+Set, change or clear what an existing sequence is intended to be used for. Nothing else about the sequence changes: it keeps its scope, code, pattern and bounds, and carries on from its last used value.
+
+### Example
+
+```python
+from lusid.exceptions import ApiException
+from lusid.extensions.configuration_options import ConfigurationOptions
+from lusid.models import *
+from pprint import pprint
+from lusid import (
+    SyncApiClientFactory,
+    SequencesApi
+)
+
+def main():
+
+    with open("secrets.json", "w") as file:
+        file.write('''
+    {
+        "api":
+        {
+            "tokenUrl":"<your-token-url>",
+            "lusidUrl":"https://<your-domain>.lusid.com/api",
+            "username":"<your-username>",
+            "password":"<your-password>",
+            "clientId":"<your-client-id>",
+            "clientSecret":"<your-client-secret>"
+        }
+    }''')
+
+    # Use the lusid SyncApiClientFactory to build Api instances with a configured api client
+    # By default this will read config from environment variables
+    # Then from a secrets.json file found in the current working directory
+
+    # uncomment the below to use configuration overrides
+    # opts = ConfigurationOptions();
+    # opts.total_timeout_ms = 30_000
+
+    # uncomment the below to use an api client factory with overrides
+    # api_client_factory = SyncApiClientFactory(opts=opts)
+
+    api_client_factory = SyncApiClientFactory()
+
+    # Enter a context with an instance of the SyncApiClientFactory to ensure the connection pool is closed after use
+    
+    # Create an instance of the API class
+    api_instance = api_client_factory.build(SequencesApi)
+    scope = 'scope_example' # str | Scope of the sequence.
+    code = 'code_example' # str | Code of the sequence. This together with stated scope uniquely identifies the sequence.
+
+    # Objects can be created either via the class constructor, or using the 'from_dict' or 'from_json' methods
+    # Change the lines below to switch approach
+    # set_sequence_purpose_request = SetSequencePurposeRequest.from_json("")
+    # set_sequence_purpose_request = SetSequencePurposeRequest.from_dict({})
+    set_sequence_purpose_request = SetSequencePurposeRequest()
+
+    try:
+        # uncomment the below to set overrides at the request level
+        # api_response =  api_instance.set_sequence_purpose(scope, code, set_sequence_purpose_request, opts=opts)
+
+        # [EARLY ACCESS] SetSequencePurpose: Set the purpose of a sequence
+        api_response = api_instance.set_sequence_purpose(scope, code, set_sequence_purpose_request)
+        pprint(api_response)
+
+    except ApiException as e:
+        print("Exception when calling SequencesApi->set_sequence_purpose: %s\n" % e)
+
+main()
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **scope** | **str**| Scope of the sequence. | 
+ **code** | **str**| Code of the sequence. This together with stated scope uniquely identifies the sequence. | 
+ **set_sequence_purpose_request** | [**SetSequencePurposeRequest**](SetSequencePurposeRequest.md)| The purpose to give the sequence | 
+
+### Return type
+
+[**SequenceDefinition**](SequenceDefinition.md)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json-patch+json, application/json, text/json, application/*+json
+ - **Accept**: text/plain, application/json, text/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | The sequence with its new purpose |  -  |
 **400** | The details of the input related failure |  -  |
 **0** | Error response |  -  |
 

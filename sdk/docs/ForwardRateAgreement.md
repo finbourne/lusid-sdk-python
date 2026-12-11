@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **notional** | **float** | The amount for which the FRA is traded. | 
 **index_convention** | [**IndexConvention**](IndexConvention.md) |  | [optional] 
 **time_zone_conventions** | [**TimeZoneConventions**](TimeZoneConventions.md) |  | [optional] 
+**trading_conventions** | [**TradingConventions**](TradingConventions.md) |  | [optional] 
 **instrument_type** | **str** | Available values: QuotedSecurity, InterestRateSwap, FxForward, Future, ExoticInstrument, FxOption, CreditDefaultSwap, InterestRateSwaption, Bond, EquityOption, FixedLeg, FloatingLeg, BespokeCashFlowsLeg, Unknown, TermDeposit, ContractForDifference, EquitySwap, CashPerpetual, CapFloor, CashSettled, CdsIndex, Basket, FundingLeg, FxSwap, ForwardRateAgreement, SimpleInstrument, Repo, Equity, ExchangeTradedOption, ReferenceInstrument, ComplexBond, InflationLinkedBond, InflationSwap, SimpleCashFlowLoan, TotalReturnSwap, InflationLeg, FundShareClass, FlexibleLoan, UnsettledCash, Cash, MasteredInstrument, LoanFacility, FlexibleDeposit, FlexibleRepo, ToBeAnnounced, VolatilitySwap, ToBeAnnouncedOption, CommodityForward, BondOption, CdsOption, CommodityCalendarSwap, BondForward, PreferredShare, CapitalInterest, WholeLoanFacility, StripBond. | 
 ## Example
 
@@ -30,8 +31,9 @@ fra_rate: Union[StrictFloat, StrictInt] = # Replace with your value
 notional: Union[StrictFloat, StrictInt] = # Replace with your value
 index_convention: Optional[IndexConvention] = # Replace with your value
 time_zone_conventions: Optional[TimeZoneConventions] = # Replace with your value
+trading_conventions: Optional[TradingConventions] = # Replace with your value
 instrument_type: StrictStr = "example_instrument_type"
-forward_rate_agreement_instance = ForwardRateAgreement(start_date=start_date, maturity_date=maturity_date, dom_ccy=dom_ccy, fixing_date=fixing_date, fra_rate=fra_rate, notional=notional, index_convention=index_convention, time_zone_conventions=time_zone_conventions, instrument_type=instrument_type)
+forward_rate_agreement_instance = ForwardRateAgreement(start_date=start_date, maturity_date=maturity_date, dom_ccy=dom_ccy, fixing_date=fixing_date, fra_rate=fra_rate, notional=notional, index_convention=index_convention, time_zone_conventions=time_zone_conventions, trading_conventions=trading_conventions, instrument_type=instrument_type)
 
 ```
 

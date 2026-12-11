@@ -37,8 +37,9 @@ class SequenceDefinition(BaseModel):
     value: Optional[StrictInt] = Field(default=None, description="The last used value of the sequence")
     cycle: StrictBool = Field(description="Indicates if the sequence would start from minimun value once it reaches maximum value. If set to false, a failure would return if the sequence reaches maximum value.")
     pattern:  Optional[StrictStr] = Field(None,alias="pattern", description="The pattern to be used to generate next values in the sequence.") 
+    purpose:  Optional[StrictStr] = Field(None,alias="purpose", description="What the values of the sequence are intended to be used for. Null if the sequence has no purpose. Available values: TransactionId, SettlementInstructionId, OrderId, BlockId, PlacementId, ExecutionId, AllocationId, PaymentInstructionId, PaymentRecordId.") 
     links: Optional[List[Link]] = None
-    __properties = ["id", "increment", "minValue", "maxValue", "start", "value", "cycle", "pattern", "links"]
+    __properties = ["id", "increment", "minValue", "maxValue", "start", "value", "cycle", "pattern", "purpose", "links"]
 
     class Config:
         """Pydantic configuration"""
@@ -92,6 +93,11 @@ class SequenceDefinition(BaseModel):
         if self.pattern is None and "pattern" in self.__fields_set__:
             _dict['pattern'] = None
 
+        # set to None if purpose (nullable) is None
+        # and __fields_set__ contains the field
+        if self.purpose is None and "purpose" in self.__fields_set__:
+            _dict['purpose'] = None
+
         # set to None if links (nullable) is None
         # and __fields_set__ contains the field
         if self.links is None and "links" in self.__fields_set__:
@@ -117,6 +123,7 @@ class SequenceDefinition(BaseModel):
             "value": obj.get("value"),
             "cycle": obj.get("cycle"),
             "pattern": obj.get("pattern"),
+            "purpose": obj.get("purpose"),
             "links": [Link.from_dict(_item) for _item in obj.get("links")] if obj.get("links") is not None else None
         })
         return _obj

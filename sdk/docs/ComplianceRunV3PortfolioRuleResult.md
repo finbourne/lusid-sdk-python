@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **successful_group_count** | **int** |  | [optional] 
 **description** | **str** |  | [optional] 
 **group_results** | [**List[ComplianceRunV3PortfolioGroupResult]**](ComplianceRunV3PortfolioGroupResult.md) |  | [optional] 
+**attached_directly** | **bool** |  | [optional] 
 ## Example
 
 ```python
@@ -24,7 +25,9 @@ successful_group_count: Optional[StrictInt] = # Replace with your value
 successful_group_count: Optional[StrictInt] = None
 description: Optional[StrictStr] = "example_description"
 group_results: Optional[List[ComplianceRunV3PortfolioGroupResult]] = # Replace with your value
-compliance_run_v3_portfolio_rule_result_instance = ComplianceRunV3PortfolioRuleResult(rule_id=rule_id, error_reason=error_reason, successful_group_count=successful_group_count, description=description, group_results=group_results)
+attached_directly: Optional[StrictBool] = # Replace with your value
+attached_directly:Optional[StrictBool] = None
+compliance_run_v3_portfolio_rule_result_instance = ComplianceRunV3PortfolioRuleResult(rule_id=rule_id, error_reason=error_reason, successful_group_count=successful_group_count, description=description, group_results=group_results, attached_directly=attached_directly)
 
 ```
 

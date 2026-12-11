@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **as_at_decided** | **datetime** | When the decision was last recorded or affirmed. Null while there is no decision, and on results decided before this field was introduced until they are next decided or affirmed. Filterable and sortable. A null sorts last in either direction. | [optional] 
 **propagate_until** | **datetime** | The propagation date given with the decision, or null if none was given. Filterable and sortable. A null sorts last in either direction. | [optional] 
 **propagated** | **bool** | Whether the decision was propagated from the previous instance rather than recorded by a person. Filterable and sortable. | 
+**adopted_by** | [**RecResultAdoptedBy**](RecResultAdoptedBy.md) |  | [optional] 
 ## Example
 
 ```python
@@ -26,7 +27,8 @@ as_at_decided: Optional[datetime] = # Replace with your value
 propagate_until: Optional[datetime] = # Replace with your value
 propagated: StrictBool = # Replace with your value
 propagated:StrictBool = True
-rec_result_review_instance = RecResultReview(status=status, decision=decision, decision_group=decision_group, as_at_decided=as_at_decided, propagate_until=propagate_until, propagated=propagated)
+adopted_by: Optional[RecResultAdoptedBy] = # Replace with your value
+rec_result_review_instance = RecResultReview(status=status, decision=decision, decision_group=decision_group, as_at_decided=as_at_decided, propagate_until=propagate_until, propagated=propagated, adopted_by=adopted_by)
 
 ```
 

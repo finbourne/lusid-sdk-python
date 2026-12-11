@@ -1773,7 +1773,7 @@ Name | Type | Description  | Notes
 [Back to top](#) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to README](../README.md)
 
 # **query_instrument_capabilities**
-> InstrumentCapabilities query_instrument_capabilities(lusid_instrument, model=model)
+> InstrumentCapabilities query_instrument_capabilities(lusid_instrument, model=model, instrument_scope=instrument_scope)
 
 QueryInstrumentCapabilities: Query capabilities of a particular instrument in advance of creating it. These include instrument features, and if model is provided it also includes supported address keys and economic dependencies.
 
@@ -1831,13 +1831,14 @@ def main():
     # lusid_instrument = LusidInstrument.from_dict({})
     lusid_instrument = LusidInstrument()
     model = 'model_example' # str | A pricing model for the instrument. Defaults to Unknown if not specified. If not specified the SupportedAddresses and EconomicDependencies are not provided. (optional)
+    instrument_scope = 'default' # str | The scope in which to resolve an instrument that the definition identifies, such as the MasteredInstrument asset of a TotalReturnSwap. When not supplied the scope is 'default'. (optional) (default to 'default')
 
     try:
         # uncomment the below to set overrides at the request level
-        # api_response =  api_instance.query_instrument_capabilities(lusid_instrument, model=model, opts=opts)
+        # api_response =  api_instance.query_instrument_capabilities(lusid_instrument, model=model, instrument_scope=instrument_scope, opts=opts)
 
         # QueryInstrumentCapabilities: Query capabilities of a particular instrument in advance of creating it. These include instrument features, and if model is provided it also includes supported address keys and economic dependencies.
-        api_response = api_instance.query_instrument_capabilities(lusid_instrument, model=model)
+        api_response = api_instance.query_instrument_capabilities(lusid_instrument, model=model, instrument_scope=instrument_scope)
         pprint(api_response)
 
     except ApiException as e:
@@ -1852,6 +1853,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **lusid_instrument** | [**LusidInstrument**](LusidInstrument.md)| The definition of the instrument. | 
  **model** | **str**| A pricing model for the instrument. Defaults to Unknown if not specified. If not specified the SupportedAddresses and EconomicDependencies are not provided. | [optional] 
+ **instrument_scope** | **str**| The scope in which to resolve an instrument that the definition identifies, such as the MasteredInstrument asset of a TotalReturnSwap. When not supplied the scope is &#39;default&#39;. | [optional] [default to &#39;default&#39;]
 
 ### Return type
 

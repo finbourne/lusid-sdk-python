@@ -3461,28 +3461,30 @@ class InstrumentsApi:
 
 
     @overload
-    async def query_instrument_capabilities(self, lusid_instrument : Annotated[LusidInstrument, Field(description="The definition of the instrument.")], model : Annotated[Optional[StrictStr], Field( description="A pricing model for the instrument. Defaults to Unknown if not specified. If not specified the SupportedAddresses and EconomicDependencies are not provided.")] = None, **kwargs) -> InstrumentCapabilities:  # noqa: E501
+    async def query_instrument_capabilities(self, lusid_instrument : Annotated[LusidInstrument, Field(description="The definition of the instrument.")], model : Annotated[Optional[StrictStr], Field( description="A pricing model for the instrument. Defaults to Unknown if not specified. If not specified the SupportedAddresses and EconomicDependencies are not provided.")] = None, instrument_scope : Annotated[Optional[StrictStr], Field( description="The scope in which to resolve an instrument that the definition identifies, such as the MasteredInstrument asset of a TotalReturnSwap. When not supplied the scope is 'default'.")] = None, **kwargs) -> InstrumentCapabilities:  # noqa: E501
         ...
 
     @overload
-    def query_instrument_capabilities(self, lusid_instrument : Annotated[LusidInstrument, Field(description="The definition of the instrument.")], model : Annotated[Optional[StrictStr], Field( description="A pricing model for the instrument. Defaults to Unknown if not specified. If not specified the SupportedAddresses and EconomicDependencies are not provided.")] = None, async_req: Optional[bool]=True, **kwargs) -> InstrumentCapabilities:  # noqa: E501
+    def query_instrument_capabilities(self, lusid_instrument : Annotated[LusidInstrument, Field(description="The definition of the instrument.")], model : Annotated[Optional[StrictStr], Field( description="A pricing model for the instrument. Defaults to Unknown if not specified. If not specified the SupportedAddresses and EconomicDependencies are not provided.")] = None, instrument_scope : Annotated[Optional[StrictStr], Field( description="The scope in which to resolve an instrument that the definition identifies, such as the MasteredInstrument asset of a TotalReturnSwap. When not supplied the scope is 'default'.")] = None, async_req: Optional[bool]=True, **kwargs) -> InstrumentCapabilities:  # noqa: E501
         ...
 
     @validate_arguments
-    def query_instrument_capabilities(self, lusid_instrument : Annotated[LusidInstrument, Field(description="The definition of the instrument.")], model : Annotated[Optional[StrictStr], Field( description="A pricing model for the instrument. Defaults to Unknown if not specified. If not specified the SupportedAddresses and EconomicDependencies are not provided.")] = None, async_req: Optional[bool]=None, **kwargs) -> Union[InstrumentCapabilities, Awaitable[InstrumentCapabilities]]:  # noqa: E501
+    def query_instrument_capabilities(self, lusid_instrument : Annotated[LusidInstrument, Field(description="The definition of the instrument.")], model : Annotated[Optional[StrictStr], Field( description="A pricing model for the instrument. Defaults to Unknown if not specified. If not specified the SupportedAddresses and EconomicDependencies are not provided.")] = None, instrument_scope : Annotated[Optional[StrictStr], Field( description="The scope in which to resolve an instrument that the definition identifies, such as the MasteredInstrument asset of a TotalReturnSwap. When not supplied the scope is 'default'.")] = None, async_req: Optional[bool]=None, **kwargs) -> Union[InstrumentCapabilities, Awaitable[InstrumentCapabilities]]:  # noqa: E501
         """QueryInstrumentCapabilities: Query capabilities of a particular instrument in advance of creating it. These include instrument features, and if model is provided it also includes supported address keys and economic dependencies.  # noqa: E501
 
         Returns instrument capabilities containing useful information about the instrument and the model. This includes  - features corresponding to the instrument e.g. Optionality:American, Other:InflationLinked  - supported addresses (if model provided) e.g. Valuation/Pv, Valuation/DirtyPriceKey, Valuation/Accrued  - economic dependencies (if model provided) e.g. Cash:USD, Fx:GBP.USD, Rates:GBP.GBPOIS  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.query_instrument_capabilities(lusid_instrument, model, async_req=True)
+        >>> thread = api.query_instrument_capabilities(lusid_instrument, model, instrument_scope, async_req=True)
         >>> result = thread.get()
 
         :param lusid_instrument: The definition of the instrument. (required)
         :type lusid_instrument: LusidInstrument
         :param model: A pricing model for the instrument. Defaults to Unknown if not specified. If not specified the SupportedAddresses and EconomicDependencies are not provided.
         :type model: str
+        :param instrument_scope: The scope in which to resolve an instrument that the definition identifies, such as the MasteredInstrument asset of a TotalReturnSwap. When not supplied the scope is 'default'.
+        :type instrument_scope: str
         :param async_req: Whether to execute the request asynchronously.
         :type async_req: bool, optional
         :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
@@ -3499,23 +3501,25 @@ class InstrumentsApi:
             raise ValueError(message)
         if async_req is not None:
             kwargs['async_req'] = async_req
-        return self.query_instrument_capabilities_with_http_info(lusid_instrument, model, **kwargs)  # noqa: E501
+        return self.query_instrument_capabilities_with_http_info(lusid_instrument, model, instrument_scope, **kwargs)  # noqa: E501
 
     @validate_arguments
-    def query_instrument_capabilities_with_http_info(self, lusid_instrument : Annotated[LusidInstrument, Field(description="The definition of the instrument.")], model : Annotated[Optional[StrictStr], Field( description="A pricing model for the instrument. Defaults to Unknown if not specified. If not specified the SupportedAddresses and EconomicDependencies are not provided.")] = None, **kwargs) -> ApiResponse:  # noqa: E501
+    def query_instrument_capabilities_with_http_info(self, lusid_instrument : Annotated[LusidInstrument, Field(description="The definition of the instrument.")], model : Annotated[Optional[StrictStr], Field( description="A pricing model for the instrument. Defaults to Unknown if not specified. If not specified the SupportedAddresses and EconomicDependencies are not provided.")] = None, instrument_scope : Annotated[Optional[StrictStr], Field( description="The scope in which to resolve an instrument that the definition identifies, such as the MasteredInstrument asset of a TotalReturnSwap. When not supplied the scope is 'default'.")] = None, **kwargs) -> ApiResponse:  # noqa: E501
         """QueryInstrumentCapabilities: Query capabilities of a particular instrument in advance of creating it. These include instrument features, and if model is provided it also includes supported address keys and economic dependencies.  # noqa: E501
 
         Returns instrument capabilities containing useful information about the instrument and the model. This includes  - features corresponding to the instrument e.g. Optionality:American, Other:InflationLinked  - supported addresses (if model provided) e.g. Valuation/Pv, Valuation/DirtyPriceKey, Valuation/Accrued  - economic dependencies (if model provided) e.g. Cash:USD, Fx:GBP.USD, Rates:GBP.GBPOIS  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.query_instrument_capabilities_with_http_info(lusid_instrument, model, async_req=True)
+        >>> thread = api.query_instrument_capabilities_with_http_info(lusid_instrument, model, instrument_scope, async_req=True)
         >>> result = thread.get()
 
         :param lusid_instrument: The definition of the instrument. (required)
         :type lusid_instrument: LusidInstrument
         :param model: A pricing model for the instrument. Defaults to Unknown if not specified. If not specified the SupportedAddresses and EconomicDependencies are not provided.
         :type model: str
+        :param instrument_scope: The scope in which to resolve an instrument that the definition identifies, such as the MasteredInstrument asset of a TotalReturnSwap. When not supplied the scope is 'default'.
+        :type instrument_scope: str
         :param async_req: Whether to execute the request asynchronously.
         :type async_req: bool, optional
         :param _preload_content: if False, the ApiResponse.data will
@@ -3544,7 +3548,8 @@ class InstrumentsApi:
 
         _all_params = [
             'lusid_instrument',
-            'model'
+            'model',
+            'instrument_scope'
         ]
         _all_params.extend(
             [
@@ -3578,6 +3583,9 @@ class InstrumentsApi:
         _query_params = []
         if _params.get('model') is not None:  # noqa: E501
             _query_params.append(('model', _params['model']))
+
+        if _params.get('instrument_scope') is not None:  # noqa: E501
+            _query_params.append(('instrumentScope', _params['instrument_scope']))
 
         # process the header parameters
         _header_params = dict(_params.get('_headers', {}))

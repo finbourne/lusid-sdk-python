@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **value** | **int** | The last used value of the sequence | [optional] 
 **cycle** | **bool** | Indicates if the sequence would start from minimun value once it reaches maximum value. If set to false, a failure would return if the sequence reaches maximum value. | 
 **pattern** | **str** | The pattern to be used to generate next values in the sequence. | [optional] 
+**purpose** | **str** | What the values of the sequence are intended to be used for. Null if the sequence has no purpose. Available values: TransactionId, SettlementInstructionId, OrderId, BlockId, PlacementId, ExecutionId, AllocationId, PaymentInstructionId, PaymentRecordId. | [optional] 
 **links** | [**List[Link]**](Link.md) |  | [optional] 
 ## Example
 
@@ -30,8 +31,9 @@ value: Optional[StrictInt] = # Replace with your value
 cycle: StrictBool = # Replace with your value
 cycle:StrictBool = True
 pattern: Optional[StrictStr] = "example_pattern"
+purpose: Optional[StrictStr] = "example_purpose"
 links: Optional[List[Link]] = None
-sequence_definition_instance = SequenceDefinition(id=id, increment=increment, min_value=min_value, max_value=max_value, start=start, value=value, cycle=cycle, pattern=pattern, links=links)
+sequence_definition_instance = SequenceDefinition(id=id, increment=increment, min_value=min_value, max_value=max_value, start=start, value=value, cycle=cycle, pattern=pattern, purpose=purpose, links=links)
 
 ```
 

@@ -22,6 +22,7 @@ from typing import List, Dict, Optional, Any, Union, TYPE_CHECKING
 from typing_extensions import Annotated
 from pydantic.v1 import BaseModel, StrictStr, StrictInt, StrictBool, StrictFloat, StrictBytes, Field, validator, ValidationError, conlist, constr
 from datetime import datetime
+from lusid.models.rec_adopted_result_counts import RecAdoptedResultCounts
 from lusid.models.rec_closed_exception_counts import RecClosedExceptionCounts
 from lusid.models.rec_match_counts import RecMatchCounts
 from lusid.models.rec_open_exception_counts import RecOpenExceptionCounts
@@ -34,7 +35,8 @@ class RecResultCounts(BaseModel):
     open_exceptions: RecOpenExceptionCounts = Field(alias="openExceptions")
     closed_exceptions: RecClosedExceptionCounts = Field(alias="closedExceptions")
     matches: RecMatchCounts
-    __properties = ["total", "openExceptions", "closedExceptions", "matches"]
+    adopted: RecAdoptedResultCounts
+    __properties = ["total", "openExceptions", "closedExceptions", "matches", "adopted"]
 
     class Config:
         """Pydantic configuration"""
@@ -77,6 +79,9 @@ class RecResultCounts(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of matches
         if self.matches:
             _dict['matches'] = self.matches.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of adopted
+        if self.adopted:
+            _dict['adopted'] = self.adopted.to_dict()
         return _dict
 
     @classmethod
@@ -92,7 +97,8 @@ class RecResultCounts(BaseModel):
             "total": obj.get("total"),
             "open_exceptions": RecOpenExceptionCounts.from_dict(obj.get("openExceptions")) if obj.get("openExceptions") is not None else None,
             "closed_exceptions": RecClosedExceptionCounts.from_dict(obj.get("closedExceptions")) if obj.get("closedExceptions") is not None else None,
-            "matches": RecMatchCounts.from_dict(obj.get("matches")) if obj.get("matches") is not None else None
+            "matches": RecMatchCounts.from_dict(obj.get("matches")) if obj.get("matches") is not None else None,
+            "adopted": RecAdoptedResultCounts.from_dict(obj.get("adopted")) if obj.get("adopted") is not None else None
         })
         return _obj
 

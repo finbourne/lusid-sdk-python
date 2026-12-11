@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **approval_code** | **str** | Client-defined identifier for the approval slot (e.g. &#39;Desk&#39;, &#39;Risk&#39;). | 
 **description** | **str** | Human-readable label for the approval slot. | [optional] 
-**current_user_can_decide** | **bool** | Whether the calling user may decide this approval slot, pre-evaluated at request time. | [optional] 
+**current_user_can_decide** | **bool** | Whether the calling user can decide this approval slot, evaluated at request time. It is true if the user meets the decidingUser of the slot, nobody holds a standing decision on the slot, and the user holds no standing decision on another slot. It does not include the approval status, the instance status or the entitlement. The provideApprovalDecision capability of the result set reports those. Always false within previousRuns. | [optional] 
 ## Example
 
 ```python

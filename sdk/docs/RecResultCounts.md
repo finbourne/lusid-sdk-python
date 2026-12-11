@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **open_exceptions** | [**RecOpenExceptionCounts**](RecOpenExceptionCounts.md) |  | 
 **closed_exceptions** | [**RecClosedExceptionCounts**](RecClosedExceptionCounts.md) |  | 
 **matches** | [**RecMatchCounts**](RecMatchCounts.md) |  | 
+**adopted** | [**RecAdoptedResultCounts**](RecAdoptedResultCounts.md) |  | 
 ## Example
 
 ```python
@@ -22,7 +23,8 @@ total: StrictInt = 42
 open_exceptions: RecOpenExceptionCounts = # Replace with your value
 closed_exceptions: RecClosedExceptionCounts = # Replace with your value
 matches: RecMatchCounts
-rec_result_counts_instance = RecResultCounts(total=total, open_exceptions=open_exceptions, closed_exceptions=closed_exceptions, matches=matches)
+adopted: RecAdoptedResultCounts
+rec_result_counts_instance = RecResultCounts(total=total, open_exceptions=open_exceptions, closed_exceptions=closed_exceptions, matches=matches, adopted=adopted)
 
 ```
 

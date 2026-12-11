@@ -16,6 +16,8 @@ Name | Type | Description | Notes
 **market_data_overrides** | [**MarketDataOverrides**](MarketDataOverrides.md) |  | [optional] 
 **corporate_action_source_id** | [**ResourceId**](ResourceId.md) |  | [optional] 
 **recipe_id** | [**ResourceId**](ResourceId.md) |  | [optional] 
+**additional_recipes** | [**List[AdditionalRecipeReference]**](AdditionalRecipeReference.md) | Further recipes to value the same request under, each returned as one block of additionalResults as if it were the NAV type&#39;s recipe. Early access: off unless enabled for the client.  Each block keeps the NAV type&#39;s portfolios, timeline, closed period, pricing basis and notional dealing cost table. Not supported in audit mode. | [optional] 
+**use_nav_type_additional_recipes** | **bool** | Also value under the additional recipes stored on the NAV type. A NAV type cannot store them yet, so this has no effect today. | [optional] 
 ## Example
 
 ```python
@@ -39,7 +41,10 @@ fund_valuation_schedule: FundValuationSchedule = # Replace with your value
 market_data_overrides: Optional[MarketDataOverrides] = # Replace with your value
 corporate_action_source_id: Optional[ResourceId] = # Replace with your value
 recipe_id: Optional[ResourceId] = # Replace with your value
-fund_valuation_request_instance = FundValuationRequest(as_at=as_at, metrics=metrics, group_by=group_by, filters=filters, sort=sort, equip_with_subtotals=equip_with_subtotals, return_result_as_expanded_types=return_result_as_expanded_types, include_order_flow=include_order_flow, fund_valuation_schedule=fund_valuation_schedule, market_data_overrides=market_data_overrides, corporate_action_source_id=corporate_action_source_id, recipe_id=recipe_id)
+additional_recipes: Optional[List[AdditionalRecipeReference]] = # Replace with your value
+use_nav_type_additional_recipes: Optional[StrictBool] = # Replace with your value
+use_nav_type_additional_recipes:Optional[StrictBool] = None
+fund_valuation_request_instance = FundValuationRequest(as_at=as_at, metrics=metrics, group_by=group_by, filters=filters, sort=sort, equip_with_subtotals=equip_with_subtotals, return_result_as_expanded_types=return_result_as_expanded_types, include_order_flow=include_order_flow, fund_valuation_schedule=fund_valuation_schedule, market_data_overrides=market_data_overrides, corporate_action_source_id=corporate_action_source_id, recipe_id=recipe_id, additional_recipes=additional_recipes, use_nav_type_additional_recipes=use_nav_type_additional_recipes)
 
 ```
 

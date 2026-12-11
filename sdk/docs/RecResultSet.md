@@ -19,6 +19,7 @@ Name | Type | Description | Notes
 **submissions** | [**List[RecSubmission]**](RecSubmission.md) | An append-only log of review submissions. May be empty. | 
 **decisions** | [**List[RecApprovalDecision]**](RecApprovalDecision.md) | An append-only log of approver decisions. May be empty. | 
 **previous_runs** | [**List[RecSupersededRun]**](RecSupersededRun.md) | Prior run snapshots, each frozen at the point of re-run. Populated only when includePreviousRuns is true. | 
+**current_user_capabilities** | [**Dict[str, RecCapability]**](RecCapability.md) | The approval operations that the calling user can try on the result set, keyed by name: submitForApproval and provideApprovalDecision. Every key is always present. Evaluated for the calling user at the asAt of the response, so it cannot be filtered or sorted on. A client must also check currentUserCanDecide of the approval slot before it offers a decision. The endpoint for each operation checks its gates again. | 
 **href** | **str** | The specific Uniform Resource Identifier (URI) for this resource at the requested effective and asAt datetime. | [optional] 
 **version** | [**Version**](Version.md) |  | [optional] 
 **links** | [**List[Link]**](Link.md) |  | [optional] 
@@ -47,10 +48,11 @@ required_approvals: List[RecRequiredApproval] = # Replace with your value
 submissions: List[RecSubmission] = # Replace with your value
 decisions: List[RecApprovalDecision] = # Replace with your value
 previous_runs: List[RecSupersededRun] = # Replace with your value
+current_user_capabilities: Dict[str, RecCapability] = # Replace with your value
 href: Optional[StrictStr] = "example_href"
 version: Optional[Version] = None
 links: Optional[List[Link]] = None
-rec_result_set_instance = RecResultSet(rec_type=rec_type, external_rec_type_name=external_rec_type_name, custom_entity_type=custom_entity_type, rec_instance=rec_instance, run_number=run_number, run_as_at=run_as_at, execution=execution, dates_reconciled=dates_reconciled, result_counts=result_counts, review=review, approval_status=approval_status, required_approvals=required_approvals, submissions=submissions, decisions=decisions, previous_runs=previous_runs, href=href, version=version, links=links)
+rec_result_set_instance = RecResultSet(rec_type=rec_type, external_rec_type_name=external_rec_type_name, custom_entity_type=custom_entity_type, rec_instance=rec_instance, run_number=run_number, run_as_at=run_as_at, execution=execution, dates_reconciled=dates_reconciled, result_counts=result_counts, review=review, approval_status=approval_status, required_approvals=required_approvals, submissions=submissions, decisions=decisions, previous_runs=previous_runs, current_user_capabilities=current_user_capabilities, href=href, version=version, links=links)
 
 ```
 

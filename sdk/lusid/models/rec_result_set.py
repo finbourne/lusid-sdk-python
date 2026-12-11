@@ -24,6 +24,7 @@ from pydantic.v1 import BaseModel, StrictStr, StrictInt, StrictBool, StrictFloat
 from datetime import datetime
 from lusid.models.link import Link
 from lusid.models.rec_approval_decision import RecApprovalDecision
+from lusid.models.rec_capability import RecCapability
 from lusid.models.rec_dates_reconciled import RecDatesReconciled
 from lusid.models.rec_execution import RecExecution
 from lusid.models.rec_instance_summary import RecInstanceSummary
@@ -53,10 +54,11 @@ class RecResultSet(BaseModel):
     submissions: List[RecSubmission] = Field(description="An append-only log of review submissions. May be empty.")
     decisions: List[RecApprovalDecision] = Field(description="An append-only log of approver decisions. May be empty.")
     previous_runs: List[RecSupersededRun] = Field(description="Prior run snapshots, each frozen at the point of re-run. Populated only when includePreviousRuns is true.", alias="previousRuns")
+    current_user_capabilities: Dict[str, RecCapability] = Field(description="The approval operations that the calling user can try on the result set, keyed by name: submitForApproval and provideApprovalDecision. Every key is always present. Evaluated for the calling user at the asAt of the response, so it cannot be filtered or sorted on. A client must also check currentUserCanDecide of the approval slot before it offers a decision. The endpoint for each operation checks its gates again.", alias="currentUserCapabilities")
     href:  Optional[StrictStr] = Field(None,alias="href", description="The specific Uniform Resource Identifier (URI) for this resource at the requested effective and asAt datetime.") 
     version: Optional[Version] = None
     links: Optional[List[Link]] = None
-    __properties = ["recType", "externalRecTypeName", "customEntityType", "recInstance", "runNumber", "runAsAt", "execution", "datesReconciled", "resultCounts", "review", "approvalStatus", "requiredApprovals", "submissions", "decisions", "previousRuns", "href", "version", "links"]
+    __properties = ["recType", "externalRecTypeName", "customEntityType", "recInstance", "runNumber", "runAsAt", "execution", "datesReconciled", "resultCounts", "review", "approvalStatus", "requiredApprovals", "submissions", "decisions", "previousRuns", "currentUserCapabilities", "href", "version", "links"]
 
     class Config:
         """Pydantic configuration"""
@@ -133,6 +135,13 @@ class RecResultSet(BaseModel):
                 if _item:
                     _items.append(_item.to_dict())
             _dict['previousRuns'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each value in current_user_capabilities (dict)
+        _field_dict = {}
+        if self.current_user_capabilities:
+            for _key in self.current_user_capabilities:
+                if self.current_user_capabilities[_key]:
+                    _field_dict[_key] = self.current_user_capabilities[_key].to_dict()
+            _dict['currentUserCapabilities'] = _field_dict
         # override the default output from pydantic by calling `to_dict()` of version
         if self.version:
             _dict['version'] = self.version.to_dict()
@@ -190,6 +199,12 @@ class RecResultSet(BaseModel):
             "submissions": [RecSubmission.from_dict(_item) for _item in obj.get("submissions")] if obj.get("submissions") is not None else None,
             "decisions": [RecApprovalDecision.from_dict(_item) for _item in obj.get("decisions")] if obj.get("decisions") is not None else None,
             "previous_runs": [RecSupersededRun.from_dict(_item) for _item in obj.get("previousRuns")] if obj.get("previousRuns") is not None else None,
+            "current_user_capabilities": dict(
+                (_k, RecCapability.from_dict(_v))
+                for _k, _v in obj.get("currentUserCapabilities").items()
+            )
+            if obj.get("currentUserCapabilities") is not None
+            else None,
             "href": obj.get("href"),
             "version": Version.from_dict(obj.get("version")) if obj.get("version") is not None else None,
             "links": [Link.from_dict(_item) for _item in obj.get("links")] if obj.get("links") is not None else None

@@ -34,7 +34,8 @@ class CreateSequenceRequest(BaseModel):
     start: Optional[StrictInt] = Field(default=None, description="The start value of the sequence")
     cycle: Optional[StrictBool] = Field(default=None, description="Set to true to start the sequence over again when it reaches the end. Defaults to false if not provided.")
     pattern:  Optional[StrictStr] = Field(None,alias="pattern", description="The pattern to be used to generate next values in the sequence. Defaults to null if not provided.") 
-    __properties = ["code", "increment", "minValue", "maxValue", "start", "cycle", "pattern"]
+    purpose:  Optional[StrictStr] = Field(None,alias="purpose", description="What the values of the sequence are intended to be used for. The purpose is descriptive and does not restrict where the sequence can be used. Defaults to null if not provided. Available values: TransactionId, SettlementInstructionId, OrderId, BlockId, PlacementId, ExecutionId, AllocationId, PaymentInstructionId, PaymentRecordId.") 
+    __properties = ["code", "increment", "minValue", "maxValue", "start", "cycle", "pattern", "purpose"]
 
     class Config:
         """Pydantic configuration"""
@@ -93,6 +94,11 @@ class CreateSequenceRequest(BaseModel):
         if self.pattern is None and "pattern" in self.__fields_set__:
             _dict['pattern'] = None
 
+        # set to None if purpose (nullable) is None
+        # and __fields_set__ contains the field
+        if self.purpose is None and "purpose" in self.__fields_set__:
+            _dict['purpose'] = None
+
         return _dict
 
     @classmethod
@@ -111,7 +117,8 @@ class CreateSequenceRequest(BaseModel):
             "max_value": obj.get("maxValue"),
             "start": obj.get("start"),
             "cycle": obj.get("cycle"),
-            "pattern": obj.get("pattern")
+            "pattern": obj.get("pattern"),
+            "purpose": obj.get("purpose")
         })
         return _obj
 

@@ -28,7 +28,7 @@ class CoreDateTolerance(BaseModel):
     CoreDateTolerance
     """
     reference_side:  StrictStr = Field(...,alias="referenceSide", description="Reference side (source of truth). Available values: Left, Right.") 
-    interval:  StrictStr = Field(...,alias="interval", description="The allowed tolerance for date time core rule values, defined as an ISO Period.") 
+    interval:  StrictStr = Field(...,alias="interval", description="The allowed tolerance for date time core rule values. An ISO 8601 period of years, months, days, hours, minutes and seconds (P[n]Y[n]M[n]DT[n]H[n]M[n]S), e.g. P1D, P7D, PT12H or PT0.5S. Only the seconds can carry a fraction, to six places. Weeks are not supported: write P7D for P1W. Must be greater than zero, with no negative component. Evaluated in UTC, so P1D is exactly 24 hours.") 
     offset:  Optional[StrictStr] = Field(None,alias="offset", description="How the interval should be applied to the reference side value. Defaults to Either. Available values: Earlier, Later, Either.") 
     tolerance_type:  StrictStr = Field(...,alias="toleranceType", description="Polymorphic discriminator. Supported types: CoreStringCross, CoreAttributeOptionality, CoreDateTolerance, Numeric, CoreMatchingSet. Available values: CoreStringCross, CoreAttributeOptionality, CoreDateTolerance, Numeric, CoreMatchingSet.") 
     rule_name:  StrictStr = Field(...,alias="ruleName", description="The reference name of the rule that this tolerance relaxes.") 

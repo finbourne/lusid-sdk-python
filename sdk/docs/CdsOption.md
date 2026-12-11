@@ -17,6 +17,7 @@ Name | Type | Description | Notes
 **option_type** | **str** | The direction of the credit option: Payer or Receiver.                Supported string (enumeration) values are: [Payer, Receiver]. Available values: Payer, Receiver. | 
 **premium** | [**Premium**](Premium.md) |  | [optional] 
 **settlement_calendars** | **List[str]** | Holiday calendars for the maturity-to-settlement date calculation. | [optional] 
+**trading_conventions** | [**TradingConventions**](TradingConventions.md) |  | [optional] 
 **underlying** | [**MasteredInstrument**](MasteredInstrument.md) |  | [optional] 
 **underlying_version** | **datetime** | The AsAt timestamp of the underlying&#39;s definition at the time this option was written, pinning  lookups of the underlying&#39;s composition and terms independently of subsequent index rolls or re-upserts. | 
 **instrument_type** | **str** | Available values: QuotedSecurity, InterestRateSwap, FxForward, Future, ExoticInstrument, FxOption, CreditDefaultSwap, InterestRateSwaption, Bond, EquityOption, FixedLeg, FloatingLeg, BespokeCashFlowsLeg, Unknown, TermDeposit, ContractForDifference, EquitySwap, CashPerpetual, CapFloor, CashSettled, CdsIndex, Basket, FundingLeg, FxSwap, ForwardRateAgreement, SimpleInstrument, Repo, Equity, ExchangeTradedOption, ReferenceInstrument, ComplexBond, InflationLinkedBond, InflationSwap, SimpleCashFlowLoan, TotalReturnSwap, InflationLeg, FundShareClass, FlexibleLoan, UnsettledCash, Cash, MasteredInstrument, LoanFacility, FlexibleDeposit, FlexibleRepo, ToBeAnnounced, VolatilitySwap, ToBeAnnouncedOption, CommodityForward, BondOption, CdsOption, CommodityCalendarSwap, BondForward, PreferredShare, CapitalInterest, WholeLoanFacility, StripBond. | 
@@ -43,10 +44,11 @@ option_settlement_date: Optional[datetime] = # Replace with your value
 option_type: StrictStr = "example_option_type"
 premium: Optional[Premium] = None
 settlement_calendars: Optional[List[StrictStr]] = # Replace with your value
+trading_conventions: Optional[TradingConventions] = # Replace with your value
 underlying: Optional[MasteredInstrument] = None
 underlying_version: datetime = # Replace with your value
 instrument_type: StrictStr = "example_instrument_type"
-cds_option_instance = CdsOption(start_date=start_date, dom_ccy=dom_ccy, strike=strike, business_day_convention=business_day_convention, delivery_days=delivery_days, delivery_type=delivery_type, exercise_type=exercise_type, notional=notional, option_maturity_date=option_maturity_date, option_settlement_date=option_settlement_date, option_type=option_type, premium=premium, settlement_calendars=settlement_calendars, underlying=underlying, underlying_version=underlying_version, instrument_type=instrument_type)
+cds_option_instance = CdsOption(start_date=start_date, dom_ccy=dom_ccy, strike=strike, business_day_convention=business_day_convention, delivery_days=delivery_days, delivery_type=delivery_type, exercise_type=exercise_type, notional=notional, option_maturity_date=option_maturity_date, option_settlement_date=option_settlement_date, option_type=option_type, premium=premium, settlement_calendars=settlement_calendars, trading_conventions=trading_conventions, underlying=underlying, underlying_version=underlying_version, instrument_type=instrument_type)
 
 ```
 

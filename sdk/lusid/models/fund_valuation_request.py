@@ -22,6 +22,7 @@ from typing import List, Dict, Optional, Any, Union, TYPE_CHECKING
 from typing_extensions import Annotated
 from pydantic.v1 import BaseModel, StrictStr, StrictInt, StrictBool, StrictFloat, StrictBytes, Field, validator, ValidationError, conlist, constr
 from datetime import datetime
+from lusid.models.additional_recipe_reference import AdditionalRecipeReference
 from lusid.models.aggregate_spec import AggregateSpec
 from lusid.models.fund_valuation_schedule import FundValuationSchedule
 from lusid.models.market_data_overrides import MarketDataOverrides
@@ -46,7 +47,9 @@ class FundValuationRequest(BaseModel):
     market_data_overrides: Optional[MarketDataOverrides] = Field(default=None, alias="marketDataOverrides")
     corporate_action_source_id: Optional[ResourceId] = Field(default=None, alias="corporateActionSourceId")
     recipe_id: Optional[ResourceId] = Field(default=None, alias="recipeId")
-    __properties = ["asAt", "metrics", "groupBy", "filters", "sort", "equipWithSubtotals", "returnResultAsExpandedTypes", "includeOrderFlow", "fundValuationSchedule", "marketDataOverrides", "corporateActionSourceId", "recipeId"]
+    additional_recipes: Optional[List[AdditionalRecipeReference]] = Field(default=None, description="Further recipes to value the same request under, each returned as one block of additionalResults as if it were the NAV type's recipe. Early access: off unless enabled for the client.  Each block keeps the NAV type's portfolios, timeline, closed period, pricing basis and notional dealing cost table. Not supported in audit mode.", alias="additionalRecipes")
+    use_nav_type_additional_recipes: Optional[StrictBool] = Field(default=None, description="Also value under the additional recipes stored on the NAV type. A NAV type cannot store them yet, so this has no effect today.", alias="useNavTypeAdditionalRecipes")
+    __properties = ["asAt", "metrics", "groupBy", "filters", "sort", "equipWithSubtotals", "returnResultAsExpandedTypes", "includeOrderFlow", "fundValuationSchedule", "marketDataOverrides", "corporateActionSourceId", "recipeId", "additionalRecipes", "useNavTypeAdditionalRecipes"]
 
     class Config:
         """Pydantic configuration"""
@@ -116,6 +119,13 @@ class FundValuationRequest(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of recipe_id
         if self.recipe_id:
             _dict['recipeId'] = self.recipe_id.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of each item in additional_recipes (list)
+        _items = []
+        if self.additional_recipes:
+            for _item in self.additional_recipes:
+                if _item:
+                    _items.append(_item.to_dict())
+            _dict['additionalRecipes'] = _items
         # set to None if as_at (nullable) is None
         # and __fields_set__ contains the field
         if self.as_at is None and "as_at" in self.__fields_set__:
@@ -135,6 +145,11 @@ class FundValuationRequest(BaseModel):
         # and __fields_set__ contains the field
         if self.sort is None and "sort" in self.__fields_set__:
             _dict['sort'] = None
+
+        # set to None if additional_recipes (nullable) is None
+        # and __fields_set__ contains the field
+        if self.additional_recipes is None and "additional_recipes" in self.__fields_set__:
+            _dict['additionalRecipes'] = None
 
         return _dict
 
@@ -159,7 +174,9 @@ class FundValuationRequest(BaseModel):
             "fund_valuation_schedule": FundValuationSchedule.from_dict(obj.get("fundValuationSchedule")) if obj.get("fundValuationSchedule") is not None else None,
             "market_data_overrides": MarketDataOverrides.from_dict(obj.get("marketDataOverrides")) if obj.get("marketDataOverrides") is not None else None,
             "corporate_action_source_id": ResourceId.from_dict(obj.get("corporateActionSourceId")) if obj.get("corporateActionSourceId") is not None else None,
-            "recipe_id": ResourceId.from_dict(obj.get("recipeId")) if obj.get("recipeId") is not None else None
+            "recipe_id": ResourceId.from_dict(obj.get("recipeId")) if obj.get("recipeId") is not None else None,
+            "additional_recipes": [AdditionalRecipeReference.from_dict(_item) for _item in obj.get("additionalRecipes")] if obj.get("additionalRecipes") is not None else None,
+            "use_nav_type_additional_recipes": obj.get("useNavTypeAdditionalRecipes")
         })
         return _obj
 

@@ -29,11 +29,11 @@ class SinglePriceDealing(BaseModel):
     """
     dealing_price: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The price subscriptions and redemptions deal at, rounded as the share class unit price is. Absent when the class has no units in issue.", alias="dealingPrice")
     swung: StrictBool = Field(description="Whether the dealing price moved away from its baseline.")
-    swing_direction:  Optional[StrictStr] = Field(None,alias="swingDirection", description="Offer when a net inflow swung the price up, Bid when a net outflow swung it down. Absent when the price did not swing.") 
+    swing_direction:  Optional[StrictStr] = Field(None,alias="swingDirection", description="Offer when a net inflow swung the price up, Bid when a net outflow swung it down. Absent when the price did not swing, and when it moved from a Bid or Offer baseline to the mid.") 
     swing_from:  Optional[StrictStr] = Field(None,alias="swingFrom", description="The baseline the price swung away from. Absent when it did not swing.") 
-    per_valuation_source:  Optional[StrictStr] = Field(None,alias="perValuationSource", description="Bid or Offer when the dealing price is that side's share class price read as published, from a Bid or Offer baseline or a Market swing. Absent when the price is the mid or a stored spread was applied to it.") 
+    per_valuation_source:  Optional[StrictStr] = Field(None,alias="perValuationSource", description="Bid or Offer when the dealing price is that side's share class price read as published, from a Bid or Offer baseline or a Market swing. Mid when the price moved from a Bid or Offer baseline to the struck mid. Absent when the price is the mid of a Mid baseline or a stored spread was applied to it.") 
     spread_bps: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The stored spread applied, in basis points. Absent when the price did not swing or swung to a market price.", alias="spreadBps")
-    per_valuation_includes_ndc: Optional[StrictBool] = Field(default=None, description="Whether the Bid or Offer price in perValuationSource was read including notional dealing costs. Absent when perValuationSource is.", alias="perValuationIncludesNdc")
+    per_valuation_includes_ndc: Optional[StrictBool] = Field(default=None, description="Whether the Bid or Offer price in perValuationSource was read including notional dealing costs. Absent when perValuationSource is absent or Mid.", alias="perValuationIncludesNdc")
     __properties = ["dealingPrice", "swung", "swingDirection", "swingFrom", "perValuationSource", "spreadBps", "perValuationIncludesNdc"]
 
     class Config:

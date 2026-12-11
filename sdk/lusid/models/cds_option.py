@@ -25,6 +25,7 @@ from datetime import datetime
 from lusid.models.lusid_instrument import LusidInstrument
 from lusid.models.mastered_instrument import MasteredInstrument
 from lusid.models.premium import Premium
+from lusid.models.trading_conventions import TradingConventions
 
 class CdsOption(LusidInstrument):
     """
@@ -43,11 +44,12 @@ class CdsOption(LusidInstrument):
     option_type:  StrictStr = Field(...,alias="optionType", description="The direction of the credit option: Payer or Receiver.                Supported string (enumeration) values are: [Payer, Receiver]. Available values: Payer, Receiver.") 
     premium: Optional[Premium] = None
     settlement_calendars: Optional[List[StrictStr]] = Field(default=None, description="Holiday calendars for the maturity-to-settlement date calculation.", alias="settlementCalendars")
+    trading_conventions: Optional[TradingConventions] = Field(default=None, alias="tradingConventions")
     underlying: Optional[MasteredInstrument] = None
     underlying_version: datetime = Field(description="The AsAt timestamp of the underlying's definition at the time this option was written, pinning  lookups of the underlying's composition and terms independently of subsequent index rolls or re-upserts.", alias="underlyingVersion")
     instrument_type:  StrictStr = Field(...,alias="instrumentType", description="Available values: QuotedSecurity, InterestRateSwap, FxForward, Future, ExoticInstrument, FxOption, CreditDefaultSwap, InterestRateSwaption, Bond, EquityOption, FixedLeg, FloatingLeg, BespokeCashFlowsLeg, Unknown, TermDeposit, ContractForDifference, EquitySwap, CashPerpetual, CapFloor, CashSettled, CdsIndex, Basket, FundingLeg, FxSwap, ForwardRateAgreement, SimpleInstrument, Repo, Equity, ExchangeTradedOption, ReferenceInstrument, ComplexBond, InflationLinkedBond, InflationSwap, SimpleCashFlowLoan, TotalReturnSwap, InflationLeg, FundShareClass, FlexibleLoan, UnsettledCash, Cash, MasteredInstrument, LoanFacility, FlexibleDeposit, FlexibleRepo, ToBeAnnounced, VolatilitySwap, ToBeAnnouncedOption, CommodityForward, BondOption, CdsOption, CommodityCalendarSwap, BondForward, PreferredShare, CapitalInterest, WholeLoanFacility, StripBond.") 
     additional_properties: Dict[str, Any] = {}
-    __properties = ["instrumentType", "startDate", "domCcy", "strike", "businessDayConvention", "deliveryDays", "deliveryType", "exerciseType", "notional", "optionMaturityDate", "optionSettlementDate", "optionType", "premium", "settlementCalendars", "underlying", "underlyingVersion"]
+    __properties = ["instrumentType", "startDate", "domCcy", "strike", "businessDayConvention", "deliveryDays", "deliveryType", "exerciseType", "notional", "optionMaturityDate", "optionSettlementDate", "optionType", "premium", "settlementCalendars", "tradingConventions", "underlying", "underlyingVersion"]
 
     @validator('instrument_type')
     def instrument_type_validate_enum(cls, value):
@@ -103,6 +105,9 @@ class CdsOption(LusidInstrument):
         # override the default output from pydantic by calling `to_dict()` of premium
         if self.premium:
             _dict['premium'] = self.premium.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of trading_conventions
+        if self.trading_conventions:
+            _dict['tradingConventions'] = self.trading_conventions.to_dict()
         # override the default output from pydantic by calling `to_dict()` of underlying
         if self.underlying:
             _dict['underlying'] = self.underlying.to_dict()
@@ -157,6 +162,7 @@ class CdsOption(LusidInstrument):
             "option_type": obj.get("optionType"),
             "premium": Premium.from_dict(obj.get("premium")) if obj.get("premium") is not None else None,
             "settlement_calendars": obj.get("settlementCalendars"),
+            "trading_conventions": TradingConventions.from_dict(obj.get("tradingConventions")) if obj.get("tradingConventions") is not None else None,
             "underlying": MasteredInstrument.from_dict(obj.get("underlying")) if obj.get("underlying") is not None else None,
             "underlying_version": obj.get("underlyingVersion")
         })

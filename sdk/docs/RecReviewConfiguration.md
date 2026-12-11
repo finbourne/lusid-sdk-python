@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 **open_exceptions** | [**RecReviewRequirementRule**](RecReviewRequirementRule.md) |  | [optional] 
 **closed_exceptions** | [**RecReviewRequirementRule**](RecReviewRequirementRule.md) |  | [optional] 
 **matches** | [**RecReviewRequirementRule**](RecReviewRequirementRule.md) |  | [optional] 
+**previous_instances** | [**RecReviewPreviousInstances**](RecReviewPreviousInstances.md) |  | [optional] 
 **required_approvals** | [**List[RecReviewRequiredApproval]**](RecReviewRequiredApproval.md) | The approvals a submitted review has to collect. All are required and may be given in any order, and no user may give more than one of them. Empty means no approvals are required and the reviewer self-approves on submission. | [optional] 
 ## Example
 
@@ -20,8 +21,9 @@ from datetime import datetime
 open_exceptions: Optional[RecReviewRequirementRule] = # Replace with your value
 closed_exceptions: Optional[RecReviewRequirementRule] = # Replace with your value
 matches: Optional[RecReviewRequirementRule] = None
+previous_instances: Optional[RecReviewPreviousInstances] = # Replace with your value
 required_approvals: Optional[List[RecReviewRequiredApproval]] = # Replace with your value
-rec_review_configuration_instance = RecReviewConfiguration(open_exceptions=open_exceptions, closed_exceptions=closed_exceptions, matches=matches, required_approvals=required_approvals)
+rec_review_configuration_instance = RecReviewConfiguration(open_exceptions=open_exceptions, closed_exceptions=closed_exceptions, matches=matches, previous_instances=previous_instances, required_approvals=required_approvals)
 
 ```
 
