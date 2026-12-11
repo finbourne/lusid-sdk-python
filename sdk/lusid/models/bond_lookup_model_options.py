@@ -34,9 +34,10 @@ class BondLookupModelOptions(ModelOptions):
     spread_term_structure: Optional[StrictBool] = Field(default=None, description="In spread-anchored mode with a credit-spread curve (a served CreditSpreadCurve, or the curve the  risk engine builds from the ZSpread quote), discount each cash flow at the curve's level on its own  payment date instead of discounting every flow at the level at maturity. Pointwise and bucketed  Risk/Credit ladders then split CS01 by cash flow, and the curve built from a quote carries one pillar  per remaining payment date. The price is unchanged on a flat curve (and so on any curve built from a  quote) but not on a sloped served curve.  Defaults to false - the level at maturity - when not supplied.", alias="spreadTermStructure")
     workout:  Optional[StrictStr] = Field(None,alias="workout", description="The redemption date a ComplexBond is struck to.                Supported string (enumeration) values are: [Maturity, NextCall, NextReset, ExpectedMaturity].  Defaults to Maturity - the bond's flows to final maturity - when not supplied.                NextCall: the spread-anchored valuation (and so every Risk/Rates and Risk/Credit bump of it), the  anchor solved from the price, and the z-spread family (Analytic/ZSpread, SpreadDuration, CS01,  CS01/Central) discount the flows the bond pays if redeemed at its next call: no flow after the call,  the principal outstanding on the call date repaid at the call strike. The looked-up PV is unchanged,  and Valuation/Diagnostics/Model/PricingHorizon reports the call date. A bond with no live call is  struck to maturity; a shape the workout truncation refuses fails by name.                NextReset: a floater is struck the same way to the accrual start of its next floating coupon, repaid  at par, and PricingHorizon reports the reset date. A fixed bond, or a floater past its last reset, is  struck to maturity.                ExpectedMaturity: an amortising bond, an asset-backed pool in particular, is struck to the  weighted-average life of its principal flows after the valuation date rounded to the nearest payment  date: the scheduled and projected paydowns are kept to that date and the balance outstanding there is  repaid at par. The paydowns of an asset-backed pool follow its pool factors and constant prepayment  rate, so the date agrees with the WeightedAverageLife analytic, and PricingHorizon reports it. A bullet,  or a bond whose expected maturity is its final payment date, is struck to maturity.") 
     set_accrued_zero_if_priced_dirty: Optional[StrictBool] = Field(default=None, description="When true, and the instrument's TradingConventions.PriceQuotationType is Dirty, the instrument's price  quote is read as a dirty price and accrued interest is reported as 0. Accrued interest is not calculated,  and rate fixings needed only for the accrual are not requested. Transactions calculated with this recipe  also see accrued as 0. Cashflows and instrument events are not affected. Applies to Bond, ComplexBond  and InflationLinkedBond. Defaults to false.  Cannot be combined with SpreadAnchoredRisk.", alias="setAccruedZeroIfPricedDirty")
+    project_unfixed_cash_flows: Optional[StrictBool] = Field(default=None, description="When true, a floating ComplexBond's unfixed coupons are reported projected off the index projection curve,  or the discounting curve when the recipe resolves none, as the yield, duration and z-spread analytics project  them, instead of the last fixing carried flat. This applies to every floating index: an IBOR or RFR coupon is  projected as its forward, and a swap-rate (CMS) coupon as the forward par swap rate when its index convention  carries the swap's fixed leg.  Affects GetPortfolioCashFlows, GetPortfolioCashLadder, GetPortfolioCashStatement and GetBucketedCashFlows only.  GetUpsertableCashFlows, instrument events, and any transactions generated or booked from them keep the last  fixing carried flat.  Defaults to false - the last fixing carried flat - when not supplied.", alias="projectUnfixedCashFlows")
     model_options_type:  StrictStr = Field(...,alias="modelOptionsType", description="Available values: Invalid, OpaqueModelOptions, EmptyModelOptions, IndexModelOptions, FxForwardModelOptions, FundingLegModelOptions, EquityModelOptions, CdsModelOptions, FlexibleLoanPricerOptions, HullWhiteModelOptions, BondLookupModelOptions, BondForwardModelOptions, SimpleModelOptions, StripBondModelOptions.") 
     additional_properties: Dict[str, Any] = {}
-    __properties = ["modelOptionsType", "spreadAnchoredRisk", "cs01BumpWidth", "spreadAnchorSource", "spreadTermStructure", "workout", "setAccruedZeroIfPricedDirty"]
+    __properties = ["modelOptionsType", "spreadAnchoredRisk", "cs01BumpWidth", "spreadAnchorSource", "spreadTermStructure", "workout", "setAccruedZeroIfPricedDirty", "projectUnfixedCashFlows"]
 
     @validator('model_options_type')
     def model_options_type_validate_enum(cls, value):
@@ -119,6 +120,11 @@ class BondLookupModelOptions(ModelOptions):
         if self.set_accrued_zero_if_priced_dirty is None and "set_accrued_zero_if_priced_dirty" in self.__fields_set__:
             _dict['setAccruedZeroIfPricedDirty'] = None
 
+        # set to None if project_unfixed_cash_flows (nullable) is None
+        # and __fields_set__ contains the field
+        if self.project_unfixed_cash_flows is None and "project_unfixed_cash_flows" in self.__fields_set__:
+            _dict['projectUnfixedCashFlows'] = None
+
         return _dict
 
     @classmethod
@@ -137,7 +143,8 @@ class BondLookupModelOptions(ModelOptions):
             "spread_anchor_source": obj.get("spreadAnchorSource"),
             "spread_term_structure": obj.get("spreadTermStructure"),
             "workout": obj.get("workout"),
-            "set_accrued_zero_if_priced_dirty": obj.get("setAccruedZeroIfPricedDirty")
+            "set_accrued_zero_if_priced_dirty": obj.get("setAccruedZeroIfPricedDirty"),
+            "project_unfixed_cash_flows": obj.get("projectUnfixedCashFlows")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

@@ -2126,6 +2126,7 @@ Class | Method | HTTP request | Description
  - [MbsCouponEvent](docs/MbsCouponEvent.md)
  - [MbsInterestDeferralEvent](docs/MbsInterestDeferralEvent.md)
  - [MbsInterestShortfallEvent](docs/MbsInterestShortfallEvent.md)
+ - [MbsMaturityEvent](docs/MbsMaturityEvent.md)
  - [MbsPrincipalEvent](docs/MbsPrincipalEvent.md)
  - [MbsPrincipalWriteOffEvent](docs/MbsPrincipalWriteOffEvent.md)
  - [MdkrGroupShiftDefinition](docs/MdkrGroupShiftDefinition.md)

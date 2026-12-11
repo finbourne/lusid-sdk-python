@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **transaction_class** | **str** |  | 
 **transaction_role** | **str** | Available values: None, LongLonger, LongShorter, ShortShorter, Shorter, ShortLonger, Longer, AllRoles. | 
 **is_default** | **bool** |  | [optional] 
+**name** | **str** |  | [optional] 
 ## Example
 
 ```python
@@ -23,7 +24,8 @@ transaction_class: StrictStr = "example_transaction_class"
 transaction_role: StrictStr = "example_transaction_role"
 is_default: Optional[StrictBool] = # Replace with your value
 is_default:Optional[StrictBool] = None
-set_transaction_configuration_alias_instance = SetTransactionConfigurationAlias(type=type, description=description, transaction_class=transaction_class, transaction_role=transaction_role, is_default=is_default)
+name: Optional[StrictStr] = "example_name"
+set_transaction_configuration_alias_instance = SetTransactionConfigurationAlias(type=type, description=description, transaction_class=transaction_class, transaction_role=transaction_role, is_default=is_default, name=name)
 
 ```
 

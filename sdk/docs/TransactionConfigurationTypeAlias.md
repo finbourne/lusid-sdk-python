@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **source** | **str** | Used to group a set of transaction types | [optional] 
 **transaction_roles** | **str** | Transactions role within a class. E.g. Increase a long position. Available values: None, LongLonger, LongShorter, ShortShorter, Shorter, ShortLonger, Longer, AllRoles. | 
 **is_default** | **bool** | IsDefault is a flag that denotes the default alias for a source. There can only be, at most, one per source. | [optional] 
+**name** | **str** | An optional readable name for the transaction type. | [optional] 
 ## Example
 
 ```python
@@ -27,7 +28,8 @@ source: Optional[StrictStr] = "example_source"
 transaction_roles: StrictStr = "example_transaction_roles"
 is_default: Optional[StrictBool] = # Replace with your value
 is_default:Optional[StrictBool] = None
-transaction_configuration_type_alias_instance = TransactionConfigurationTypeAlias(type=type, description=description, transaction_class=transaction_class, transaction_group=transaction_group, source=source, transaction_roles=transaction_roles, is_default=is_default)
+name: Optional[StrictStr] = "example_name"
+transaction_configuration_type_alias_instance = TransactionConfigurationTypeAlias(type=type, description=description, transaction_class=transaction_class, transaction_group=transaction_group, source=source, transaction_roles=transaction_roles, is_default=is_default, name=name)
 
 ```
 

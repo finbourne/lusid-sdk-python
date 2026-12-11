@@ -30,8 +30,8 @@ class CollateralInstrument(BaseModel):
     """
     units: Union[StrictFloat, StrictInt] = Field(description="The amount of the instrument in the basket for this repurchase agreement.")
     instrument: MasteredInstrument
-    collateral_start_date: Optional[datetime] = Field(default=None, description="The date from which the instrument is held as collateral for this repurchase agreement.  Read only: an instrument upsert cannot set or change it. An existing value must be sent back unchanged.  When not set, the instrument is held from the StartDate of the FlexibleRepo.", alias="collateralStartDate")
-    collateral_end_date: Optional[datetime] = Field(default=None, description="The date on which the instrument stops being held as collateral for this repurchase agreement.  Read only: an instrument upsert cannot set or change it. An existing value must be sent back unchanged.  When not set, the instrument is held until the MaturityDate of the FlexibleRepo.", alias="collateralEndDate")
+    collateral_start_date: Optional[datetime] = Field(default=None, description="Deprecated. The date from which the instrument is held as collateral for this repurchase agreement. Not read:  the collateral timeline is derived from the FlexibleRepoCollateralSubstitutionEvents stored against the repo.", alias="collateralStartDate")
+    collateral_end_date: Optional[datetime] = Field(default=None, description="Deprecated. The date on which the instrument stops being held as collateral for this repurchase agreement. Not  read: the collateral timeline is derived from the FlexibleRepoCollateralSubstitutionEvents stored against the  repo.", alias="collateralEndDate")
     __properties = ["units", "instrument", "collateralStartDate", "collateralEndDate"]
 
     class Config:

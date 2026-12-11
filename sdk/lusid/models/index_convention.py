@@ -33,9 +33,11 @@ class IndexConvention(BaseModel):
     day_count_convention:  StrictStr = Field(...,alias="dayCountConvention", description="when calculating the fraction of a year between two dates, what convention is used to represent the number of days in a year  and difference between them.  For more information on day counts, see [Day count conventions supported by LUSID](https://support.lusid.com/docs/day-count-conventions-supported-by-lusid)                Supported string (enumeration) values are: [Actual360, Act360, MoneyMarket, Actual365, Act365, Thirty360, ThirtyU360, Bond, ThirtyE360, EuroBond, ActualActual, ActAct, ActActIsda, ActActIcma, ActActIsma, OneOne, Act364, Act365F, Act365L, Act365_25, Act252, Bus252, NL360, NL365].") 
     currency:  StrictStr = Field(...,alias="currency", description="Currency of the index convention.") 
     index_name:  Optional[StrictStr] = Field(None,alias="indexName", description="The name of the index for which this represents the conventions of.  For instance, \"SOFR\", \"LIBOR\", \"EURIBOR\", etc.  Defaults to \"INDEX\" if not specified.") 
+    swap_fixed_leg_payment_tenor:  Optional[StrictStr] = Field(None,alias="swapFixedLegPaymentTenor", description="For a swap-rate (CMS) index, such as EURIBOR ICE Swap Rate, the payment tenor of the fixed leg of the swap  whose par rate the index quotes, e.g. \"1Y\". When both this and SwapFixedLegDayCountConvention are set, unfixed  fixings of the index are projected as the forward par swap rate of PaymentTenor, rather than as a simple forward  rate over PaymentTenor. Optional: omit for any other index.  Defaults to null - not a swap-rate index - when not supplied.                For more information on tenors, see [Specifying tenors in LUSID](https://support.lusid.com/docs/specifying-tenors-in-lusid)") 
+    swap_fixed_leg_day_count_convention:  Optional[StrictStr] = Field(None,alias="swapFixedLegDayCountConvention", description="For a swap-rate (CMS) index, the day count convention of the fixed leg of the swap whose par rate the index  quotes, e.g. \"ThirtyE360Isda\". See SwapFixedLegPaymentTenor. Optional: omit for any other index.  Defaults to null - not a swap-rate index - when not supplied.                Supported string (enumeration) values are: [Actual360, Act360, MoneyMarket, Actual365, Act365, Thirty360, ThirtyU360, Bond, ThirtyE360, EuroBond, ActualActual, ActAct, ActActIsda, ActActIcma, ActActIsma, OneOne, Act364, Act365F, Act365L, Act365_25, Act252, Bus252, NL360, NL365, ActActAFB, Act365Cad, ThirtyActIsda, Thirty365Isda, ThirtyEActIsda, ThirtyE360Isda, ThirtyE365Isda, ThirtyU360EOM].") 
     scope:  Optional[StrictStr] = Field(None,alias="scope", description="The scope used when updating or inserting the convention.") 
     code:  Optional[StrictStr] = Field(None,alias="code", description="The code of the convention.") 
-    __properties = ["fixingReference", "publicationDayLag", "paymentTenor", "dayCountConvention", "currency", "indexName", "scope", "code"]
+    __properties = ["fixingReference", "publicationDayLag", "paymentTenor", "dayCountConvention", "currency", "indexName", "swapFixedLegPaymentTenor", "swapFixedLegDayCountConvention", "scope", "code"]
 
     class Config:
         """Pydantic configuration"""
@@ -74,6 +76,16 @@ class IndexConvention(BaseModel):
         if self.index_name is None and "index_name" in self.__fields_set__:
             _dict['indexName'] = None
 
+        # set to None if swap_fixed_leg_payment_tenor (nullable) is None
+        # and __fields_set__ contains the field
+        if self.swap_fixed_leg_payment_tenor is None and "swap_fixed_leg_payment_tenor" in self.__fields_set__:
+            _dict['swapFixedLegPaymentTenor'] = None
+
+        # set to None if swap_fixed_leg_day_count_convention (nullable) is None
+        # and __fields_set__ contains the field
+        if self.swap_fixed_leg_day_count_convention is None and "swap_fixed_leg_day_count_convention" in self.__fields_set__:
+            _dict['swapFixedLegDayCountConvention'] = None
+
         # set to None if scope (nullable) is None
         # and __fields_set__ contains the field
         if self.scope is None and "scope" in self.__fields_set__:
@@ -102,6 +114,8 @@ class IndexConvention(BaseModel):
             "day_count_convention": obj.get("dayCountConvention"),
             "currency": obj.get("currency"),
             "index_name": obj.get("indexName"),
+            "swap_fixed_leg_payment_tenor": obj.get("swapFixedLegPaymentTenor"),
+            "swap_fixed_leg_day_count_convention": obj.get("swapFixedLegDayCountConvention"),
             "scope": obj.get("scope"),
             "code": obj.get("code")
         })

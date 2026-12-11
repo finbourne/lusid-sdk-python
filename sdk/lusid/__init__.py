@@ -1232,6 +1232,7 @@ from lusid.models.maturity_event import MaturityEvent
 from lusid.models.mbs_coupon_event import MbsCouponEvent
 from lusid.models.mbs_interest_deferral_event import MbsInterestDeferralEvent
 from lusid.models.mbs_interest_shortfall_event import MbsInterestShortfallEvent
+from lusid.models.mbs_maturity_event import MbsMaturityEvent
 from lusid.models.mbs_principal_event import MbsPrincipalEvent
 from lusid.models.mbs_principal_write_off_event import MbsPrincipalWriteOffEvent
 from lusid.models.mdkr_group_shift_definition import MdkrGroupShiftDefinition
@@ -3668,6 +3669,7 @@ __all__ = [
     "MbsCouponEvent",
     "MbsInterestDeferralEvent",
     "MbsInterestShortfallEvent",
+    "MbsMaturityEvent",
     "MbsPrincipalEvent",
     "MbsPrincipalWriteOffEvent",
     "MdkrGroupShiftDefinition",

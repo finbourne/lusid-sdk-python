@@ -32,7 +32,8 @@ class SetTransactionConfigurationAlias(BaseModel):
     transaction_class:  StrictStr = Field(...,alias="transactionClass") 
     transaction_role:  StrictStr = Field(...,alias="transactionRole", description="Available values: None, LongLonger, LongShorter, ShortShorter, Shorter, ShortLonger, Longer, AllRoles.") 
     is_default: Optional[StrictBool] = Field(default=None, alias="isDefault")
-    __properties = ["type", "description", "transactionClass", "transactionRole", "isDefault"]
+    name:  Optional[StrictStr] = Field(None,alias="name") 
+    __properties = ["type", "description", "transactionClass", "transactionRole", "isDefault", "name"]
 
     class Config:
         """Pydantic configuration"""
@@ -66,6 +67,11 @@ class SetTransactionConfigurationAlias(BaseModel):
                           exclude={
                           },
                           exclude_none=True)
+        # set to None if name (nullable) is None
+        # and __fields_set__ contains the field
+        if self.name is None and "name" in self.__fields_set__:
+            _dict['name'] = None
+
         return _dict
 
     @classmethod
@@ -82,7 +88,8 @@ class SetTransactionConfigurationAlias(BaseModel):
             "description": obj.get("description"),
             "transaction_class": obj.get("transactionClass"),
             "transaction_role": obj.get("transactionRole"),
-            "is_default": obj.get("isDefault")
+            "is_default": obj.get("isDefault"),
+            "name": obj.get("name")
         })
         return _obj
 

@@ -32,7 +32,8 @@ class TransactionTypeAlias(BaseModel):
     transaction_class:  StrictStr = Field(...,alias="transactionClass", description="Relates types of a similar class. E.g. Buy/Sell, StockIn/StockOut") 
     transaction_roles:  StrictStr = Field(...,alias="transactionRoles", description="Transactions role within a class. E.g. Increase a long position. Available values: None, LongLonger, LongShorter, ShortShorter, Shorter, ShortLonger, Longer, AllRoles.") 
     is_default: Optional[StrictBool] = Field(default=None, description="IsDefault is a flag that denotes the default alias for a source. There can only be, at most, one per source.", alias="isDefault")
-    __properties = ["type", "description", "transactionClass", "transactionRoles", "isDefault"]
+    name:  Optional[StrictStr] = Field(None,alias="name", description="An optional readable name for the transaction type.") 
+    __properties = ["type", "description", "transactionClass", "transactionRoles", "isDefault", "name"]
 
     class Config:
         """Pydantic configuration"""
@@ -66,6 +67,11 @@ class TransactionTypeAlias(BaseModel):
                           exclude={
                           },
                           exclude_none=True)
+        # set to None if name (nullable) is None
+        # and __fields_set__ contains the field
+        if self.name is None and "name" in self.__fields_set__:
+            _dict['name'] = None
+
         return _dict
 
     @classmethod
@@ -82,7 +88,8 @@ class TransactionTypeAlias(BaseModel):
             "description": obj.get("description"),
             "transaction_class": obj.get("transactionClass"),
             "transaction_roles": obj.get("transactionRoles"),
-            "is_default": obj.get("isDefault")
+            "is_default": obj.get("isDefault"),
+            "name": obj.get("name")
         })
         return _obj
 
