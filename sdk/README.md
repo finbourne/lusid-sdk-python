@@ -3316,6 +3316,8 @@ Class | Method | HTTP request | Description
  - [WithholdingTaxAlternativeMatch](docs/WithholdingTaxAlternativeMatch.md)
  - [WithholdingTaxClaim](docs/WithholdingTaxClaim.md)
  - [WithholdingTaxClaimDeadline](docs/WithholdingTaxClaimDeadline.md)
+ - [WithholdingTaxClaimFutureBooking](docs/WithholdingTaxClaimFutureBooking.md)
+ - [WithholdingTaxClaimPart](docs/WithholdingTaxClaimPart.md)
  - [WithholdingTaxConfiguration](docs/WithholdingTaxConfiguration.md)
  - [WithholdingTaxDataset](docs/WithholdingTaxDataset.md)
  - [WithholdingTaxDatasetDefinitions](docs/WithholdingTaxDatasetDefinitions.md)

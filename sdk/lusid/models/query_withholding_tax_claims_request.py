@@ -29,7 +29,7 @@ class QueryWithholdingTaxClaimsRequest(BaseModel):
     QueryWithholdingTaxClaimsRequest
     """
     portfolio_entity_ids: List[PortfolioEntityId] = Field(description="The portfolios and portfolio groups to list claims for. The request is refused if the caller may not read one of them, or one of their sub-holding keys.", alias="portfolioEntityIds")
-    trade_date_from:  Optional[StrictStr] = Field(None,alias="tradeDateFrom", description="The earliest dividend trade date to list claims for, as a datetime or cut label. Defaults to the claims of every dividend up to tradeDateTo.") 
+    trade_date_from:  Optional[StrictStr] = Field(None,alias="tradeDateFrom", description="The earliest dividend trade date to list closed claims for, as a datetime or cut label. A claim that still owes money or holds cash at the effective datetime is listed even when its trade date is earlier. Defaults to the claims of every dividend up to tradeDateTo.") 
     trade_date_to:  Optional[StrictStr] = Field(None,alias="tradeDateTo", description="The latest dividend trade date to list claims for, as a datetime or cut label. Defaults to the effective datetime, and a later date also lists up to the effective datetime.") 
     effective_at:  Optional[StrictStr] = Field(None,alias="effectiveAt", description="The effective datetime or cut label of the list. Each claim shows what was received and written off up to this datetime, and its age at this datetime. Defaults to the current LUSID system datetime.") 
     __properties = ["portfolioEntityIds", "tradeDateFrom", "tradeDateTo", "effectiveAt"]

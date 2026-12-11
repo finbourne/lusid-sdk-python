@@ -22,40 +22,41 @@ from typing import List, Dict, Optional, Any, Union, TYPE_CHECKING
 from typing_extensions import Annotated
 from pydantic.v1 import BaseModel, StrictStr, StrictInt, StrictBool, StrictFloat, StrictBytes, Field, validator, ValidationError, conlist, constr
 from datetime import datetime
-from lusid.models.perpetual_property import PerpetualProperty
 from lusid.models.resource_id import ResourceId
+from lusid.models.withholding_tax_claim_future_booking import WithholdingTaxClaimFutureBooking
+from lusid.models.withholding_tax_claim_part import WithholdingTaxClaimPart
 
 class WithholdingTaxClaim(BaseModel):
     """
     WithholdingTaxClaim
     """
-    claim_id:  StrictStr = Field(...,alias="claimId", description="The id of the claim: the id of the dividend transaction that created it. A dividend with more than one reclaim leg has one claim for each sub-holding key.") 
+    claim_id:  StrictStr = Field(...,alias="claimId", description="The id of the claim: the id of the instrument event that booked its dividends, or the id of the dividend transaction when the dividend is not from an event. The claims of one event that differ in custodian account, currency, pay date or direction have the same id.") 
     portfolio_id: ResourceId = Field(alias="portfolioId")
     fund_id: Optional[ResourceId] = Field(default=None, alias="fundId")
     lusid_instrument_id:  StrictStr = Field(...,alias="lusidInstrumentId", description="The LUSID instrument id of the instrument that paid the dividend.") 
-    sub_holding_keys: Optional[Dict[str, PerpetualProperty]] = Field(default=None, description="The sub-holding keys of the claim.", alias="subHoldingKeys")
+    custodian_account_id: Optional[ResourceId] = Field(default=None, alias="custodianAccountId")
     currency:  StrictStr = Field(...,alias="currency", description="The currency of the claim.") 
-    claim_amount: Union[StrictFloat, StrictInt] = Field(description="The amount of tax to reclaim, in the claim currency.", alias="claimAmount")
+    claim_amount: Union[StrictFloat, StrictInt] = Field(description="The amount of tax to reclaim, in the claim currency: the total of the parts.", alias="claimAmount")
     base_currency:  StrictStr = Field(...,alias="baseCurrency", description="The base currency of the portfolio.") 
-    base_amount_at_creation: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The claim amount in the base currency, at the exchange rate of the dividend's trade date. Null when the dividend recorded no rate.", alias="baseAmountAtCreation")
-    base_outstanding_at_creation: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The amount still owed in the base currency, at the exchange rate of the dividend's trade date. Null when the dividend recorded no rate.", alias="baseOutstandingAtCreation")
-    trade_date: datetime = Field(description="The trade date of the dividend that created the claim.", alias="tradeDate")
-    pay_date: datetime = Field(description="The datetime at which the claim falls due: the contractual settlement date of its reclaim leg.", alias="payDate")
-    status:  StrictStr = Field(...,alias="status", description="The status of the claim. Available values: Open, PartiallyReceived, FullyReceived, WrittenOff.") 
-    received: Union[StrictFloat, StrictInt] = Field(description="The amount received in cash, in the claim currency.")
-    written_off: Union[StrictFloat, StrictInt] = Field(description="The amount written off, in the claim currency.", alias="writtenOff")
-    outstanding: Union[StrictFloat, StrictInt] = Field(description="The amount still owed, in the claim currency.")
+    base_amount_at_creation: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The claim amount in the base currency, at the exchange rate of each dividend's trade date. Null when a dividend recorded no rate.", alias="baseAmountAtCreation")
+    base_outstanding_at_creation: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The amount still owed in the base currency, at the exchange rate of each dividend's trade date. Null when a dividend recorded no rate.", alias="baseOutstandingAtCreation")
+    trade_date: datetime = Field(description="The trade date of the dividends that created the claim. The earliest one, if they differ.", alias="tradeDate")
+    pay_date: datetime = Field(description="The datetime at which the claim falls due: the contractual settlement date of its reclaim legs.", alias="payDate")
+    status:  StrictStr = Field(...,alias="status", description="The status of the claim, from the totals of its parts. Available values: Open, PartiallyReceived, FullyReceived, WrittenOff.") 
+    received: Union[StrictFloat, StrictInt] = Field(description="The amount received in cash, in the claim currency: the total of the parts.")
+    written_off: Union[StrictFloat, StrictInt] = Field(description="The amount written off, in the claim currency: the total of the parts.", alias="writtenOff")
+    outstanding: Union[StrictFloat, StrictInt] = Field(description="The amount still owed, in the claim currency: the total of the parts.")
     age_in_days: StrictInt = Field(description="The age of the claim in whole days, from its pay date to the effective datetime of the query. It is negative before the pay date.", alias="ageInDays")
-    instruction_ids: List[StrictStr] = Field(description="The ids of the settlement instructions that settled or wrote off the claim, in settlement date order.", alias="instructionIds")
-    corrected_up_by: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The amount by which a correction raised the claim after a write-off that states the claim amount at booking, in the claim currency. Null when no such write-off shows a rise that the claim still owes.", alias="correctedUpBy")
-    held: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The cash that the claim holds beyond its amount, in the claim currency, with the sign of the claim amount. Zero when it holds none.")
-    overreceived_by: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The part of the held cash that a correction caused, in the claim currency, with the sign of the claim amount: the amount by which the claim is now below the claim amount at booking that a receipt states, up to the held cash. It has no value when no correction caused held cash.", alias="overreceivedBy")
-    windfall: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The held cash that confirmations took as windfall, in the claim currency, with the sign of the claim amount. Zero when none is confirmed.")
-    tax_market:  Optional[StrictStr] = Field(None,alias="taxMarket", description="The tax market of the claim: the country of the instrument that paid the dividend, as the withholding tax calculation read it. Null when it read none.") 
+    instruction_ids: List[StrictStr] = Field(description="The ids of the settlement instructions that settled or wrote off a part of the claim, once each, in settlement date order.", alias="instructionIds")
+    held: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The cash that the parts of the claim hold beyond their amounts, in the claim currency, with the sign of the claim amount: the total of the parts. Zero when they hold none.")
+    windfall: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The held cash that confirmations took as windfall, in the claim currency, with the sign of the claim amount: the total of the parts. Zero when none is confirmed.")
+    tax_market:  Optional[StrictStr] = Field(None,alias="taxMarket", description="The tax market of the claim: the country of the instrument that paid the dividend, as the withholding tax calculation read it. Null when it read none, or when it read different ones for the dividends of the claim.") 
     deadline: Optional[datetime] = Field(default=None, description="The last day on which the claim is in time, at midnight UTC: the claim is in time for the whole of that UTC day. It comes from the claim deadline dataset of the withholding tax configuration of the portfolio, or of its fund when the portfolio has no withholding tax parameters of its own. Null when that configuration names no claim deadline dataset, or when no deadline applies to the claim.")
-    no_deadline_reason:  Optional[StrictStr] = Field(None,alias="noDeadlineReason", description="Why a claim that still owes money has no deadline although its portfolio has a claim deadline dataset: NoDeadlineRow when no claim deadline was in force on the pay date for the tax market of the claim, or NoTaxMarket when the claim has no tax market. The rows of one claim id owe money together, so a row can show a reason when another row of its claim owes. Null for any other claim. Available values: NoDeadlineRow, NoTaxMarket.") 
-    flags: Optional[List[StrictStr]] = Field(default=None, description="The reasons to look at the claim at the effective datetime of the list, in a fixed order: Expired when the claim still owes money after its deadline, NoDeadline when the claim still owes money and no claim deadline applies to it, CashHeld when a part of the claim holds cash beyond its amount, also when another part still owes money, Overreceived when a correction caused held cash, and CorrectedUp when a correction raised the claim after a write-off. A flag is for the whole claim, so every part of one dividend's claim shows the same flags. Empty when the claim has none. Available values: Expired, NoDeadline, CashHeld, Overreceived, CorrectedUp.")
-    __properties = ["claimId", "portfolioId", "fundId", "lusidInstrumentId", "subHoldingKeys", "currency", "claimAmount", "baseCurrency", "baseAmountAtCreation", "baseOutstandingAtCreation", "tradeDate", "payDate", "status", "received", "writtenOff", "outstanding", "ageInDays", "instructionIds", "correctedUpBy", "held", "overreceivedBy", "windfall", "taxMarket", "deadline", "noDeadlineReason", "flags"]
+    no_deadline_reason:  Optional[StrictStr] = Field(None,alias="noDeadlineReason", description="Why a claim that still owes money has no deadline although its portfolio has a claim deadline dataset: NoDeadlineRow when no claim deadline was in force on the pay date for the tax market of the claim, NoTaxMarket when the claim has no tax market, or TaxMarketsDiffer when its dividends read different tax markets. The parts of a claim owe money together. Null for any other claim. Available values: NoDeadlineRow, NoTaxMarket, TaxMarketsDiffer.") 
+    flags: Optional[List[StrictStr]] = Field(default=None, description="The reasons to look at the claim at the effective datetime of the list, in a fixed order: Expired when the claim still owes money after its deadline, NoDeadline when the claim still owes money and no claim deadline applies to it, CashHeld when a part of the claim holds cash beyond its amount, also when another part still owes money, Overreceived when a correction caused held cash, and CorrectedUp when a correction raised the claim after a write-off. A flag is for the whole claim, also when only one part raises it. Empty when the claim has none. Available values: Expired, NoDeadline, CashHeld, Overreceived, CorrectedUp.")
+    parts: List[WithholdingTaxClaimPart] = Field(description="The parts of the claim: one for each dividend of the claim and each sub-holding key that the dividend booked a reclaim leg under. A claim has at least one part.")
+    future_bookings: List[WithholdingTaxClaimFutureBooking] = Field(description="The receipts, write-offs and confirmations of held cash that are booked on the claim for a datetime after the effective datetime of the list, in date order. The list shows what is booked: the amounts and the status of the claim do not count them, and a booking is not shared over the parts. A booking that names an event shows on each claim of the event that it can settle, with its whole amount, so one booking can show on more than one claim. Empty when the claim has none.", alias="futureBookings")
+    __properties = ["claimId", "portfolioId", "fundId", "lusidInstrumentId", "custodianAccountId", "currency", "claimAmount", "baseCurrency", "baseAmountAtCreation", "baseOutstandingAtCreation", "tradeDate", "payDate", "status", "received", "writtenOff", "outstanding", "ageInDays", "instructionIds", "held", "windfall", "taxMarket", "deadline", "noDeadlineReason", "flags", "parts", "futureBookings"]
 
     class Config:
         """Pydantic configuration"""
@@ -95,18 +96,23 @@ class WithholdingTaxClaim(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of fund_id
         if self.fund_id:
             _dict['fundId'] = self.fund_id.to_dict()
-        # override the default output from pydantic by calling `to_dict()` of each value in sub_holding_keys (dict)
-        _field_dict = {}
-        if self.sub_holding_keys:
-            for _key in self.sub_holding_keys:
-                if self.sub_holding_keys[_key]:
-                    _field_dict[_key] = self.sub_holding_keys[_key].to_dict()
-            _dict['subHoldingKeys'] = _field_dict
-        # set to None if sub_holding_keys (nullable) is None
-        # and __fields_set__ contains the field
-        if self.sub_holding_keys is None and "sub_holding_keys" in self.__fields_set__:
-            _dict['subHoldingKeys'] = None
-
+        # override the default output from pydantic by calling `to_dict()` of custodian_account_id
+        if self.custodian_account_id:
+            _dict['custodianAccountId'] = self.custodian_account_id.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of each item in parts (list)
+        _items = []
+        if self.parts:
+            for _item in self.parts:
+                if _item:
+                    _items.append(_item.to_dict())
+            _dict['parts'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in future_bookings (list)
+        _items = []
+        if self.future_bookings:
+            for _item in self.future_bookings:
+                if _item:
+                    _items.append(_item.to_dict())
+            _dict['futureBookings'] = _items
         # set to None if base_amount_at_creation (nullable) is None
         # and __fields_set__ contains the field
         if self.base_amount_at_creation is None and "base_amount_at_creation" in self.__fields_set__:
@@ -116,16 +122,6 @@ class WithholdingTaxClaim(BaseModel):
         # and __fields_set__ contains the field
         if self.base_outstanding_at_creation is None and "base_outstanding_at_creation" in self.__fields_set__:
             _dict['baseOutstandingAtCreation'] = None
-
-        # set to None if corrected_up_by (nullable) is None
-        # and __fields_set__ contains the field
-        if self.corrected_up_by is None and "corrected_up_by" in self.__fields_set__:
-            _dict['correctedUpBy'] = None
-
-        # set to None if overreceived_by (nullable) is None
-        # and __fields_set__ contains the field
-        if self.overreceived_by is None and "overreceived_by" in self.__fields_set__:
-            _dict['overreceivedBy'] = None
 
         # set to None if tax_market (nullable) is None
         # and __fields_set__ contains the field
@@ -163,12 +159,7 @@ class WithholdingTaxClaim(BaseModel):
             "portfolio_id": ResourceId.from_dict(obj.get("portfolioId")) if obj.get("portfolioId") is not None else None,
             "fund_id": ResourceId.from_dict(obj.get("fundId")) if obj.get("fundId") is not None else None,
             "lusid_instrument_id": obj.get("lusidInstrumentId"),
-            "sub_holding_keys": dict(
-                (_k, PerpetualProperty.from_dict(_v))
-                for _k, _v in obj.get("subHoldingKeys").items()
-            )
-            if obj.get("subHoldingKeys") is not None
-            else None,
+            "custodian_account_id": ResourceId.from_dict(obj.get("custodianAccountId")) if obj.get("custodianAccountId") is not None else None,
             "currency": obj.get("currency"),
             "claim_amount": obj.get("claimAmount"),
             "base_currency": obj.get("baseCurrency"),
@@ -182,14 +173,14 @@ class WithholdingTaxClaim(BaseModel):
             "outstanding": obj.get("outstanding"),
             "age_in_days": obj.get("ageInDays"),
             "instruction_ids": obj.get("instructionIds"),
-            "corrected_up_by": obj.get("correctedUpBy"),
             "held": obj.get("held"),
-            "overreceived_by": obj.get("overreceivedBy"),
             "windfall": obj.get("windfall"),
             "tax_market": obj.get("taxMarket"),
             "deadline": obj.get("deadline"),
             "no_deadline_reason": obj.get("noDeadlineReason"),
-            "flags": obj.get("flags")
+            "flags": obj.get("flags"),
+            "parts": [WithholdingTaxClaimPart.from_dict(_item) for _item in obj.get("parts")] if obj.get("parts") is not None else None,
+            "future_bookings": [WithholdingTaxClaimFutureBooking.from_dict(_item) for _item in obj.get("futureBookings")] if obj.get("futureBookings") is not None else None
         })
         return _obj
 
