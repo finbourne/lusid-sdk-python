@@ -28,7 +28,7 @@ class UnitisationData(BaseModel):
     UnitisationData
     """
     shares_in_issue: Union[StrictFloat, StrictInt] = Field(description="The number of shares in issue at a valuation point.", alias="sharesInIssue")
-    unit_price: Union[StrictFloat, StrictInt] = Field(description="The price of one unit of the share class at a valuation point.", alias="unitPrice")
+    unit_price: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The price of one unit of the share class at a valuation point. May be absent: a share class with no units in issue has no unit price.", alias="unitPrice")
     net_dealing_units: Union[StrictFloat, StrictInt] = Field(description="The net dealing in units for the share class at a valuation point. This could be the sum of negative redemptions (in units) and positive subscriptions (in units).", alias="netDealingUnits")
     bid_price: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The price of one unit of the share class on the bid side at a valuation point: the class's NAV with the fund's holdings marked at their bid prices. Equal to the unit price when the fund is struck on the bid. Absent when a holding's bid could not be priced.", alias="bidPrice")
     offer_price: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The price of one unit of the share class on the offer side at a valuation point: the class's NAV with the fund's holdings marked at their ask prices. Equal to the unit price when the fund is struck on the ask. Absent when a holding's ask could not be priced.", alias="offerPrice")
@@ -68,6 +68,11 @@ class UnitisationData(BaseModel):
                           exclude={
                           },
                           exclude_none=True)
+        # set to None if unit_price (nullable) is None
+        # and __fields_set__ contains the field
+        if self.unit_price is None and "unit_price" in self.__fields_set__:
+            _dict['unitPrice'] = None
+
         # set to None if bid_price (nullable) is None
         # and __fields_set__ contains the field
         if self.bid_price is None and "bid_price" in self.__fields_set__:

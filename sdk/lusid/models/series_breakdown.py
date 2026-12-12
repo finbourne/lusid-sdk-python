@@ -30,7 +30,7 @@ class SeriesBreakdown(BaseModel):
     series_identifier:  StrictStr = Field(...,alias="seriesIdentifier", description="The identifier of the series within its share class.") 
     units: Union[StrictFloat, StrictInt] = Field(description="The units in issue in the series at the valuation point.")
     nav: Union[StrictFloat, StrictInt] = Field(description="The series' share of the share class NAV, in the fund currency.")
-    nav_per_unit: Union[StrictFloat, StrictInt] = Field(description="The series NAV per unit in the share class currency, rounded as the share class unit price is.", alias="navPerUnit")
+    nav_per_unit: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The series NAV per unit in the share class currency, rounded as the share class unit price is. May be absent: a series with no units in issue has no NAV per unit.", alias="navPerUnit")
     capital_ratio: Union[StrictFloat, StrictInt] = Field(description="The series' opening NAV as a proportion of the share class's opening NAV. Zero for a series with no units; sums to 1 across the series that hold units.", alias="capitalRatio")
     pnl: Union[StrictFloat, StrictInt] = Field(description="The P&L apportioned to the series in the period: its NAV less its opening NAV.")
     previous_nav: Union[StrictFloat, StrictInt] = Field(description="The series NAV at the previous valuation point, in the fund currency.", alias="previousNav")
@@ -68,6 +68,11 @@ class SeriesBreakdown(BaseModel):
                           exclude={
                           },
                           exclude_none=True)
+        # set to None if nav_per_unit (nullable) is None
+        # and __fields_set__ contains the field
+        if self.nav_per_unit is None and "nav_per_unit" in self.__fields_set__:
+            _dict['navPerUnit'] = None
+
         return _dict
 
     @classmethod

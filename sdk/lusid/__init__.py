@@ -2423,6 +2423,7 @@ from lusid.models.withholding_tax_alternative_match import WithholdingTaxAlterna
 from lusid.models.withholding_tax_claim import WithholdingTaxClaim
 from lusid.models.withholding_tax_claim_deadline import WithholdingTaxClaimDeadline
 from lusid.models.withholding_tax_claim_future_booking import WithholdingTaxClaimFutureBooking
+from lusid.models.withholding_tax_claim_instruction import WithholdingTaxClaimInstruction
 from lusid.models.withholding_tax_claim_part import WithholdingTaxClaimPart
 from lusid.models.withholding_tax_configuration import WithholdingTaxConfiguration
 from lusid.models.withholding_tax_dataset import WithholdingTaxDataset
@@ -4862,6 +4863,7 @@ __all__ = [
     "WithholdingTaxClaim",
     "WithholdingTaxClaimDeadline",
     "WithholdingTaxClaimFutureBooking",
+    "WithholdingTaxClaimInstruction",
     "WithholdingTaxClaimPart",
     "WithholdingTaxConfiguration",
     "WithholdingTaxDataset",

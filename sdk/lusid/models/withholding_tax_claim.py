@@ -24,6 +24,7 @@ from pydantic.v1 import BaseModel, StrictStr, StrictInt, StrictBool, StrictFloat
 from datetime import datetime
 from lusid.models.resource_id import ResourceId
 from lusid.models.withholding_tax_claim_future_booking import WithholdingTaxClaimFutureBooking
+from lusid.models.withholding_tax_claim_instruction import WithholdingTaxClaimInstruction
 from lusid.models.withholding_tax_claim_part import WithholdingTaxClaimPart
 
 class WithholdingTaxClaim(BaseModel):
@@ -56,7 +57,8 @@ class WithholdingTaxClaim(BaseModel):
     flags: Optional[List[StrictStr]] = Field(default=None, description="The reasons to look at the claim at the effective datetime of the list, in a fixed order: Expired when the claim still owes money after its deadline, NoDeadline when the claim still owes money and no claim deadline applies to it, CashHeld when a part of the claim holds cash beyond its amount, also when another part still owes money, Overreceived when a correction caused held cash, and CorrectedUp when a correction raised the claim after a write-off. A flag is for the whole claim, also when only one part raises it. Empty when the claim has none. Available values: Expired, NoDeadline, CashHeld, Overreceived, CorrectedUp.")
     parts: List[WithholdingTaxClaimPart] = Field(description="The parts of the claim: one for each dividend of the claim and each sub-holding key that the dividend booked a reclaim leg under. A claim has at least one part.")
     future_bookings: List[WithholdingTaxClaimFutureBooking] = Field(description="The receipts, write-offs and confirmations of held cash that are booked on the claim for a datetime after the effective datetime of the list, in date order. The list shows what is booked: the amounts and the status of the claim do not count them, and a booking is not shared over the parts. A booking that names an event shows on each claim of the event that it can settle, with its whole amount, so one booking can show on more than one claim. Empty when the claim has none.", alias="futureBookings")
-    __properties = ["claimId", "portfolioId", "fundId", "lusidInstrumentId", "custodianAccountId", "currency", "claimAmount", "baseCurrency", "baseAmountAtCreation", "baseOutstandingAtCreation", "tradeDate", "payDate", "status", "received", "writtenOff", "outstanding", "ageInDays", "instructionIds", "held", "windfall", "taxMarket", "deadline", "noDeadlineReason", "flags", "parts", "futureBookings"]
+    instructions: List[WithholdingTaxClaimInstruction] = Field(description="The receipts, write-offs and confirmations of held cash that name the claim, dated up to the effective datetime of the list, in date order. Each one shows what LUSID did with it. Empty when the claim has none.")
+    __properties = ["claimId", "portfolioId", "fundId", "lusidInstrumentId", "custodianAccountId", "currency", "claimAmount", "baseCurrency", "baseAmountAtCreation", "baseOutstandingAtCreation", "tradeDate", "payDate", "status", "received", "writtenOff", "outstanding", "ageInDays", "instructionIds", "held", "windfall", "taxMarket", "deadline", "noDeadlineReason", "flags", "parts", "futureBookings", "instructions"]
 
     class Config:
         """Pydantic configuration"""
@@ -113,6 +115,13 @@ class WithholdingTaxClaim(BaseModel):
                 if _item:
                     _items.append(_item.to_dict())
             _dict['futureBookings'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in instructions (list)
+        _items = []
+        if self.instructions:
+            for _item in self.instructions:
+                if _item:
+                    _items.append(_item.to_dict())
+            _dict['instructions'] = _items
         # set to None if base_amount_at_creation (nullable) is None
         # and __fields_set__ contains the field
         if self.base_amount_at_creation is None and "base_amount_at_creation" in self.__fields_set__:
@@ -180,7 +189,8 @@ class WithholdingTaxClaim(BaseModel):
             "no_deadline_reason": obj.get("noDeadlineReason"),
             "flags": obj.get("flags"),
             "parts": [WithholdingTaxClaimPart.from_dict(_item) for _item in obj.get("parts")] if obj.get("parts") is not None else None,
-            "future_bookings": [WithholdingTaxClaimFutureBooking.from_dict(_item) for _item in obj.get("futureBookings")] if obj.get("futureBookings") is not None else None
+            "future_bookings": [WithholdingTaxClaimFutureBooking.from_dict(_item) for _item in obj.get("futureBookings")] if obj.get("futureBookings") is not None else None,
+            "instructions": [WithholdingTaxClaimInstruction.from_dict(_item) for _item in obj.get("instructions")] if obj.get("instructions") is not None else None
         })
         return _obj
 

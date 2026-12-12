@@ -4,7 +4,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **shares_in_issue** | **float** | The number of shares in issue at a valuation point. | 
-**unit_price** | **float** | The price of one unit of the share class at a valuation point. | 
+**unit_price** | **float** | The price of one unit of the share class at a valuation point. May be absent: a share class with no units in issue has no unit price. | [optional] 
 **net_dealing_units** | **float** | The net dealing in units for the share class at a valuation point. This could be the sum of negative redemptions (in units) and positive subscriptions (in units). | 
 **bid_price** | **float** | The price of one unit of the share class on the bid side at a valuation point: the class&#39;s NAV with the fund&#39;s holdings marked at their bid prices. Equal to the unit price when the fund is struck on the bid. Absent when a holding&#39;s bid could not be priced. | [optional] 
 **offer_price** | **float** | The price of one unit of the share class on the offer side at a valuation point: the class&#39;s NAV with the fund&#39;s holdings marked at their ask prices. Equal to the unit price when the fund is struck on the ask. Absent when a holding&#39;s ask could not be priced. | [optional] 
@@ -20,7 +20,7 @@ from pydantic.v1 import BaseModel, StrictStr, StrictInt, StrictBool, StrictFloat
 from datetime import datetime
 
 shares_in_issue: Union[StrictFloat, StrictInt] = # Replace with your value
-unit_price: Union[StrictFloat, StrictInt] = # Replace with your value
+unit_price: Optional[Union[StrictFloat, StrictInt]] = # Replace with your value
 net_dealing_units: Union[StrictFloat, StrictInt] = # Replace with your value
 bid_price: Optional[Union[StrictFloat, StrictInt]] = # Replace with your value
 offer_price: Optional[Union[StrictFloat, StrictInt]] = # Replace with your value

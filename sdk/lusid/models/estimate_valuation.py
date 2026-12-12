@@ -29,7 +29,7 @@ class EstimateValuation(BaseModel):
     """
     The swing decision read at both unit prices the transfer agency's unit-denominated orders could be valued at: this valuation point's estimate price and the last official price, with which one the decision used and how far apart they are.  # noqa: E501
     """
-    decision_price:  StrictStr = Field(...,alias="decisionPrice", description="The unit price the swing decision was taken on. 'EstimatePrice' is the price struck at this valuation point; 'LastOfficialPrice' is the unit price the previous valuation point published or, for a share class that has not published one yet, the launch price the class was set up with.") 
+    decision_price:  StrictStr = Field(...,alias="decisionPrice", description="The unit price the swing decision was taken on. 'EstimatePrice' is the price struck at this valuation point; 'LastOfficialPrice' is the unit price the share class last published at an earlier valuation point or, for a share class that has not published one yet, the launch price the class was set up with.") 
     at_estimate_price: DealingFlowValuation = Field(alias="atEstimatePrice")
     at_last_official_price: Optional[DealingFlowValuation] = Field(default=None, alias="atLastOfficialPrice")
     difference: Optional[EstimateValuationDifference] = None
