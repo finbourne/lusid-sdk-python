@@ -737,6 +737,7 @@ from lusid.models.facility_reseed_flow import FacilityReseedFlow
 from lusid.models.facility_reseed_result import FacilityReseedResult
 from lusid.models.fee import Fee
 from lusid.models.fee_accrual import FeeAccrual
+from lusid.models.fee_calculation_base_key import FeeCalculationBaseKey
 from lusid.models.fee_calculation_details import FeeCalculationDetails
 from lusid.models.fee_calculation_request import FeeCalculationRequest
 from lusid.models.fee_definition import FeeDefinition
@@ -1721,6 +1722,7 @@ from lusid.models.resource_list_of_corporate_action import ResourceListOfCorpora
 from lusid.models.resource_list_of_data_model_summary import ResourceListOfDataModelSummary
 from lusid.models.resource_list_of_data_type import ResourceListOfDataType
 from lusid.models.resource_list_of_execution import ResourceListOfExecution
+from lusid.models.resource_list_of_fee_calculation_base_key import ResourceListOfFeeCalculationBaseKey
 from lusid.models.resource_list_of_fee_rule import ResourceListOfFeeRule
 from lusid.models.resource_list_of_fund_tax_exception_item import ResourceListOfFundTaxExceptionItem
 from lusid.models.resource_list_of_get_cds_flow_conventions_response import ResourceListOfGetCdsFlowConventionsResponse
@@ -3061,6 +3063,7 @@ __all__ = [
     "FacilityReseedResult",
     "Fee",
     "FeeAccrual",
+    "FeeCalculationBaseKey",
     "FeeCalculationDetails",
     "FeeCalculationRequest",
     "FeeDefinition",
@@ -4045,6 +4048,7 @@ __all__ = [
     "ResourceListOfDataModelSummary",
     "ResourceListOfDataType",
     "ResourceListOfExecution",
+    "ResourceListOfFeeCalculationBaseKey",
     "ResourceListOfFeeRule",
     "ResourceListOfFundTaxExceptionItem",
     "ResourceListOfGetCdsFlowConventionsResponse",

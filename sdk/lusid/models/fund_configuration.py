@@ -49,7 +49,7 @@ class FundConfiguration(BaseModel):
     external_fee_filters: Optional[List[ExternalFeeComponentFilter]] = Field(default=None, description="The set of filters used to decide which JE lines are used for inputting fees from an external source.", alias="externalFeeFilters")
     properties: Optional[Dict[str, ModelProperty]] = Field(default=None, description="A set of properties for the Fund Configuration.")
     version: Optional[Version] = None
-    bucket_sets: Optional[List[BucketSetDefinition]] = Field(default=None, description="The ordered set of component bucket set definitions for this fund configuration. Each bucket set defines how JE lines are grouped into buckets at VP finalisation.", alias="bucketSets")
+    bucket_sets: Optional[List[BucketSetDefinition]] = Field(default=None, description="The ordered set of component bucket set definitions for this fund configuration. Each bucket set defines how JE lines are grouped into buckets at VP finalisation. A change is refused while a Fee of a Fund that uses this fund configuration reads a bucket the change would remove, or would have it read from another bucket set.", alias="bucketSets")
     apportionment_bucket_set:  Optional[StrictStr] = Field(None,alias="apportionmentBucketSet", description="The code of the bucket set definition within this fund configuration that is designated as the apportionment bucket set. Must reference a BucketSetDefinition code within the BucketSets collection.") 
     apportionment_method_property: Optional[ApportionmentMethodProperty] = Field(default=None, alias="apportionmentMethodProperty")
     partnership_accounting: Optional[PartnershipAccountingConfiguration] = Field(default=None, alias="partnershipAccounting")
