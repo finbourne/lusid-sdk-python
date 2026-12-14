@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 **holdings_as_at_override** | **datetime** | The optional AsAt Override to use for building holdings in the Valuation Point. Defaults to QueryAsAt. | [optional] 
 **valuations_as_at_override** | **datetime** | The optional AsAt Override to use for performing valuations in the Valuation Point. Defaults to QueryAsAt. | [optional] 
 **date_of_last_pca_scan** | **datetime** | The last date a PCA scan was conducted for a Valuation Point | [optional] 
-**apply_deemed_disposals** | [**List[ResourceId]**](ResourceId.md) | The deemed disposal definitions the Valuation Point applies, in the order they run. Empty when it applies none. | [optional] 
+**apply_deemed_disposals** | [**List[DeemedDisposalSelection]**](DeemedDisposalSelection.md) | The deemed disposal definitions the Valuation Point applies, in the order they run, each with its mode, &#39;Recalculate&#39; or &#39;Fixed&#39;. Empty when it applies none. | [optional] 
 **properties** | [**Dict[str, ModelProperty]**](ModelProperty.md) | The properties for the Calendar Entry. These will be from the &#39;ClosedPeriod&#39; domain. | [optional] 
 **version** | [**Version**](Version.md) |  | 
 ## Example
@@ -29,7 +29,7 @@ as_at: datetime = # Replace with your value
 holdings_as_at_override: Optional[datetime] = # Replace with your value
 valuations_as_at_override: Optional[datetime] = # Replace with your value
 date_of_last_pca_scan: Optional[datetime] = # Replace with your value
-apply_deemed_disposals: Optional[List[ResourceId]] = # Replace with your value
+apply_deemed_disposals: Optional[List[DeemedDisposalSelection]] = # Replace with your value
 properties: Optional[Dict[str, ModelProperty]] = # Replace with your value
 version: Version
 estimate_variant_instance = EstimateVariant(variant=variant, display_name=display_name, description=description, as_at=as_at, holdings_as_at_override=holdings_as_at_override, valuations_as_at_override=valuations_as_at_override, date_of_last_pca_scan=date_of_last_pca_scan, apply_deemed_disposals=apply_deemed_disposals, properties=properties, version=version)

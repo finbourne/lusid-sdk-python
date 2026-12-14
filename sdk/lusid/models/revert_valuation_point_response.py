@@ -22,10 +22,10 @@ from typing import List, Dict, Optional, Any, Union, TYPE_CHECKING
 from typing_extensions import Annotated
 from pydantic.v1 import BaseModel, StrictStr, StrictInt, StrictBool, StrictFloat, StrictBytes, Field, validator, ValidationError, conlist, constr
 from datetime import datetime
+from lusid.models.deemed_disposal_selection import DeemedDisposalSelection
 from lusid.models.estimate_variant import EstimateVariant
 from lusid.models.link import Link
 from lusid.models.previous_valuation_point import PreviousValuationPoint
-from lusid.models.resource_id import ResourceId
 from lusid.models.staged_modifications_info import StagedModificationsInfo
 
 class RevertValuationPointResponse(BaseModel):
@@ -37,7 +37,7 @@ class RevertValuationPointResponse(BaseModel):
     nav_type_code:  Optional[StrictStr] = Field(None,alias="navTypeCode", description="The navTypeCode of the Fund Calendar Entry. This is the code of the NAV type that this Calendar Entry is associated with.") 
     status:  StrictStr = Field(...,alias="status", description="The status of the Valuation Point. Available values: Undefined, Estimate, Final, Candidate, Rejected, Initialising, Unofficial.") 
     apply_clear_down: Optional[StrictBool] = Field(default=None, description="Indicates whether a clear down was applied when the Valuation Point was created.", alias="applyClearDown")
-    apply_deemed_disposals: Optional[List[ResourceId]] = Field(default=None, description="The deemed disposal definitions this variant of the Valuation Point applies, in the order they run. Empty when it applies none.", alias="applyDeemedDisposals")
+    apply_deemed_disposals: Optional[List[DeemedDisposalSelection]] = Field(default=None, description="The deemed disposal definitions this variant of the Valuation Point applies, in the order they run, each with its mode, 'Recalculate' or 'Fixed'. Empty when it applies none.", alias="applyDeemedDisposals")
     effective_at: datetime = Field(description="The effective time of the Valuation Point.", alias="effectiveAt")
     previous: Optional[PreviousValuationPoint] = None
     variants: Optional[List[EstimateVariant]] = Field(default=None, description="The variants of the Estimate Valuation Point. ")
@@ -151,7 +151,7 @@ class RevertValuationPointResponse(BaseModel):
             "nav_type_code": obj.get("navTypeCode"),
             "status": obj.get("status"),
             "apply_clear_down": obj.get("applyClearDown"),
-            "apply_deemed_disposals": [ResourceId.from_dict(_item) for _item in obj.get("applyDeemedDisposals")] if obj.get("applyDeemedDisposals") is not None else None,
+            "apply_deemed_disposals": [DeemedDisposalSelection.from_dict(_item) for _item in obj.get("applyDeemedDisposals")] if obj.get("applyDeemedDisposals") is not None else None,
             "effective_at": obj.get("effectiveAt"),
             "previous": PreviousValuationPoint.from_dict(obj.get("previous")) if obj.get("previous") is not None else None,
             "variants": [EstimateVariant.from_dict(_item) for _item in obj.get("variants")] if obj.get("variants") is not None else None,

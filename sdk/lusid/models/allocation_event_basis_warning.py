@@ -29,7 +29,9 @@ class AllocationEventBasisWarning(BaseModel):
     """
     code:  Optional[StrictStr] = Field(None,alias="code", description="The warning, for example MissingFeeRate or RoundingPartnerNotParticipant.") 
     investor_record_id:  Optional[StrictStr] = Field(None,alias="investorRecordId", description="The investor record the warning concerns, or absent when it concerns the event as a whole.") 
-    __properties = ["code", "investorRecordId"]
+    commitment_line_id:  Optional[StrictStr] = Field(None,alias="commitmentLineId", description="The commitment (register) line the warning concerns, for example the line a DealPaidInLineWeighsNothing warning found with nothing paid into the deal. Absent when the warning concerns the investor record or the event as a whole.") 
+    origin_member_short_code:  Optional[StrictStr] = Field(None,alias="originMemberShortCode", description="The deal the warning concerns, as the short code of the structure member it originates from, for example the deal a DealPaidInLineWeighsNothing warning's line has paid nothing into. Absent when the warning concerns no one deal.") 
+    __properties = ["code", "investorRecordId", "commitmentLineId", "originMemberShortCode"]
 
     class Config:
         """Pydantic configuration"""
@@ -73,6 +75,16 @@ class AllocationEventBasisWarning(BaseModel):
         if self.investor_record_id is None and "investor_record_id" in self.__fields_set__:
             _dict['investorRecordId'] = None
 
+        # set to None if commitment_line_id (nullable) is None
+        # and __fields_set__ contains the field
+        if self.commitment_line_id is None and "commitment_line_id" in self.__fields_set__:
+            _dict['commitmentLineId'] = None
+
+        # set to None if origin_member_short_code (nullable) is None
+        # and __fields_set__ contains the field
+        if self.origin_member_short_code is None and "origin_member_short_code" in self.__fields_set__:
+            _dict['originMemberShortCode'] = None
+
         return _dict
 
     @classmethod
@@ -86,7 +98,9 @@ class AllocationEventBasisWarning(BaseModel):
 
         _obj = AllocationEventBasisWarning.parse_obj({
             "code": obj.get("code"),
-            "investor_record_id": obj.get("investorRecordId")
+            "investor_record_id": obj.get("investorRecordId"),
+            "commitment_line_id": obj.get("commitmentLineId"),
+            "origin_member_short_code": obj.get("originMemberShortCode")
         })
         return _obj
 

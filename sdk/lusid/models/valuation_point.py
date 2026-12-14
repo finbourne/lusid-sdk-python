@@ -23,10 +23,10 @@ from typing_extensions import Annotated
 from pydantic.v1 import BaseModel, StrictStr, StrictInt, StrictBool, StrictFloat, StrictBytes, Field, validator, ValidationError, conlist, constr
 from datetime import datetime
 from lusid.models.bucket_set_seed import BucketSetSeed
+from lusid.models.deemed_disposal_selection import DeemedDisposalSelection
 from lusid.models.link import Link
 from lusid.models.model_property import ModelProperty
 from lusid.models.previous_valuation_point import PreviousValuationPoint
-from lusid.models.resource_id import ResourceId
 from lusid.models.staged_modifications_info import StagedModificationsInfo
 from lusid.models.version import Version
 
@@ -49,7 +49,7 @@ class ValuationPoint(BaseModel):
     version: Optional[Version] = None
     staged_modifications: Optional[StagedModificationsInfo] = Field(default=None, alias="stagedModifications")
     bucket_set_seeds: Optional[List[BucketSetSeed]] = Field(default=None, description="The bucket set seeds set on this variant of the Valuation Point. Null when it has none.", alias="bucketSetSeeds")
-    apply_deemed_disposals: Optional[List[ResourceId]] = Field(default=None, description="The deemed disposal definitions this variant of the Valuation Point applies, in the order they run. Empty when it applies none.", alias="applyDeemedDisposals")
+    apply_deemed_disposals: Optional[List[DeemedDisposalSelection]] = Field(default=None, description="The deemed disposal definitions this variant of the Valuation Point applies, in the order they run, each with its mode, 'Recalculate' or 'Fixed'. Empty when it applies none.", alias="applyDeemedDisposals")
     links: Optional[List[Link]] = None
     __properties = ["href", "valuationPointCode", "variant", "name", "status", "applyClearDown", "effectiveAt", "queryAsAt", "holdingsAsAt", "valuationAsAt", "previous", "properties", "version", "stagedModifications", "bucketSetSeeds", "applyDeemedDisposals", "links"]
 
@@ -194,7 +194,7 @@ class ValuationPoint(BaseModel):
             "version": Version.from_dict(obj.get("version")) if obj.get("version") is not None else None,
             "staged_modifications": StagedModificationsInfo.from_dict(obj.get("stagedModifications")) if obj.get("stagedModifications") is not None else None,
             "bucket_set_seeds": [BucketSetSeed.from_dict(_item) for _item in obj.get("bucketSetSeeds")] if obj.get("bucketSetSeeds") is not None else None,
-            "apply_deemed_disposals": [ResourceId.from_dict(_item) for _item in obj.get("applyDeemedDisposals")] if obj.get("applyDeemedDisposals") is not None else None,
+            "apply_deemed_disposals": [DeemedDisposalSelection.from_dict(_item) for _item in obj.get("applyDeemedDisposals")] if obj.get("applyDeemedDisposals") is not None else None,
             "links": [Link.from_dict(_item) for _item in obj.get("links")] if obj.get("links") is not None else None
         })
         return _obj

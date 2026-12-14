@@ -27,6 +27,7 @@ from lusid.models.allocation_event_booking_error import AllocationEventBookingEr
 from lusid.models.allocation_event_booking_warning import AllocationEventBookingWarning
 from lusid.models.allocation_event_component import AllocationEventComponent
 from lusid.models.allocation_event_deal_funding import AllocationEventDealFunding
+from lusid.models.allocation_event_deal_reset import AllocationEventDealReset
 from lusid.models.allocation_event_defaulter import AllocationEventDefaulter
 from lusid.models.allocation_event_equalisation import AllocationEventEqualisation
 from lusid.models.allocation_event_receipt import AllocationEventReceipt
@@ -82,8 +83,9 @@ class AllocationEvent(BaseModel):
     defaulted_event_id: Optional[ResourceId] = Field(default=None, alias="defaultedEventId")
     defaulters: Optional[List[AllocationEventDefaulter]] = Field(default=None, description="For a Default event, the commitment lines that defaulted on the call, each named once, with the amount it defaulted on or none for its whole outstanding on the call. Several defaulters on one call go in one Default. Each line that the call called and that does not default is overcalled for the shortfall pro rata to its commitment, held at its uncalled commitment and at the map's defaultOvercallCapPct; excused lines and lines with a zero share on the call take none.")
     uncovered_shortfall: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="For a Default event, the part of the shortfall that no line could be overcalled for, which stays with the defaulters. Zero when the overcall covers the shortfall; the whole shortfall when every line on the call defaults.", alias="uncoveredShortfall")
+    deal_resets: Optional[List[AllocationEventDealReset]] = Field(default=None, description="For an Equalisation event, what the close moved of each commitment line's paid-in in each deal and at fund level, so that after it every line holds its share, by paid-in after the close, of each deal's total and of fund level. LUSID works these out when the event is computed; they cannot be supplied. Empty on every other event, and on an Equalisation computed before they were kept.", alias="dealResets")
     links: Optional[List[Link]] = None
-    __properties = ["href", "id", "description", "allocationMapId", "eventType", "amount", "currency", "eventDate", "status", "basisSource", "allocations", "bookingReference", "bookedAt", "reallocationReason", "components", "residuals", "basisDiagnostics", "writtenIds", "bookingErrors", "warnings", "transfers", "equalisation", "useOfProceeds", "dealFunding", "version", "parentAllocationEventId", "replaces", "reversal", "noticeDate", "dueDate", "settlementDate", "receipts", "refundPayments", "transferees", "defaultedEventId", "defaulters", "uncoveredShortfall", "links"]
+    __properties = ["href", "id", "description", "allocationMapId", "eventType", "amount", "currency", "eventDate", "status", "basisSource", "allocations", "bookingReference", "bookedAt", "reallocationReason", "components", "residuals", "basisDiagnostics", "writtenIds", "bookingErrors", "warnings", "transfers", "equalisation", "useOfProceeds", "dealFunding", "version", "parentAllocationEventId", "replaces", "reversal", "noticeDate", "dueDate", "settlementDate", "receipts", "refundPayments", "transferees", "defaultedEventId", "defaulters", "uncoveredShortfall", "dealResets", "links"]
 
     class Config:
         """Pydantic configuration"""
@@ -224,6 +226,13 @@ class AllocationEvent(BaseModel):
                 if _item:
                     _items.append(_item.to_dict())
             _dict['defaulters'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in deal_resets (list)
+        _items = []
+        if self.deal_resets:
+            for _item in self.deal_resets:
+                if _item:
+                    _items.append(_item.to_dict())
+            _dict['dealResets'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in links (list)
         _items = []
         if self.links:
@@ -336,6 +345,11 @@ class AllocationEvent(BaseModel):
         if self.uncovered_shortfall is None and "uncovered_shortfall" in self.__fields_set__:
             _dict['uncoveredShortfall'] = None
 
+        # set to None if deal_resets (nullable) is None
+        # and __fields_set__ contains the field
+        if self.deal_resets is None and "deal_resets" in self.__fields_set__:
+            _dict['dealResets'] = None
+
         # set to None if links (nullable) is None
         # and __fields_set__ contains the field
         if self.links is None and "links" in self.__fields_set__:
@@ -390,6 +404,7 @@ class AllocationEvent(BaseModel):
             "defaulted_event_id": ResourceId.from_dict(obj.get("defaultedEventId")) if obj.get("defaultedEventId") is not None else None,
             "defaulters": [AllocationEventDefaulter.from_dict(_item) for _item in obj.get("defaulters")] if obj.get("defaulters") is not None else None,
             "uncovered_shortfall": obj.get("uncoveredShortfall"),
+            "deal_resets": [AllocationEventDealReset.from_dict(_item) for _item in obj.get("dealResets")] if obj.get("dealResets") is not None else None,
             "links": [Link.from_dict(_item) for _item in obj.get("links")] if obj.get("links") is not None else None
         })
         return _obj

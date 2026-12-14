@@ -17,7 +17,7 @@ Name | Type | Description | Notes
 **apply_clear_down** | **bool** | Set to true if that closed period should have the clear down applied. | 
 **holdings_as_at_override** | **datetime** | The optional AsAt Override to use for building holdings in the Valuation Point. Defaults to QueryAsAt. | [optional] 
 **valuations_as_at_override** | **datetime** | The optional AsAt Override to use for performing valuations in the Valuation Point. Defaults to QueryAsAt. | [optional] 
-**apply_deemed_disposals** | [**List[ResourceId]**](ResourceId.md) | The deemed disposal definitions the Valuation Point applies, in the order they run. Empty when it applies none. | [optional] 
+**apply_deemed_disposals** | [**List[DeemedDisposalSelection]**](DeemedDisposalSelection.md) | The deemed disposal definitions the Valuation Point applies, in the order they run, each with its mode, &#39;Recalculate&#39; or &#39;Fixed&#39;. Empty when it applies none. | [optional] 
 **properties** | [**Dict[str, ModelProperty]**](ModelProperty.md) | The properties for the Calendar Entry. These will be from the &#39;ClosedPeriod&#39; domain. | [optional] 
 **version** | [**Version**](Version.md) |  | 
 **href** | **str** | The specific Uniform Resource Identifier (URI) for this resource at the requested asAt datetime. | [optional] 
@@ -48,7 +48,7 @@ apply_clear_down: StrictBool = # Replace with your value
 apply_clear_down:StrictBool = True
 holdings_as_at_override: Optional[datetime] = # Replace with your value
 valuations_as_at_override: Optional[datetime] = # Replace with your value
-apply_deemed_disposals: Optional[List[ResourceId]] = # Replace with your value
+apply_deemed_disposals: Optional[List[DeemedDisposalSelection]] = # Replace with your value
 properties: Optional[Dict[str, ModelProperty]] = # Replace with your value
 version: Version
 href: Optional[StrictStr] = "example_href"

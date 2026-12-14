@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **nav_type_code** | **str** | The navTypeCode of the Fund Calendar Entry. This is the code of the NAV type that this Calendar Entry is associated with. | [optional] 
 **status** | **str** | The status of the Valuation Point. Available values: Undefined, Estimate, Final, Candidate, Rejected, Initialising, Unofficial. | 
 **apply_clear_down** | **bool** | Indicates whether a clear down was applied when the Valuation Point was created. | [optional] 
-**apply_deemed_disposals** | [**List[ResourceId]**](ResourceId.md) | The deemed disposal definitions this variant of the Valuation Point applies, in the order they run. Empty when it applies none. | [optional] 
+**apply_deemed_disposals** | [**List[DeemedDisposalSelection]**](DeemedDisposalSelection.md) | The deemed disposal definitions this variant of the Valuation Point applies, in the order they run, each with its mode, &#39;Recalculate&#39; or &#39;Fixed&#39;. Empty when it applies none. | [optional] 
 **effective_at** | **datetime** | The effective time of the Valuation Point. | 
 **previous** | [**PreviousValuationPoint**](PreviousValuationPoint.md) |  | [optional] 
 **variants** | [**List[EstimateVariant]**](EstimateVariant.md) | The variants of the Estimate Valuation Point.  | [optional] 
@@ -30,7 +30,7 @@ nav_type_code: Optional[StrictStr] = "example_nav_type_code"
 status: StrictStr = "example_status"
 apply_clear_down: Optional[StrictBool] = # Replace with your value
 apply_clear_down:Optional[StrictBool] = None
-apply_deemed_disposals: Optional[List[ResourceId]] = # Replace with your value
+apply_deemed_disposals: Optional[List[DeemedDisposalSelection]] = # Replace with your value
 effective_at: datetime = # Replace with your value
 previous: Optional[PreviousValuationPoint] = None
 variants: Optional[List[EstimateVariant]] = # Replace with your value

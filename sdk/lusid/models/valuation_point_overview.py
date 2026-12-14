@@ -23,9 +23,9 @@ from typing_extensions import Annotated
 from pydantic.v1 import BaseModel, StrictStr, StrictInt, StrictBool, StrictFloat, StrictBytes, Field, validator, ValidationError, conlist, constr
 from datetime import datetime
 from lusid.models.bucket_set_seed import BucketSetSeed
+from lusid.models.deemed_disposal_selection import DeemedDisposalSelection
 from lusid.models.link import Link
 from lusid.models.model_property import ModelProperty
-from lusid.models.resource_id import ResourceId
 
 class ValuationPointOverview(BaseModel):
     """
@@ -45,7 +45,7 @@ class ValuationPointOverview(BaseModel):
     valuations_as_at_override: Optional[datetime] = Field(default=None, description="The optional AsAt Override to use for performing valuations in the Valuation Point. Defaults to QueryAsAt.", alias="valuationsAsAtOverride")
     properties: Optional[Dict[str, ModelProperty]] = Field(default=None, description="The Fee properties. These will be from the 'Fee' domain.")
     bucket_set_seeds: Optional[List[BucketSetSeed]] = Field(default=None, description="The bucket set seeds set on this variant of the Valuation Point. Null when it has none.", alias="bucketSetSeeds")
-    apply_deemed_disposals: Optional[List[ResourceId]] = Field(default=None, description="The deemed disposal definitions this variant of the Valuation Point applies, in the order they run. Empty when it applies none.", alias="applyDeemedDisposals")
+    apply_deemed_disposals: Optional[List[DeemedDisposalSelection]] = Field(default=None, description="The deemed disposal definitions this variant of the Valuation Point applies, in the order they run, each with its mode, 'Recalculate' or 'Fixed'. Empty when it applies none.", alias="applyDeemedDisposals")
     links: Optional[List[Link]] = None
     __properties = ["href", "diaryEntryCode", "diaryEntryVariant", "effectiveFrom", "effectiveTo", "queryAsAt", "type", "status", "gav", "nav", "holdingsAsAtOverride", "valuationsAsAtOverride", "properties", "bucketSetSeeds", "applyDeemedDisposals", "links"]
 
@@ -180,7 +180,7 @@ class ValuationPointOverview(BaseModel):
             if obj.get("properties") is not None
             else None,
             "bucket_set_seeds": [BucketSetSeed.from_dict(_item) for _item in obj.get("bucketSetSeeds")] if obj.get("bucketSetSeeds") is not None else None,
-            "apply_deemed_disposals": [ResourceId.from_dict(_item) for _item in obj.get("applyDeemedDisposals")] if obj.get("applyDeemedDisposals") is not None else None,
+            "apply_deemed_disposals": [DeemedDisposalSelection.from_dict(_item) for _item in obj.get("applyDeemedDisposals")] if obj.get("applyDeemedDisposals") is not None else None,
             "links": [Link.from_dict(_item) for _item in obj.get("links")] if obj.get("links") is not None else None
         })
         return _obj

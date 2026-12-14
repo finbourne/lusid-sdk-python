@@ -26,6 +26,7 @@ Name | Type | Description | Notes
 **cap_rate** | **float** | The maximum floating rate which a cashflow can accrue. | [optional] 
 **floor_rate** | **float** | The minimum floating rate which a cashflow can accrue. | [optional] 
 **schedule_id** | **str** | Optional: identifier for the Schedule. This is only used for Schedules on FlexibleDeposit instruments where the list of Schedules  on the instrument definition can be modified by upsert of a DepositRollEvent. | [optional] 
+**coupon_day_count_source** | **str** | Optional. The day count the coupon amount is calculated on. Supported values are:  Index &#x3D; the day count of the index conventions. This is the default.  Flow &#x3D; the day count of the flow conventions, the one the accrued interest is calculated on.  The day count of the index conventions governs fixing, forward projection and compounding whichever is chosen. Available values: Index, Flow. | [optional] 
 **schedule_type** | **str** | Available values: FixedSchedule, FloatSchedule, OptionalitySchedule, StepSchedule, Exercise, FxRateSchedule, FxLinkedNotionalSchedule, BondConversionSchedule, PikSchedule, CommodityCalendarSchedule, Invalid, CancelSchedule. | 
 ## Example
 
@@ -60,8 +61,9 @@ use_annualised_direct_rates:Optional[StrictBool] = None
 cap_rate: Optional[Union[StrictFloat, StrictInt]] = # Replace with your value
 floor_rate: Optional[Union[StrictFloat, StrictInt]] = # Replace with your value
 schedule_id: Optional[StrictStr] = "example_schedule_id"
+coupon_day_count_source: Optional[StrictStr] = "example_coupon_day_count_source"
 schedule_type: StrictStr = "example_schedule_type"
-float_schedule_instance = FloatSchedule(start_date=start_date, maturity_date=maturity_date, flow_conventions=flow_conventions, convention_name=convention_name, ex_dividend_days=ex_dividend_days, index_convention_name=index_convention_name, index_conventions=index_conventions, notional=notional, payment_currency=payment_currency, spread=spread, stub_type=stub_type, first_coupon_pay_date=first_coupon_pay_date, second_period_start_date=second_period_start_date, penultimate_coupon_pay_date=penultimate_coupon_pay_date, last_period_start_date=last_period_start_date, ex_dividend_configuration=ex_dividend_configuration, compounding=compounding, reset_convention=reset_convention, use_annualised_direct_rates=use_annualised_direct_rates, cap_rate=cap_rate, floor_rate=floor_rate, schedule_id=schedule_id, schedule_type=schedule_type)
+float_schedule_instance = FloatSchedule(start_date=start_date, maturity_date=maturity_date, flow_conventions=flow_conventions, convention_name=convention_name, ex_dividend_days=ex_dividend_days, index_convention_name=index_convention_name, index_conventions=index_conventions, notional=notional, payment_currency=payment_currency, spread=spread, stub_type=stub_type, first_coupon_pay_date=first_coupon_pay_date, second_period_start_date=second_period_start_date, penultimate_coupon_pay_date=penultimate_coupon_pay_date, last_period_start_date=last_period_start_date, ex_dividend_configuration=ex_dividend_configuration, compounding=compounding, reset_convention=reset_convention, use_annualised_direct_rates=use_annualised_direct_rates, cap_rate=cap_rate, floor_rate=floor_rate, schedule_id=schedule_id, coupon_day_count_source=coupon_day_count_source, schedule_type=schedule_type)
 
 ```
 

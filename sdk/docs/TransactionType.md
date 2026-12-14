@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **properties** | [**Dict[str, PerpetualProperty]**](PerpetualProperty.md) | Properties attached to the transaction type | [optional] 
 **calculations** | [**List[TransactionTypeCalculation]**](TransactionTypeCalculation.md) | Calculations to be performed for the transaction type | [optional] 
 **scope** | **str** | The scope in which the transaction type exists. | [optional] 
+**metadata** | **Dict[str, List[ResponseMetaData]]** | Contains warnings related to the transaction type as saved, such as a copy of a platform transaction type whose movement lacks an option the platform&#39;s type now carries. | [optional] 
 **links** | [**List[Link]**](Link.md) |  | [optional] 
 ## Example
 
@@ -23,8 +24,9 @@ movements: List[TransactionTypeMovement] = # Replace with your value
 properties: Optional[Dict[str, PerpetualProperty]] = # Replace with your value
 calculations: Optional[List[TransactionTypeCalculation]] = # Replace with your value
 scope: Optional[StrictStr] = "example_scope"
+metadata: Optional[Dict[str, List[ResponseMetaData]]] = # Replace with your value
 links: Optional[List[Link]] = None
-transaction_type_instance = TransactionType(aliases=aliases, movements=movements, properties=properties, calculations=calculations, scope=scope, links=links)
+transaction_type_instance = TransactionType(aliases=aliases, movements=movements, properties=properties, calculations=calculations, scope=scope, metadata=metadata, links=links)
 
 ```
 

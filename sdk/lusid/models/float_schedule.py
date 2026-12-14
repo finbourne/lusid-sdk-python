@@ -55,9 +55,10 @@ class FloatSchedule(Schedule):
     cap_rate: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The maximum floating rate which a cashflow can accrue.", alias="capRate")
     floor_rate: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The minimum floating rate which a cashflow can accrue.", alias="floorRate")
     schedule_id:  Optional[StrictStr] = Field(None,alias="scheduleId", description="Optional: identifier for the Schedule. This is only used for Schedules on FlexibleDeposit instruments where the list of Schedules  on the instrument definition can be modified by upsert of a DepositRollEvent.") 
+    coupon_day_count_source:  Optional[StrictStr] = Field(None,alias="couponDayCountSource", description="Optional. The day count the coupon amount is calculated on. Supported values are:  Index = the day count of the index conventions. This is the default.  Flow = the day count of the flow conventions, the one the accrued interest is calculated on.  The day count of the index conventions governs fixing, forward projection and compounding whichever is chosen. Available values: Index, Flow.") 
     schedule_type:  StrictStr = Field(...,alias="scheduleType", description="Available values: FixedSchedule, FloatSchedule, OptionalitySchedule, StepSchedule, Exercise, FxRateSchedule, FxLinkedNotionalSchedule, BondConversionSchedule, PikSchedule, CommodityCalendarSchedule, Invalid, CancelSchedule.") 
     additional_properties: Dict[str, Any] = {}
-    __properties = ["scheduleType", "startDate", "maturityDate", "flowConventions", "conventionName", "exDividendDays", "indexConventionName", "indexConventions", "notional", "paymentCurrency", "spread", "stubType", "firstCouponPayDate", "secondPeriodStartDate", "penultimateCouponPayDate", "lastPeriodStartDate", "exDividendConfiguration", "compounding", "resetConvention", "useAnnualisedDirectRates", "capRate", "floorRate", "scheduleId"]
+    __properties = ["scheduleType", "startDate", "maturityDate", "flowConventions", "conventionName", "exDividendDays", "indexConventionName", "indexConventions", "notional", "paymentCurrency", "spread", "stubType", "firstCouponPayDate", "secondPeriodStartDate", "penultimateCouponPayDate", "lastPeriodStartDate", "exDividendConfiguration", "compounding", "resetConvention", "useAnnualisedDirectRates", "capRate", "floorRate", "scheduleId", "couponDayCountSource"]
 
     @validator('schedule_type')
     def schedule_type_validate_enum(cls, value):
@@ -183,6 +184,11 @@ class FloatSchedule(Schedule):
         if self.schedule_id is None and "schedule_id" in self.__fields_set__:
             _dict['scheduleId'] = None
 
+        # set to None if coupon_day_count_source (nullable) is None
+        # and __fields_set__ contains the field
+        if self.coupon_day_count_source is None and "coupon_day_count_source" in self.__fields_set__:
+            _dict['couponDayCountSource'] = None
+
         return _dict
 
     @classmethod
@@ -217,7 +223,8 @@ class FloatSchedule(Schedule):
             "use_annualised_direct_rates": obj.get("useAnnualisedDirectRates"),
             "cap_rate": obj.get("capRate"),
             "floor_rate": obj.get("floorRate"),
-            "schedule_id": obj.get("scheduleId")
+            "schedule_id": obj.get("scheduleId"),
+            "coupon_day_count_source": obj.get("couponDayCountSource")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

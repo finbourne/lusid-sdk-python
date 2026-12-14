@@ -178,6 +178,7 @@ Class | Method | HTTP request | Description
 *CollateralAgreementsApi* | [**get_collateral_agreement_applicability**](docs/CollateralAgreementsApi.md#get_collateral_agreement_applicability) | **GET** /api/collateralagreements/{scope}/{code}/$applicability | [EXPERIMENTAL] GetCollateralAgreementApplicability: Preview the portfolios a Collateral Agreement covers.
 *CollateralAgreementsApi* | [**list_collateral_agreements**](docs/CollateralAgreementsApi.md#list_collateral_agreements) | **GET** /api/collateralagreements | [EXPERIMENTAL] ListCollateralAgreements: List Collateral Agreements.
 *CollateralAgreementsApi* | [**upsert_collateral_agreement**](docs/CollateralAgreementsApi.md#upsert_collateral_agreement) | **PUT** /api/collateralagreements/{scope}/{code} | [EXPERIMENTAL] UpsertCollateralAgreement: Upsert a Collateral Agreement.
+*ComplexMarketDataApi* | [**build_complex_market_data**](docs/ComplexMarketDataApi.md#build_complex_market_data) | **POST** /api/complexmarketdata/{scope}/$build | [EARLY ACCESS] BuildComplexMarketData: Build a curve and read its values.
 *ComplexMarketDataApi* | [**delete_complex_market_data**](docs/ComplexMarketDataApi.md#delete_complex_market_data) | **POST** /api/complexmarketdata/{scope}/$delete | DeleteComplexMarketData: Delete one or more items of complex market data, assuming they are present.
 *ComplexMarketDataApi* | [**get_complex_market_data**](docs/ComplexMarketDataApi.md#get_complex_market_data) | **POST** /api/complexmarketdata/{scope}/$get | GetComplexMarketData: Get complex market data
 *ComplexMarketDataApi* | [**list_complex_market_data**](docs/ComplexMarketDataApi.md#list_complex_market_data) | **GET** /api/complexmarketdata | ListComplexMarketData: List the set of ComplexMarketData
@@ -1105,6 +1106,7 @@ Class | Method | HTTP request | Description
  - [AllocationEventBookingWarning](docs/AllocationEventBookingWarning.md)
  - [AllocationEventComponent](docs/AllocationEventComponent.md)
  - [AllocationEventDealFunding](docs/AllocationEventDealFunding.md)
+ - [AllocationEventDealReset](docs/AllocationEventDealReset.md)
  - [AllocationEventDefaulter](docs/AllocationEventDefaulter.md)
  - [AllocationEventDefaulterRequest](docs/AllocationEventDefaulterRequest.md)
  - [AllocationEventEqualisation](docs/AllocationEventEqualisation.md)
@@ -1209,6 +1211,7 @@ Class | Method | HTTP request | Description
  - [BatchDeleteRelationalDataResponse](docs/BatchDeleteRelationalDataResponse.md)
  - [BatchManageCommentRequest](docs/BatchManageCommentRequest.md)
  - [BatchManageCommentResponse](docs/BatchManageCommentResponse.md)
+ - [BatchReviewAdoptedRecResult](docs/BatchReviewAdoptedRecResult.md)
  - [BatchReviewRecResultItemResult](docs/BatchReviewRecResultItemResult.md)
  - [BatchReviewRecResultRequest](docs/BatchReviewRecResultRequest.md)
  - [BatchReviewRecResultResponse](docs/BatchReviewRecResultResponse.md)
@@ -1279,7 +1282,12 @@ Class | Method | HTTP request | Description
  - [BucketedCashFlowRequest](docs/BucketedCashFlowRequest.md)
  - [BucketedCashFlowResponse](docs/BucketedCashFlowResponse.md)
  - [BucketingSchedule](docs/BucketingSchedule.md)
+ - [BuildComplexMarketDataRequest](docs/BuildComplexMarketDataRequest.md)
+ - [BuildComplexMarketDataResponse](docs/BuildComplexMarketDataResponse.md)
  - [BuildTransactionsForPortfoliosRequest](docs/BuildTransactionsForPortfoliosRequest.md)
+ - [BuiltCurveInputDiagnostic](docs/BuiltCurveInputDiagnostic.md)
+ - [BuiltCurvePoint](docs/BuiltCurvePoint.md)
+ - [BuiltCurveReadOptions](docs/BuiltCurveReadOptions.md)
  - [CalculateOrderDatesRequest](docs/CalculateOrderDatesRequest.md)
  - [CalculateOrderDatesResponse](docs/CalculateOrderDatesResponse.md)
  - [CalculationInfo](docs/CalculationInfo.md)
@@ -1625,6 +1633,7 @@ Class | Method | HTTP request | Description
  - [DecreaseInValueEvent](docs/DecreaseInValueEvent.md)
  - [DeemedDisposalDefinition](docs/DeemedDisposalDefinition.md)
  - [DeemedDisposalDefinitionRequest](docs/DeemedDisposalDefinitionRequest.md)
+ - [DeemedDisposalSelection](docs/DeemedDisposalSelection.md)
  - [DeleteAccountsResponse](docs/DeleteAccountsResponse.md)
  - [DeleteCustodianAccountsResponse](docs/DeleteCustodianAccountsResponse.md)
  - [DeleteDataQualityRule](docs/DeleteDataQualityRule.md)

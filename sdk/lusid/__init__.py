@@ -210,6 +210,7 @@ from lusid.models.allocation_event_booking_error import AllocationEventBookingEr
 from lusid.models.allocation_event_booking_warning import AllocationEventBookingWarning
 from lusid.models.allocation_event_component import AllocationEventComponent
 from lusid.models.allocation_event_deal_funding import AllocationEventDealFunding
+from lusid.models.allocation_event_deal_reset import AllocationEventDealReset
 from lusid.models.allocation_event_defaulter import AllocationEventDefaulter
 from lusid.models.allocation_event_defaulter_request import AllocationEventDefaulterRequest
 from lusid.models.allocation_event_equalisation import AllocationEventEqualisation
@@ -314,6 +315,7 @@ from lusid.models.batch_create_closed_periods_request import BatchCreateClosedPe
 from lusid.models.batch_delete_relational_data_response import BatchDeleteRelationalDataResponse
 from lusid.models.batch_manage_comment_request import BatchManageCommentRequest
 from lusid.models.batch_manage_comment_response import BatchManageCommentResponse
+from lusid.models.batch_review_adopted_rec_result import BatchReviewAdoptedRecResult
 from lusid.models.batch_review_rec_result_item_result import BatchReviewRecResultItemResult
 from lusid.models.batch_review_rec_result_request import BatchReviewRecResultRequest
 from lusid.models.batch_review_rec_result_response import BatchReviewRecResultResponse
@@ -384,7 +386,12 @@ from lusid.models.bucket_set_share_class_details import BucketSetShareClassDetai
 from lusid.models.bucketed_cash_flow_request import BucketedCashFlowRequest
 from lusid.models.bucketed_cash_flow_response import BucketedCashFlowResponse
 from lusid.models.bucketing_schedule import BucketingSchedule
+from lusid.models.build_complex_market_data_request import BuildComplexMarketDataRequest
+from lusid.models.build_complex_market_data_response import BuildComplexMarketDataResponse
 from lusid.models.build_transactions_for_portfolios_request import BuildTransactionsForPortfoliosRequest
+from lusid.models.built_curve_input_diagnostic import BuiltCurveInputDiagnostic
+from lusid.models.built_curve_point import BuiltCurvePoint
+from lusid.models.built_curve_read_options import BuiltCurveReadOptions
 from lusid.models.calculate_order_dates_request import CalculateOrderDatesRequest
 from lusid.models.calculate_order_dates_response import CalculateOrderDatesResponse
 from lusid.models.calculation_info import CalculationInfo
@@ -730,6 +737,7 @@ from lusid.models.decorated_compliance_run_summary_request import DecoratedCompl
 from lusid.models.decrease_in_value_event import DecreaseInValueEvent
 from lusid.models.deemed_disposal_definition import DeemedDisposalDefinition
 from lusid.models.deemed_disposal_definition_request import DeemedDisposalDefinitionRequest
+from lusid.models.deemed_disposal_selection import DeemedDisposalSelection
 from lusid.models.delete_accounts_response import DeleteAccountsResponse
 from lusid.models.delete_custodian_accounts_response import DeleteCustodianAccountsResponse
 from lusid.models.delete_data_quality_rule import DeleteDataQualityRule
@@ -2652,6 +2660,7 @@ __all__ = [
     "AllocationEventBookingWarning",
     "AllocationEventComponent",
     "AllocationEventDealFunding",
+    "AllocationEventDealReset",
     "AllocationEventDefaulter",
     "AllocationEventDefaulterRequest",
     "AllocationEventEqualisation",
@@ -2756,6 +2765,7 @@ __all__ = [
     "BatchDeleteRelationalDataResponse",
     "BatchManageCommentRequest",
     "BatchManageCommentResponse",
+    "BatchReviewAdoptedRecResult",
     "BatchReviewRecResultItemResult",
     "BatchReviewRecResultRequest",
     "BatchReviewRecResultResponse",
@@ -2826,7 +2836,12 @@ __all__ = [
     "BucketedCashFlowRequest",
     "BucketedCashFlowResponse",
     "BucketingSchedule",
+    "BuildComplexMarketDataRequest",
+    "BuildComplexMarketDataResponse",
     "BuildTransactionsForPortfoliosRequest",
+    "BuiltCurveInputDiagnostic",
+    "BuiltCurvePoint",
+    "BuiltCurveReadOptions",
     "CalculateOrderDatesRequest",
     "CalculateOrderDatesResponse",
     "CalculationInfo",
@@ -3172,6 +3187,7 @@ __all__ = [
     "DecreaseInValueEvent",
     "DeemedDisposalDefinition",
     "DeemedDisposalDefinitionRequest",
+    "DeemedDisposalSelection",
     "DeleteAccountsResponse",
     "DeleteCustodianAccountsResponse",
     "DeleteDataQualityRule",

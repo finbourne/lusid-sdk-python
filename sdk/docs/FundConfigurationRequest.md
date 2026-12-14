@@ -18,6 +18,7 @@ Name | Type | Description | Notes
 **fund_terms** | [**FundTerms**](FundTerms.md) |  | [optional] 
 **closings** | [**List[FundClosing]**](FundClosing.md) | The register of fund closings (first close, subsequent closes, final close) for partnership funds using this configuration. | [optional] 
 **split_mappings** | [**List[SplitMapping]**](SplitMapping.md) | How transactions are split into price components, by transaction class. Each mapping names the transaction classes it applies to, the bucket set whose per-unit values give the rates, and the buckets to split out. A transaction whose type requests a split but whose class has no mapping is not split. | [optional] 
+**bucket_set_mappings** | **Dict[str, Optional[str]]** | Maps a usage that LUSID knows, for example UKCorporationTax, to the code of the bucket set on this FundConfiguration that serves it. | [optional] 
 ## Example
 
 ```python
@@ -42,7 +43,8 @@ partnership_accounting: Optional[PartnershipAccountingConfiguration] = # Replace
 fund_terms: Optional[FundTerms] = # Replace with your value
 closings: Optional[List[FundClosing]] = # Replace with your value
 split_mappings: Optional[List[SplitMapping]] = # Replace with your value
-fund_configuration_request_instance = FundConfigurationRequest(code=code, display_name=display_name, description=description, dealing_filters=dealing_filters, pnl_filters=pnl_filters, back_out_filters=back_out_filters, external_fee_filters=external_fee_filters, bucket_sets=bucket_sets, properties=properties, apportionment_bucket_set=apportionment_bucket_set, apportionment_method_property=apportionment_method_property, partnership_accounting=partnership_accounting, fund_terms=fund_terms, closings=closings, split_mappings=split_mappings)
+bucket_set_mappings: Optional[Dict[str, Optional[StrictStr]]] = # Replace with your value
+fund_configuration_request_instance = FundConfigurationRequest(code=code, display_name=display_name, description=description, dealing_filters=dealing_filters, pnl_filters=pnl_filters, back_out_filters=back_out_filters, external_fee_filters=external_fee_filters, bucket_sets=bucket_sets, properties=properties, apportionment_bucket_set=apportionment_bucket_set, apportionment_method_property=apportionment_method_property, partnership_accounting=partnership_accounting, fund_terms=fund_terms, closings=closings, split_mappings=split_mappings, bucket_set_mappings=bucket_set_mappings)
 
 ```
 

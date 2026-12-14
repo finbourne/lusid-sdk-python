@@ -30,20 +30,20 @@ class SettlementInstructionRequest(BaseModel):
     """
     SettlementInstructionRequest
     """
-    settlement_instruction_id:  StrictStr = Field(...,alias="settlementInstructionId") 
-    transaction_id:  StrictStr = Field(...,alias="transactionId") 
-    settlement_category:  StrictStr = Field(...,alias="settlementCategory", description="Available values: StockSettlement, CashSettlement, DeferredCashReceipt.") 
-    instruction_type:  Optional[StrictStr] = Field(None,alias="instructionType", description="Available values: Complete, CancelAutomatic, Partial.") 
-    instrument_identifiers: Dict[str, Optional[StrictStr]] = Field(alias="instrumentIdentifiers")
-    contractual_settlement_date: Optional[datetime] = Field(default=None, alias="contractualSettlementDate")
-    actual_settlement_date: datetime = Field(alias="actualSettlementDate")
-    units: Union[StrictFloat, StrictInt]
-    sub_holding_key_overrides: Optional[Dict[str, PerpetualProperty]] = Field(default=None, alias="subHoldingKeyOverrides")
+    settlement_instruction_id:  StrictStr = Field(...,alias="settlementInstructionId", description="The instruction identifier. Unique within the portfolio.") 
+    transaction_id:  StrictStr = Field(...,alias="transactionId", description="The ID for the transaction being instructed.") 
+    settlement_category:  StrictStr = Field(...,alias="settlementCategory", description="A category representing the set of movement types that this instruction applies to. Available values: StockSettlement, CashSettlement, DeferredCashReceipt.") 
+    instruction_type:  Optional[StrictStr] = Field(None,alias="instructionType", description="The type of instruction which can be Complete or CancelAutomatic. Complete means that the instruction is intended to completely settle a settlement bucket. CancelAutomatic means that it is intended to cancel Automatic settlement. Available values: Complete, CancelAutomatic, Partial.") 
+    instrument_identifiers: Dict[str, Optional[StrictStr]] = Field(description="A set of instrument identifiers that can resolve the settlement instruction to a unique instrument.", alias="instrumentIdentifiers")
+    contractual_settlement_date: Optional[datetime] = Field(default=None, description="The contractual settlement date. Used to match the instruction to the correct settlement bucket. Required when the portfolio's settlement method for the instruction's settlement category is Automatic, or when that category has an override settlement method, whatever value the override returns and whatever the transaction type. An instruction without the date is then refused. The date can be left out only when the settlement method for the category is Instructed and the category has no override settlement method. An instruction of type CancelAutomatic always needs the date, and it must equal the actual settlement date. A date that differs from the transaction's settlement date is accepted, but the instruction then does not match the settlement bucket and does not settle it.", alias="contractualSettlementDate")
+    actual_settlement_date: datetime = Field(description="The date that settlement takes place.", alias="actualSettlementDate")
+    units: Union[StrictFloat, StrictInt] = Field(description="The number of units for the instruction.")
+    sub_holding_key_overrides: Optional[Dict[str, PerpetualProperty]] = Field(default=None, description="Allows one or more sub-holding keys to be overridden for any movement being settled by an instruction. Providing a key and value will set the sub-holding key to the specified value; Providing a key only will nullify the sub-holding key. Not referenced sub-holding keys will not be impacted. ", alias="subHoldingKeyOverrides")
     custodian_account_override: Optional[ResourceId] = Field(default=None, alias="custodianAccountOverride")
-    instruction_to_portfolio_rate: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, alias="instructionToPortfolioRate")
+    instruction_to_portfolio_rate: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The exchange rate between the Settlement Instruction and Portfolio.", alias="instructionToPortfolioRate")
     settlement_in_lieu: Optional[SettlementInLieu] = Field(default=None, alias="settlementInLieu")
-    properties: Optional[List[PerpetualProperty]] = None
-    apply_tolerance: Optional[StrictBool] = Field(default=None, alias="applyTolerance")
+    properties: Optional[List[PerpetualProperty]] = Field(default=None, description="A list of unique settlement instruction properties and associated values to store for the instruction. Each property must be from the 'SettlementInstruction' domain.")
+    apply_tolerance: Optional[StrictBool] = Field(default=None, description="Whether the portfolio's settlement tolerance may be applied to this instruction. If not provided, a new instruction defaults to true and an existing instruction keeps its current value.", alias="applyTolerance")
     __properties = ["settlementInstructionId", "transactionId", "settlementCategory", "instructionType", "instrumentIdentifiers", "contractualSettlementDate", "actualSettlementDate", "units", "subHoldingKeyOverrides", "custodianAccountOverride", "instructionToPortfolioRate", "settlementInLieu", "properties", "applyTolerance"]
 
     class Config:
