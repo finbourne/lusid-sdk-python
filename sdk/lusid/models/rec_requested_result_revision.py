@@ -22,14 +22,16 @@ from typing import List, Dict, Optional, Any, Union, TYPE_CHECKING
 from typing_extensions import Annotated
 from pydantic.v1 import BaseModel, StrictStr, StrictInt, StrictBool, StrictFloat, StrictBytes, Field, validator, ValidationError, conlist, constr
 from datetime import datetime
+from lusid.models.rec_instance_id import RecInstanceId
 
 class RecRequestedResultRevision(BaseModel):
     """
     A result flagged for re-review as part of a Request Revisions decision.  # noqa: E501
     """
-    rec_result_id:  StrictStr = Field(...,alias="recResultId", description="The id of the result to flag for re-review, as carried on the result itself, e.g. 'Holding-break-3'. Resolved within the run this result set is for.") 
+    rec_result_id:  StrictStr = Field(...,alias="recResultId", description="The id of the result to flag for re-review, as carried on the result itself, e.g. 'Holding-break-3'. Resolved within the run this result set is for, or within instanceId when it is given.") 
     comment_text:  Optional[StrictStr] = Field(None,alias="commentText", description="An optional per-result comment added to the result's user comments.") 
-    __properties = ["recResultId", "commentText"]
+    instance_id: Optional[RecInstanceId] = Field(default=None, alias="instanceId")
+    __properties = ["recResultId", "commentText", "instanceId"]
 
     class Config:
         """Pydantic configuration"""
@@ -63,6 +65,9 @@ class RecRequestedResultRevision(BaseModel):
                           exclude={
                           },
                           exclude_none=True)
+        # override the default output from pydantic by calling `to_dict()` of instance_id
+        if self.instance_id:
+            _dict['instanceId'] = self.instance_id.to_dict()
         # set to None if comment_text (nullable) is None
         # and __fields_set__ contains the field
         if self.comment_text is None and "comment_text" in self.__fields_set__:
@@ -81,7 +86,8 @@ class RecRequestedResultRevision(BaseModel):
 
         _obj = RecRequestedResultRevision.parse_obj({
             "rec_result_id": obj.get("recResultId"),
-            "comment_text": obj.get("commentText")
+            "comment_text": obj.get("commentText"),
+            "instance_id": RecInstanceId.from_dict(obj.get("instanceId")) if obj.get("instanceId") is not None else None
         })
         return _obj
 

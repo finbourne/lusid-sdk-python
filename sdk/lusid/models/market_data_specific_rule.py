@@ -23,6 +23,7 @@ from typing_extensions import Annotated
 from pydantic.v1 import BaseModel, StrictStr, StrictInt, StrictBool, StrictFloat, StrictBytes, Field, validator, ValidationError, conlist, constr
 from datetime import datetime
 from lusid.models.dependency_source_filter import DependencySourceFilter
+from lusid.models.spread_curve_reference import SpreadCurveReference
 
 class MarketDataSpecificRule(BaseModel):
     """
@@ -40,7 +41,8 @@ class MarketDataSpecificRule(BaseModel):
     dependency_source_filter: DependencySourceFilter = Field(alias="dependencySourceFilter")
     source_system:  Optional[StrictStr] = Field(None,alias="sourceSystem", description="Determines from where LUSID should attempt to find the data. Optional and, if omitted, will default to \"Lusid\".  This means that data will be retrieved from the Quotes store and the ComplexMarketData store.  These can be populated using the Quotes and ComplexMarketData endpoints.") 
     fall_through_on_access_denied: Optional[StrictBool] = Field(default=None, description="When a user attempts to use a rule to access data to which they are not entitled,  the rule will fail to resolve any market data.  By default, such an access denied failure will stop any further attempts to resolve market data.  This is so that differently entitled users always receive the same market data from market data resolution,  if they have sufficient entitlements to retrieve the required data.  If set to true, then an access denied failure will not stop further market data resolution,  and resolution will continue with the next specified MarketDataKeyRule.  Optional, and defaults to false.", alias="fallThroughOnAccessDenied")
-    __properties = ["key", "supplier", "dataScope", "quoteType", "field", "quoteInterval", "asAt", "priceSource", "mask", "dependencySourceFilter", "sourceSystem", "fallThroughOnAccessDenied"]
+    spread_curves: Optional[List[SpreadCurveReference]] = Field(default=None, description="The stored spread curves to add to the rates curve this rule selects, in order. Valuation and risk are  then computed on the sum, for the instruments this rule applies to.  Optional. It is only valid on a rule whose key selects a rates curve, i.e. a key that starts with \"Rates.\".  If given it must name at least one spread curve. A single spread curve may be of any kind. More than one  can be added together only when each is a ZeroRate spread with Continuous compounding.", alias="spreadCurves")
+    __properties = ["key", "supplier", "dataScope", "quoteType", "field", "quoteInterval", "asAt", "priceSource", "mask", "dependencySourceFilter", "sourceSystem", "fallThroughOnAccessDenied", "spreadCurves"]
 
     @validator('quote_type')
     def quote_type_validate_enum(cls, value):
@@ -95,6 +97,13 @@ class MarketDataSpecificRule(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of dependency_source_filter
         if self.dependency_source_filter:
             _dict['dependencySourceFilter'] = self.dependency_source_filter.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of each item in spread_curves (list)
+        _items = []
+        if self.spread_curves:
+            for _item in self.spread_curves:
+                if _item:
+                    _items.append(_item.to_dict())
+            _dict['spreadCurves'] = _items
         # set to None if quote_interval (nullable) is None
         # and __fields_set__ contains the field
         if self.quote_interval is None and "quote_interval" in self.__fields_set__:
@@ -120,6 +129,11 @@ class MarketDataSpecificRule(BaseModel):
         if self.source_system is None and "source_system" in self.__fields_set__:
             _dict['sourceSystem'] = None
 
+        # set to None if spread_curves (nullable) is None
+        # and __fields_set__ contains the field
+        if self.spread_curves is None and "spread_curves" in self.__fields_set__:
+            _dict['spreadCurves'] = None
+
         return _dict
 
     @classmethod
@@ -143,7 +157,8 @@ class MarketDataSpecificRule(BaseModel):
             "mask": obj.get("mask"),
             "dependency_source_filter": DependencySourceFilter.from_dict(obj.get("dependencySourceFilter")) if obj.get("dependencySourceFilter") is not None else None,
             "source_system": obj.get("sourceSystem"),
-            "fall_through_on_access_denied": obj.get("fallThroughOnAccessDenied")
+            "fall_through_on_access_denied": obj.get("fallThroughOnAccessDenied"),
+            "spread_curves": [SpreadCurveReference.from_dict(_item) for _item in obj.get("spreadCurves")] if obj.get("spreadCurves") is not None else None
         })
         return _obj
 

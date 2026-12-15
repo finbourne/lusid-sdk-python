@@ -13,6 +13,8 @@ Name | Type | Description | Notes
 **miscellaneous** | [**Dict[str, FundAmount]**](FundAmount.md) | Not used directly by the LUSID engines but serves as a holding area for any custom derived data points that may be useful in, for example, fee calculations). | [optional] 
 **previous_valuation_point_data** | [**PreviousFundValuationPointData**](PreviousFundValuationPointData.md) |  | [optional] 
 **partnership_accounting** | [**PartnershipAccountingValuationPointData**](PartnershipAccountingValuationPointData.md) |  | [optional] 
+**closure_residual** | **float** | The residual NAV written off the fund&#39;s zero-unit share classes at this valuation point, in the fund currency: the sum of the classes&#39; written-off closure residuals, apportioned to the remaining classes by capital ratio as fund-level P&amp;L and recorded by system journal entry lines on the NAV type&#39;s share class closure residual account, one under each class&#39;s key and one at fund level. Zero when none was written off. | [optional] 
+**unapportioned_pnl** | **float** | The fund-level P&amp;L no share class took, accumulated over valuation points: fund P&amp;L struck while no class held units, and a written-off residual no class remained to take (the fund&#39;s last class closed). The fund NAV carries it; the class NAVs do not. | [optional] 
 ## Example
 
 ```python
@@ -31,7 +33,9 @@ nav: Union[StrictFloat, StrictInt] = # Replace with your value
 miscellaneous: Optional[Dict[str, FundAmount]] = # Replace with your value
 previous_valuation_point_data: Optional[PreviousFundValuationPointData] = # Replace with your value
 partnership_accounting: Optional[PartnershipAccountingValuationPointData] = # Replace with your value
-fund_valuation_point_data_instance = FundValuationPointData(back_out=back_out, dealing=dealing, pn_l=pn_l, gav=gav, fees=fees, nav=nav, miscellaneous=miscellaneous, previous_valuation_point_data=previous_valuation_point_data, partnership_accounting=partnership_accounting)
+closure_residual: Optional[Union[StrictFloat, StrictInt]] = # Replace with your value
+unapportioned_pnl: Optional[Union[StrictFloat, StrictInt]] = # Replace with your value
+fund_valuation_point_data_instance = FundValuationPointData(back_out=back_out, dealing=dealing, pn_l=pn_l, gav=gav, fees=fees, nav=nav, miscellaneous=miscellaneous, previous_valuation_point_data=previous_valuation_point_data, partnership_accounting=partnership_accounting, closure_residual=closure_residual, unapportioned_pnl=unapportioned_pnl)
 
 ```
 

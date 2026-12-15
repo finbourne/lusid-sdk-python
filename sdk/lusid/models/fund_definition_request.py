@@ -52,6 +52,7 @@ class FundDefinitionRequest(BaseModel):
     tax_transparency:  Optional[StrictStr] = Field(None,alias="taxTransparency", description="Whether the Fund is looked through for tax: Transparent passes its income and gains to its holders as their own, Opaque is taxed in its own right. Optional; if not set, a TaxBlocker is Opaque and a CarryVehicle or GPInterestHolder is Transparent. A fund structure requires it on every SPV and AIV member. Available values: Transparent, Opaque.") 
     inception_date: datetime = Field(description="Inception date of the Fund", alias="inceptionDate")
     decimal_places: Optional[StrictInt] = Field(default=None, description="Number of decimal places for reporting", alias="decimalPlaces")
+    share_class_closure_tolerance: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The largest residual NAV, as an absolute amount in the Fund's base currency, that a share class redeemed to zero units in issue has written off to the Fund automatically at the valuation point where it reaches zero units. The residual is compared after rounding to the base currency's minor unit, half away from zero, so a tolerance of zero still writes off a residual that rounds to nothing in that currency and keeps one of half a minor unit or more. A residual above the tolerance stays on the class and the valuation point carries a diagnostic. Cannot be negative. Optional; defaults to 10.", alias="shareClassClosureTolerance")
     primary_nav_type: NavTypeDefinition = Field(alias="primaryNavType")
     additional_nav_types: Optional[List[NavTypeDefinition]] = Field(default=None, description="The definitions for any additional NAVs on the Fund.", alias="additionalNavTypes")
     properties: Optional[Dict[str, ModelProperty]] = Field(default=None, description="A set of properties for the Fund.")
@@ -65,7 +66,7 @@ class FundDefinitionRequest(BaseModel):
     valuation_template_id: Optional[ResourceId] = Field(default=None, alias="valuationTemplateId")
     partnership_accounting_portfolio_id: Optional[ResourceId] = Field(default=None, alias="partnershipAccountingPortfolioId")
     time_zone_conventions: Optional[TimeZoneConventions] = Field(default=None, alias="timeZoneConventions")
-    __properties = ["code", "shortCode", "displayName", "description", "baseCurrency", "investorStructure", "portfolioIds", "fundConfigurationId", "shareClassInstrumentScopes", "shareClassInstruments", "type", "taxTransparency", "inceptionDate", "decimalPlaces", "primaryNavType", "additionalNavTypes", "properties", "createInstrument", "instrumentScope", "shareClasses", "pricingMethodology", "reportingPrices", "dealingEstimates", "whtParameters", "valuationTemplateId", "partnershipAccountingPortfolioId", "timeZoneConventions"]
+    __properties = ["code", "shortCode", "displayName", "description", "baseCurrency", "investorStructure", "portfolioIds", "fundConfigurationId", "shareClassInstrumentScopes", "shareClassInstruments", "type", "taxTransparency", "inceptionDate", "decimalPlaces", "shareClassClosureTolerance", "primaryNavType", "additionalNavTypes", "properties", "createInstrument", "instrumentScope", "shareClasses", "pricingMethodology", "reportingPrices", "dealingEstimates", "whtParameters", "valuationTemplateId", "partnershipAccountingPortfolioId", "timeZoneConventions"]
 
     class Config:
         """Pydantic configuration"""
@@ -205,6 +206,11 @@ class FundDefinitionRequest(BaseModel):
         if self.decimal_places is None and "decimal_places" in self.__fields_set__:
             _dict['decimalPlaces'] = None
 
+        # set to None if share_class_closure_tolerance (nullable) is None
+        # and __fields_set__ contains the field
+        if self.share_class_closure_tolerance is None and "share_class_closure_tolerance" in self.__fields_set__:
+            _dict['shareClassClosureTolerance'] = None
+
         # set to None if additional_nav_types (nullable) is None
         # and __fields_set__ contains the field
         if self.additional_nav_types is None and "additional_nav_types" in self.__fields_set__:
@@ -256,6 +262,7 @@ class FundDefinitionRequest(BaseModel):
             "tax_transparency": obj.get("taxTransparency"),
             "inception_date": obj.get("inceptionDate"),
             "decimal_places": obj.get("decimalPlaces"),
+            "share_class_closure_tolerance": obj.get("shareClassClosureTolerance"),
             "primary_nav_type": NavTypeDefinition.from_dict(obj.get("primaryNavType")) if obj.get("primaryNavType") is not None else None,
             "additional_nav_types": [NavTypeDefinition.from_dict(_item) for _item in obj.get("additionalNavTypes")] if obj.get("additionalNavTypes") is not None else None,
             "properties": dict(

@@ -34,7 +34,8 @@ class UnitisationData(BaseModel):
     offer_price: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The price of one unit of the share class on the offer side at a valuation point: the class's NAV with the fund's holdings marked at their ask prices. Equal to the unit price when the fund is struck on the ask. Absent when a holding's ask could not be priced.", alias="offerPrice")
     bid_price_inc_ndc: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The bid price of one unit of the share class less the class's share of the notional dealing costs of selling the fund's holdings, at a valuation point. Absent when the NAV type has no notional dealing cost table.", alias="bidPriceIncNdc")
     offer_price_inc_ndc: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The offer price of one unit of the share class plus the class's share of the notional dealing costs of buying the fund's holdings, at a valuation point. Absent when the NAV type has no notional dealing cost table.", alias="offerPriceIncNdc")
-    __properties = ["sharesInIssue", "unitPrice", "netDealingUnits", "bidPrice", "offerPrice", "bidPriceIncNdc", "offerPriceIncNdc"]
+    unrounded_unit_price: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The price of one unit of the share class at a valuation point before the share class's price rounding is applied, in the share class's currency: the share class's NAV in the fund's currency, divided by the share class to fund FX rate and by the shares in issue. Absent on a valuation point stored before this figure was.", alias="unroundedUnitPrice")
+    __properties = ["sharesInIssue", "unitPrice", "netDealingUnits", "bidPrice", "offerPrice", "bidPriceIncNdc", "offerPriceIncNdc", "unroundedUnitPrice"]
 
     class Config:
         """Pydantic configuration"""
@@ -93,6 +94,11 @@ class UnitisationData(BaseModel):
         if self.offer_price_inc_ndc is None and "offer_price_inc_ndc" in self.__fields_set__:
             _dict['offerPriceIncNdc'] = None
 
+        # set to None if unrounded_unit_price (nullable) is None
+        # and __fields_set__ contains the field
+        if self.unrounded_unit_price is None and "unrounded_unit_price" in self.__fields_set__:
+            _dict['unroundedUnitPrice'] = None
+
         return _dict
 
     @classmethod
@@ -111,7 +117,8 @@ class UnitisationData(BaseModel):
             "bid_price": obj.get("bidPrice"),
             "offer_price": obj.get("offerPrice"),
             "bid_price_inc_ndc": obj.get("bidPriceIncNdc"),
-            "offer_price_inc_ndc": obj.get("offerPriceIncNdc")
+            "offer_price_inc_ndc": obj.get("offerPriceIncNdc"),
+            "unrounded_unit_price": obj.get("unroundedUnitPrice")
         })
         return _obj
 

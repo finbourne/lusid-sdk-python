@@ -18,6 +18,7 @@ Name | Type | Description | Notes
 **tax_transparency** | **str** | Whether the Fund is looked through for tax: Transparent passes its income and gains to its holders as their own, Opaque is taxed in its own right. Optional; if not set, a TaxBlocker is Opaque and a CarryVehicle or GPInterestHolder is Transparent. A fund structure requires it on every SPV and AIV member. Available values: Transparent, Opaque. | [optional] 
 **inception_date** | **datetime** | Inception date of the Fund | 
 **decimal_places** | **int** | Number of decimal places for reporting | [optional] 
+**share_class_closure_tolerance** | **float** | The largest residual NAV, as an absolute amount in the Fund&#39;s base currency, that a share class redeemed to zero units in issue has written off to the Fund automatically at the valuation point where it reaches zero units. The residual is compared after rounding to the base currency&#39;s minor unit, half away from zero, so a tolerance of zero still writes off a residual that rounds to nothing in that currency and keeps one of half a minor unit or more. A residual above the tolerance stays on the class and the valuation point carries a diagnostic. Cannot be negative. Optional; defaults to 10. | [optional] 
 **primary_nav_type** | [**NavTypeDefinition**](NavTypeDefinition.md) |  | 
 **additional_nav_types** | [**List[NavTypeDefinition]**](NavTypeDefinition.md) | The definitions for any additional NAVs on the Fund. | [optional] 
 **properties** | [**Dict[str, ModelProperty]**](ModelProperty.md) | A set of properties for the Fund. | [optional] 
@@ -55,6 +56,7 @@ tax_transparency: Optional[StrictStr] = "example_tax_transparency"
 inception_date: datetime = # Replace with your value
 decimal_places: Optional[StrictInt] = # Replace with your value
 decimal_places: Optional[StrictInt] = None
+share_class_closure_tolerance: Optional[Union[StrictFloat, StrictInt]] = # Replace with your value
 primary_nav_type: NavTypeDefinition = # Replace with your value
 additional_nav_types: Optional[List[NavTypeDefinition]] = # Replace with your value
 properties: Optional[Dict[str, ModelProperty]] = # Replace with your value
@@ -69,7 +71,7 @@ wht_parameters: Optional[WhtParameters] = # Replace with your value
 valuation_template_id: Optional[ResourceId] = # Replace with your value
 partnership_accounting_portfolio_id: Optional[ResourceId] = # Replace with your value
 time_zone_conventions: Optional[TimeZoneConventions] = # Replace with your value
-fund_definition_request_instance = FundDefinitionRequest(code=code, short_code=short_code, display_name=display_name, description=description, base_currency=base_currency, investor_structure=investor_structure, portfolio_ids=portfolio_ids, fund_configuration_id=fund_configuration_id, share_class_instrument_scopes=share_class_instrument_scopes, share_class_instruments=share_class_instruments, type=type, tax_transparency=tax_transparency, inception_date=inception_date, decimal_places=decimal_places, primary_nav_type=primary_nav_type, additional_nav_types=additional_nav_types, properties=properties, create_instrument=create_instrument, instrument_scope=instrument_scope, share_classes=share_classes, pricing_methodology=pricing_methodology, reporting_prices=reporting_prices, dealing_estimates=dealing_estimates, wht_parameters=wht_parameters, valuation_template_id=valuation_template_id, partnership_accounting_portfolio_id=partnership_accounting_portfolio_id, time_zone_conventions=time_zone_conventions)
+fund_definition_request_instance = FundDefinitionRequest(code=code, short_code=short_code, display_name=display_name, description=description, base_currency=base_currency, investor_structure=investor_structure, portfolio_ids=portfolio_ids, fund_configuration_id=fund_configuration_id, share_class_instrument_scopes=share_class_instrument_scopes, share_class_instruments=share_class_instruments, type=type, tax_transparency=tax_transparency, inception_date=inception_date, decimal_places=decimal_places, share_class_closure_tolerance=share_class_closure_tolerance, primary_nav_type=primary_nav_type, additional_nav_types=additional_nav_types, properties=properties, create_instrument=create_instrument, instrument_scope=instrument_scope, share_classes=share_classes, pricing_methodology=pricing_methodology, reporting_prices=reporting_prices, dealing_estimates=dealing_estimates, wht_parameters=wht_parameters, valuation_template_id=valuation_template_id, partnership_accounting_portfolio_id=partnership_accounting_portfolio_id, time_zone_conventions=time_zone_conventions)
 
 ```
 

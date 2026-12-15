@@ -16,6 +16,7 @@ Name | Type | Description | Notes
 **dependency_source_filter** | [**DependencySourceFilter**](DependencySourceFilter.md) |  | 
 **source_system** | **str** | Determines from where LUSID should attempt to find the data. Optional and, if omitted, will default to \&quot;Lusid\&quot;.  This means that data will be retrieved from the Quotes store and the ComplexMarketData store.  These can be populated using the Quotes and ComplexMarketData endpoints. | [optional] 
 **fall_through_on_access_denied** | **bool** | When a user attempts to use a rule to access data to which they are not entitled,  the rule will fail to resolve any market data.  By default, such an access denied failure will stop any further attempts to resolve market data.  This is so that differently entitled users always receive the same market data from market data resolution,  if they have sufficient entitlements to retrieve the required data.  If set to true, then an access denied failure will not stop further market data resolution,  and resolution will continue with the next specified MarketDataKeyRule.  Optional, and defaults to false. | [optional] 
+**spread_curves** | [**List[SpreadCurveReference]**](SpreadCurveReference.md) | The stored spread curves to add to the rates curve this rule selects, in order. Valuation and risk are  then computed on the sum, for the instruments this rule applies to.  Optional. It is only valid on a rule whose key selects a rates curve, i.e. a key that starts with \&quot;Rates.\&quot;.  If given it must name at least one spread curve. A single spread curve may be of any kind. More than one  can be added together only when each is a ZeroRate spread with Continuous compounding. | [optional] 
 ## Example
 
 ```python
@@ -38,7 +39,8 @@ dependency_source_filter: DependencySourceFilter = # Replace with your value
 source_system: Optional[StrictStr] = "example_source_system"
 fall_through_on_access_denied: Optional[StrictBool] = # Replace with your value
 fall_through_on_access_denied:Optional[StrictBool] = None
-market_data_specific_rule_instance = MarketDataSpecificRule(key=key, supplier=supplier, data_scope=data_scope, quote_type=quote_type, field=field, quote_interval=quote_interval, as_at=as_at, price_source=price_source, mask=mask, dependency_source_filter=dependency_source_filter, source_system=source_system, fall_through_on_access_denied=fall_through_on_access_denied)
+spread_curves: Optional[List[SpreadCurveReference]] = # Replace with your value
+market_data_specific_rule_instance = MarketDataSpecificRule(key=key, supplier=supplier, data_scope=data_scope, quote_type=quote_type, field=field, quote_interval=quote_interval, as_at=as_at, price_source=price_source, mask=mask, dependency_source_filter=dependency_source_filter, source_system=source_system, fall_through_on_access_denied=fall_through_on_access_denied, spread_curves=spread_curves)
 
 ```
 

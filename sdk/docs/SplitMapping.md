@@ -8,6 +8,8 @@ Name | Type | Description | Notes
 **components** | **Dict[str, Optional[str]]** |  | 
 **total_rate_rounding** | [**SplitRateRounding**](SplitRateRounding.md) |  | [optional] 
 **post_dilution_to_fund** | **bool** |  | [optional] 
+**variants** | **Dict[str, Optional[str]]** |  | [optional] 
+**post_rounding_to_fund** | **bool** |  | [optional] 
 ## Example
 
 ```python
@@ -23,7 +25,10 @@ components: Dict[str, Optional[StrictStr]]
 total_rate_rounding: Optional[SplitRateRounding] = # Replace with your value
 post_dilution_to_fund: Optional[StrictBool] = # Replace with your value
 post_dilution_to_fund:Optional[StrictBool] = None
-split_mapping_instance = SplitMapping(transaction_classes=transaction_classes, bucket_set=bucket_set, components=components, total_rate_rounding=total_rate_rounding, post_dilution_to_fund=post_dilution_to_fund)
+variants: Optional[Dict[str, Optional[StrictStr]]] = None
+post_rounding_to_fund: Optional[StrictBool] = # Replace with your value
+post_rounding_to_fund:Optional[StrictBool] = None
+split_mapping_instance = SplitMapping(transaction_classes=transaction_classes, bucket_set=bucket_set, components=components, total_rate_rounding=total_rate_rounding, post_dilution_to_fund=post_dilution_to_fund, variants=variants, post_rounding_to_fund=post_rounding_to_fund)
 
 ```
 

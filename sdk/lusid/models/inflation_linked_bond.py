@@ -25,6 +25,7 @@ from datetime import datetime
 from lusid.models.flow_conventions import FlowConventions
 from lusid.models.inflation_index_conventions import InflationIndexConventions
 from lusid.models.lusid_instrument import LusidInstrument
+from lusid.models.optionality_schedule import OptionalitySchedule
 from lusid.models.rounding_convention import RoundingConvention
 from lusid.models.step_schedule import StepSchedule
 from lusid.models.time_zone_conventions import TimeZoneConventions
@@ -58,9 +59,10 @@ class InflationLinkedBond(LusidInstrument):
     par_per_unit: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Optional value used to scale accrued interest and coupon amounts only (not CleanPV), in addition to  currentNotional and units. If you do not set this field, the value is 1 and no amount changes.  A model that calculates the price from the cash flows, for example InflationForward, includes the scaled  coupons in the PV and thus in the CleanPV. The CleanPV exclusion applies to a quoted price.", alias="parPerUnit")
     time_zone_conventions: Optional[TimeZoneConventions] = Field(default=None, alias="timeZoneConventions")
     amortisation_schedule: Optional[StepSchedule] = Field(default=None, alias="amortisationSchedule")
+    optionality_schedules: Optional[List[OptionalitySchedule]] = Field(default=None, description="Optional call and put schedules. Each schedule has an option type (Call or Put), an exercise type  (European or American) and one or more entries giving a date and a strike. The strike is a  percentage of par. A bond with a schedule reports the Call or Put feature and generates a voluntary  early redemption event for each entry.  A redemption pays the strike on the un-indexed face outstanding, multiplied by the index ratio on  the redemption date. The index ratio is floored at 1 where PrincipalProtection applies. The price is  filled in on the event once the redemption date has passed and the CPI fixing for it is available.  A price loaded on the event is the cash paid per unit and is not indexed.  The schedules do not change the valuation, yield or duration of the bond.", alias="optionalitySchedules")
     instrument_type:  StrictStr = Field(...,alias="instrumentType", description="Available values: QuotedSecurity, InterestRateSwap, FxForward, Future, ExoticInstrument, FxOption, CreditDefaultSwap, InterestRateSwaption, Bond, EquityOption, FixedLeg, FloatingLeg, BespokeCashFlowsLeg, Unknown, TermDeposit, ContractForDifference, EquitySwap, CashPerpetual, CapFloor, CashSettled, CdsIndex, Basket, FundingLeg, FxSwap, ForwardRateAgreement, SimpleInstrument, Repo, Equity, ExchangeTradedOption, ReferenceInstrument, ComplexBond, InflationLinkedBond, InflationSwap, SimpleCashFlowLoan, TotalReturnSwap, InflationLeg, FundShareClass, FlexibleLoan, UnsettledCash, Cash, MasteredInstrument, LoanFacility, FlexibleDeposit, FlexibleRepo, ToBeAnnounced, VolatilitySwap, ToBeAnnouncedOption, CommodityForward, BondOption, CdsOption, CommodityCalendarSwap, BondForward, PreferredShare, CapitalInterest, WholeLoanFacility, StripBond.") 
     additional_properties: Dict[str, Any] = {}
-    __properties = ["instrumentType", "startDate", "maturityDate", "flowConventions", "inflationIndexConventions", "couponRate", "identifiers", "baseCPI", "baseCPIDate", "calculationType", "exDividendDays", "indexPrecision", "principal", "principalProtection", "stubType", "firstCouponPayDate", "secondPeriodStartDate", "penultimateCouponPayDate", "lastPeriodStartDate", "roundingConventions", "tradingConventions", "originalIssuePrice", "parPerUnit", "timeZoneConventions", "amortisationSchedule"]
+    __properties = ["instrumentType", "startDate", "maturityDate", "flowConventions", "inflationIndexConventions", "couponRate", "identifiers", "baseCPI", "baseCPIDate", "calculationType", "exDividendDays", "indexPrecision", "principal", "principalProtection", "stubType", "firstCouponPayDate", "secondPeriodStartDate", "penultimateCouponPayDate", "lastPeriodStartDate", "roundingConventions", "tradingConventions", "originalIssuePrice", "parPerUnit", "timeZoneConventions", "amortisationSchedule", "optionalitySchedules"]
 
     @validator('instrument_type')
     def instrument_type_validate_enum(cls, value):
@@ -135,6 +137,13 @@ class InflationLinkedBond(LusidInstrument):
         # override the default output from pydantic by calling `to_dict()` of amortisation_schedule
         if self.amortisation_schedule:
             _dict['amortisationSchedule'] = self.amortisation_schedule.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of each item in optionality_schedules (list)
+        _items = []
+        if self.optionality_schedules:
+            for _item in self.optionality_schedules:
+                if _item:
+                    _items.append(_item.to_dict())
+            _dict['optionalitySchedules'] = _items
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
@@ -205,6 +214,11 @@ class InflationLinkedBond(LusidInstrument):
         if self.par_per_unit is None and "par_per_unit" in self.__fields_set__:
             _dict['parPerUnit'] = None
 
+        # set to None if optionality_schedules (nullable) is None
+        # and __fields_set__ contains the field
+        if self.optionality_schedules is None and "optionality_schedules" in self.__fields_set__:
+            _dict['optionalitySchedules'] = None
+
         return _dict
 
     @classmethod
@@ -241,7 +255,8 @@ class InflationLinkedBond(LusidInstrument):
             "original_issue_price": obj.get("originalIssuePrice"),
             "par_per_unit": obj.get("parPerUnit"),
             "time_zone_conventions": TimeZoneConventions.from_dict(obj.get("timeZoneConventions")) if obj.get("timeZoneConventions") is not None else None,
-            "amortisation_schedule": StepSchedule.from_dict(obj.get("amortisationSchedule")) if obj.get("amortisationSchedule") is not None else None
+            "amortisation_schedule": StepSchedule.from_dict(obj.get("amortisationSchedule")) if obj.get("amortisationSchedule") is not None else None,
+            "optionality_schedules": [OptionalitySchedule.from_dict(_item) for _item in obj.get("optionalitySchedules")] if obj.get("optionalitySchedules") is not None else None
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

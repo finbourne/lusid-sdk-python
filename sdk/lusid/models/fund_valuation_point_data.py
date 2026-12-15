@@ -41,7 +41,9 @@ class FundValuationPointData(BaseModel):
     miscellaneous: Optional[Dict[str, FundAmount]] = Field(default=None, description="Not used directly by the LUSID engines but serves as a holding area for any custom derived data points that may be useful in, for example, fee calculations).")
     previous_valuation_point_data: Optional[PreviousFundValuationPointData] = Field(default=None, alias="previousValuationPointData")
     partnership_accounting: Optional[PartnershipAccountingValuationPointData] = Field(default=None, alias="partnershipAccounting")
-    __properties = ["backOut", "dealing", "pnL", "gav", "fees", "nav", "miscellaneous", "previousValuationPointData", "partnershipAccounting"]
+    closure_residual: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The residual NAV written off the fund's zero-unit share classes at this valuation point, in the fund currency: the sum of the classes' written-off closure residuals, apportioned to the remaining classes by capital ratio as fund-level P&L and recorded by system journal entry lines on the NAV type's share class closure residual account, one under each class's key and one at fund level. Zero when none was written off.", alias="closureResidual")
+    unapportioned_pnl: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The fund-level P&L no share class took, accumulated over valuation points: fund P&L struck while no class held units, and a written-off residual no class remained to take (the fund's last class closed). The fund NAV carries it; the class NAVs do not.", alias="unapportionedPnl")
+    __properties = ["backOut", "dealing", "pnL", "gav", "fees", "nav", "miscellaneous", "previousValuationPointData", "partnershipAccounting", "closureResidual", "unapportionedPnl"]
 
     class Config:
         """Pydantic configuration"""
@@ -157,7 +159,9 @@ class FundValuationPointData(BaseModel):
             if obj.get("miscellaneous") is not None
             else None,
             "previous_valuation_point_data": PreviousFundValuationPointData.from_dict(obj.get("previousValuationPointData")) if obj.get("previousValuationPointData") is not None else None,
-            "partnership_accounting": PartnershipAccountingValuationPointData.from_dict(obj.get("partnershipAccounting")) if obj.get("partnershipAccounting") is not None else None
+            "partnership_accounting": PartnershipAccountingValuationPointData.from_dict(obj.get("partnershipAccounting")) if obj.get("partnershipAccounting") is not None else None,
+            "closure_residual": obj.get("closureResidual"),
+            "unapportioned_pnl": obj.get("unapportionedPnl")
         })
         return _obj
 

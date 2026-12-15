@@ -1907,6 +1907,7 @@ from lusid.models.settlement_schedule import SettlementSchedule
 from lusid.models.share_class import ShareClass
 from lusid.models.share_class_amount import ShareClassAmount
 from lusid.models.share_class_breakdown import ShareClassBreakdown
+from lusid.models.share_class_closure import ShareClassClosure
 from lusid.models.share_class_data import ShareClassData
 from lusid.models.share_class_dealing_breakdown import ShareClassDealingBreakdown
 from lusid.models.share_class_definition import ShareClassDefinition
@@ -1935,6 +1936,9 @@ from lusid.models.specific_holding_pricing_info import SpecificHoldingPricingInf
 from lusid.models.spin_off_event import SpinOffEvent
 from lusid.models.split_mapping import SplitMapping
 from lusid.models.split_rate_rounding import SplitRateRounding
+from lusid.models.spread_curve_data import SpreadCurveData
+from lusid.models.spread_curve_dependency import SpreadCurveDependency
+from lusid.models.spread_curve_reference import SpreadCurveReference
 from lusid.models.staged_modification import StagedModification
 from lusid.models.staged_modification_decision import StagedModificationDecision
 from lusid.models.staged_modification_decision_request import StagedModificationDecisionRequest
@@ -4241,6 +4245,7 @@ __all__ = [
     "ShareClass",
     "ShareClassAmount",
     "ShareClassBreakdown",
+    "ShareClassClosure",
     "ShareClassData",
     "ShareClassDealingBreakdown",
     "ShareClassDefinition",
@@ -4269,6 +4274,9 @@ __all__ = [
     "SpinOffEvent",
     "SplitMapping",
     "SplitRateRounding",
+    "SpreadCurveData",
+    "SpreadCurveDependency",
+    "SpreadCurveReference",
     "StagedModification",
     "StagedModificationDecision",
     "StagedModificationDecisionRequest",

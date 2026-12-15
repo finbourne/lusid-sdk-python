@@ -10520,15 +10520,15 @@ class TransactionPortfoliosApi:
 
 
     @overload
-    async def upsert_settlement_instructions(self, scope : Annotated[StrictStr, Field(..., description="The scope of the portfolio.")], code : Annotated[StrictStr, Field(..., description="The code of the portfolio.")], settlement_instruction_request : Annotated[List[SettlementInstructionRequest], Field(description="The definition of the settlement instruction.")], **kwargs) -> ResourceListOfTransactionSettlementInstruction:  # noqa: E501
+    async def upsert_settlement_instructions(self, scope : Annotated[StrictStr, Field(..., description="The scope of the portfolio.")], code : Annotated[StrictStr, Field(..., description="The code of the portfolio.")], settlement_instruction_request : Annotated[List[SettlementInstructionRequest], Field(description="The definitions of the settlement instructions. One request can hold from 1 to 10,000 instructions.")], **kwargs) -> ResourceListOfTransactionSettlementInstruction:  # noqa: E501
         ...
 
     @overload
-    def upsert_settlement_instructions(self, scope : Annotated[StrictStr, Field(..., description="The scope of the portfolio.")], code : Annotated[StrictStr, Field(..., description="The code of the portfolio.")], settlement_instruction_request : Annotated[List[SettlementInstructionRequest], Field(description="The definition of the settlement instruction.")], async_req: Optional[bool]=True, **kwargs) -> ResourceListOfTransactionSettlementInstruction:  # noqa: E501
+    def upsert_settlement_instructions(self, scope : Annotated[StrictStr, Field(..., description="The scope of the portfolio.")], code : Annotated[StrictStr, Field(..., description="The code of the portfolio.")], settlement_instruction_request : Annotated[List[SettlementInstructionRequest], Field(description="The definitions of the settlement instructions. One request can hold from 1 to 10,000 instructions.")], async_req: Optional[bool]=True, **kwargs) -> ResourceListOfTransactionSettlementInstruction:  # noqa: E501
         ...
 
     @validate_arguments
-    def upsert_settlement_instructions(self, scope : Annotated[StrictStr, Field(..., description="The scope of the portfolio.")], code : Annotated[StrictStr, Field(..., description="The code of the portfolio.")], settlement_instruction_request : Annotated[List[SettlementInstructionRequest], Field(description="The definition of the settlement instruction.")], async_req: Optional[bool]=None, **kwargs) -> Union[ResourceListOfTransactionSettlementInstruction, Awaitable[ResourceListOfTransactionSettlementInstruction]]:  # noqa: E501
+    def upsert_settlement_instructions(self, scope : Annotated[StrictStr, Field(..., description="The scope of the portfolio.")], code : Annotated[StrictStr, Field(..., description="The code of the portfolio.")], settlement_instruction_request : Annotated[List[SettlementInstructionRequest], Field(description="The definitions of the settlement instructions. One request can hold from 1 to 10,000 instructions.")], async_req: Optional[bool]=None, **kwargs) -> Union[ResourceListOfTransactionSettlementInstruction, Awaitable[ResourceListOfTransactionSettlementInstruction]]:  # noqa: E501
         """[EARLY ACCESS] UpsertSettlementInstructions: Upsert Settlement Instructions.  # noqa: E501
 
         Create or update instructions to settle specific transactions.  # noqa: E501
@@ -10542,7 +10542,7 @@ class TransactionPortfoliosApi:
         :type scope: str
         :param code: The code of the portfolio. (required)
         :type code: str
-        :param settlement_instruction_request: The definition of the settlement instruction. (required)
+        :param settlement_instruction_request: The definitions of the settlement instructions. One request can hold from 1 to 10,000 instructions. (required)
         :type settlement_instruction_request: List[SettlementInstructionRequest]
         :param async_req: Whether to execute the request asynchronously.
         :type async_req: bool, optional
@@ -10563,7 +10563,7 @@ class TransactionPortfoliosApi:
         return self.upsert_settlement_instructions_with_http_info(scope, code, settlement_instruction_request, **kwargs)  # noqa: E501
 
     @validate_arguments
-    def upsert_settlement_instructions_with_http_info(self, scope : Annotated[StrictStr, Field(..., description="The scope of the portfolio.")], code : Annotated[StrictStr, Field(..., description="The code of the portfolio.")], settlement_instruction_request : Annotated[List[SettlementInstructionRequest], Field(description="The definition of the settlement instruction.")], **kwargs) -> ApiResponse:  # noqa: E501
+    def upsert_settlement_instructions_with_http_info(self, scope : Annotated[StrictStr, Field(..., description="The scope of the portfolio.")], code : Annotated[StrictStr, Field(..., description="The code of the portfolio.")], settlement_instruction_request : Annotated[List[SettlementInstructionRequest], Field(description="The definitions of the settlement instructions. One request can hold from 1 to 10,000 instructions.")], **kwargs) -> ApiResponse:  # noqa: E501
         """[EARLY ACCESS] UpsertSettlementInstructions: Upsert Settlement Instructions.  # noqa: E501
 
         Create or update instructions to settle specific transactions.  # noqa: E501
@@ -10577,7 +10577,7 @@ class TransactionPortfoliosApi:
         :type scope: str
         :param code: The code of the portfolio. (required)
         :type code: str
-        :param settlement_instruction_request: The definition of the settlement instruction. (required)
+        :param settlement_instruction_request: The definitions of the settlement instructions. One request can hold from 1 to 10,000 instructions. (required)
         :type settlement_instruction_request: List[SettlementInstructionRequest]
         :param async_req: Whether to execute the request asynchronously.
         :type async_req: bool, optional
