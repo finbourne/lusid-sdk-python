@@ -30,7 +30,7 @@ class HoldingEntitlementRequest(BaseModel):
     The request to create or update a holding entitlement.  # noqa: E501
     """
     holding_entitlement_id:  StrictStr = Field(...,alias="holdingEntitlementId", description="The unique identifier of the entitlement within the portfolio. It is included in the identifiers of the transactions the entitlement produces and must not contain '-'") 
-    holding_id: StrictInt = Field(description="The id of the holding the entitlement is for, as the holdings endpoints report it", alias="holdingId")
+    holding_id: Optional[StrictInt] = Field(default=None, description="The id of the holding the entitlement is for, as the holdings endpoints report it. Give either this or the Currency and SubHoldingKeys of the holding, and not both. LUSID does not check that the portfolio has the holding: an entitlement for an id that names no holding is stored and books nothing", alias="holdingId")
     instrument_scope:  StrictStr = Field(...,alias="instrumentScope", description="The scope of the holding's instrument") 
     instrument_id:  StrictStr = Field(...,alias="instrumentId", description="The LUSID instrument identifier of the holding's instrument") 
     ex_date: datetime = Field(description="The date the entitlement is booked at. Must be in UTC", alias="exDate")
@@ -46,7 +46,9 @@ class HoldingEntitlementRequest(BaseModel):
     capital_adjustment_spread:  Optional[StrictStr] = Field(None,alias="capitalAdjustmentSpread", description="How a return of capital and income reclassified as capital are spread across the parent's tax lots. ByCost spreads by each lot's cost, and ByUnits by each lot's units. The default is ByCost. Available values: ByCost, ByUnits.") 
     transaction_properties: Optional[Dict[str, PerpetualProperty]] = Field(default=None, description="The transaction properties to set on every transaction the entitlement books, at most 100. Each must be in the Transaction domain. A value given here replaces the value the transaction template gives for the same property, and a leg's value replaces it on the transactions of that leg. A property that is a sub-holding key of the portfolio cannot be given", alias="transactionProperties")
     legs: Optional[List[EntitlementLegRequest]] = Field(default=None, description="The child positions and cash movements the corporate action produces for this holding, at most 100. May be empty where the entitlement only adjusts the parent's cost")
-    __properties = ["holdingEntitlementId", "holdingId", "instrumentScope", "instrumentId", "exDate", "paymentDate", "announcementDate", "recordDate", "description", "parentUnitsRetained", "parentUnitsDelivered", "parentCostAdjustment", "parentLotSelection", "childLotTreatment", "capitalAdjustmentSpread", "transactionProperties", "legs"]
+    sub_holding_keys: Optional[Dict[str, PerpetualProperty]] = Field(default=None, description="The value of each sub-holding key of the portfolio for the holding the entitlement is for, identified by a key in the format {domain}/{scope}/{code}, for example 'Transaction/strategies/quantsignal', in the same form as the sub-holding keys of a holding adjustment. A value must be given for every sub-holding key of the portfolio and for no other property; for a portfolio with no sub-holding keys, give none. The value must be a label or a number, written as the transactions of the holding state it. A holding whose transactions leave a sub-holding key unset cannot be named this way. Not allowed with a HoldingId. LUSID does not check that the portfolio has the holding: an entitlement for a holding that does not exist is stored and books nothing", alias="subHoldingKeys")
+    currency:  Optional[StrictStr] = Field(None,alias="currency", description="The currency of the holding the entitlement is for, as an upper case ISO 4217 code such as USD. Required where no HoldingId is given, and not allowed with one. Together with the instrument and the SubHoldingKeys it names the holding. LUSID does not check that the portfolio has the holding: an entitlement for a holding that does not exist is stored and books nothing") 
+    __properties = ["holdingEntitlementId", "holdingId", "instrumentScope", "instrumentId", "exDate", "paymentDate", "announcementDate", "recordDate", "description", "parentUnitsRetained", "parentUnitsDelivered", "parentCostAdjustment", "parentLotSelection", "childLotTreatment", "capitalAdjustmentSpread", "transactionProperties", "legs", "subHoldingKeys", "currency"]
 
     class Config:
         """Pydantic configuration"""
@@ -94,6 +96,18 @@ class HoldingEntitlementRequest(BaseModel):
                 if _item:
                     _items.append(_item.to_dict())
             _dict['legs'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each value in sub_holding_keys (dict)
+        _field_dict = {}
+        if self.sub_holding_keys:
+            for _key in self.sub_holding_keys:
+                if self.sub_holding_keys[_key]:
+                    _field_dict[_key] = self.sub_holding_keys[_key].to_dict()
+            _dict['subHoldingKeys'] = _field_dict
+        # set to None if holding_id (nullable) is None
+        # and __fields_set__ contains the field
+        if self.holding_id is None and "holding_id" in self.__fields_set__:
+            _dict['holdingId'] = None
+
         # set to None if announcement_date (nullable) is None
         # and __fields_set__ contains the field
         if self.announcement_date is None and "announcement_date" in self.__fields_set__:
@@ -149,6 +163,16 @@ class HoldingEntitlementRequest(BaseModel):
         if self.legs is None and "legs" in self.__fields_set__:
             _dict['legs'] = None
 
+        # set to None if sub_holding_keys (nullable) is None
+        # and __fields_set__ contains the field
+        if self.sub_holding_keys is None and "sub_holding_keys" in self.__fields_set__:
+            _dict['subHoldingKeys'] = None
+
+        # set to None if currency (nullable) is None
+        # and __fields_set__ contains the field
+        if self.currency is None and "currency" in self.__fields_set__:
+            _dict['currency'] = None
+
         return _dict
 
     @classmethod
@@ -182,7 +206,14 @@ class HoldingEntitlementRequest(BaseModel):
             )
             if obj.get("transactionProperties") is not None
             else None,
-            "legs": [EntitlementLegRequest.from_dict(_item) for _item in obj.get("legs")] if obj.get("legs") is not None else None
+            "legs": [EntitlementLegRequest.from_dict(_item) for _item in obj.get("legs")] if obj.get("legs") is not None else None,
+            "sub_holding_keys": dict(
+                (_k, PerpetualProperty.from_dict(_v))
+                for _k, _v in obj.get("subHoldingKeys").items()
+            )
+            if obj.get("subHoldingKeys") is not None
+            else None,
+            "currency": obj.get("currency")
         })
         return _obj
 

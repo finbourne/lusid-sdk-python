@@ -22,6 +22,7 @@ from typing import List, Dict, Optional, Any, Union, TYPE_CHECKING
 from typing_extensions import Annotated
 from pydantic.v1 import BaseModel, StrictStr, StrictInt, StrictBool, StrictFloat, StrictBytes, Field, validator, ValidationError, conlist, constr
 from datetime import datetime
+from lusid.models.cash_dividend_instalment import CashDividendInstalment
 from lusid.models.rate_breakdown_component import RateBreakdownComponent
 
 class CashElection(BaseModel):
@@ -37,7 +38,8 @@ class CashElection(BaseModel):
     dividend_currency:  StrictStr = Field(...,alias="dividendCurrency", description="The payment currency for this CashElection.") 
     payment_date: Optional[datetime] = Field(default=None, description="Optional option-level payment date. When set, it takes precedence over the event-level payment date; when omitted, the event-level payment date applies.", alias="paymentDate")
     rate_breakdown: Optional[List[RateBreakdownComponent]] = Field(default=None, description="Optional tax-characterised payout lines for this election (CashDividendEvent only). When absent or empty, the election produces a single standard payment.", alias="rateBreakdown")
-    __properties = ["electionKey", "exchangeRate", "dividendRate", "isChosen", "isDeclared", "isDefault", "dividendCurrency", "paymentDate", "rateBreakdown"]
+    instalments: Optional[List[CashDividendInstalment]] = Field(default=None, description="Optional instalments for this election (CashDividendEvent only). Each pays its part of the dividend rate on its own payment date, as its own transaction. The instalment rates must sum to the election's dividendRate, the event's paymentDate must be the latest instalment paymentDate, and at least one instalment must be dated. An instalment without a paymentDate books nothing until the date is added. When absent or empty, the election pays once on its payment date. Not combined with rateBreakdown or with an election-level paymentDate.")
+    __properties = ["electionKey", "exchangeRate", "dividendRate", "isChosen", "isDeclared", "isDefault", "dividendCurrency", "paymentDate", "rateBreakdown", "instalments"]
 
     class Config:
         """Pydantic configuration"""
@@ -78,6 +80,13 @@ class CashElection(BaseModel):
                 if _item:
                     _items.append(_item.to_dict())
             _dict['rateBreakdown'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in instalments (list)
+        _items = []
+        if self.instalments:
+            for _item in self.instalments:
+                if _item:
+                    _items.append(_item.to_dict())
+            _dict['instalments'] = _items
         # set to None if exchange_rate (nullable) is None
         # and __fields_set__ contains the field
         if self.exchange_rate is None and "exchange_rate" in self.__fields_set__:
@@ -97,6 +106,11 @@ class CashElection(BaseModel):
         # and __fields_set__ contains the field
         if self.rate_breakdown is None and "rate_breakdown" in self.__fields_set__:
             _dict['rateBreakdown'] = None
+
+        # set to None if instalments (nullable) is None
+        # and __fields_set__ contains the field
+        if self.instalments is None and "instalments" in self.__fields_set__:
+            _dict['instalments'] = None
 
         return _dict
 
@@ -118,7 +132,8 @@ class CashElection(BaseModel):
             "is_default": obj.get("isDefault"),
             "dividend_currency": obj.get("dividendCurrency"),
             "payment_date": obj.get("paymentDate"),
-            "rate_breakdown": [RateBreakdownComponent.from_dict(_item) for _item in obj.get("rateBreakdown")] if obj.get("rateBreakdown") is not None else None
+            "rate_breakdown": [RateBreakdownComponent.from_dict(_item) for _item in obj.get("rateBreakdown")] if obj.get("rateBreakdown") is not None else None,
+            "instalments": [CashDividendInstalment.from_dict(_item) for _item in obj.get("instalments")] if obj.get("instalments") is not None else None
         })
         return _obj
 

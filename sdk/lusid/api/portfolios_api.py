@@ -46,6 +46,7 @@ from lusid.models.paged_resource_list_of_holding_entitlement import PagedResourc
 from lusid.models.paged_resource_list_of_instrument_event_instruction import PagedResourceListOfInstrumentEventInstruction
 from lusid.models.performance_return import PerformanceReturn
 from lusid.models.portfolio import Portfolio
+from lusid.models.portfolio_holding_entitlement_request import PortfolioHoldingEntitlementRequest
 from lusid.models.portfolio_properties import PortfolioProperties
 from lusid.models.query_applicable_holding_entitlements_request import QueryApplicableHoldingEntitlementsRequest
 from lusid.models.resource_list_of_access_metadata_value_of import ResourceListOfAccessMetadataValueOf
@@ -87,6 +88,173 @@ class PortfoliosApi:
         if api_client is None:
             api_client = ApiClient.get_default()
         self.api_client = api_client
+
+
+    @overload
+    async def batch_upsert_holding_entitlements(self, request_body : Annotated[Dict[str, PortfolioHoldingEntitlementRequest], Field(description="The entitlements to be upserted, each with its portfolio, keyed by a correlation id of the caller's choosing.")], portfolio_effective_at : Annotated[Optional[StrictStr], Field( description="The effective date at which the portfolios will be resolved. Defaults to current time if not specified.")] = None, **kwargs) -> HoldingEntitlementsResponse:  # noqa: E501
+        ...
+
+    @overload
+    def batch_upsert_holding_entitlements(self, request_body : Annotated[Dict[str, PortfolioHoldingEntitlementRequest], Field(description="The entitlements to be upserted, each with its portfolio, keyed by a correlation id of the caller's choosing.")], portfolio_effective_at : Annotated[Optional[StrictStr], Field( description="The effective date at which the portfolios will be resolved. Defaults to current time if not specified.")] = None, async_req: Optional[bool]=True, **kwargs) -> HoldingEntitlementsResponse:  # noqa: E501
+        ...
+
+    @validate_arguments
+    def batch_upsert_holding_entitlements(self, request_body : Annotated[Dict[str, PortfolioHoldingEntitlementRequest], Field(description="The entitlements to be upserted, each with its portfolio, keyed by a correlation id of the caller's choosing.")], portfolio_effective_at : Annotated[Optional[StrictStr], Field( description="The effective date at which the portfolios will be resolved. Defaults to current time if not specified.")] = None, async_req: Optional[bool]=None, **kwargs) -> Union[HoldingEntitlementsResponse, Awaitable[HoldingEntitlementsResponse]]:  # noqa: E501
+        """[EARLY ACCESS] BatchUpsertHoldingEntitlements: [EARLY ACCESS] Batch Upsert Holding Entitlements  # noqa: E501
+
+        Create or update holding entitlements across many portfolios in one request. Each item names its portfolio and carries one entitlement. A holding is named either by its HoldingId, or by its Currency and a value in SubHoldingKeys for every sub-holding key of the portfolio and no other key. LUSID turns the key into the id of the holding, giving the holding an id where it has none, and stores the entitlement as if that id had been sent. LUSID does not check that the portfolio has the holding: an entitlement for an id or a key that names no holding is stored and books nothing. An item that fails validation, or that names a portfolio that does not exist or that the caller cannot write to, fails on its own, and the response lists it with the reason. All the other items are written together or not at all: if the write fails, including because another request changed one of the portfolios at the same time, the request fails and no entitlement is stored. Note: it is important to check the response body for failures, as any failure of an item still returns a 200 status code. A request of more than 2000 entitlements, or naming more than 500 portfolios, is refused as a whole. An entitlement equal to the stored one is not written again, so the same request can be sent again.  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.batch_upsert_holding_entitlements(request_body, portfolio_effective_at, async_req=True)
+        >>> result = thread.get()
+
+        :param request_body: The entitlements to be upserted, each with its portfolio, keyed by a correlation id of the caller's choosing. (required)
+        :type request_body: Dict[str, PortfolioHoldingEntitlementRequest]
+        :param portfolio_effective_at: The effective date at which the portfolios will be resolved. Defaults to current time if not specified.
+        :type portfolio_effective_at: str
+        :param async_req: Whether to execute the request asynchronously.
+        :type async_req: bool, optional
+        :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
+        :param opts: Configuration options for this request
+        :type opts: ConfigurationOptions, optional
+        :return: Returns the result object.
+                 If the method is called asynchronously,
+                 returns the request thread.
+        :rtype: HoldingEntitlementsResponse
+        """
+        kwargs['_return_http_data_only'] = True
+        if '_preload_content' in kwargs:
+            message = "Error! Please call the batch_upsert_holding_entitlements_with_http_info method with `_preload_content` instead and obtain raw data from ApiResponse.raw_data"  # noqa: E501
+            raise ValueError(message)
+        if async_req is not None:
+            kwargs['async_req'] = async_req
+        return self.batch_upsert_holding_entitlements_with_http_info(request_body, portfolio_effective_at, **kwargs)  # noqa: E501
+
+    @validate_arguments
+    def batch_upsert_holding_entitlements_with_http_info(self, request_body : Annotated[Dict[str, PortfolioHoldingEntitlementRequest], Field(description="The entitlements to be upserted, each with its portfolio, keyed by a correlation id of the caller's choosing.")], portfolio_effective_at : Annotated[Optional[StrictStr], Field( description="The effective date at which the portfolios will be resolved. Defaults to current time if not specified.")] = None, **kwargs) -> ApiResponse:  # noqa: E501
+        """[EARLY ACCESS] BatchUpsertHoldingEntitlements: [EARLY ACCESS] Batch Upsert Holding Entitlements  # noqa: E501
+
+        Create or update holding entitlements across many portfolios in one request. Each item names its portfolio and carries one entitlement. A holding is named either by its HoldingId, or by its Currency and a value in SubHoldingKeys for every sub-holding key of the portfolio and no other key. LUSID turns the key into the id of the holding, giving the holding an id where it has none, and stores the entitlement as if that id had been sent. LUSID does not check that the portfolio has the holding: an entitlement for an id or a key that names no holding is stored and books nothing. An item that fails validation, or that names a portfolio that does not exist or that the caller cannot write to, fails on its own, and the response lists it with the reason. All the other items are written together or not at all: if the write fails, including because another request changed one of the portfolios at the same time, the request fails and no entitlement is stored. Note: it is important to check the response body for failures, as any failure of an item still returns a 200 status code. A request of more than 2000 entitlements, or naming more than 500 portfolios, is refused as a whole. An entitlement equal to the stored one is not written again, so the same request can be sent again.  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.batch_upsert_holding_entitlements_with_http_info(request_body, portfolio_effective_at, async_req=True)
+        >>> result = thread.get()
+
+        :param request_body: The entitlements to be upserted, each with its portfolio, keyed by a correlation id of the caller's choosing. (required)
+        :type request_body: Dict[str, PortfolioHoldingEntitlementRequest]
+        :param portfolio_effective_at: The effective date at which the portfolios will be resolved. Defaults to current time if not specified.
+        :type portfolio_effective_at: str
+        :param async_req: Whether to execute the request asynchronously.
+        :type async_req: bool, optional
+        :param _preload_content: if False, the ApiResponse.data will
+                                 be set to none and raw_data will store the
+                                 HTTP response body without reading/decoding.
+                                 Default is True.
+        :type _preload_content: bool, optional
+        :param _return_http_data_only: response data instead of ApiResponse
+                                       object with status code, headers, etc
+        :type _return_http_data_only: bool, optional
+        :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
+        :param opts: Configuration options for this request
+        :type opts: ConfigurationOptions, optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the authentication
+                              in the spec for a single request.
+        :type _request_auth: dict, optional
+        :type _content_type: string, optional: force content-type for the request
+        :return: Returns the result object.
+                 If the method is called asynchronously,
+                 returns the request thread.
+        :rtype: tuple(HoldingEntitlementsResponse, status_code(int), headers(HTTPHeaderDict))
+        """
+
+        _params = locals()
+
+        _all_params = [
+            'request_body',
+            'portfolio_effective_at'
+        ]
+        _all_params.extend(
+            [
+                'async_req',
+                '_return_http_data_only',
+                '_preload_content',
+                '_request_timeout',
+                '_request_auth',
+                '_content_type',
+                '_headers',
+                'opts'
+            ]
+        )
+
+        # validate the arguments
+        for _key, _val in _params['kwargs'].items():
+            if _key not in _all_params:
+                raise ApiTypeError(
+                    "Got an unexpected keyword argument '%s'"
+                    " to method batch_upsert_holding_entitlements" % _key
+                )
+            _params[_key] = _val
+        del _params['kwargs']
+
+        _collection_formats = {}
+
+        # process the path parameters
+        _path_params = {}
+
+        # process the query parameters
+        _query_params = []
+        if _params.get('portfolio_effective_at') is not None:  # noqa: E501
+            _query_params.append(('portfolioEffectiveAt', _params['portfolio_effective_at']))
+
+        # process the header parameters
+        _header_params = dict(_params.get('_headers', {}))
+        # process the form parameters
+        _form_params = []
+        _files = {}
+        # process the body parameter
+        _body_params = None
+        if _params['request_body'] is not None:
+            _body_params = _params['request_body']
+
+        # set the HTTP header `Accept`
+        _header_params['Accept'] = self.api_client.select_header_accept(
+            ['text/plain', 'application/json', 'text/json'])  # noqa: E501
+
+        # set the HTTP header `Content-Type`
+        _content_types_list = _params.get('_content_type',
+            self.api_client.select_header_content_type(
+                ['application/json-patch+json', 'application/json', 'text/json', 'application/*+json']))
+        if _content_types_list:
+                _header_params['Content-Type'] = _content_types_list
+
+        # authentication setting
+        _auth_settings = ['oauth2']  # noqa: E501
+
+        _response_types_map = {
+            '200': "HoldingEntitlementsResponse",
+            '400': "LusidValidationProblemDetails",
+        }
+
+        return self.api_client.call_api(
+            '/api/portfolios/holdingentitlements/$batchUpsert', 'POST',
+            _path_params,
+            _query_params,
+            _header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            response_types_map=_response_types_map,
+            auth_settings=_auth_settings,
+            async_req=_params.get('async_req'),
+            _return_http_data_only=_params.get('_return_http_data_only'),  # noqa: E501
+            _preload_content=_params.get('_preload_content', True),
+            _request_timeout=_params.get('_request_timeout'),
+            opts=_params.get('opts'),
+            collection_formats=_collection_formats,
+            _request_auth=_params.get('_request_auth'))
 
 
     @overload
@@ -6463,7 +6631,7 @@ class PortfoliosApi:
     def upsert_holding_entitlements(self, scope : Annotated[StrictStr, Field(..., description="The scope of the portfolio.")], code : Annotated[StrictStr, Field(..., description="The code of the portfolio. Together with the scope this uniquely identifies the portfolio.")], success_mode : Annotated[StrictStr, Field(..., description="Whether the batch request should fail atomically or in a partial fashion - allowed values: Atomic, Partial (default)")], request_body : Annotated[Dict[str, HoldingEntitlementRequest], Field(description="The entitlements to be upserted to the portfolio, keyed by a correlation id of the caller's choosing.")], portfolio_effective_at : Annotated[Optional[StrictStr], Field( description="The effective date at which the portfolio will be resolved. Defaults to current time if not specified.")] = None, async_req: Optional[bool]=None, **kwargs) -> Union[HoldingEntitlementsResponse, Awaitable[HoldingEntitlementsResponse]]:  # noqa: E501
         """[EARLY ACCESS] UpsertHoldingEntitlements: [EARLY ACCESS] Upsert Holding Entitlements  # noqa: E501
 
-        Create or update holding entitlements on a portfolio. A holding entitlement states what one holding receives  under a corporate action, in the client's own figures, and is booked at its ex date.  # noqa: E501
+        Create or update holding entitlements on a portfolio. A holding entitlement states what one holding receives  under a corporate action, in the client's own figures, and is booked at its ex date.  A holding is named either by its HoldingId, or by its Currency and a value in SubHoldingKeys for every sub-holding key of the portfolio and no other key. LUSID turns the key into the id of the holding, giving the holding an id where it has none, and stores the entitlement as if that id had been sent. LUSID does not check that the portfolio has the holding: an entitlement for an id or a key that names no holding is stored and books nothing.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
@@ -6502,7 +6670,7 @@ class PortfoliosApi:
     def upsert_holding_entitlements_with_http_info(self, scope : Annotated[StrictStr, Field(..., description="The scope of the portfolio.")], code : Annotated[StrictStr, Field(..., description="The code of the portfolio. Together with the scope this uniquely identifies the portfolio.")], success_mode : Annotated[StrictStr, Field(..., description="Whether the batch request should fail atomically or in a partial fashion - allowed values: Atomic, Partial (default)")], request_body : Annotated[Dict[str, HoldingEntitlementRequest], Field(description="The entitlements to be upserted to the portfolio, keyed by a correlation id of the caller's choosing.")], portfolio_effective_at : Annotated[Optional[StrictStr], Field( description="The effective date at which the portfolio will be resolved. Defaults to current time if not specified.")] = None, **kwargs) -> ApiResponse:  # noqa: E501
         """[EARLY ACCESS] UpsertHoldingEntitlements: [EARLY ACCESS] Upsert Holding Entitlements  # noqa: E501
 
-        Create or update holding entitlements on a portfolio. A holding entitlement states what one holding receives  under a corporate action, in the client's own figures, and is booked at its ex date.  # noqa: E501
+        Create or update holding entitlements on a portfolio. A holding entitlement states what one holding receives  under a corporate action, in the client's own figures, and is booked at its ex date.  A holding is named either by its HoldingId, or by its Currency and a value in SubHoldingKeys for every sub-holding key of the portfolio and no other key. LUSID turns the key into the id of the holding, giving the holding an id where it has none, and stores the entitlement as if that id had been sent. LUSID does not check that the portfolio has the holding: an entitlement for an id or a key that names no holding is stored and books nothing.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 

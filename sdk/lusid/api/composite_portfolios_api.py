@@ -64,7 +64,7 @@ class CompositePortfoliosApi:
     def change_composite_portfolio_membership(self, scope : Annotated[StrictStr, Field(..., description="The scope of the composite portfolio.")], code : Annotated[StrictStr, Field(..., description="The code of the composite portfolio. Together with the scope this uniquely identifies              the composite portfolio.")], change_composite_portfolio_membership_request : Annotated[Optional[ChangeCompositePortfolioMembershipRequest], Field(description="The membership change to apply.")] = None, async_req: Optional[bool]=None, **kwargs) -> Union[PortfolioWithWarnings, Awaitable[PortfolioWithWarnings]]:  # noqa: E501
         """[EXPERIMENTAL] ChangeCompositePortfolioMembership: Change composite portfolio membership  # noqa: E501
 
-        Add a constituent to a composite portfolio. The constituent contributes its whole history, so it joins no  later than its own creation date, which is taken when no FromDate is supplied.  # noqa: E501
+        Add a constituent to a composite portfolio from a date, or end a constituent's membership at a date. Supply  FromDate, or neither date, to add the constituent from that date or from its creation date. Supply ToDate  alone to end the constituent's open membership at that date. FromDate and ToDate must not be supplied  together.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
@@ -99,7 +99,7 @@ class CompositePortfoliosApi:
     def change_composite_portfolio_membership_with_http_info(self, scope : Annotated[StrictStr, Field(..., description="The scope of the composite portfolio.")], code : Annotated[StrictStr, Field(..., description="The code of the composite portfolio. Together with the scope this uniquely identifies              the composite portfolio.")], change_composite_portfolio_membership_request : Annotated[Optional[ChangeCompositePortfolioMembershipRequest], Field(description="The membership change to apply.")] = None, **kwargs) -> ApiResponse:  # noqa: E501
         """[EXPERIMENTAL] ChangeCompositePortfolioMembership: Change composite portfolio membership  # noqa: E501
 
-        Add a constituent to a composite portfolio. The constituent contributes its whole history, so it joins no  later than its own creation date, which is taken when no FromDate is supplied.  # noqa: E501
+        Add a constituent to a composite portfolio from a date, or end a constituent's membership at a date. Supply  FromDate, or neither date, to add the constituent from that date or from its creation date. Supply ToDate  alone to end the constituent's open membership at that date. FromDate and ToDate must not be supplied  together.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 

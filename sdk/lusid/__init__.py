@@ -437,6 +437,7 @@ from lusid.models.cash_and_security_offer_election import CashAndSecurityOfferEl
 from lusid.models.cash_dependency import CashDependency
 from lusid.models.cash_distribution_from_non_eligible_securities_sales_event import CashDistributionFromNonEligibleSecuritiesSalesEvent
 from lusid.models.cash_dividend_event import CashDividendEvent
+from lusid.models.cash_dividend_instalment import CashDividendInstalment
 from lusid.models.cash_election import CashElection
 from lusid.models.cash_flow_detail import CashFlowDetail
 from lusid.models.cash_flow_event import CashFlowEvent
@@ -1555,6 +1556,7 @@ from lusid.models.portfolio_group_properties import PortfolioGroupProperties
 from lusid.models.portfolio_group_search_result import PortfolioGroupSearchResult
 from lusid.models.portfolio_holding import PortfolioHolding
 from lusid.models.portfolio_holding_dataset import PortfolioHoldingDataset
+from lusid.models.portfolio_holding_entitlement_request import PortfolioHoldingEntitlementRequest
 from lusid.models.portfolio_holding_result import PortfolioHoldingResult
 from lusid.models.portfolio_id import PortfolioId
 from lusid.models.portfolio_id_compliance_parameter import PortfolioIdComplianceParameter
@@ -2901,6 +2903,7 @@ __all__ = [
     "CashDependency",
     "CashDistributionFromNonEligibleSecuritiesSalesEvent",
     "CashDividendEvent",
+    "CashDividendInstalment",
     "CashElection",
     "CashFlowDetail",
     "CashFlowEvent",
@@ -4019,6 +4022,7 @@ __all__ = [
     "PortfolioGroupSearchResult",
     "PortfolioHolding",
     "PortfolioHoldingDataset",
+    "PortfolioHoldingEntitlementRequest",
     "PortfolioHoldingResult",
     "PortfolioId",
     "PortfolioIdComplianceParameter",

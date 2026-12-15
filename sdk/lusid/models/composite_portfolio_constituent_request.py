@@ -29,7 +29,7 @@ class CompositePortfolioConstituentRequest(BaseModel):
     CompositePortfolioConstituentRequest
     """
     portfolio_id: ResourceId = Field(alias="portfolioId")
-    from_date: Optional[datetime] = Field(default=None, description="The effective date from which the constituent contributes to the composite portfolio. Defaults to the constituent's creation date, and must not be later than it, because a constituent contributes its whole history.", alias="fromDate")
+    from_date: Optional[datetime] = Field(default=None, description="The effective date from which the constituent is a member of the composite portfolio. Defaults to the constituent's creation date. A date later than the constituent's creation date is accepted only when the constituent has every sub-holding key of the composite portfolio.", alias="fromDate")
     __properties = ["portfolioId", "fromDate"]
 
     class Config:

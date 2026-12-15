@@ -5,7 +5,7 @@ The request to create or update a holding entitlement.
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **holding_entitlement_id** | **str** | The unique identifier of the entitlement within the portfolio. It is included in the identifiers of the transactions the entitlement produces and must not contain &#39;-&#39; | 
-**holding_id** | **int** | The id of the holding the entitlement is for, as the holdings endpoints report it | 
+**holding_id** | **int** | The id of the holding the entitlement is for, as the holdings endpoints report it. Give either this or the Currency and SubHoldingKeys of the holding, and not both. LUSID does not check that the portfolio has the holding: an entitlement for an id that names no holding is stored and books nothing | [optional] 
 **instrument_scope** | **str** | The scope of the holding&#39;s instrument | 
 **instrument_id** | **str** | The LUSID instrument identifier of the holding&#39;s instrument | 
 **ex_date** | **datetime** | The date the entitlement is booked at. Must be in UTC | 
@@ -21,6 +21,8 @@ Name | Type | Description | Notes
 **capital_adjustment_spread** | **str** | How a return of capital and income reclassified as capital are spread across the parent&#39;s tax lots. ByCost spreads by each lot&#39;s cost, and ByUnits by each lot&#39;s units. The default is ByCost. Available values: ByCost, ByUnits. | [optional] 
 **transaction_properties** | [**Dict[str, PerpetualProperty]**](PerpetualProperty.md) | The transaction properties to set on every transaction the entitlement books, at most 100. Each must be in the Transaction domain. A value given here replaces the value the transaction template gives for the same property, and a leg&#39;s value replaces it on the transactions of that leg. A property that is a sub-holding key of the portfolio cannot be given | [optional] 
 **legs** | [**List[EntitlementLegRequest]**](EntitlementLegRequest.md) | The child positions and cash movements the corporate action produces for this holding, at most 100. May be empty where the entitlement only adjusts the parent&#39;s cost | [optional] 
+**sub_holding_keys** | [**Dict[str, PerpetualProperty]**](PerpetualProperty.md) | The value of each sub-holding key of the portfolio for the holding the entitlement is for, identified by a key in the format {domain}/{scope}/{code}, for example &#39;Transaction/strategies/quantsignal&#39;, in the same form as the sub-holding keys of a holding adjustment. A value must be given for every sub-holding key of the portfolio and for no other property; for a portfolio with no sub-holding keys, give none. The value must be a label or a number, written as the transactions of the holding state it. A holding whose transactions leave a sub-holding key unset cannot be named this way. Not allowed with a HoldingId. LUSID does not check that the portfolio has the holding: an entitlement for a holding that does not exist is stored and books nothing | [optional] 
+**currency** | **str** | The currency of the holding the entitlement is for, as an upper case ISO 4217 code such as USD. Required where no HoldingId is given, and not allowed with one. Together with the instrument and the SubHoldingKeys it names the holding. LUSID does not check that the portfolio has the holding: an entitlement for a holding that does not exist is stored and books nothing | [optional] 
 ## Example
 
 ```python
@@ -31,7 +33,7 @@ from pydantic.v1 import BaseModel, StrictStr, StrictInt, StrictBool, StrictFloat
 from datetime import datetime
 
 holding_entitlement_id: StrictStr = "example_holding_entitlement_id"
-holding_id: StrictInt = # Replace with your value
+holding_id: Optional[StrictInt] = # Replace with your value
 instrument_scope: StrictStr = "example_instrument_scope"
 instrument_id: StrictStr = "example_instrument_id"
 ex_date: datetime = # Replace with your value
@@ -47,7 +49,9 @@ child_lot_treatment: Optional[StrictStr] = "example_child_lot_treatment"
 capital_adjustment_spread: Optional[StrictStr] = "example_capital_adjustment_spread"
 transaction_properties: Optional[Dict[str, PerpetualProperty]] = # Replace with your value
 legs: Optional[List[EntitlementLegRequest]] = # Replace with your value
-holding_entitlement_request_instance = HoldingEntitlementRequest(holding_entitlement_id=holding_entitlement_id, holding_id=holding_id, instrument_scope=instrument_scope, instrument_id=instrument_id, ex_date=ex_date, payment_date=payment_date, announcement_date=announcement_date, record_date=record_date, description=description, parent_units_retained=parent_units_retained, parent_units_delivered=parent_units_delivered, parent_cost_adjustment=parent_cost_adjustment, parent_lot_selection=parent_lot_selection, child_lot_treatment=child_lot_treatment, capital_adjustment_spread=capital_adjustment_spread, transaction_properties=transaction_properties, legs=legs)
+sub_holding_keys: Optional[Dict[str, PerpetualProperty]] = # Replace with your value
+currency: Optional[StrictStr] = "example_currency"
+holding_entitlement_request_instance = HoldingEntitlementRequest(holding_entitlement_id=holding_entitlement_id, holding_id=holding_id, instrument_scope=instrument_scope, instrument_id=instrument_id, ex_date=ex_date, payment_date=payment_date, announcement_date=announcement_date, record_date=record_date, description=description, parent_units_retained=parent_units_retained, parent_units_delivered=parent_units_delivered, parent_cost_adjustment=parent_cost_adjustment, parent_lot_selection=parent_lot_selection, child_lot_treatment=child_lot_treatment, capital_adjustment_spread=capital_adjustment_spread, transaction_properties=transaction_properties, legs=legs, sub_holding_keys=sub_holding_keys, currency=currency)
 
 ```
 

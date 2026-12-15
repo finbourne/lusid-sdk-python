@@ -4,6 +4,7 @@ All URIs are relative to *https://fbn-prd.lusid.com/api*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**batch_upsert_holding_entitlements**](PortfoliosApi.md#batch_upsert_holding_entitlements) | **POST** /api/portfolios/holdingentitlements/$batchUpsert | [EARLY ACCESS] BatchUpsertHoldingEntitlements: [EARLY ACCESS] Batch Upsert Holding Entitlements
 [**batch_upsert_portfolio_access_metadata**](PortfoliosApi.md#batch_upsert_portfolio_access_metadata) | **PUT** /api/portfolios/metadata | [EARLY ACCESS] BatchUpsertPortfolioAccessMetadata: Upsert multiple Portfolio Access Metadata Rules to multiple Portfolios
 [**delete_holding_entitlement**](PortfoliosApi.md#delete_holding_entitlement) | **DELETE** /api/portfolios/{scope}/{code}/holdingentitlements/{holdingEntitlementId} | [EARLY ACCESS] DeleteHoldingEntitlement: [EARLY ACCESS] Delete Holding Entitlement
 [**delete_instrument_event_instruction**](PortfoliosApi.md#delete_instrument_event_instruction) | **DELETE** /api/portfolios/{scope}/{code}/instrumenteventinstructions/{instrumentEventInstructionId} | [EARLY ACCESS] DeleteInstrumentEventInstruction: Delete Instrument Event Instruction
@@ -42,6 +43,100 @@ Method | HTTP request | Description
 [**upsert_portfolio_properties**](PortfoliosApi.md#upsert_portfolio_properties) | **POST** /api/portfolios/{scope}/{code}/properties | UpsertPortfolioProperties: Upsert portfolio properties
 [**upsert_portfolio_returns**](PortfoliosApi.md#upsert_portfolio_returns) | **POST** /api/portfolios/{scope}/{code}/returns/{returnScope}/{returnCode} | UpsertPortfolioReturns: Upsert Returns
 
+
+# **batch_upsert_holding_entitlements**
+> HoldingEntitlementsResponse batch_upsert_holding_entitlements(request_body, portfolio_effective_at=portfolio_effective_at)
+
+[EARLY ACCESS] BatchUpsertHoldingEntitlements: [EARLY ACCESS] Batch Upsert Holding Entitlements
+
+Create or update holding entitlements across many portfolios in one request. Each item names its portfolio and carries one entitlement. A holding is named either by its HoldingId, or by its Currency and a value in SubHoldingKeys for every sub-holding key of the portfolio and no other key. LUSID turns the key into the id of the holding, giving the holding an id where it has none, and stores the entitlement as if that id had been sent. LUSID does not check that the portfolio has the holding: an entitlement for an id or a key that names no holding is stored and books nothing. An item that fails validation, or that names a portfolio that does not exist or that the caller cannot write to, fails on its own, and the response lists it with the reason. All the other items are written together or not at all: if the write fails, including because another request changed one of the portfolios at the same time, the request fails and no entitlement is stored. Note: it is important to check the response body for failures, as any failure of an item still returns a 200 status code. A request of more than 2000 entitlements, or naming more than 500 portfolios, is refused as a whole. An entitlement equal to the stored one is not written again, so the same request can be sent again.
+
+### Example
+
+```python
+from lusid.exceptions import ApiException
+from lusid.extensions.configuration_options import ConfigurationOptions
+from lusid.models import *
+from pprint import pprint
+from lusid import (
+    SyncApiClientFactory,
+    PortfoliosApi
+)
+
+def main():
+
+    with open("secrets.json", "w") as file:
+        file.write('''
+    {
+        "api":
+        {
+            "tokenUrl":"<your-token-url>",
+            "lusidUrl":"https://<your-domain>.lusid.com/api",
+            "username":"<your-username>",
+            "password":"<your-password>",
+            "clientId":"<your-client-id>",
+            "clientSecret":"<your-client-secret>"
+        }
+    }''')
+
+    # Use the lusid SyncApiClientFactory to build Api instances with a configured api client
+    # By default this will read config from environment variables
+    # Then from a secrets.json file found in the current working directory
+
+    # uncomment the below to use configuration overrides
+    # opts = ConfigurationOptions();
+    # opts.total_timeout_ms = 30_000
+
+    # uncomment the below to use an api client factory with overrides
+    # api_client_factory = SyncApiClientFactory(opts=opts)
+
+    api_client_factory = SyncApiClientFactory()
+
+    # Enter a context with an instance of the SyncApiClientFactory to ensure the connection pool is closed after use
+    
+    # Create an instance of the API class
+    api_instance = api_client_factory.build(PortfoliosApi)
+    request_body = {"request":{"portfolioId":{"scope":"ExampleScope","code":"ExampleCode"},"holdingEntitlement":{"holdingEntitlementId":"ExampleEntitlementId","holdingId":123456789,"instrumentScope":"default","instrumentId":"LUID_00003D4X","exDate":"2020-01-01T00:00:00.0000000+00:00","paymentDate":"2020-01-15T00:00:00.0000000+00:00","description":"Rights issue","parentUnitsRetained":1000,"legs":[{"legId":"rights","instrumentScope":"default","instrumentId":"LUID_00003D4Y","units":250,"costFraction":0.1,"treatment":"CarryCost"},{"legId":"cash","amount":300,"settlementCurrency":"GBP","treatment":"ReceiveDividendIncome"}]}},"requestByKeys":{"portfolioId":{"scope":"ExampleScope","code":"ExampleCode"},"holdingEntitlement":{"holdingEntitlementId":"ExampleEntitlementIdByKeys","instrumentScope":"default","instrumentId":"LUID_00003D4X","exDate":"2020-01-01T00:00:00.0000000+00:00","paymentDate":"2020-01-15T00:00:00.0000000+00:00","description":"Final dividend","legs":[{"legId":"cash","amount":300,"settlementCurrency":"GBP","treatment":"ReceiveDividendIncome"}],"subHoldingKeys":{"Transaction/strategies/quantsignal":{"key":"Transaction/strategies/quantsignal","value":{"labelValue":"Momentum"}}},"currency":"GBP"}}} # Dict[str, PortfolioHoldingEntitlementRequest] | The entitlements to be upserted, each with its portfolio, keyed by a correlation id of the caller's choosing.
+    portfolio_effective_at = 'portfolio_effective_at_example' # str | The effective date at which the portfolios will be resolved. Defaults to current time if not specified. (optional)
+
+    try:
+        # uncomment the below to set overrides at the request level
+        # api_response =  api_instance.batch_upsert_holding_entitlements(request_body, portfolio_effective_at=portfolio_effective_at, opts=opts)
+
+        # [EARLY ACCESS] BatchUpsertHoldingEntitlements: [EARLY ACCESS] Batch Upsert Holding Entitlements
+        api_response = api_instance.batch_upsert_holding_entitlements(request_body, portfolio_effective_at=portfolio_effective_at)
+        pprint(api_response)
+
+    except ApiException as e:
+        print("Exception when calling PortfoliosApi->batch_upsert_holding_entitlements: %s\n" % e)
+
+main()
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **request_body** | [**Dict[str, PortfolioHoldingEntitlementRequest]**](PortfolioHoldingEntitlementRequest.md)| The entitlements to be upserted, each with its portfolio, keyed by a correlation id of the caller&#39;s choosing. | 
+ **portfolio_effective_at** | **str**| The effective date at which the portfolios will be resolved. Defaults to current time if not specified. | [optional] 
+
+### Return type
+
+[**HoldingEntitlementsResponse**](HoldingEntitlementsResponse.md)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json-patch+json, application/json, text/json, application/*+json
+ - **Accept**: text/plain, application/json, text/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | The newly inserted or updated holding entitlements, and the items that could not be |  -  |
+**400** | The details of the input related failure |  -  |
+**0** | Error response |  -  |
+
+[Back to top](#) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to README](../README.md)
 
 # **batch_upsert_portfolio_access_metadata**
 > BatchUpsertPortfolioAccessMetadataResponse batch_upsert_portfolio_access_metadata(request_body, effective_at=effective_at, effective_until=effective_until)
@@ -3355,7 +3450,7 @@ Name | Type | Description  | Notes
 
 [EARLY ACCESS] UpsertHoldingEntitlements: [EARLY ACCESS] Upsert Holding Entitlements
 
-Create or update holding entitlements on a portfolio. A holding entitlement states what one holding receives  under a corporate action, in the client's own figures, and is booked at its ex date.
+Create or update holding entitlements on a portfolio. A holding entitlement states what one holding receives  under a corporate action, in the client's own figures, and is booked at its ex date.  A holding is named either by its HoldingId, or by its Currency and a value in SubHoldingKeys for every sub-holding key of the portfolio and no other key. LUSID turns the key into the id of the holding, giving the holding an id where it has none, and stores the entitlement as if that id had been sent. LUSID does not check that the portfolio has the holding: an entitlement for an id or a key that names no holding is stored and books nothing.
 
 ### Example
 
@@ -3405,7 +3500,7 @@ def main():
     scope = 'scope_example' # str | The scope of the portfolio.
     code = 'code_example' # str | The code of the portfolio. Together with the scope this uniquely identifies the portfolio.
     success_mode = 'Partial' # str | Whether the batch request should fail atomically or in a partial fashion - allowed values: Atomic, Partial (default) (default to 'Partial')
-    request_body = {"request":{"holdingEntitlementId":"ExampleEntitlementId","holdingId":123456789,"instrumentScope":"default","instrumentId":"LUID_00003D4X","exDate":"2020-01-01T00:00:00.0000000+00:00","paymentDate":"2020-01-15T00:00:00.0000000+00:00","description":"Rights issue","parentUnitsRetained":1000,"legs":[{"legId":"rights","instrumentScope":"default","instrumentId":"LUID_00003D4Y","units":250,"costFraction":0.1,"treatment":"CarryCost"},{"legId":"cash","amount":300,"settlementCurrency":"GBP","treatment":"ReceiveDividendIncome"}]}} # Dict[str, HoldingEntitlementRequest] | The entitlements to be upserted to the portfolio, keyed by a correlation id of the caller's choosing.
+    request_body = {"request":{"holdingEntitlementId":"ExampleEntitlementId","holdingId":123456789,"instrumentScope":"default","instrumentId":"LUID_00003D4X","exDate":"2020-01-01T00:00:00.0000000+00:00","paymentDate":"2020-01-15T00:00:00.0000000+00:00","description":"Rights issue","parentUnitsRetained":1000,"legs":[{"legId":"rights","instrumentScope":"default","instrumentId":"LUID_00003D4Y","units":250,"costFraction":0.1,"treatment":"CarryCost"},{"legId":"cash","amount":300,"settlementCurrency":"GBP","treatment":"ReceiveDividendIncome"}]},"requestByKeys":{"holdingEntitlementId":"ExampleEntitlementIdByKeys","instrumentScope":"default","instrumentId":"LUID_00003D4X","exDate":"2020-01-01T00:00:00.0000000+00:00","paymentDate":"2020-01-15T00:00:00.0000000+00:00","description":"Final dividend","legs":[{"legId":"cash","amount":300,"settlementCurrency":"GBP","treatment":"ReceiveDividendIncome"}],"subHoldingKeys":{"Transaction/strategies/quantsignal":{"key":"Transaction/strategies/quantsignal","value":{"labelValue":"Momentum"}}},"currency":"GBP"}} # Dict[str, HoldingEntitlementRequest] | The entitlements to be upserted to the portfolio, keyed by a correlation id of the caller's choosing.
     portfolio_effective_at = 'portfolio_effective_at_example' # str | The effective date at which the portfolio will be resolved. Defaults to current time if not specified. (optional)
 
     try:

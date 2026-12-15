@@ -13,7 +13,7 @@ Method | HTTP request | Description
 
 [EXPERIMENTAL] ChangeCompositePortfolioMembership: Change composite portfolio membership
 
-Add a constituent to a composite portfolio. The constituent contributes its whole history, so it joins no  later than its own creation date, which is taken when no FromDate is supplied.
+Add a constituent to a composite portfolio from a date, or end a constituent's membership at a date. Supply  FromDate, or neither date, to add the constituent from that date or from its creation date. Supply ToDate  alone to end the constituent's open membership at that date. FromDate and ToDate must not be supplied  together.
 
 ### Example
 
