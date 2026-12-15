@@ -5,10 +5,12 @@ The exception lifecycle of a rec result. Present only for exception result types
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **status** | **str** | Whether the exception is Open or Closed. Available values: Open, Closed. | 
-**closure_type** | **str** | How the exception was closed. Non-null only when status is Closed. Available values: Cleared, Accepted, ForceMatched. | [optional] 
+**closure_type** | **str** | How the exception was closed. Non-null only when status is Closed. Available values: Cleared, Accepted, ForceMatched, ClosedBySuccessor. | [optional] 
 **as_at_closed** | **datetime** | The asAt of the transaction that closed the exception. Non-null only when status is Closed. | [optional] 
 **as_at_closure_invalidated** | **datetime** | First-failure bookmark: the asAt at which a judgement closure&#39;s validity condition first failed against the latest run&#39;s data. The closure stays until a reviewer clears the decision, which dissolves the group. The run sets the review status to Required. You cannot affirm the decision while the condition fails. | [optional] 
 **instance_next_absent** | [**RecInstanceNextAbsent**](RecInstanceNextAbsent.md) |  | [optional] 
+**streak_closed** | **bool** | True while this result closes at least one earlier member of its streak as ClosedBySuccessor. | 
+**closed_by** | [**RecAgedResult**](RecAgedResult.md) |  | [optional] 
 ## Example
 
 ```python
@@ -23,7 +25,10 @@ closure_type: Optional[StrictStr] = "example_closure_type"
 as_at_closed: Optional[datetime] = # Replace with your value
 as_at_closure_invalidated: Optional[datetime] = # Replace with your value
 instance_next_absent: Optional[RecInstanceNextAbsent] = # Replace with your value
-rec_result_exception_instance = RecResultException(status=status, closure_type=closure_type, as_at_closed=as_at_closed, as_at_closure_invalidated=as_at_closure_invalidated, instance_next_absent=instance_next_absent)
+streak_closed: StrictBool = # Replace with your value
+streak_closed:StrictBool = True
+closed_by: Optional[RecAgedResult] = # Replace with your value
+rec_result_exception_instance = RecResultException(status=status, closure_type=closure_type, as_at_closed=as_at_closed, as_at_closure_invalidated=as_at_closure_invalidated, instance_next_absent=instance_next_absent, streak_closed=streak_closed, closed_by=closed_by)
 
 ```
 

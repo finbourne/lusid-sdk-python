@@ -30,7 +30,8 @@ class RecExceptionCountByClosureType(BaseModel):
     cleared: StrictInt = Field(description="The number of Cleared results.")
     accepted: StrictInt = Field(description="The number of Accepted results.")
     force_matched: StrictInt = Field(description="The number of Force Matched results.", alias="forceMatched")
-    __properties = ["cleared", "accepted", "forceMatched"]
+    closed_by_successor: StrictInt = Field(description="The number of results closed because a later member of their streak was closed with closeStreak.", alias="closedBySuccessor")
+    __properties = ["cleared", "accepted", "forceMatched", "closedBySuccessor"]
 
     class Config:
         """Pydantic configuration"""
@@ -78,7 +79,8 @@ class RecExceptionCountByClosureType(BaseModel):
         _obj = RecExceptionCountByClosureType.parse_obj({
             "cleared": obj.get("cleared"),
             "accepted": obj.get("accepted"),
-            "force_matched": obj.get("forceMatched")
+            "force_matched": obj.get("forceMatched"),
+            "closed_by_successor": obj.get("closedBySuccessor")
         })
         return _obj
 

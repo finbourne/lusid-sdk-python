@@ -31,7 +31,8 @@ class RecResultDecisionUpdate(BaseModel):
     affirm: Optional[StrictBool] = Field(default=None, description="Whether to affirm an existing decision (e.g. after revisions were requested).")
     core_rules_excused: Optional[List[StrictStr]] = Field(default=None, description="The ruleNames of the core rules excused by a ForceMatch. Identical on every group member; non-null only for ForceMatch.", alias="coreRulesExcused")
     propagate_until:  Optional[StrictStr] = Field(None,alias="propagateUntil", description="A date-time or cut label up to which the decision propagates to later instances. Exclusive: an instance instantiated on it does not receive the decision. Allowed with any decision value, not with affirm or without a value. Must be later than the asAtInstantiated of the result's instance. Identical on every member of a group decision. Recording a decision again replaces it; omitting it leaves none.") 
-    __properties = ["value", "affirm", "coreRulesExcused", "propagateUntil"]
+    close_streak: Optional[StrictBool] = Field(default=None, description="Close the open earlier members of the target's streak as ClosedBySuccessor too. Allowed only with value Accept or ForceMatch. Defaults to false. Recording the decision again reopens the members it closed. Affirming closes any member that has become eligible since.", alias="closeStreak")
+    __properties = ["value", "affirm", "coreRulesExcused", "propagateUntil", "closeStreak"]
 
     class Config:
         """Pydantic configuration"""
@@ -80,6 +81,11 @@ class RecResultDecisionUpdate(BaseModel):
         if self.propagate_until is None and "propagate_until" in self.__fields_set__:
             _dict['propagateUntil'] = None
 
+        # set to None if close_streak (nullable) is None
+        # and __fields_set__ contains the field
+        if self.close_streak is None and "close_streak" in self.__fields_set__:
+            _dict['closeStreak'] = None
+
         return _dict
 
     @classmethod
@@ -95,7 +101,8 @@ class RecResultDecisionUpdate(BaseModel):
             "value": obj.get("value"),
             "affirm": obj.get("affirm"),
             "core_rules_excused": obj.get("coreRulesExcused"),
-            "propagate_until": obj.get("propagateUntil")
+            "propagate_until": obj.get("propagateUntil"),
+            "close_streak": obj.get("closeStreak")
         })
         return _obj
 

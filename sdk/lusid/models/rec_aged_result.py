@@ -37,7 +37,7 @@ class RecAgedResult(BaseModel):
     as_at_first_seen: datetime = Field(description="The runAsAt of the run in which the result first appeared in its instance, the run numbered firstRunSeen. Written once: re-runs leave it unchanged.", alias="asAtFirstSeen")
     dates_reconciled: RecDatesReconciled = Field(alias="datesReconciled")
     exception_status:  StrictStr = Field(...,alias="exceptionStatus", description="The result's exception status as at the stamp: Open or Closed. Available values: Open, Closed.") 
-    closure_type:  Optional[StrictStr] = Field(None,alias="closureType", description="The result's exception closure type as at the stamp. Null while the exception is open. Available values: Cleared, Accepted, ForceMatched.") 
+    closure_type:  Optional[StrictStr] = Field(None,alias="closureType", description="The result's exception closure type as at the stamp. Null while the exception is open. Available values: Cleared, Accepted, ForceMatched, ClosedBySuccessor.") 
     __properties = ["id", "instanceId", "runNumber", "runAsAt", "firstRunSeen", "asAtFirstSeen", "datesReconciled", "exceptionStatus", "closureType"]
 
     class Config:

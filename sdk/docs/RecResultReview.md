@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **propagate_until** | **datetime** | The propagation date given with the decision, or null if none was given. Filterable and sortable. A null sorts last in either direction. | [optional] 
 **propagated** | **bool** | Whether the decision was propagated from the previous instance rather than recorded by a person. Filterable and sortable. | 
 **adopted_by** | [**RecResultAdoptedBy**](RecResultAdoptedBy.md) |  | [optional] 
+**close_streak** | **bool** | Whether the standing decision was recorded with closeStreak. False after the decision is cleared and on a propagated decision. | 
 ## Example
 
 ```python
@@ -28,7 +29,9 @@ propagate_until: Optional[datetime] = # Replace with your value
 propagated: StrictBool = # Replace with your value
 propagated:StrictBool = True
 adopted_by: Optional[RecResultAdoptedBy] = # Replace with your value
-rec_result_review_instance = RecResultReview(status=status, decision=decision, decision_group=decision_group, as_at_decided=as_at_decided, propagate_until=propagate_until, propagated=propagated, adopted_by=adopted_by)
+close_streak: StrictBool = # Replace with your value
+close_streak:StrictBool = True
+rec_result_review_instance = RecResultReview(status=status, decision=decision, decision_group=decision_group, as_at_decided=as_at_decided, propagate_until=propagate_until, propagated=propagated, adopted_by=adopted_by, close_streak=close_streak)
 
 ```
 

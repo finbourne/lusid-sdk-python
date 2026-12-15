@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 **cleared** | **int** | The number of Cleared results. | 
 **accepted** | **int** | The number of Accepted results. | 
 **force_matched** | **int** | The number of Force Matched results. | 
+**closed_by_successor** | **int** | The number of results closed because a later member of their streak was closed with closeStreak. | 
 ## Example
 
 ```python
@@ -22,7 +23,9 @@ accepted: StrictInt = # Replace with your value
 accepted: StrictInt = 42
 force_matched: StrictInt = # Replace with your value
 force_matched: StrictInt = 42
-rec_exception_count_by_closure_type_instance = RecExceptionCountByClosureType(cleared=cleared, accepted=accepted, force_matched=force_matched)
+closed_by_successor: StrictInt = # Replace with your value
+closed_by_successor: StrictInt = 42
+rec_exception_count_by_closure_type_instance = RecExceptionCountByClosureType(cleared=cleared, accepted=accepted, force_matched=force_matched, closed_by_successor=closed_by_successor)
 
 ```
 
