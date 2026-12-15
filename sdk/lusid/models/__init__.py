@@ -228,6 +228,9 @@ from lusid.models.bond import Bond
 from lusid.models.bond_conversion_entry import BondConversionEntry
 from lusid.models.bond_conversion_schedule import BondConversionSchedule
 from lusid.models.bond_coupon_event import BondCouponEvent
+from lusid.models.bond_curve_constituent import BondCurveConstituent
+from lusid.models.bond_curve_data import BondCurveData
+from lusid.models.bond_curve_options import BondCurveOptions
 from lusid.models.bond_default_event import BondDefaultEvent
 from lusid.models.bond_default_suppression_details import BondDefaultSuppressionDetails
 from lusid.models.bond_forward import BondForward
@@ -272,6 +275,8 @@ from lusid.models.bucketing_schedule import BucketingSchedule
 from lusid.models.build_complex_market_data_request import BuildComplexMarketDataRequest
 from lusid.models.build_complex_market_data_response import BuildComplexMarketDataResponse
 from lusid.models.build_transactions_for_portfolios_request import BuildTransactionsForPortfoliosRequest
+from lusid.models.built_curve_bond_fit import BuiltCurveBondFit
+from lusid.models.built_curve_fit_diagnostics import BuiltCurveFitDiagnostics
 from lusid.models.built_curve_input_diagnostic import BuiltCurveInputDiagnostic
 from lusid.models.built_curve_point import BuiltCurvePoint
 from lusid.models.built_curve_read_options import BuiltCurveReadOptions
@@ -1935,6 +1940,7 @@ from lusid.models.simple_model_options import SimpleModelOptions
 from lusid.models.simple_rounding_convention import SimpleRoundingConvention
 from lusid.models.single_price_dealing import SinglePriceDealing
 from lusid.models.single_valuation_point_query_parameters import SingleValuationPointQueryParameters
+from lusid.models.smith_wilson_options import SmithWilsonOptions
 from lusid.models.sort_order import SortOrder
 from lusid.models.specific_holding_pricing_info import SpecificHoldingPricingInfo
 from lusid.models.spin_off_event import SpinOffEvent
@@ -2570,6 +2576,9 @@ __all__ = [
     "BondConversionEntry",
     "BondConversionSchedule",
     "BondCouponEvent",
+    "BondCurveConstituent",
+    "BondCurveData",
+    "BondCurveOptions",
     "BondDefaultEvent",
     "BondDefaultSuppressionDetails",
     "BondForward",
@@ -2614,6 +2623,8 @@ __all__ = [
     "BuildComplexMarketDataRequest",
     "BuildComplexMarketDataResponse",
     "BuildTransactionsForPortfoliosRequest",
+    "BuiltCurveBondFit",
+    "BuiltCurveFitDiagnostics",
     "BuiltCurveInputDiagnostic",
     "BuiltCurvePoint",
     "BuiltCurveReadOptions",
@@ -4277,6 +4288,7 @@ __all__ = [
     "SimpleRoundingConvention",
     "SinglePriceDealing",
     "SingleValuationPointQueryParameters",
+    "SmithWilsonOptions",
     "SortOrder",
     "SpecificHoldingPricingInfo",
     "SpinOffEvent",

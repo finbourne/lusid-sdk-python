@@ -22,6 +22,7 @@ from typing import List, Dict, Optional, Any, Union, TYPE_CHECKING
 from typing_extensions import Annotated
 from pydantic.v1 import BaseModel, StrictStr, StrictInt, StrictBool, StrictFloat, StrictBytes, Field, validator, ValidationError, conlist, constr
 from datetime import datetime
+from lusid.models.built_curve_fit_diagnostics import BuiltCurveFitDiagnostics
 from lusid.models.built_curve_input_diagnostic import BuiltCurveInputDiagnostic
 from lusid.models.built_curve_point import BuiltCurvePoint
 
@@ -38,7 +39,8 @@ class BuildComplexMarketDataResponse(BaseModel):
     points: Optional[List[BuiltCurvePoint]] = Field(default=None, description="The curve's own nodes in date order, followed by the points asked for in the order they were asked for.")
     input_diagnostics: Optional[List[BuiltCurveInputDiagnostic]] = Field(default=None, description="For a curve built from instruments: for each input instrument, the quote given and the value the built  curve gives it. Empty for a curve stored as values.", alias="inputDiagnostics")
     diagnostics_note:  Optional[StrictStr] = Field(None,alias="diagnosticsNote", description="Says why there are no input diagnostics, when there are none.") 
-    __properties = ["curveType", "curveFamily", "baseDate", "interpolation", "frontExtrapolation", "backExtrapolation", "points", "inputDiagnostics", "diagnosticsNote"]
+    fit_diagnostics: Optional[BuiltCurveFitDiagnostics] = Field(default=None, alias="fitDiagnostics")
+    __properties = ["curveType", "curveFamily", "baseDate", "interpolation", "frontExtrapolation", "backExtrapolation", "points", "inputDiagnostics", "diagnosticsNote", "fitDiagnostics"]
 
     class Config:
         """Pydantic configuration"""
@@ -86,6 +88,9 @@ class BuildComplexMarketDataResponse(BaseModel):
                 if _item:
                     _items.append(_item.to_dict())
             _dict['inputDiagnostics'] = _items
+        # override the default output from pydantic by calling `to_dict()` of fit_diagnostics
+        if self.fit_diagnostics:
+            _dict['fitDiagnostics'] = self.fit_diagnostics.to_dict()
         # set to None if curve_type (nullable) is None
         # and __fields_set__ contains the field
         if self.curve_type is None and "curve_type" in self.__fields_set__:
@@ -146,7 +151,8 @@ class BuildComplexMarketDataResponse(BaseModel):
             "back_extrapolation": obj.get("backExtrapolation"),
             "points": [BuiltCurvePoint.from_dict(_item) for _item in obj.get("points")] if obj.get("points") is not None else None,
             "input_diagnostics": [BuiltCurveInputDiagnostic.from_dict(_item) for _item in obj.get("inputDiagnostics")] if obj.get("inputDiagnostics") is not None else None,
-            "diagnostics_note": obj.get("diagnosticsNote")
+            "diagnostics_note": obj.get("diagnosticsNote"),
+            "fit_diagnostics": BuiltCurveFitDiagnostics.from_dict(obj.get("fitDiagnostics")) if obj.get("fitDiagnostics") is not None else None
         })
         return _obj
 

@@ -4,7 +4,7 @@ Base class for representing market data options in LUSID.  Abstractly, these are
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**market_data_options_type** | **str** | Available values: CurveOptions, VolCubeOptions. Available values: CurveOptions, VolCubeOptions. | 
+**market_data_options_type** | **str** | Available values: CurveOptions, VolCubeOptions, BondCurveOptions. Available values: CurveOptions, VolCubeOptions, BondCurveOptions. | 
 ## Example
 
 ```python

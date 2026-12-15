@@ -33,6 +33,7 @@ class MarketDataOptionsType(str, Enum):
     """
     CURVEOPTIONS = 'CurveOptions'
     VOLCUBEOPTIONS = 'VolCubeOptions'
+    BONDCURVEOPTIONS = 'BondCurveOptions'
 
     @classmethod
     def from_json(cls, json_str: str) -> MarketDataOptionsType:

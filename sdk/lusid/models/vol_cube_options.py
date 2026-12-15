@@ -29,7 +29,7 @@ class VolCubeOptions(MarketDataOptions):
     Options for configuring how an IrVolCubeData is interpreted.  # noqa: E501
     """
     day_count_convention:  Optional[StrictStr] = Field(None,alias="dayCountConvention", description="Day count convention the vols are quoted on. The cube places its expiry pillars on it, and a swaption priced off  the cube measures its time to expiry on it. Supported values: Actual360, Actual365, Act365F, Act365_25 and  ActualActual, or their aliases Act360, MoneyMarket, Act365, ActAct and ActActIsda. Default value: ActualActual. Available values: Actual360, Act360, MoneyMarket, Actual365, Act365, Thirty360, ThirtyU360, Bond, ThirtyE360, EuroBond, ActualActual, ActAct, ActActIsda, ActActIcma, ActActIsma, OneOne, Act364, Act365F, Act365L, Act365_25, Act252, Bus252, NL360, NL365, ActActAFB, Act365Cad, ThirtyActIsda, Thirty365Isda, ThirtyEActIsda, ThirtyE360Isda, ThirtyE365Isda, ThirtyU360EOM, Invalid.") 
-    market_data_options_type:  StrictStr = Field(...,alias="marketDataOptionsType", description="Available values: CurveOptions, VolCubeOptions. Available values: CurveOptions, VolCubeOptions.") 
+    market_data_options_type:  StrictStr = Field(...,alias="marketDataOptionsType", description="Available values: CurveOptions, VolCubeOptions, BondCurveOptions. Available values: CurveOptions, VolCubeOptions, BondCurveOptions.") 
     additional_properties: Dict[str, Any] = {}
     __properties = ["marketDataOptionsType", "dayCountConvention"]
 
@@ -44,7 +44,7 @@ class VolCubeOptions(MarketDataOptions):
         # union. We detect that shape here (single allowable value) — no
         # manual class list, no hard-coded discriminator name.
 
-        _allowed = ['CurveOptions', 'VolCubeOptions']
+        _allowed = ['CurveOptions', 'VolCubeOptions', 'BondCurveOptions']
         if len(_allowed) != 1:
             return value
         if value not in _allowed:

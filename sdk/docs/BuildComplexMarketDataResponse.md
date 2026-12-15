@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **points** | [**List[BuiltCurvePoint]**](BuiltCurvePoint.md) | The curve&#39;s own nodes in date order, followed by the points asked for in the order they were asked for. | [optional] 
 **input_diagnostics** | [**List[BuiltCurveInputDiagnostic]**](BuiltCurveInputDiagnostic.md) | For a curve built from instruments: for each input instrument, the quote given and the value the built  curve gives it. Empty for a curve stored as values. | [optional] 
 **diagnostics_note** | **str** | Says why there are no input diagnostics, when there are none. | [optional] 
+**fit_diagnostics** | [**BuiltCurveFitDiagnostics**](BuiltCurveFitDiagnostics.md) |  | [optional] 
 ## Example
 
 ```python
@@ -31,7 +32,8 @@ back_extrapolation: Optional[StrictStr] = "example_back_extrapolation"
 points: Optional[List[BuiltCurvePoint]] = # Replace with your value
 input_diagnostics: Optional[List[BuiltCurveInputDiagnostic]] = # Replace with your value
 diagnostics_note: Optional[StrictStr] = "example_diagnostics_note"
-build_complex_market_data_response_instance = BuildComplexMarketDataResponse(curve_type=curve_type, curve_family=curve_family, base_date=base_date, interpolation=interpolation, front_extrapolation=front_extrapolation, back_extrapolation=back_extrapolation, points=points, input_diagnostics=input_diagnostics, diagnostics_note=diagnostics_note)
+fit_diagnostics: Optional[BuiltCurveFitDiagnostics] = # Replace with your value
+build_complex_market_data_response_instance = BuildComplexMarketDataResponse(curve_type=curve_type, curve_family=curve_family, base_date=base_date, interpolation=interpolation, front_extrapolation=front_extrapolation, back_extrapolation=back_extrapolation, points=points, input_diagnostics=input_diagnostics, diagnostics_note=diagnostics_note, fit_diagnostics=fit_diagnostics)
 
 ```
 
