@@ -23,6 +23,7 @@ Name | Type | Description | Notes
 **intermediate_notional_exchange** | **bool** | Indicates whether there are intermediate notional exchanges. | [optional] 
 **initial_exchange_amount** | **float** | The amount exchanged at the start of the leg, when NotionalExchangeType is Initial or Both.  Defaults to the notional. Coupons accrue on the notional regardless. Must be non-negative, and cannot be  set together with an FxLinkedNotionalSchedule. | [optional] 
 **final_exchange_amount** | **float** | The amount exchanged at maturity, when NotionalExchangeType is Final or Both.  Defaults to the notional. Coupons accrue on the notional regardless. Must be non-negative, and cannot be  set together with an FxLinkedNotionalSchedule. | [optional] 
+**zero_coupon** | **bool** | Marks a leg that accrues nothing and pays all its interest in one payment at maturity. A fixed zero-coupon  leg pays notional x ((1 + rateOrSpread)^t - 1), where t is the year fraction of the leg&#39;s accrual period  under its day count convention. A floating zero-coupon leg&#39;s cash flow is unchanged. Defaults to false.  Requires explicit conventions (not a conventionName) with paymentFrequency 1T and a day count other than OneOne,  no amortisation, FX-linked notional schedule, intermediate notional exchange or cash-flow overrides, and  firstCouponType and lastCouponType other than Full. Accepted only on the legs of an InterestRateSwap  and on a FixedLeg or FloatingLeg booked on its own. | [optional] 
 ## Example
 
 ```python
@@ -52,7 +53,9 @@ intermediate_notional_exchange: Optional[StrictBool] = # Replace with your value
 intermediate_notional_exchange:Optional[StrictBool] = None
 initial_exchange_amount: Optional[Union[StrictFloat, StrictInt]] = # Replace with your value
 final_exchange_amount: Optional[Union[StrictFloat, StrictInt]] = # Replace with your value
-leg_definition_instance = LegDefinition(convention_name=convention_name, conventions=conventions, index_convention=index_convention, index_convention_name=index_convention_name, notional_exchange_type=notional_exchange_type, pay_receive=pay_receive, rate_or_spread=rate_or_spread, reset_convention=reset_convention, stub_type=stub_type, compounding=compounding, amortisation=amortisation, first_regular_payment_date=first_regular_payment_date, first_coupon_type=first_coupon_type, last_regular_payment_date=last_regular_payment_date, last_coupon_type=last_coupon_type, fx_linked_notional_schedule=fx_linked_notional_schedule, intermediate_notional_exchange=intermediate_notional_exchange, initial_exchange_amount=initial_exchange_amount, final_exchange_amount=final_exchange_amount)
+zero_coupon: Optional[StrictBool] = # Replace with your value
+zero_coupon:Optional[StrictBool] = None
+leg_definition_instance = LegDefinition(convention_name=convention_name, conventions=conventions, index_convention=index_convention, index_convention_name=index_convention_name, notional_exchange_type=notional_exchange_type, pay_receive=pay_receive, rate_or_spread=rate_or_spread, reset_convention=reset_convention, stub_type=stub_type, compounding=compounding, amortisation=amortisation, first_regular_payment_date=first_regular_payment_date, first_coupon_type=first_coupon_type, last_regular_payment_date=last_regular_payment_date, last_coupon_type=last_coupon_type, fx_linked_notional_schedule=fx_linked_notional_schedule, intermediate_notional_exchange=intermediate_notional_exchange, initial_exchange_amount=initial_exchange_amount, final_exchange_amount=final_exchange_amount, zero_coupon=zero_coupon)
 
 ```
 

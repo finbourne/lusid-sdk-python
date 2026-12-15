@@ -23,6 +23,7 @@ from typing_extensions import Annotated
 from pydantic.v1 import BaseModel, StrictStr, StrictInt, StrictBool, StrictFloat, StrictBytes, Field, validator, ValidationError, conlist, constr
 from datetime import datetime
 from lusid.models.market_data_options import MarketDataOptions
+from lusid.models.smith_wilson_options import SmithWilsonOptions
 
 class CurveOptions(MarketDataOptions):
     """
@@ -33,9 +34,10 @@ class CurveOptions(MarketDataOptions):
     back_extrapolation_type:  Optional[StrictStr] = Field(None,alias="backExtrapolationType", description="What type of extrapolation is used to build the curve.    Imagine that the curve is facing the observer(you), then the \"back\" direction is the furthest point on the curve onward.  example: 30Y tenor to infinity    Default value: Flat. Available values: None, Flat, Linear, SmithWilson.") 
     interpolation_type:  Optional[StrictStr] = Field(None,alias="interpolationType", description="What type of interpolation is used to build the curve. Default value: LinearOnRates. Available values: LinearOnRates, LinearOnLogOfRates, LinearOnDiscountFactors, LinearOnLogDiscountFactors, PiecewiseLinearForward, MonotoneConvex, LinearOnLogProbability.") 
     origin_anchor:  Optional[StrictStr] = Field(None,alias="originAnchor", description="How the curve builder anchors the origin of a bootstrapped curve, i.e. the value the curve  carries in front of its shortest calibration instrument. Default value: ZeroRate, the  historical anchor, under which existing curves are unchanged. Available values: ZeroRate, FirstInstrumentRate.") 
+    smith_wilson: Optional[SmithWilsonOptions] = Field(default=None, alias="smithWilson")
     market_data_options_type:  StrictStr = Field(...,alias="marketDataOptionsType", description="Available values: CurveOptions, VolCubeOptions, BondCurveOptions. Available values: CurveOptions, VolCubeOptions, BondCurveOptions.") 
     additional_properties: Dict[str, Any] = {}
-    __properties = ["marketDataOptionsType", "dayCountConvention", "frontExtrapolationType", "backExtrapolationType", "interpolationType", "originAnchor"]
+    __properties = ["marketDataOptionsType", "dayCountConvention", "frontExtrapolationType", "backExtrapolationType", "interpolationType", "originAnchor", "smithWilson"]
 
     @validator('market_data_options_type')
     def market_data_options_type_validate_enum(cls, value):
@@ -88,6 +90,9 @@ class CurveOptions(MarketDataOptions):
                             "additional_properties"
                           },
                           exclude_none=True)
+        # override the default output from pydantic by calling `to_dict()` of smith_wilson
+        if self.smith_wilson:
+            _dict['smithWilson'] = self.smith_wilson.to_dict()
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
@@ -135,7 +140,8 @@ class CurveOptions(MarketDataOptions):
             "front_extrapolation_type": obj.get("frontExtrapolationType"),
             "back_extrapolation_type": obj.get("backExtrapolationType"),
             "interpolation_type": obj.get("interpolationType"),
-            "origin_anchor": obj.get("originAnchor")
+            "origin_anchor": obj.get("originAnchor"),
+            "smith_wilson": SmithWilsonOptions.from_dict(obj.get("smithWilson")) if obj.get("smithWilson") is not None else None
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

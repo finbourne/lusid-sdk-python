@@ -52,7 +52,8 @@ class LegDefinition(BaseModel):
     intermediate_notional_exchange: Optional[StrictBool] = Field(default=None, description="Indicates whether there are intermediate notional exchanges.", alias="intermediateNotionalExchange")
     initial_exchange_amount: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The amount exchanged at the start of the leg, when NotionalExchangeType is Initial or Both.  Defaults to the notional. Coupons accrue on the notional regardless. Must be non-negative, and cannot be  set together with an FxLinkedNotionalSchedule.", alias="initialExchangeAmount")
     final_exchange_amount: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The amount exchanged at maturity, when NotionalExchangeType is Final or Both.  Defaults to the notional. Coupons accrue on the notional regardless. Must be non-negative, and cannot be  set together with an FxLinkedNotionalSchedule.", alias="finalExchangeAmount")
-    __properties = ["conventionName", "conventions", "indexConvention", "indexConventionName", "notionalExchangeType", "payReceive", "rateOrSpread", "resetConvention", "stubType", "compounding", "amortisation", "firstRegularPaymentDate", "firstCouponType", "lastRegularPaymentDate", "lastCouponType", "fxLinkedNotionalSchedule", "intermediateNotionalExchange", "initialExchangeAmount", "finalExchangeAmount"]
+    zero_coupon: Optional[StrictBool] = Field(default=None, description="Marks a leg that accrues nothing and pays all its interest in one payment at maturity. A fixed zero-coupon  leg pays notional x ((1 + rateOrSpread)^t - 1), where t is the year fraction of the leg's accrual period  under its day count convention. A floating zero-coupon leg's cash flow is unchanged. Defaults to false.  Requires explicit conventions (not a conventionName) with paymentFrequency 1T and a day count other than OneOne,  no amortisation, FX-linked notional schedule, intermediate notional exchange or cash-flow overrides, and  firstCouponType and lastCouponType other than Full. Accepted only on the legs of an InterestRateSwap  and on a FixedLeg or FloatingLeg booked on its own.", alias="zeroCoupon")
+    __properties = ["conventionName", "conventions", "indexConvention", "indexConventionName", "notionalExchangeType", "payReceive", "rateOrSpread", "resetConvention", "stubType", "compounding", "amortisation", "firstRegularPaymentDate", "firstCouponType", "lastRegularPaymentDate", "lastCouponType", "fxLinkedNotionalSchedule", "intermediateNotionalExchange", "initialExchangeAmount", "finalExchangeAmount", "zeroCoupon"]
 
     class Config:
         """Pydantic configuration"""
@@ -147,6 +148,11 @@ class LegDefinition(BaseModel):
         if self.final_exchange_amount is None and "final_exchange_amount" in self.__fields_set__:
             _dict['finalExchangeAmount'] = None
 
+        # set to None if zero_coupon (nullable) is None
+        # and __fields_set__ contains the field
+        if self.zero_coupon is None and "zero_coupon" in self.__fields_set__:
+            _dict['zeroCoupon'] = None
+
         return _dict
 
     @classmethod
@@ -177,7 +183,8 @@ class LegDefinition(BaseModel):
             "fx_linked_notional_schedule": FxLinkedNotionalSchedule.from_dict(obj.get("fxLinkedNotionalSchedule")) if obj.get("fxLinkedNotionalSchedule") is not None else None,
             "intermediate_notional_exchange": obj.get("intermediateNotionalExchange"),
             "initial_exchange_amount": obj.get("initialExchangeAmount"),
-            "final_exchange_amount": obj.get("finalExchangeAmount")
+            "final_exchange_amount": obj.get("finalExchangeAmount"),
+            "zero_coupon": obj.get("zeroCoupon")
         })
         return _obj
 
