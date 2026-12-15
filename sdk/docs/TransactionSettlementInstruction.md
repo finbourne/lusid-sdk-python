@@ -22,6 +22,7 @@ Name | Type | Description | Notes
 **version** | [**Version**](Version.md) |  | [optional] 
 **problem_code** | **str** | Why the settlement instruction was not applied. Set only when the status is Invalid, Orphan or Rejected. | [optional] 
 **apply_tolerance** | **bool** | Whether the portfolio&#39;s settlement tolerance may be applied to this instruction. Defaults to true. | [optional] 
+**tolerance_outcome** | [**SettlementToleranceOutcome**](SettlementToleranceOutcome.md) |  | [optional] 
 ## Example
 
 ```python
@@ -52,7 +53,8 @@ version: Optional[Version] = None
 problem_code: Optional[StrictStr] = "example_problem_code"
 apply_tolerance: Optional[StrictBool] = # Replace with your value
 apply_tolerance:Optional[StrictBool] = None
-transaction_settlement_instruction_instance = TransactionSettlementInstruction(settlement_instruction_id=settlement_instruction_id, instruction_type=instruction_type, actual_settlement_date=actual_settlement_date, units=units, transaction_id=transaction_id, settlement_category=settlement_category, lusid_instrument_id=lusid_instrument_id, contractual_settlement_date=contractual_settlement_date, sub_holding_key_overrides=sub_holding_key_overrides, custodian_account_override=custodian_account_override, instrument_identifiers=instrument_identifiers, status=status, instruction_to_portfolio_rate=instruction_to_portfolio_rate, settlement_in_lieu=settlement_in_lieu, is_active=is_active, properties=properties, version=version, problem_code=problem_code, apply_tolerance=apply_tolerance)
+tolerance_outcome: Optional[SettlementToleranceOutcome] = # Replace with your value
+transaction_settlement_instruction_instance = TransactionSettlementInstruction(settlement_instruction_id=settlement_instruction_id, instruction_type=instruction_type, actual_settlement_date=actual_settlement_date, units=units, transaction_id=transaction_id, settlement_category=settlement_category, lusid_instrument_id=lusid_instrument_id, contractual_settlement_date=contractual_settlement_date, sub_holding_key_overrides=sub_holding_key_overrides, custodian_account_override=custodian_account_override, instrument_identifiers=instrument_identifiers, status=status, instruction_to_portfolio_rate=instruction_to_portfolio_rate, settlement_in_lieu=settlement_in_lieu, is_active=is_active, properties=properties, version=version, problem_code=problem_code, apply_tolerance=apply_tolerance, tolerance_outcome=tolerance_outcome)
 
 ```
 

@@ -1286,6 +1286,9 @@ from lusid.models.nav_type_holdings_request import NavTypeHoldingsRequest
 from lusid.models.nav_type_selection import NavTypeSelection
 from lusid.models.netting_recommendation import NettingRecommendation
 from lusid.models.new_instrument import NewInstrument
+from lusid.models.next_period_apportionment import NextPeriodApportionment
+from lusid.models.next_period_apportionment_member import NextPeriodApportionmentMember
+from lusid.models.next_period_apportionment_node import NextPeriodApportionmentNode
 from lusid.models.next_value_in_sequence_response import NextValueInSequenceResponse
 from lusid.models.notice_convention import NoticeConvention
 from lusid.models.numeric_comparison_type import NumericComparisonType
@@ -2021,6 +2024,7 @@ from lusid.models.settlement_instruction_request import SettlementInstructionReq
 from lusid.models.settlement_instruction_with_transaction import SettlementInstructionWithTransaction
 from lusid.models.settlement_problem import SettlementProblem
 from lusid.models.settlement_schedule import SettlementSchedule
+from lusid.models.settlement_tolerance_outcome import SettlementToleranceOutcome
 from lusid.models.share_class import ShareClass
 from lusid.models.share_class_amount import ShareClassAmount
 from lusid.models.share_class_breakdown import ShareClassBreakdown
@@ -3740,6 +3744,9 @@ __all__ = [
     "NavTypeSelection",
     "NettingRecommendation",
     "NewInstrument",
+    "NextPeriodApportionment",
+    "NextPeriodApportionmentMember",
+    "NextPeriodApportionmentNode",
     "NextValueInSequenceResponse",
     "NoticeConvention",
     "NumericComparisonType",
@@ -4475,6 +4482,7 @@ __all__ = [
     "SettlementInstructionWithTransaction",
     "SettlementProblem",
     "SettlementSchedule",
+    "SettlementToleranceOutcome",
     "ShareClass",
     "ShareClassAmount",
     "ShareClassBreakdown",

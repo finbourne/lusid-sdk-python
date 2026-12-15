@@ -21,6 +21,7 @@ Name | Type | Description | Notes
 **bucket_set_seeds** | [**List[BucketSetSeed]**](BucketSetSeed.md) | The bucket set seeds set on the Valuation Point, when the request resolved to the Valuation Point itself. Null when it has none. | [optional] 
 **partner_interest_shares** | [**List[PartnerInterestShare]**](PartnerInterestShare.md) | How each partner interest (LP, GP or carry) this fund holds in a partnership-enabled fund structure member flowed when the valuation point was struck: from the member&#39;s booked partner allocation to the holder&#39;s line, from a dry run of it while the member has not booked, at a provisional share of committed capital while the member cannot be allocated, or at the sharing percentage the fund structure edge declares. Absent when the fund holds none. | [optional] 
 **apply_deemed_disposals** | [**List[DeemedDisposalSelection]**](DeemedDisposalSelection.md) | The deemed disposal definitions the Valuation Point applies, in the order they run, when the request resolved to the Valuation Point itself, each with its mode, &#39;Recalculate&#39; or &#39;Fixed&#39;. Empty when it applies none. | [optional] 
+**next_period_apportionment** | [**NextPeriodApportionment**](NextPeriodApportionment.md) |  | [optional] 
 **links** | [**List[Link]**](Link.md) |  | [optional] 
 ## Example
 
@@ -50,8 +51,9 @@ diagnostics: Optional[List[ValuationPointDiagnostic]] = # Replace with your valu
 bucket_set_seeds: Optional[List[BucketSetSeed]] = # Replace with your value
 partner_interest_shares: Optional[List[PartnerInterestShare]] = # Replace with your value
 apply_deemed_disposals: Optional[List[DeemedDisposalSelection]] = # Replace with your value
+next_period_apportionment: Optional[NextPeriodApportionment] = # Replace with your value
 links: Optional[List[Link]] = None
-valuation_point_data_response_instance = ValuationPointDataResponse(href=href, type=type, status=status, fund_details=fund_details, fund_valuation_point_data=fund_valuation_point_data, share_class_data=share_class_data, valuation_point_code=valuation_point_code, previous_valuation_point_code=previous_valuation_point_code, apportionment_results=apportionment_results, bucket_set_results=bucket_set_results, staged_modifications=staged_modifications, is_backfilled=is_backfilled, apply_clear_down=apply_clear_down, diagnostics=diagnostics, bucket_set_seeds=bucket_set_seeds, partner_interest_shares=partner_interest_shares, apply_deemed_disposals=apply_deemed_disposals, links=links)
+valuation_point_data_response_instance = ValuationPointDataResponse(href=href, type=type, status=status, fund_details=fund_details, fund_valuation_point_data=fund_valuation_point_data, share_class_data=share_class_data, valuation_point_code=valuation_point_code, previous_valuation_point_code=previous_valuation_point_code, apportionment_results=apportionment_results, bucket_set_results=bucket_set_results, staged_modifications=staged_modifications, is_backfilled=is_backfilled, apply_clear_down=apply_clear_down, diagnostics=diagnostics, bucket_set_seeds=bucket_set_seeds, partner_interest_shares=partner_interest_shares, apply_deemed_disposals=apply_deemed_disposals, next_period_apportionment=next_period_apportionment, links=links)
 
 ```
 
