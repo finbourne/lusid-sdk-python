@@ -45,7 +45,8 @@ class OverrideDefinitionRequest(BaseModel):
     counterparty_id:  Optional[StrictStr] = Field(None,alias="counterpartyId", description="The identifier for the counterparty of the replacement transaction.") 
     source:  Optional[StrictStr] = Field(None,alias="source", description="The source of the replacement transaction. This is used to look up the appropriate transaction group set in the transaction type configuration.") 
     custodian_account_id: Optional[ResourceId] = Field(default=None, alias="custodianAccountId")
-    __properties = ["transactionId", "type", "instrumentIdentifiers", "tradeDate", "settlementDate", "units", "tradePrice", "totalConsideration", "exchangeRate", "tradeCurrency", "properties", "counterpartyId", "source", "custodianAccountId"]
+    cash_custodian_account_id: Optional[ResourceId] = Field(default=None, alias="cashCustodianAccountId")
+    __properties = ["transactionId", "type", "instrumentIdentifiers", "tradeDate", "settlementDate", "units", "tradePrice", "totalConsideration", "exchangeRate", "tradeCurrency", "properties", "counterpartyId", "source", "custodianAccountId", "cashCustodianAccountId"]
 
     class Config:
         """Pydantic configuration"""
@@ -95,6 +96,9 @@ class OverrideDefinitionRequest(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of custodian_account_id
         if self.custodian_account_id:
             _dict['custodianAccountId'] = self.custodian_account_id.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of cash_custodian_account_id
+        if self.cash_custodian_account_id:
+            _dict['cashCustodianAccountId'] = self.cash_custodian_account_id.to_dict()
         # set to None if exchange_rate (nullable) is None
         # and __fields_set__ contains the field
         if self.exchange_rate is None and "exchange_rate" in self.__fields_set__:
@@ -150,7 +154,8 @@ class OverrideDefinitionRequest(BaseModel):
             else None,
             "counterparty_id": obj.get("counterpartyId"),
             "source": obj.get("source"),
-            "custodian_account_id": ResourceId.from_dict(obj.get("custodianAccountId")) if obj.get("custodianAccountId") is not None else None
+            "custodian_account_id": ResourceId.from_dict(obj.get("custodianAccountId")) if obj.get("custodianAccountId") is not None else None,
+            "cash_custodian_account_id": ResourceId.from_dict(obj.get("cashCustodianAccountId")) if obj.get("cashCustodianAccountId") is not None else None
         })
         return _obj
 

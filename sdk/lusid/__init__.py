@@ -1675,6 +1675,7 @@ from lusid.models.quote_activity_adjustment import QuoteActivityAdjustment
 from lusid.models.quote_dependency import QuoteDependency
 from lusid.models.quote_id import QuoteId
 from lusid.models.quote_instrument_id_type import QuoteInstrumentIdType
+from lusid.models.quote_metadata_filter import QuoteMetadataFilter
 from lusid.models.quote_series_id import QuoteSeriesId
 from lusid.models.quote_type import QuoteType
 from lusid.models.rank_margin_call_request import RankMarginCallRequest
@@ -4141,6 +4142,7 @@ __all__ = [
     "QuoteDependency",
     "QuoteId",
     "QuoteInstrumentIdType",
+    "QuoteMetadataFilter",
     "QuoteSeriesId",
     "QuoteType",
     "RankMarginCallRequest",

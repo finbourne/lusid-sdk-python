@@ -23,6 +23,7 @@ from typing_extensions import Annotated
 from pydantic.v1 import BaseModel, StrictStr, StrictInt, StrictBool, StrictFloat, StrictBytes, Field, validator, ValidationError, conlist, constr
 from datetime import datetime
 from lusid.models.dependency_source_filter import DependencySourceFilter
+from lusid.models.quote_metadata_filter import QuoteMetadataFilter
 from lusid.models.spread_curve_reference import SpreadCurveReference
 
 class MarketDataSpecificRule(BaseModel):
@@ -42,7 +43,8 @@ class MarketDataSpecificRule(BaseModel):
     source_system:  Optional[StrictStr] = Field(None,alias="sourceSystem", description="Determines from where LUSID should attempt to find the data. Optional and, if omitted, will default to \"Lusid\".  This means that data will be retrieved from the Quotes store and the ComplexMarketData store.  These can be populated using the Quotes and ComplexMarketData endpoints.") 
     fall_through_on_access_denied: Optional[StrictBool] = Field(default=None, description="When a user attempts to use a rule to access data to which they are not entitled,  the rule will fail to resolve any market data.  By default, such an access denied failure will stop any further attempts to resolve market data.  This is so that differently entitled users always receive the same market data from market data resolution,  if they have sufficient entitlements to retrieve the required data.  If set to true, then an access denied failure will not stop further market data resolution,  and resolution will continue with the next specified MarketDataKeyRule.  Optional, and defaults to false.", alias="fallThroughOnAccessDenied")
     spread_curves: Optional[List[SpreadCurveReference]] = Field(default=None, description="The stored spread curves to add to the rates curve this rule selects, in order. Valuation and risk are  then computed on the sum, for the instruments this rule applies to.  Optional. It is only valid on a rule whose key selects a rates curve, i.e. a key that starts with \"Rates.\".  If given it must name at least one spread curve. A single spread curve may be of any kind. More than one  can be added together only when each is a ZeroRate spread with Continuous compounding.", alias="spreadCurves")
-    __properties = ["key", "supplier", "dataScope", "quoteType", "field", "quoteInterval", "asAt", "priceSource", "mask", "dependencySourceFilter", "sourceSystem", "fallThroughOnAccessDenied", "spreadCurves"]
+    quote_metadata_filters: Optional[List[QuoteMetadataFilter]] = Field(default=None, description="Optional filters on quote metadata, at most 5. When given, the rule uses the latest quote in its quote interval only  if that quote passes every filter; otherwise the rule has found no quote and the next rule is tried.  A quote with no value for a filtered field does not pass. A field that is not declared in the Quote market data  field configuration fails the rule for every dependency it would serve, and the next rule is tried.  Only valid on a rule whose Key starts with \"Quote.\" and whose SourceSystem is \"Lusid\".  When the recipe sets Market.Options.DefaultScope, the default rule LUSID adds behind the recipe's rules carries  no filters, so it can serve a quote that a filtered rule on the same series rejected. Leave DefaultScope unset  in a recipe that must never use a quote that does not pass.", alias="quoteMetadataFilters")
+    __properties = ["key", "supplier", "dataScope", "quoteType", "field", "quoteInterval", "asAt", "priceSource", "mask", "dependencySourceFilter", "sourceSystem", "fallThroughOnAccessDenied", "spreadCurves", "quoteMetadataFilters"]
 
     @validator('quote_type')
     def quote_type_validate_enum(cls, value):
@@ -104,6 +106,13 @@ class MarketDataSpecificRule(BaseModel):
                 if _item:
                     _items.append(_item.to_dict())
             _dict['spreadCurves'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in quote_metadata_filters (list)
+        _items = []
+        if self.quote_metadata_filters:
+            for _item in self.quote_metadata_filters:
+                if _item:
+                    _items.append(_item.to_dict())
+            _dict['quoteMetadataFilters'] = _items
         # set to None if quote_interval (nullable) is None
         # and __fields_set__ contains the field
         if self.quote_interval is None and "quote_interval" in self.__fields_set__:
@@ -134,6 +143,11 @@ class MarketDataSpecificRule(BaseModel):
         if self.spread_curves is None and "spread_curves" in self.__fields_set__:
             _dict['spreadCurves'] = None
 
+        # set to None if quote_metadata_filters (nullable) is None
+        # and __fields_set__ contains the field
+        if self.quote_metadata_filters is None and "quote_metadata_filters" in self.__fields_set__:
+            _dict['quoteMetadataFilters'] = None
+
         return _dict
 
     @classmethod
@@ -158,7 +172,8 @@ class MarketDataSpecificRule(BaseModel):
             "dependency_source_filter": DependencySourceFilter.from_dict(obj.get("dependencySourceFilter")) if obj.get("dependencySourceFilter") is not None else None,
             "source_system": obj.get("sourceSystem"),
             "fall_through_on_access_denied": obj.get("fallThroughOnAccessDenied"),
-            "spread_curves": [SpreadCurveReference.from_dict(_item) for _item in obj.get("spreadCurves")] if obj.get("spreadCurves") is not None else None
+            "spread_curves": [SpreadCurveReference.from_dict(_item) for _item in obj.get("spreadCurves")] if obj.get("spreadCurves") is not None else None,
+            "quote_metadata_filters": [QuoteMetadataFilter.from_dict(_item) for _item in obj.get("quoteMetadataFilters")] if obj.get("quoteMetadataFilters") is not None else None
         })
         return _obj
 
