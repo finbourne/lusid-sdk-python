@@ -37,6 +37,7 @@ from lusid.models.compliance_run_configuration import ComplianceRunConfiguration
 from lusid.models.compliance_run_info_v2 import ComplianceRunInfoV2
 from lusid.models.compliance_run_v3_info import ComplianceRunV3Info
 from lusid.models.compliance_run_v3_portfolio_result_info import ComplianceRunV3PortfolioResultInfo
+from lusid.models.compliance_run_v3_rule_breakdown import ComplianceRunV3RuleBreakdown
 from lusid.models.compliance_template import ComplianceTemplate
 from lusid.models.compliance_v3_portfolio_assignment_response import ComplianceV3PortfolioAssignmentResponse
 from lusid.models.compliance_v3_resolved_portfolio_rules_response import ComplianceV3ResolvedPortfolioRulesResponse
@@ -2434,6 +2435,214 @@ class ComplianceApi:
 
         return self.api_client.call_api(
             '/api/compliance/v3/runs/{scope}/{code}', 'GET',
+            _path_params,
+            _query_params,
+            _header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            response_types_map=_response_types_map,
+            auth_settings=_auth_settings,
+            async_req=_params.get('async_req'),
+            _return_http_data_only=_params.get('_return_http_data_only'),  # noqa: E501
+            _preload_content=_params.get('_preload_content', True),
+            _request_timeout=_params.get('_request_timeout'),
+            opts=_params.get('opts'),
+            collection_formats=_collection_formats,
+            _request_auth=_params.get('_request_auth'))
+
+
+    @overload
+    async def get_compliance_run_v3_rule_breakdown(self, run_scope : Annotated[StrictStr, Field(..., description="The run's scope.")], run_code : Annotated[StrictStr, Field(..., description="The run's code.")], portfolio_scope : Annotated[StrictStr, Field(..., description="The portfolio's scope.")], portfolio_code : Annotated[StrictStr, Field(..., description="The portfolio's code.")], rule_scope : Annotated[StrictStr, Field(..., description="The rule's scope.")], rule_code : Annotated[StrictStr, Field(..., description="The rule's code.")], group_key : Annotated[Optional[StrictStr], Field( description="Optional. Only this group, as the portfolio result's groupKey names it. Excluded items are then left out.")] = None, include_excluded : Annotated[Optional[StrictBool], Field(description="Optional. Whether to include the items the rule left out. Default: true.")] = None, **kwargs) -> ComplianceRunV3RuleBreakdown:  # noqa: E501
+        ...
+
+    @overload
+    def get_compliance_run_v3_rule_breakdown(self, run_scope : Annotated[StrictStr, Field(..., description="The run's scope.")], run_code : Annotated[StrictStr, Field(..., description="The run's code.")], portfolio_scope : Annotated[StrictStr, Field(..., description="The portfolio's scope.")], portfolio_code : Annotated[StrictStr, Field(..., description="The portfolio's code.")], rule_scope : Annotated[StrictStr, Field(..., description="The rule's scope.")], rule_code : Annotated[StrictStr, Field(..., description="The rule's code.")], group_key : Annotated[Optional[StrictStr], Field( description="Optional. Only this group, as the portfolio result's groupKey names it. Excluded items are then left out.")] = None, include_excluded : Annotated[Optional[StrictBool], Field(description="Optional. Whether to include the items the rule left out. Default: true.")] = None, async_req: Optional[bool]=True, **kwargs) -> ComplianceRunV3RuleBreakdown:  # noqa: E501
+        ...
+
+    @validate_arguments
+    def get_compliance_run_v3_rule_breakdown(self, run_scope : Annotated[StrictStr, Field(..., description="The run's scope.")], run_code : Annotated[StrictStr, Field(..., description="The run's code.")], portfolio_scope : Annotated[StrictStr, Field(..., description="The portfolio's scope.")], portfolio_code : Annotated[StrictStr, Field(..., description="The portfolio's code.")], rule_scope : Annotated[StrictStr, Field(..., description="The rule's scope.")], rule_code : Annotated[StrictStr, Field(..., description="The rule's code.")], group_key : Annotated[Optional[StrictStr], Field( description="Optional. Only this group, as the portfolio result's groupKey names it. Excluded items are then left out.")] = None, include_excluded : Annotated[Optional[StrictBool], Field(description="Optional. Whether to include the items the rule left out. Default: true.")] = None, async_req: Optional[bool]=None, **kwargs) -> Union[ComplianceRunV3RuleBreakdown, Awaitable[ComplianceRunV3RuleBreakdown]]:  # noqa: E501
+        """[EXPERIMENTAL] GetComplianceRunV3RuleBreakdown: [EXPERIMENTAL] Get the breakdown of a V3 compliance rule for a portfolio in a run.  # noqa: E501
+
+        Use this endpoint to see what one rule did for one portfolio in a run: each group with its value, its limits and  the items in it, what each item contributed, and each item the rule left out and why. Every group and item has a  plain-English sentence explaining it. Supply groupKey to see one group only, and includeExcluded=false to leave  out the excluded items. A run saved before breakdowns were recorded, or a portfolio that errored, has no  breakdown. The caller must be entitled to read the portfolio, its result, the rule and the properties the rule read.  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.get_compliance_run_v3_rule_breakdown(run_scope, run_code, portfolio_scope, portfolio_code, rule_scope, rule_code, group_key, include_excluded, async_req=True)
+        >>> result = thread.get()
+
+        :param run_scope: The run's scope. (required)
+        :type run_scope: str
+        :param run_code: The run's code. (required)
+        :type run_code: str
+        :param portfolio_scope: The portfolio's scope. (required)
+        :type portfolio_scope: str
+        :param portfolio_code: The portfolio's code. (required)
+        :type portfolio_code: str
+        :param rule_scope: The rule's scope. (required)
+        :type rule_scope: str
+        :param rule_code: The rule's code. (required)
+        :type rule_code: str
+        :param group_key: Optional. Only this group, as the portfolio result's groupKey names it. Excluded items are then left out.
+        :type group_key: str
+        :param include_excluded: Optional. Whether to include the items the rule left out. Default: true.
+        :type include_excluded: bool
+        :param async_req: Whether to execute the request asynchronously.
+        :type async_req: bool, optional
+        :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
+        :param opts: Configuration options for this request
+        :type opts: ConfigurationOptions, optional
+        :return: Returns the result object.
+                 If the method is called asynchronously,
+                 returns the request thread.
+        :rtype: ComplianceRunV3RuleBreakdown
+        """
+        kwargs['_return_http_data_only'] = True
+        if '_preload_content' in kwargs:
+            message = "Error! Please call the get_compliance_run_v3_rule_breakdown_with_http_info method with `_preload_content` instead and obtain raw data from ApiResponse.raw_data"  # noqa: E501
+            raise ValueError(message)
+        if async_req is not None:
+            kwargs['async_req'] = async_req
+        return self.get_compliance_run_v3_rule_breakdown_with_http_info(run_scope, run_code, portfolio_scope, portfolio_code, rule_scope, rule_code, group_key, include_excluded, **kwargs)  # noqa: E501
+
+    @validate_arguments
+    def get_compliance_run_v3_rule_breakdown_with_http_info(self, run_scope : Annotated[StrictStr, Field(..., description="The run's scope.")], run_code : Annotated[StrictStr, Field(..., description="The run's code.")], portfolio_scope : Annotated[StrictStr, Field(..., description="The portfolio's scope.")], portfolio_code : Annotated[StrictStr, Field(..., description="The portfolio's code.")], rule_scope : Annotated[StrictStr, Field(..., description="The rule's scope.")], rule_code : Annotated[StrictStr, Field(..., description="The rule's code.")], group_key : Annotated[Optional[StrictStr], Field( description="Optional. Only this group, as the portfolio result's groupKey names it. Excluded items are then left out.")] = None, include_excluded : Annotated[Optional[StrictBool], Field(description="Optional. Whether to include the items the rule left out. Default: true.")] = None, **kwargs) -> ApiResponse:  # noqa: E501
+        """[EXPERIMENTAL] GetComplianceRunV3RuleBreakdown: [EXPERIMENTAL] Get the breakdown of a V3 compliance rule for a portfolio in a run.  # noqa: E501
+
+        Use this endpoint to see what one rule did for one portfolio in a run: each group with its value, its limits and  the items in it, what each item contributed, and each item the rule left out and why. Every group and item has a  plain-English sentence explaining it. Supply groupKey to see one group only, and includeExcluded=false to leave  out the excluded items. A run saved before breakdowns were recorded, or a portfolio that errored, has no  breakdown. The caller must be entitled to read the portfolio, its result, the rule and the properties the rule read.  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.get_compliance_run_v3_rule_breakdown_with_http_info(run_scope, run_code, portfolio_scope, portfolio_code, rule_scope, rule_code, group_key, include_excluded, async_req=True)
+        >>> result = thread.get()
+
+        :param run_scope: The run's scope. (required)
+        :type run_scope: str
+        :param run_code: The run's code. (required)
+        :type run_code: str
+        :param portfolio_scope: The portfolio's scope. (required)
+        :type portfolio_scope: str
+        :param portfolio_code: The portfolio's code. (required)
+        :type portfolio_code: str
+        :param rule_scope: The rule's scope. (required)
+        :type rule_scope: str
+        :param rule_code: The rule's code. (required)
+        :type rule_code: str
+        :param group_key: Optional. Only this group, as the portfolio result's groupKey names it. Excluded items are then left out.
+        :type group_key: str
+        :param include_excluded: Optional. Whether to include the items the rule left out. Default: true.
+        :type include_excluded: bool
+        :param async_req: Whether to execute the request asynchronously.
+        :type async_req: bool, optional
+        :param _preload_content: if False, the ApiResponse.data will
+                                 be set to none and raw_data will store the
+                                 HTTP response body without reading/decoding.
+                                 Default is True.
+        :type _preload_content: bool, optional
+        :param _return_http_data_only: response data instead of ApiResponse
+                                       object with status code, headers, etc
+        :type _return_http_data_only: bool, optional
+        :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
+        :param opts: Configuration options for this request
+        :type opts: ConfigurationOptions, optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the authentication
+                              in the spec for a single request.
+        :type _request_auth: dict, optional
+        :type _content_type: string, optional: force content-type for the request
+        :return: Returns the result object.
+                 If the method is called asynchronously,
+                 returns the request thread.
+        :rtype: tuple(ComplianceRunV3RuleBreakdown, status_code(int), headers(HTTPHeaderDict))
+        """
+
+        _params = locals()
+
+        _all_params = [
+            'run_scope',
+            'run_code',
+            'portfolio_scope',
+            'portfolio_code',
+            'rule_scope',
+            'rule_code',
+            'group_key',
+            'include_excluded'
+        ]
+        _all_params.extend(
+            [
+                'async_req',
+                '_return_http_data_only',
+                '_preload_content',
+                '_request_timeout',
+                '_request_auth',
+                '_content_type',
+                '_headers',
+                'opts'
+            ]
+        )
+
+        # validate the arguments
+        for _key, _val in _params['kwargs'].items():
+            if _key not in _all_params:
+                raise ApiTypeError(
+                    "Got an unexpected keyword argument '%s'"
+                    " to method get_compliance_run_v3_rule_breakdown" % _key
+                )
+            _params[_key] = _val
+        del _params['kwargs']
+
+        _collection_formats = {}
+
+        # process the path parameters
+        _path_params = {}
+        if _params['run_scope']:
+            _path_params['runScope'] = _params['run_scope']
+
+        if _params['run_code']:
+            _path_params['runCode'] = _params['run_code']
+
+        if _params['portfolio_scope']:
+            _path_params['portfolioScope'] = _params['portfolio_scope']
+
+        if _params['portfolio_code']:
+            _path_params['portfolioCode'] = _params['portfolio_code']
+
+        if _params['rule_scope']:
+            _path_params['ruleScope'] = _params['rule_scope']
+
+        if _params['rule_code']:
+            _path_params['ruleCode'] = _params['rule_code']
+
+
+        # process the query parameters
+        _query_params = []
+        if _params.get('group_key') is not None:  # noqa: E501
+            _query_params.append(('groupKey', _params['group_key']))
+
+        if _params.get('include_excluded') is not None:  # noqa: E501
+            _query_params.append(('includeExcluded', _params['include_excluded']))
+
+        # process the header parameters
+        _header_params = dict(_params.get('_headers', {}))
+        # process the form parameters
+        _form_params = []
+        _files = {}
+        # process the body parameter
+        _body_params = None
+        # set the HTTP header `Accept`
+        _header_params['Accept'] = self.api_client.select_header_accept(
+            ['text/plain', 'application/json', 'text/json'])  # noqa: E501
+
+        # authentication setting
+        _auth_settings = ['oauth2']  # noqa: E501
+
+        _response_types_map = {
+            '200': "ComplianceRunV3RuleBreakdown",
+            '400': "LusidValidationProblemDetails",
+        }
+
+        return self.api_client.call_api(
+            '/api/compliance/v3/runs/{runScope}/{runCode}/portfolioresults/{portfolioScope}/{portfolioCode}/rules/{ruleScope}/{ruleCode}/breakdown', 'GET',
             _path_params,
             _query_params,
             _header_params,

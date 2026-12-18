@@ -45,7 +45,8 @@ class SubscriptionDefinition(BaseModel):
     instrument_identifiers: Optional[List[StrictStr]] = Field(default=None, description="The instrument identifiers each published change carries, as Instrument/default/{type} property keys, for  example Instrument/default/ClientInternal. Each must name an instrument identifier type. At most 5.", alias="instrumentIdentifiers")
     report_currency:  Optional[StrictStr] = Field(None,alias="reportCurrency", description="The currency the report-currency values are given in, as a three-letter ISO code stored upper-case. Required  when addressKeys names any key other than the quantity, cost, current face, notional cost, variation margin  and currency keys: Holding/Units, Holding/SettledUnits, Holding/Cost/Dom, Holding/Cost/Pfolio,  Holding/CurrentFace, Holding/NotionalCost, Holding/VariationMargin, Holding/VariationMarginInPortfolioCcy,  Holding/HoldingType, Holding/DomCcy and Holding/PortfolioCcy. Not valid for a transactions subscription.") 
     transaction_properties: Optional[List[StrictStr]] = Field(default=None, description="The property keys each published transaction carries, as for propertyKeys on the transactions API, for example  Transaction/MyScope/Broker or Instrument/MyScope/Sector. Each must be defined, in the Transaction, Instrument,  Leg or Portfolio domain, and readable by the caller; a derived property is supported. Each transaction  carries these keys as well as its stored properties and the system properties, each key once. At most 20.  Only valid for a transactions subscription.", alias="transactionProperties")
-    __properties = ["scope", "code", "displayName", "description", "portfolioId", "timelineId", "timelineProperty", "portfolioFilter", "addressKeys", "byTaxLots", "subscriptionType", "startEffectiveAt", "endEffectiveAt", "effectiveForwardDays", "instrumentIdentifiers", "reportCurrency", "transactionProperties"]
+    period_notifications_timeline_id: Optional[ResourceId] = Field(default=None, alias="periodNotificationsTimelineId")
+    __properties = ["scope", "code", "displayName", "description", "portfolioId", "timelineId", "timelineProperty", "portfolioFilter", "addressKeys", "byTaxLots", "subscriptionType", "startEffectiveAt", "endEffectiveAt", "effectiveForwardDays", "instrumentIdentifiers", "reportCurrency", "transactionProperties", "periodNotificationsTimelineId"]
 
     class Config:
         """Pydantic configuration"""
@@ -85,6 +86,9 @@ class SubscriptionDefinition(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of timeline_id
         if self.timeline_id:
             _dict['timelineId'] = self.timeline_id.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of period_notifications_timeline_id
+        if self.period_notifications_timeline_id:
+            _dict['periodNotificationsTimelineId'] = self.period_notifications_timeline_id.to_dict()
         # set to None if display_name (nullable) is None
         # and __fields_set__ contains the field
         if self.display_name is None and "display_name" in self.__fields_set__:
@@ -168,7 +172,8 @@ class SubscriptionDefinition(BaseModel):
             "effective_forward_days": obj.get("effectiveForwardDays"),
             "instrument_identifiers": obj.get("instrumentIdentifiers"),
             "report_currency": obj.get("reportCurrency"),
-            "transaction_properties": obj.get("transactionProperties")
+            "transaction_properties": obj.get("transactionProperties"),
+            "period_notifications_timeline_id": ResourceId.from_dict(obj.get("periodNotificationsTimelineId")) if obj.get("periodNotificationsTimelineId") is not None else None
         })
         return _obj
 

@@ -24,6 +24,7 @@ from pydantic.v1 import BaseModel, StrictStr, StrictInt, StrictBool, StrictFloat
 from datetime import datetime
 from lusid.models.rec_result_adopted_by import RecResultAdoptedBy
 from lusid.models.rec_result_decision_group import RecResultDecisionGroup
+from lusid.models.rec_result_reviewing_instance import RecResultReviewingInstance
 
 class RecResultReview(BaseModel):
     """
@@ -36,8 +37,9 @@ class RecResultReview(BaseModel):
     propagate_until: Optional[datetime] = Field(default=None, description="The propagation date given with the decision, or null if none was given. Filterable and sortable. A null sorts last in either direction.", alias="propagateUntil")
     propagated: StrictBool = Field(description="Whether the decision was propagated from the previous instance rather than recorded by a person. Filterable and sortable.")
     adopted_by: Optional[RecResultAdoptedBy] = Field(default=None, alias="adoptedBy")
-    close_streak: StrictBool = Field(description="Whether the standing decision was recorded with closeStreak. False after the decision is cleared and on a propagated decision.", alias="closeStreak")
-    __properties = ["status", "decision", "decisionGroup", "asAtDecided", "propagateUntil", "propagated", "adoptedBy", "closeStreak"]
+    close_streak: StrictBool = Field(description="Whether the standing decision was recorded with closeStreak. False after the decision is cleared and on a propagated decision. Filterable and sortable.", alias="closeStreak")
+    reviewing_instance: RecResultReviewingInstance = Field(alias="reviewingInstance")
+    __properties = ["status", "decision", "decisionGroup", "asAtDecided", "propagateUntil", "propagated", "adoptedBy", "closeStreak", "reviewingInstance"]
 
     class Config:
         """Pydantic configuration"""
@@ -77,6 +79,9 @@ class RecResultReview(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of adopted_by
         if self.adopted_by:
             _dict['adoptedBy'] = self.adopted_by.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of reviewing_instance
+        if self.reviewing_instance:
+            _dict['reviewingInstance'] = self.reviewing_instance.to_dict()
         # set to None if decision (nullable) is None
         # and __fields_set__ contains the field
         if self.decision is None and "decision" in self.__fields_set__:
@@ -111,7 +116,8 @@ class RecResultReview(BaseModel):
             "propagate_until": obj.get("propagateUntil"),
             "propagated": obj.get("propagated"),
             "adopted_by": RecResultAdoptedBy.from_dict(obj.get("adoptedBy")) if obj.get("adoptedBy") is not None else None,
-            "close_streak": obj.get("closeStreak")
+            "close_streak": obj.get("closeStreak"),
+            "reviewing_instance": RecResultReviewingInstance.from_dict(obj.get("reviewingInstance")) if obj.get("reviewingInstance") is not None else None
         })
         return _obj
 

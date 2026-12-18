@@ -41,7 +41,8 @@ class OrderGraphPlacement(BaseModel):
     allocated: OrderGraphPlacementAllocationSynopsis
     derived_state:  StrictStr = Field(...,alias="derivedState", description="A simple description of the overall state of a placement.") 
     calculated_average_price: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Average price realised on executions for a given placement", alias="calculatedAveragePrice")
-    __properties = ["placement", "blockId", "ordered", "placed", "executed", "allocated", "derivedState", "calculatedAveragePrice"]
+    derived_state_explanations: Optional[List[StrictStr]] = Field(default=None, description="Why the placement's derived state is Inconsistent. Null when it is not.", alias="derivedStateExplanations")
+    __properties = ["placement", "blockId", "ordered", "placed", "executed", "allocated", "derivedState", "calculatedAveragePrice", "derivedStateExplanations"]
 
     class Config:
         """Pydantic configuration"""
@@ -98,6 +99,11 @@ class OrderGraphPlacement(BaseModel):
         if self.calculated_average_price is None and "calculated_average_price" in self.__fields_set__:
             _dict['calculatedAveragePrice'] = None
 
+        # set to None if derived_state_explanations (nullable) is None
+        # and __fields_set__ contains the field
+        if self.derived_state_explanations is None and "derived_state_explanations" in self.__fields_set__:
+            _dict['derivedStateExplanations'] = None
+
         return _dict
 
     @classmethod
@@ -117,7 +123,8 @@ class OrderGraphPlacement(BaseModel):
             "executed": OrderGraphPlacementExecutionSynopsis.from_dict(obj.get("executed")) if obj.get("executed") is not None else None,
             "allocated": OrderGraphPlacementAllocationSynopsis.from_dict(obj.get("allocated")) if obj.get("allocated") is not None else None,
             "derived_state": obj.get("derivedState"),
-            "calculated_average_price": obj.get("calculatedAveragePrice")
+            "calculated_average_price": obj.get("calculatedAveragePrice"),
+            "derived_state_explanations": obj.get("derivedStateExplanations")
         })
         return _obj
 

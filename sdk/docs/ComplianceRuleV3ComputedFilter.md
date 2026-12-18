@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **group_by** | **List[str]** |  | [optional] 
 **measure** | [**ComplianceRuleV3Measure**](ComplianceRuleV3Measure.md) |  | 
-**check** | [**ComplianceRuleV3Check**](ComplianceRuleV3Check.md) |  | 
+**check** | [**ComplianceRuleV3ComputedFilterCheck**](ComplianceRuleV3ComputedFilterCheck.md) |  | 
 **select_outside_bounds** | **bool** |  | [optional] 
 ## Example
 
@@ -19,7 +19,7 @@ from datetime import datetime
 
 group_by: Optional[List[StrictStr]] = # Replace with your value
 measure: ComplianceRuleV3Measure
-check: ComplianceRuleV3Check
+check: ComplianceRuleV3ComputedFilterCheck
 select_outside_bounds: Optional[StrictBool] = # Replace with your value
 select_outside_bounds:Optional[StrictBool] = None
 compliance_rule_v3_computed_filter_instance = ComplianceRuleV3ComputedFilter(group_by=group_by, measure=measure, check=check, select_outside_bounds=select_outside_bounds)

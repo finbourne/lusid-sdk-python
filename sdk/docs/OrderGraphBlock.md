@@ -14,6 +14,7 @@ Name | Type | Description | Notes
 **derived_approval_state** | **str** | The overall approval state of a block, derived from approval of the block&#39;s orders. Available values: Pending, Rejected, Approved, Placed. | 
 **derived_direction** | **int** | The overall direction of a block, derived from its orders&#39; transaction types: 1 the block increases the position (longer), -1 it decreases it (shorter), 0 its orders net flat, null when no direction could be resolved (including unsolicited blocks). | [optional] 
 **latest_activity_date** | **datetime** | The most recent AsAt at which the block, or any of its orders, placements, executions or allocations, was modified. | [optional] 
+**derived_state_explanations** | **List[str]** | Why the block&#39;s derived state is Inconsistent. Null when it is not. | [optional] 
 ## Example
 
 ```python
@@ -35,7 +36,8 @@ derived_approval_state: StrictStr = "example_derived_approval_state"
 derived_direction: Optional[StrictInt] = # Replace with your value
 derived_direction: Optional[StrictInt] = None
 latest_activity_date: Optional[datetime] = # Replace with your value
-order_graph_block_instance = OrderGraphBlock(block=block, ordered=ordered, placed=placed, executed=executed, allocated=allocated, booked=booked, derived_state=derived_state, derived_compliance_state=derived_compliance_state, derived_approval_state=derived_approval_state, derived_direction=derived_direction, latest_activity_date=latest_activity_date)
+derived_state_explanations: Optional[List[StrictStr]] = # Replace with your value
+order_graph_block_instance = OrderGraphBlock(block=block, ordered=ordered, placed=placed, executed=executed, allocated=allocated, booked=booked, derived_state=derived_state, derived_compliance_state=derived_compliance_state, derived_approval_state=derived_approval_state, derived_direction=derived_direction, latest_activity_date=latest_activity_date, derived_state_explanations=derived_state_explanations)
 
 ```
 

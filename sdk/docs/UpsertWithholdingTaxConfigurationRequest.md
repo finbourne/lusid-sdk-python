@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **claim_deadline_dataset** | [**ResourceId**](ResourceId.md) |  | [optional] 
 **default_review_team** | **str** | The team that owns a new withholding tax reclaim review. Optional. A team is a label of at most 64 characters. It starts with a letter or a digit, and after that it has only letters, digits, single spaces and the characters &amp; . _ - ( ). A letter or a digit can carry combining marks, such as an accent written as a separate mark. A name cannot end with a space, and characters above U+FFFF are not accepted. | [optional] 
 **other_review_teams** | **List[str]** | The other teams that a withholding tax reclaim review can be assigned to. Optional, and at most 50. Each name keeps the rules of the default review team&#39;s name. They need a default review team, and no team may appear twice across the two, whatever the case of its letters or the form of its accents. | [optional] 
+**de_minimis_cut_off_dataset** | [**ResourceId**](ResourceId.md) |  | [optional] 
 ## Example
 
 ```python
@@ -26,7 +27,8 @@ value_sources: Optional[List[WithholdingTaxValueSource]] = # Replace with your v
 claim_deadline_dataset: Optional[ResourceId] = # Replace with your value
 default_review_team: Optional[StrictStr] = "example_default_review_team"
 other_review_teams: Optional[List[StrictStr]] = # Replace with your value
-upsert_withholding_tax_configuration_request_instance = UpsertWithholdingTaxConfigurationRequest(anomaly_dataset=anomaly_dataset, main_dataset=main_dataset, source_priority=source_priority, value_sources=value_sources, claim_deadline_dataset=claim_deadline_dataset, default_review_team=default_review_team, other_review_teams=other_review_teams)
+de_minimis_cut_off_dataset: Optional[ResourceId] = # Replace with your value
+upsert_withholding_tax_configuration_request_instance = UpsertWithholdingTaxConfigurationRequest(anomaly_dataset=anomaly_dataset, main_dataset=main_dataset, source_priority=source_priority, value_sources=value_sources, claim_deadline_dataset=claim_deadline_dataset, default_review_team=default_review_team, other_review_teams=other_review_teams, de_minimis_cut_off_dataset=de_minimis_cut_off_dataset)
 
 ```
 

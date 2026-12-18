@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 **previous_valuation_point_data** | [**PreviousFundValuationPointData**](PreviousFundValuationPointData.md) |  | [optional] 
 **partnership_accounting** | [**PartnershipAccountingValuationPointData**](PartnershipAccountingValuationPointData.md) |  | [optional] 
 **closure_residual** | **float** | The residual NAV written off the fund&#39;s zero-unit share classes at this valuation point, in the fund currency: the sum of the classes&#39; written-off closure residuals, apportioned to the remaining classes by capital ratio as fund-level P&amp;L and recorded by system journal entry lines on the NAV type&#39;s share class closure residual account, one under each class&#39;s key and one at fund level. Zero when none was written off. | [optional] 
-**unapportioned_pnl** | **float** | The fund-level P&amp;L no share class took, accumulated over valuation points: fund P&amp;L struck while no class held units, and a written-off residual no class remained to take (the fund&#39;s last class closed). The fund NAV carries it; the class NAVs do not. | [optional] 
+**unapportioned_pnl** | **float** | The fund-level P&amp;L no share class took, accumulated over valuation points: fund P&amp;L struck while no class had a share of the fund&#39;s capital and none was known to have closed last. Fund P&amp;L struck once every class has closed goes to the share classes last to close, not here. The fund NAV carries it; the class NAVs do not. A share class&#39;s closure residual is never part of it: a residual no class can take stays on its class. | [optional] 
 ## Example
 
 ```python

@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **instance_id** | [**RecInstanceId**](RecInstanceId.md) |  | 
 **rec_type** | **str** | The rec type whose results this item targets (e.g. Holding). Available values: Holding, CashHolding, Valuation, InputTransaction, OutputTransaction, SettlementActivity, External, Instrument, LegalEntity, Portfolio, CustomEntity, Person. | 
-**rec_result_ids** | **List[str]** | The instance&#39;s own rec results targeted by this batch item, which may be empty when adoptedResults names the targets. Exactly one target across both, except FixAsGroup/ForceMatch which require two or more. | 
+**rec_result_ids** | **List[str]** | The instance&#39;s own rec results targeted by this batch item, which may be empty when adoptedResults names the targets. Exactly one target across both, except FixAsGroup/ForceMatch which require two or more. A decision on a result that a later instance has adopted is refused here; name it in adoptedResults of an item for that instance. | 
 **adopted_results** | [**List[BatchReviewAdoptedRecResult]**](BatchReviewAdoptedRecResult.md) | Results of earlier instances that this item&#39;s instance has adopted, decided in this instance&#39;s result set. Optional. Each must have review.adoptedBy naming this item&#39;s instance and be of this item&#39;s rec type. FixAtSource, FixAsGroup and propagateUntil are refused on them. | [optional] 
 **decision** | [**RecResultDecisionUpdate**](RecResultDecisionUpdate.md) |  | [optional] 
 **assigned_user** | [**RecResultAssignmentUpdate**](RecResultAssignmentUpdate.md) |  | [optional] 

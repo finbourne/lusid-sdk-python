@@ -1007,7 +1007,7 @@ Name | Type | Description  | Notes
 
 [EARLY ACCESS] DeleteWithholdingTaxDatasetDefinition: Delete a Withholding Tax dataset definition.
 
-Delete one Withholding Tax relational dataset definition of any kind, subject to the platform's own rules on  what may be changed on a populated dataset.                The delete is rejected while a Withholding Tax Configuration names the dataset as its anomaly, main or claim  deadline dataset.
+Delete one Withholding Tax relational dataset definition of any kind, subject to the platform's own rules on  what may be changed on a populated dataset.                The delete is rejected while a Withholding Tax Configuration names the dataset as its anomaly, main, claim  deadline or de minimis cut-off dataset.
 
 ### Example
 
@@ -1795,7 +1795,7 @@ Name | Type | Description  | Notes
 
 [EARLY ACCESS] UpsertWithholdingTaxConfiguration: Upsert a Withholding Tax Configuration.
 
-Create or replace the Withholding Tax Configuration at the given scope and code. The write is a full replace  on the object rather than a partial update, so the request must carry the complete configuration.                The write is rejected if either referenced dataset does not exist, if either is missing a mandatory core field  or has one in the wrong field category, if any customer-defined dimension in either dataset has no value source  declaration, or if a declaration names a dimension neither dataset has. Errors name the specific field.                A claim deadline dataset is optional. When one is given, the write is rejected if it does not exist or was not  created as a claim deadline dataset. A request that leaves it out clears it.                The reclaim review teams are optional, and a request that leaves them out clears them. A team name is stored  as it is given and is not trimmed. The write is rejected if a team name breaks a naming rule, if a team  appears twice, or if there are other teams and no default team.
+Create or replace the Withholding Tax Configuration at the given scope and code. The write is a full replace  on the object rather than a partial update, so the request must carry the complete configuration.                The write is rejected if either referenced dataset does not exist, if either is missing a mandatory core field  or has one in the wrong field category, if any customer-defined dimension in either dataset has no value source  declaration, or if a declaration names a dimension neither dataset has. Errors name the specific field.                A claim deadline dataset is optional. When one is given, the write is rejected if it does not exist or was not  created as a claim deadline dataset. A request that leaves it out clears it.                A de minimis cut-off dataset is optional. When one is given, the write is rejected if it does not exist or was  not created as a de minimis cut-off dataset, and, when the link is new or changed, if it no longer has exactly  the fields of one. A request that leaves it out clears it.                The reclaim review teams are optional, and a request that leaves them out clears them. A team name is stored  as it is given and is not trimmed. The write is rejected if a team name breaks a naming rule, if a team  appears twice, or if there are other teams and no default team.
 
 ### Example
 

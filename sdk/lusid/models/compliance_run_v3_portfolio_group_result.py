@@ -35,7 +35,8 @@ class ComplianceRunV3PortfolioGroupResult(BaseModel):
     order_ids: Optional[List[ResourceId]] = Field(default=None, alias="orderIds")
     missing_data: Optional[List[ComplianceRunV3MissingDataItem]] = Field(default=None, alias="missingData")
     missing_data_count: Optional[StrictInt] = Field(default=None, alias="missingDataCount")
-    __properties = ["groupKey", "outcome", "description", "orderIds", "missingData", "missingDataCount"]
+    breached_limit_levels: Optional[List[StrictStr]] = Field(default=None, alias="breachedLimitLevels")
+    __properties = ["groupKey", "outcome", "description", "orderIds", "missingData", "missingDataCount", "breachedLimitLevels"]
 
     class Config:
         """Pydantic configuration"""
@@ -108,6 +109,11 @@ class ComplianceRunV3PortfolioGroupResult(BaseModel):
         if self.missing_data is None and "missing_data" in self.__fields_set__:
             _dict['missingData'] = None
 
+        # set to None if breached_limit_levels (nullable) is None
+        # and __fields_set__ contains the field
+        if self.breached_limit_levels is None and "breached_limit_levels" in self.__fields_set__:
+            _dict['breachedLimitLevels'] = None
+
         return _dict
 
     @classmethod
@@ -125,7 +131,8 @@ class ComplianceRunV3PortfolioGroupResult(BaseModel):
             "description": obj.get("description"),
             "order_ids": [ResourceId.from_dict(_item) for _item in obj.get("orderIds")] if obj.get("orderIds") is not None else None,
             "missing_data": [ComplianceRunV3MissingDataItem.from_dict(_item) for _item in obj.get("missingData")] if obj.get("missingData") is not None else None,
-            "missing_data_count": obj.get("missingDataCount")
+            "missing_data_count": obj.get("missingDataCount"),
+            "breached_limit_levels": obj.get("breachedLimitLevels")
         })
         return _obj
 

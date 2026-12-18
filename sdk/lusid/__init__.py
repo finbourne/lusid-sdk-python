@@ -205,6 +205,7 @@ from lusid.models.allocation_basis_rule import AllocationBasisRule
 from lusid.models.allocation_event import AllocationEvent
 from lusid.models.allocation_event_basis_diagnostics import AllocationEventBasisDiagnostics
 from lusid.models.allocation_event_basis_warning import AllocationEventBasisWarning
+from lusid.models.allocation_event_batch_receipt_request import AllocationEventBatchReceiptRequest
 from lusid.models.allocation_event_book_request import AllocationEventBookRequest
 from lusid.models.allocation_event_booking_error import AllocationEventBookingError
 from lusid.models.allocation_event_booking_warning import AllocationEventBookingWarning
@@ -551,8 +552,9 @@ from lusid.models.compliance_rule_upsert_request import ComplianceRuleUpsertRequ
 from lusid.models.compliance_rule_upsert_response import ComplianceRuleUpsertResponse
 from lusid.models.compliance_rule_v3_check import ComplianceRuleV3Check
 from lusid.models.compliance_rule_v3_check_bound import ComplianceRuleV3CheckBound
+from lusid.models.compliance_rule_v3_check_limit import ComplianceRuleV3CheckLimit
 from lusid.models.compliance_rule_v3_computed_filter import ComplianceRuleV3ComputedFilter
-from lusid.models.compliance_rule_v3_decimal_bound import ComplianceRuleV3DecimalBound
+from lusid.models.compliance_rule_v3_computed_filter_check import ComplianceRuleV3ComputedFilterCheck
 from lusid.models.compliance_rule_v3_describe_response import ComplianceRuleV3DescribeResponse
 from lusid.models.compliance_rule_v3_filter_node import ComplianceRuleV3FilterNode
 from lusid.models.compliance_rule_v3_measure import ComplianceRuleV3Measure
@@ -560,12 +562,18 @@ from lusid.models.compliance_rule_v3_response import ComplianceRuleV3Response
 from lusid.models.compliance_run_configuration import ComplianceRunConfiguration
 from lusid.models.compliance_run_info import ComplianceRunInfo
 from lusid.models.compliance_run_info_v2 import ComplianceRunInfoV2
+from lusid.models.compliance_run_v3_breakdown_advanced_filter_group import ComplianceRunV3BreakdownAdvancedFilterGroup
+from lusid.models.compliance_run_v3_breakdown_excluded_item import ComplianceRunV3BreakdownExcludedItem
+from lusid.models.compliance_run_v3_breakdown_group import ComplianceRunV3BreakdownGroup
+from lusid.models.compliance_run_v3_breakdown_item import ComplianceRunV3BreakdownItem
+from lusid.models.compliance_run_v3_breakdown_limit import ComplianceRunV3BreakdownLimit
 from lusid.models.compliance_run_v3_info import ComplianceRunV3Info
 from lusid.models.compliance_run_v3_missing_data_item import ComplianceRunV3MissingDataItem
 from lusid.models.compliance_run_v3_portfolio_group_result import ComplianceRunV3PortfolioGroupResult
 from lusid.models.compliance_run_v3_portfolio_outcome import ComplianceRunV3PortfolioOutcome
 from lusid.models.compliance_run_v3_portfolio_result_info import ComplianceRunV3PortfolioResultInfo
 from lusid.models.compliance_run_v3_portfolio_rule_result import ComplianceRunV3PortfolioRuleResult
+from lusid.models.compliance_run_v3_rule_breakdown import ComplianceRunV3RuleBreakdown
 from lusid.models.compliance_step import ComplianceStep
 from lusid.models.compliance_step_request import ComplianceStepRequest
 from lusid.models.compliance_step_type import ComplianceStepType
@@ -1458,6 +1466,7 @@ from lusid.models.paged_resource_list_of_sequence_definition import PagedResourc
 from lusid.models.paged_resource_list_of_staged_modification import PagedResourceListOfStagedModification
 from lusid.models.paged_resource_list_of_staged_modifications_requested_change_interval import PagedResourceListOfStagedModificationsRequestedChangeInterval
 from lusid.models.paged_resource_list_of_staging_rule_set import PagedResourceListOfStagingRuleSet
+from lusid.models.paged_resource_list_of_tax_change import PagedResourceListOfTaxChange
 from lusid.models.paged_resource_list_of_tax_cost_record import PagedResourceListOfTaxCostRecord
 from lusid.models.paged_resource_list_of_timeline import PagedResourceListOfTimeline
 from lusid.models.paged_resource_list_of_transaction_template import PagedResourceListOfTransactionTemplate
@@ -1721,6 +1730,7 @@ from lusid.models.rec_instance_next_absent import RecInstanceNextAbsent
 from lusid.models.rec_instance_summary import RecInstanceSummary
 from lusid.models.rec_linked_by import RecLinkedBy
 from lusid.models.rec_linked_result import RecLinkedResult
+from lusid.models.rec_linked_result_instance import RecLinkedResultInstance
 from lusid.models.rec_match_count_by_result_type import RecMatchCountByResultType
 from lusid.models.rec_match_counts import RecMatchCounts
 from lusid.models.rec_open_exception_counts import RecOpenExceptionCounts
@@ -1744,6 +1754,7 @@ from lusid.models.rec_result_link_key import RecResultLinkKey
 from lusid.models.rec_result_relational_data_item import RecResultRelationalDataItem
 from lusid.models.rec_result_resource_id_item import RecResultResourceIdItem
 from lusid.models.rec_result_review import RecResultReview
+from lusid.models.rec_result_reviewing_instance import RecResultReviewingInstance
 from lusid.models.rec_result_set import RecResultSet
 from lusid.models.rec_result_set_approval_decision_request import RecResultSetApprovalDecisionRequest
 from lusid.models.rec_result_settlement_activity_item import RecResultSettlementActivityItem
@@ -1914,9 +1925,11 @@ from lusid.models.resource_list_of_side_definition import ResourceListOfSideDefi
 from lusid.models.resource_list_of_string import ResourceListOfString
 from lusid.models.resource_list_of_tax_classification import ResourceListOfTaxClassification
 from lusid.models.resource_list_of_tax_classification_exception_record import ResourceListOfTaxClassificationExceptionRecord
+from lusid.models.resource_list_of_tax_client import ResourceListOfTaxClient
 from lusid.models.resource_list_of_tax_exception_item import ResourceListOfTaxExceptionItem
 from lusid.models.resource_list_of_tax_provision import ResourceListOfTaxProvision
 from lusid.models.resource_list_of_tax_rule_set import ResourceListOfTaxRuleSet
+from lusid.models.resource_list_of_tax_take_on_loaded_record import ResourceListOfTaxTakeOnLoadedRecord
 from lusid.models.resource_list_of_transaction import ResourceListOfTransaction
 from lusid.models.resource_list_of_transaction_fee_type import ResourceListOfTransactionFeeType
 from lusid.models.resource_list_of_transaction_settlement_instruction import ResourceListOfTransactionSettlementInstruction
@@ -2032,6 +2045,7 @@ from lusid.models.settlement_instruction_request import SettlementInstructionReq
 from lusid.models.settlement_instruction_with_transaction import SettlementInstructionWithTransaction
 from lusid.models.settlement_problem import SettlementProblem
 from lusid.models.settlement_schedule import SettlementSchedule
+from lusid.models.settlement_tolerance_in_force import SettlementToleranceInForce
 from lusid.models.settlement_tolerance_outcome import SettlementToleranceOutcome
 from lusid.models.share_class import ShareClass
 from lusid.models.share_class_amount import ShareClassAmount
@@ -2125,6 +2139,9 @@ from lusid.models.swing_trigger_evaluation import SwingTriggerEvaluation
 from lusid.models.target_tax_lot import TargetTaxLot
 from lusid.models.target_tax_lot_request import TargetTaxLotRequest
 from lusid.models.tax_accounting_period import TaxAccountingPeriod
+from lusid.models.tax_change import TaxChange
+from lusid.models.tax_change_cause import TaxChangeCause
+from lusid.models.tax_change_field import TaxChangeField
 from lusid.models.tax_classification import TaxClassification
 from lusid.models.tax_classification_decision_step import TaxClassificationDecisionStep
 from lusid.models.tax_classification_detail import TaxClassificationDetail
@@ -2132,6 +2149,7 @@ from lusid.models.tax_classification_exception import TaxClassificationException
 from lusid.models.tax_classification_exception_record import TaxClassificationExceptionRecord
 from lusid.models.tax_classification_field_version import TaxClassificationFieldVersion
 from lusid.models.tax_classification_inputs import TaxClassificationInputs
+from lusid.models.tax_client import TaxClient
 from lusid.models.tax_cost_record import TaxCostRecord
 from lusid.models.tax_cost_record_request import TaxCostRecordRequest
 from lusid.models.tax_deemed_disposal_response import TaxDeemedDisposalResponse
@@ -2141,6 +2159,13 @@ from lusid.models.tax_exception_root_cause import TaxExceptionRootCause
 from lusid.models.tax_fund_reconciliation_holding_response import TaxFundReconciliationHoldingResponse
 from lusid.models.tax_fund_reconciliation_proxy_row import TaxFundReconciliationProxyRow
 from lusid.models.tax_fund_reconciliation_response import TaxFundReconciliationResponse
+from lusid.models.tax_late_change_acknowledgement import TaxLateChangeAcknowledgement
+from lusid.models.tax_late_change_correction_line import TaxLateChangeCorrectionLine
+from lusid.models.tax_late_change_corrections import TaxLateChangeCorrections
+from lusid.models.tax_late_change_figure import TaxLateChangeFigure
+from lusid.models.tax_late_change_impact import TaxLateChangeImpact
+from lusid.models.tax_late_change_item_count import TaxLateChangeItemCount
+from lusid.models.tax_late_transaction import TaxLateTransaction
 from lusid.models.tax_ledger_reconciliation_holding_response import TaxLedgerReconciliationHoldingResponse
 from lusid.models.tax_ledger_reconciliation_response import TaxLedgerReconciliationResponse
 from lusid.models.tax_portfolio_sync_status import TaxPortfolioSyncStatus
@@ -2160,6 +2185,12 @@ from lusid.models.tax_return_workflow_step import TaxReturnWorkflowStep
 from lusid.models.tax_rule import TaxRule
 from lusid.models.tax_rule_set import TaxRuleSet
 from lusid.models.tax_sync_status import TaxSyncStatus
+from lusid.models.tax_take_on_check_record_row import TaxTakeOnCheckRecordRow
+from lusid.models.tax_take_on_check_response import TaxTakeOnCheckResponse
+from lusid.models.tax_take_on_check_row import TaxTakeOnCheckRow
+from lusid.models.tax_take_on_check_summary import TaxTakeOnCheckSummary
+from lusid.models.tax_take_on_loaded_record import TaxTakeOnLoadedRecord
+from lusid.models.tax_take_on_reconciliation_response import TaxTakeOnReconciliationResponse
 from lusid.models.template_field import TemplateField
 from lusid.models.tender_event import TenderEvent
 from lusid.models.tender_offer_election import TenderOfferElection
@@ -2451,7 +2482,9 @@ from lusid.models.withholding_tax_claim import WithholdingTaxClaim
 from lusid.models.withholding_tax_claim_deadline import WithholdingTaxClaimDeadline
 from lusid.models.withholding_tax_claim_future_booking import WithholdingTaxClaimFutureBooking
 from lusid.models.withholding_tax_claim_instruction import WithholdingTaxClaimInstruction
+from lusid.models.withholding_tax_claim_instruction_part import WithholdingTaxClaimInstructionPart
 from lusid.models.withholding_tax_claim_part import WithholdingTaxClaimPart
+from lusid.models.withholding_tax_claim_year_end import WithholdingTaxClaimYearEnd
 from lusid.models.withholding_tax_configuration import WithholdingTaxConfiguration
 from lusid.models.withholding_tax_dataset import WithholdingTaxDataset
 from lusid.models.withholding_tax_dataset_definitions import WithholdingTaxDatasetDefinitions
@@ -2672,6 +2705,7 @@ __all__ = [
     "AllocationEvent",
     "AllocationEventBasisDiagnostics",
     "AllocationEventBasisWarning",
+    "AllocationEventBatchReceiptRequest",
     "AllocationEventBookRequest",
     "AllocationEventBookingError",
     "AllocationEventBookingWarning",
@@ -3018,8 +3052,9 @@ __all__ = [
     "ComplianceRuleUpsertResponse",
     "ComplianceRuleV3Check",
     "ComplianceRuleV3CheckBound",
+    "ComplianceRuleV3CheckLimit",
     "ComplianceRuleV3ComputedFilter",
-    "ComplianceRuleV3DecimalBound",
+    "ComplianceRuleV3ComputedFilterCheck",
     "ComplianceRuleV3DescribeResponse",
     "ComplianceRuleV3FilterNode",
     "ComplianceRuleV3Measure",
@@ -3027,12 +3062,18 @@ __all__ = [
     "ComplianceRunConfiguration",
     "ComplianceRunInfo",
     "ComplianceRunInfoV2",
+    "ComplianceRunV3BreakdownAdvancedFilterGroup",
+    "ComplianceRunV3BreakdownExcludedItem",
+    "ComplianceRunV3BreakdownGroup",
+    "ComplianceRunV3BreakdownItem",
+    "ComplianceRunV3BreakdownLimit",
     "ComplianceRunV3Info",
     "ComplianceRunV3MissingDataItem",
     "ComplianceRunV3PortfolioGroupResult",
     "ComplianceRunV3PortfolioOutcome",
     "ComplianceRunV3PortfolioResultInfo",
     "ComplianceRunV3PortfolioRuleResult",
+    "ComplianceRunV3RuleBreakdown",
     "ComplianceStep",
     "ComplianceStepRequest",
     "ComplianceStepType",
@@ -3925,6 +3966,7 @@ __all__ = [
     "PagedResourceListOfStagedModification",
     "PagedResourceListOfStagedModificationsRequestedChangeInterval",
     "PagedResourceListOfStagingRuleSet",
+    "PagedResourceListOfTaxChange",
     "PagedResourceListOfTaxCostRecord",
     "PagedResourceListOfTimeline",
     "PagedResourceListOfTransactionTemplate",
@@ -4188,6 +4230,7 @@ __all__ = [
     "RecInstanceSummary",
     "RecLinkedBy",
     "RecLinkedResult",
+    "RecLinkedResultInstance",
     "RecMatchCountByResultType",
     "RecMatchCounts",
     "RecOpenExceptionCounts",
@@ -4211,6 +4254,7 @@ __all__ = [
     "RecResultRelationalDataItem",
     "RecResultResourceIdItem",
     "RecResultReview",
+    "RecResultReviewingInstance",
     "RecResultSet",
     "RecResultSetApprovalDecisionRequest",
     "RecResultSettlementActivityItem",
@@ -4381,9 +4425,11 @@ __all__ = [
     "ResourceListOfString",
     "ResourceListOfTaxClassification",
     "ResourceListOfTaxClassificationExceptionRecord",
+    "ResourceListOfTaxClient",
     "ResourceListOfTaxExceptionItem",
     "ResourceListOfTaxProvision",
     "ResourceListOfTaxRuleSet",
+    "ResourceListOfTaxTakeOnLoadedRecord",
     "ResourceListOfTransaction",
     "ResourceListOfTransactionFeeType",
     "ResourceListOfTransactionSettlementInstruction",
@@ -4499,6 +4545,7 @@ __all__ = [
     "SettlementInstructionWithTransaction",
     "SettlementProblem",
     "SettlementSchedule",
+    "SettlementToleranceInForce",
     "SettlementToleranceOutcome",
     "ShareClass",
     "ShareClassAmount",
@@ -4592,6 +4639,9 @@ __all__ = [
     "TargetTaxLot",
     "TargetTaxLotRequest",
     "TaxAccountingPeriod",
+    "TaxChange",
+    "TaxChangeCause",
+    "TaxChangeField",
     "TaxClassification",
     "TaxClassificationDecisionStep",
     "TaxClassificationDetail",
@@ -4599,6 +4649,7 @@ __all__ = [
     "TaxClassificationExceptionRecord",
     "TaxClassificationFieldVersion",
     "TaxClassificationInputs",
+    "TaxClient",
     "TaxCostRecord",
     "TaxCostRecordRequest",
     "TaxDeemedDisposalResponse",
@@ -4608,6 +4659,13 @@ __all__ = [
     "TaxFundReconciliationHoldingResponse",
     "TaxFundReconciliationProxyRow",
     "TaxFundReconciliationResponse",
+    "TaxLateChangeAcknowledgement",
+    "TaxLateChangeCorrectionLine",
+    "TaxLateChangeCorrections",
+    "TaxLateChangeFigure",
+    "TaxLateChangeImpact",
+    "TaxLateChangeItemCount",
+    "TaxLateTransaction",
     "TaxLedgerReconciliationHoldingResponse",
     "TaxLedgerReconciliationResponse",
     "TaxPortfolioSyncStatus",
@@ -4627,6 +4685,12 @@ __all__ = [
     "TaxRule",
     "TaxRuleSet",
     "TaxSyncStatus",
+    "TaxTakeOnCheckRecordRow",
+    "TaxTakeOnCheckResponse",
+    "TaxTakeOnCheckRow",
+    "TaxTakeOnCheckSummary",
+    "TaxTakeOnLoadedRecord",
+    "TaxTakeOnReconciliationResponse",
     "TemplateField",
     "TenderEvent",
     "TenderOfferElection",
@@ -4918,7 +4982,9 @@ __all__ = [
     "WithholdingTaxClaimDeadline",
     "WithholdingTaxClaimFutureBooking",
     "WithholdingTaxClaimInstruction",
+    "WithholdingTaxClaimInstructionPart",
     "WithholdingTaxClaimPart",
+    "WithholdingTaxClaimYearEnd",
     "WithholdingTaxConfiguration",
     "WithholdingTaxDataset",
     "WithholdingTaxDatasetDefinitions",

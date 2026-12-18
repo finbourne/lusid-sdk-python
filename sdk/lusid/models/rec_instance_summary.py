@@ -22,6 +22,7 @@ from typing import List, Dict, Optional, Any, Union, TYPE_CHECKING
 from typing_extensions import Annotated
 from pydantic.v1 import BaseModel, StrictStr, StrictInt, StrictBool, StrictFloat, StrictBytes, Field, validator, ValidationError, conlist, constr
 from datetime import datetime
+from lusid.models.rec_capability import RecCapability
 from lusid.models.rec_instance_id import RecInstanceId
 from lusid.models.resource_id import ResourceId
 
@@ -35,7 +36,8 @@ class RecInstanceSummary(BaseModel):
     as_at_instantiated: datetime = Field(description="The asAt datetime at which the instance was first created.", alias="asAtInstantiated")
     status:  StrictStr = Field(...,alias="status", description="The instance-level lifecycle rollup. Available values: Running, Failures, ReviewAndApproval, AllApproved, Locked.") 
     as_at_locked: Optional[datetime] = Field(default=None, description="The wall-clock time the lock action was performed. Null when the instance has not been locked.", alias="asAtLocked")
-    __properties = ["id", "recDefinitionId", "recDefinitionDisplayName", "asAtInstantiated", "status", "asAtLocked"]
+    current_user_capabilities: Dict[str, RecCapability] = Field(description="The lifecycle transitions that the calling user can try on the instance, keyed by name: reRun, lock and unlock. Every key is always present. Evaluated for the calling user at the asAt of the response, so it cannot be filtered or sorted on. The transition endpoint checks the gates again.", alias="currentUserCapabilities")
+    __properties = ["id", "recDefinitionId", "recDefinitionDisplayName", "asAtInstantiated", "status", "asAtLocked", "currentUserCapabilities"]
 
     class Config:
         """Pydantic configuration"""
@@ -75,6 +77,13 @@ class RecInstanceSummary(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of rec_definition_id
         if self.rec_definition_id:
             _dict['recDefinitionId'] = self.rec_definition_id.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of each value in current_user_capabilities (dict)
+        _field_dict = {}
+        if self.current_user_capabilities:
+            for _key in self.current_user_capabilities:
+                if self.current_user_capabilities[_key]:
+                    _field_dict[_key] = self.current_user_capabilities[_key].to_dict()
+            _dict['currentUserCapabilities'] = _field_dict
         # set to None if as_at_locked (nullable) is None
         # and __fields_set__ contains the field
         if self.as_at_locked is None and "as_at_locked" in self.__fields_set__:
@@ -97,7 +106,13 @@ class RecInstanceSummary(BaseModel):
             "rec_definition_display_name": obj.get("recDefinitionDisplayName"),
             "as_at_instantiated": obj.get("asAtInstantiated"),
             "status": obj.get("status"),
-            "as_at_locked": obj.get("asAtLocked")
+            "as_at_locked": obj.get("asAtLocked"),
+            "current_user_capabilities": dict(
+                (_k, RecCapability.from_dict(_v))
+                for _k, _v in obj.get("currentUserCapabilities").items()
+            )
+            if obj.get("currentUserCapabilities") is not None
+            else None
         })
         return _obj
 

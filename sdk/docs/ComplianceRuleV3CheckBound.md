@@ -1,12 +1,13 @@
 # ComplianceRuleV3CheckBound
 
-A single bound of a check: a hard limit that must hold, plus an optional soft limit that raises a  warning without failing the rule.
+A single bound of a check: at most one failure limit (hard or soft) and at most one warning limit (hard or soft),  and at least one limit. Breaching a failure limit fails the group and breaching only a warning limit warns it.  Hard and soft do not change the outcome: they tag the breach.
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**hard** | [**ComplianceRuleV3DecimalBound**](ComplianceRuleV3DecimalBound.md) |  | 
-**soft** | [**ComplianceRuleV3DecimalBound**](ComplianceRuleV3DecimalBound.md) |  | [optional] 
-**hard_property** | **str** |  | [optional] 
+**hard_failure** | [**ComplianceRuleV3CheckLimit**](ComplianceRuleV3CheckLimit.md) |  | [optional] 
+**soft_failure** | [**ComplianceRuleV3CheckLimit**](ComplianceRuleV3CheckLimit.md) |  | [optional] 
+**hard_warning** | [**ComplianceRuleV3CheckLimit**](ComplianceRuleV3CheckLimit.md) |  | [optional] 
+**soft_warning** | [**ComplianceRuleV3CheckLimit**](ComplianceRuleV3CheckLimit.md) |  | [optional] 
 ## Example
 
 ```python
@@ -16,10 +17,11 @@ from typing_extensions import Annotated
 from pydantic.v1 import BaseModel, StrictStr, StrictInt, StrictBool, StrictFloat, StrictBytes, Field, validator, ValidationError, conlist, constr
 from datetime import datetime
 
-hard: ComplianceRuleV3DecimalBound
-soft: Optional[ComplianceRuleV3DecimalBound] = None
-hard_property: Optional[StrictStr] = "example_hard_property"
-compliance_rule_v3_check_bound_instance = ComplianceRuleV3CheckBound(hard=hard, soft=soft, hard_property=hard_property)
+hard_failure: Optional[ComplianceRuleV3CheckLimit] = # Replace with your value
+soft_failure: Optional[ComplianceRuleV3CheckLimit] = # Replace with your value
+hard_warning: Optional[ComplianceRuleV3CheckLimit] = # Replace with your value
+soft_warning: Optional[ComplianceRuleV3CheckLimit] = # Replace with your value
+compliance_rule_v3_check_bound_instance = ComplianceRuleV3CheckBound(hard_failure=hard_failure, soft_failure=soft_failure, hard_warning=hard_warning, soft_warning=soft_warning)
 
 ```
 

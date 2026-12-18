@@ -1,15 +1,16 @@
-# ComplianceRuleV3DecimalBound
+# ComplianceRuleV3CheckLimit
 
-A check bound value paired with whether a value landing exactly on it satisfies the check.
+A limit the measured value must not pass: its value, whether a value landing exactly on it satisfies it, and an  optional property to read the value from.
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **value** | **float** |  | 
 **inclusive** | **bool** |  | 
+**var_property** | **str** |  | [optional] 
 ## Example
 
 ```python
-from lusid.models.compliance_rule_v3_decimal_bound import ComplianceRuleV3DecimalBound
+from lusid.models.compliance_rule_v3_check_limit import ComplianceRuleV3CheckLimit
 from typing import List, Dict, Optional, Any, Union, TYPE_CHECKING
 from typing_extensions import Annotated
 from pydantic.v1 import BaseModel, StrictStr, StrictInt, StrictBool, StrictFloat, StrictBytes, Field, validator, ValidationError, conlist, constr
@@ -18,7 +19,8 @@ from datetime import datetime
 value: Union[StrictFloat, StrictInt]
 inclusive: StrictBool
 inclusive:StrictBool = True
-compliance_rule_v3_decimal_bound_instance = ComplianceRuleV3DecimalBound(value=value, inclusive=inclusive)
+var_property: Optional[StrictStr] = "example_var_property"
+compliance_rule_v3_check_limit_instance = ComplianceRuleV3CheckLimit(value=value, inclusive=inclusive, var_property=var_property)
 
 ```
 

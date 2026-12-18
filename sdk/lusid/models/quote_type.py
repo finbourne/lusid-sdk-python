@@ -56,6 +56,7 @@ class QuoteType(str, Enum):
     WEIGHTEDAVERAGECOUPON = 'WeightedAverageCoupon'
     WEIGHTEDAVERAGEMATURITY = 'WeightedAverageMaturity'
     CONSTANTPREPAYMENTRATE = 'ConstantPrepaymentRate'
+    INTERESTPAID = 'InterestPaid'
 
     @classmethod
     def from_json(cls, json_str: str) -> QuoteType:

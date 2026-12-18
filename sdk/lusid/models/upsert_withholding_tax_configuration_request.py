@@ -36,7 +36,8 @@ class UpsertWithholdingTaxConfigurationRequest(BaseModel):
     claim_deadline_dataset: Optional[ResourceId] = Field(default=None, alias="claimDeadlineDataset")
     default_review_team:  Optional[StrictStr] = Field(None,alias="defaultReviewTeam", description="The team that owns a new withholding tax reclaim review. Optional. A team is a label of at most 64 characters. It starts with a letter or a digit, and after that it has only letters, digits, single spaces and the characters & . _ - ( ). A letter or a digit can carry combining marks, such as an accent written as a separate mark. A name cannot end with a space, and characters above U+FFFF are not accepted.") 
     other_review_teams: Optional[List[StrictStr]] = Field(default=None, description="The other teams that a withholding tax reclaim review can be assigned to. Optional, and at most 50. Each name keeps the rules of the default review team's name. They need a default review team, and no team may appear twice across the two, whatever the case of its letters or the form of its accents.", alias="otherReviewTeams")
-    __properties = ["anomalyDataset", "mainDataset", "sourcePriority", "valueSources", "claimDeadlineDataset", "defaultReviewTeam", "otherReviewTeams"]
+    de_minimis_cut_off_dataset: Optional[ResourceId] = Field(default=None, alias="deMinimisCutOffDataset")
+    __properties = ["anomalyDataset", "mainDataset", "sourcePriority", "valueSources", "claimDeadlineDataset", "defaultReviewTeam", "otherReviewTeams", "deMinimisCutOffDataset"]
 
     class Config:
         """Pydantic configuration"""
@@ -86,6 +87,9 @@ class UpsertWithholdingTaxConfigurationRequest(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of claim_deadline_dataset
         if self.claim_deadline_dataset:
             _dict['claimDeadlineDataset'] = self.claim_deadline_dataset.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of de_minimis_cut_off_dataset
+        if self.de_minimis_cut_off_dataset:
+            _dict['deMinimisCutOffDataset'] = self.de_minimis_cut_off_dataset.to_dict()
         # set to None if source_priority (nullable) is None
         # and __fields_set__ contains the field
         if self.source_priority is None and "source_priority" in self.__fields_set__:
@@ -124,7 +128,8 @@ class UpsertWithholdingTaxConfigurationRequest(BaseModel):
             "value_sources": [WithholdingTaxValueSource.from_dict(_item) for _item in obj.get("valueSources")] if obj.get("valueSources") is not None else None,
             "claim_deadline_dataset": ResourceId.from_dict(obj.get("claimDeadlineDataset")) if obj.get("claimDeadlineDataset") is not None else None,
             "default_review_team": obj.get("defaultReviewTeam"),
-            "other_review_teams": obj.get("otherReviewTeams")
+            "other_review_teams": obj.get("otherReviewTeams"),
+            "de_minimis_cut_off_dataset": ResourceId.from_dict(obj.get("deMinimisCutOffDataset")) if obj.get("deMinimisCutOffDataset") is not None else None
         })
         return _obj
 

@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **portfolio_id** | [**ResourceId**](ResourceId.md) |  | [optional] 
 **group** | **str** |  | [optional] 
 **type** | **str** | Available values: Warning, Failure. | [optional] 
+**breached_limit_levels** | **List[str]** |  | [optional] 
 **status** | **str** | Available values: Open, Resolved, Closed. | [optional] 
 **effective_at** | **datetime** |  | [optional] 
 **as_at** | **datetime** |  | [optional] 
@@ -35,6 +36,7 @@ rule_id: Optional[ResourceId] = # Replace with your value
 portfolio_id: Optional[ResourceId] = # Replace with your value
 group: Optional[StrictStr] = "example_group"
 type: Optional[StrictStr] = "example_type"
+breached_limit_levels: Optional[List[StrictStr]] = # Replace with your value
 status: Optional[StrictStr] = "example_status"
 effective_at: Optional[datetime] = # Replace with your value
 as_at: Optional[datetime] = # Replace with your value
@@ -47,7 +49,7 @@ workflow_task_id: Optional[StrictStr] = "example_workflow_task_id"
 properties: Optional[Dict[str, PerpetualProperty]] = None
 version: Optional[Version] = None
 links: Optional[List[Link]] = None
-compliance_breach_v3_response_instance = ComplianceBreachV3Response(id=id, rule_id=rule_id, portfolio_id=portfolio_id, group=group, type=type, status=status, effective_at=effective_at, as_at=as_at, runs=runs, closed_at=closed_at, close_reason=close_reason, description=description, workflow_task_definition_id=workflow_task_definition_id, workflow_task_id=workflow_task_id, properties=properties, version=version, links=links)
+compliance_breach_v3_response_instance = ComplianceBreachV3Response(id=id, rule_id=rule_id, portfolio_id=portfolio_id, group=group, type=type, breached_limit_levels=breached_limit_levels, status=status, effective_at=effective_at, as_at=as_at, runs=runs, closed_at=closed_at, close_reason=close_reason, description=description, workflow_task_definition_id=workflow_task_definition_id, workflow_task_id=workflow_task_id, properties=properties, version=version, links=links)
 
 ```
 

@@ -30,7 +30,8 @@ class ProcessingGroupNavPoints(BaseModel):
     """
     processing_group_id:  Optional[StrictStr] = Field(None,alias="processingGroupId", description="The internal identifier of the Processing Group, which does not change while the group exists and is not reused by a group deleted and created again with the same scope and code. Runs and history are keyed on it.") 
     values: Optional[List[ProcessingGroupNavPoint]] = Field(default=None, description="The NAV points in the window, in order, each with the members due at it.")
-    __properties = ["processingGroupId", "values"]
+    runs_from: Optional[datetime] = Field(default=None, description="The instant the Processing Group runs from: when it was created, or when its schedule, time zone, date exceptions, extra NAV points, member overrides, fund list, list exception filter, workflow or run-as user last changed. A scheduled run starts no NAV point before it. The read still returns earlier NAV points, which can be started by hand.", alias="runsFrom")
+    __properties = ["processingGroupId", "values", "runsFrom"]
 
     class Config:
         """Pydantic configuration"""
@@ -81,6 +82,11 @@ class ProcessingGroupNavPoints(BaseModel):
         if self.values is None and "values" in self.__fields_set__:
             _dict['values'] = None
 
+        # set to None if runs_from (nullable) is None
+        # and __fields_set__ contains the field
+        if self.runs_from is None and "runs_from" in self.__fields_set__:
+            _dict['runsFrom'] = None
+
         return _dict
 
     @classmethod
@@ -94,7 +100,8 @@ class ProcessingGroupNavPoints(BaseModel):
 
         _obj = ProcessingGroupNavPoints.parse_obj({
             "processing_group_id": obj.get("processingGroupId"),
-            "values": [ProcessingGroupNavPoint.from_dict(_item) for _item in obj.get("values")] if obj.get("values") is not None else None
+            "values": [ProcessingGroupNavPoint.from_dict(_item) for _item in obj.get("values")] if obj.get("values") is not None else None,
+            "runs_from": obj.get("runsFrom")
         })
         return _obj
 

@@ -33,7 +33,11 @@ class AmortisationRule(BaseModel):
     filter:  StrictStr = Field(...,alias="filter", description="The filter for this rule.") 
     amortisation_method:  StrictStr = Field(...,alias="amortisationMethod", description="The filter for this rule. Available values: NoAmortisation, StraightLine, EffectiveYield, StraightLineSettlementDate, EffectiveYieldSettlementDate.") 
     horizon: Optional[AmortisationHorizon] = None
-    __properties = ["name", "description", "filter", "amortisationMethod", "horizon"]
+    amortisation_start_offset_days: Optional[StrictInt] = Field(default=None, description="The number of calendar days after a tax lot's settlement date that its amortisation starts, for the holdings this rule applies to. For example, 1 starts amortisation on the day after settlement. It can only be set with an amortisation method that starts from the settlement date (StraightLineSettlementDate or EffectiveYieldSettlementDate), and defaults to 0 if not specified. Only the start moves: a sale still amortises up to its own settlement date. The offset applies to tax lots opened while the rule applies.", alias="amortisationStartOffsetDays")
+    premium_amortisation_method:  Optional[StrictStr] = Field(None,alias="premiumAmortisationMethod", description="The amortisation method for the tax lots this rule applies to that are held at a premium (cost per unit above par), in place of the amortisation method, which then applies to the rest. A lot bought at par counts with the rest. If not supplied, every tax lot uses the amortisation method. The two methods must both start from the trade date or both start from the settlement date, unless one of them is NoAmortisation. Available values: NoAmortisation, StraightLine, EffectiveYield, StraightLineSettlementDate, EffectiveYieldSettlementDate.") 
+    apply_de_minimis_test: Optional[StrictBool] = Field(default=None, description="Whether each tax lot opened while this rule applies is tested for a de minimis market discount. A lot bought below par has a de minimis discount where the discount is smaller than the de minimis rate, times the par, times the complete years from the lot's purchase to the bond's maturity. Such a lot is treated as having no discount and does not amortise for as long as it is held. The years are counted from the trade date, or from the settlement date under an amortisation method that starts from the settlement date, and a part year is ignored. The test is made once, when the lot is opened, and its result is returned by the valuation key Holding/Diagnostics/Amortisation/DeMinimisStatus. A lot pooled under the average cost accounting method is tested again each time a purchase is added to it. The test is made on bonds and complex bonds with no original issue discount; a lot of a bond issued at a discount is not tested and amortises as usual. Defaults to false if not specified. It can only be set with an amortisation method other than NoAmortisation.", alias="applyDeMinimisTest")
+    de_minimis_rate: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The rate of the de minimis test, as a share of par for each complete year to maturity. For example, 0.0025 is a quarter of one per cent a year. It can only be set where applyDeMinimisTest is true, when it defaults to 0.0025 if not specified, and must be between 0 and 0.01.", alias="deMinimisRate")
+    __properties = ["name", "description", "filter", "amortisationMethod", "horizon", "amortisationStartOffsetDays", "premiumAmortisationMethod", "applyDeMinimisTest", "deMinimisRate"]
 
     class Config:
         """Pydantic configuration"""
@@ -75,6 +79,26 @@ class AmortisationRule(BaseModel):
         if self.description is None and "description" in self.__fields_set__:
             _dict['description'] = None
 
+        # set to None if amortisation_start_offset_days (nullable) is None
+        # and __fields_set__ contains the field
+        if self.amortisation_start_offset_days is None and "amortisation_start_offset_days" in self.__fields_set__:
+            _dict['amortisationStartOffsetDays'] = None
+
+        # set to None if premium_amortisation_method (nullable) is None
+        # and __fields_set__ contains the field
+        if self.premium_amortisation_method is None and "premium_amortisation_method" in self.__fields_set__:
+            _dict['premiumAmortisationMethod'] = None
+
+        # set to None if apply_de_minimis_test (nullable) is None
+        # and __fields_set__ contains the field
+        if self.apply_de_minimis_test is None and "apply_de_minimis_test" in self.__fields_set__:
+            _dict['applyDeMinimisTest'] = None
+
+        # set to None if de_minimis_rate (nullable) is None
+        # and __fields_set__ contains the field
+        if self.de_minimis_rate is None and "de_minimis_rate" in self.__fields_set__:
+            _dict['deMinimisRate'] = None
+
         return _dict
 
     @classmethod
@@ -91,7 +115,11 @@ class AmortisationRule(BaseModel):
             "description": obj.get("description"),
             "filter": obj.get("filter"),
             "amortisation_method": obj.get("amortisationMethod"),
-            "horizon": AmortisationHorizon.from_dict(obj.get("horizon")) if obj.get("horizon") is not None else None
+            "horizon": AmortisationHorizon.from_dict(obj.get("horizon")) if obj.get("horizon") is not None else None,
+            "amortisation_start_offset_days": obj.get("amortisationStartOffsetDays"),
+            "premium_amortisation_method": obj.get("premiumAmortisationMethod"),
+            "apply_de_minimis_test": obj.get("applyDeMinimisTest"),
+            "de_minimis_rate": obj.get("deMinimisRate")
         })
         return _obj
 

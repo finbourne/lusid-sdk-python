@@ -22,16 +22,17 @@ from typing import List, Dict, Optional, Any, Union, TYPE_CHECKING
 from typing_extensions import Annotated
 from pydantic.v1 import BaseModel, StrictStr, StrictInt, StrictBool, StrictFloat, StrictBytes, Field, validator, ValidationError, conlist, constr
 from datetime import datetime
-from lusid.models.compliance_rule_v3_decimal_bound import ComplianceRuleV3DecimalBound
+from lusid.models.compliance_rule_v3_check_limit import ComplianceRuleV3CheckLimit
 
 class ComplianceRuleV3CheckBound(BaseModel):
     """
-    A single bound of a check: a hard limit that must hold, plus an optional soft limit that raises a  warning without failing the rule.  # noqa: E501
+    A single bound of a check: at most one failure limit (hard or soft) and at most one warning limit (hard or soft),  and at least one limit. Breaching a failure limit fails the group and breaching only a warning limit warns it.  Hard and soft do not change the outcome: they tag the breach.  # noqa: E501
     """
-    hard: ComplianceRuleV3DecimalBound
-    soft: Optional[ComplianceRuleV3DecimalBound] = None
-    hard_property:  Optional[StrictStr] = Field(None,alias="hardProperty") 
-    __properties = ["hard", "soft", "hardProperty"]
+    hard_failure: Optional[ComplianceRuleV3CheckLimit] = Field(default=None, alias="hardFailure")
+    soft_failure: Optional[ComplianceRuleV3CheckLimit] = Field(default=None, alias="softFailure")
+    hard_warning: Optional[ComplianceRuleV3CheckLimit] = Field(default=None, alias="hardWarning")
+    soft_warning: Optional[ComplianceRuleV3CheckLimit] = Field(default=None, alias="softWarning")
+    __properties = ["hardFailure", "softFailure", "hardWarning", "softWarning"]
 
     class Config:
         """Pydantic configuration"""
@@ -65,17 +66,18 @@ class ComplianceRuleV3CheckBound(BaseModel):
                           exclude={
                           },
                           exclude_none=True)
-        # override the default output from pydantic by calling `to_dict()` of hard
-        if self.hard:
-            _dict['hard'] = self.hard.to_dict()
-        # override the default output from pydantic by calling `to_dict()` of soft
-        if self.soft:
-            _dict['soft'] = self.soft.to_dict()
-        # set to None if hard_property (nullable) is None
-        # and __fields_set__ contains the field
-        if self.hard_property is None and "hard_property" in self.__fields_set__:
-            _dict['hardProperty'] = None
-
+        # override the default output from pydantic by calling `to_dict()` of hard_failure
+        if self.hard_failure:
+            _dict['hardFailure'] = self.hard_failure.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of soft_failure
+        if self.soft_failure:
+            _dict['softFailure'] = self.soft_failure.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of hard_warning
+        if self.hard_warning:
+            _dict['hardWarning'] = self.hard_warning.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of soft_warning
+        if self.soft_warning:
+            _dict['softWarning'] = self.soft_warning.to_dict()
         return _dict
 
     @classmethod
@@ -88,9 +90,10 @@ class ComplianceRuleV3CheckBound(BaseModel):
             return ComplianceRuleV3CheckBound.parse_obj(obj)
 
         _obj = ComplianceRuleV3CheckBound.parse_obj({
-            "hard": ComplianceRuleV3DecimalBound.from_dict(obj.get("hard")) if obj.get("hard") is not None else None,
-            "soft": ComplianceRuleV3DecimalBound.from_dict(obj.get("soft")) if obj.get("soft") is not None else None,
-            "hard_property": obj.get("hardProperty")
+            "hard_failure": ComplianceRuleV3CheckLimit.from_dict(obj.get("hardFailure")) if obj.get("hardFailure") is not None else None,
+            "soft_failure": ComplianceRuleV3CheckLimit.from_dict(obj.get("softFailure")) if obj.get("softFailure") is not None else None,
+            "hard_warning": ComplianceRuleV3CheckLimit.from_dict(obj.get("hardWarning")) if obj.get("hardWarning") is not None else None,
+            "soft_warning": ComplianceRuleV3CheckLimit.from_dict(obj.get("softWarning")) if obj.get("softWarning") is not None else None
         })
         return _obj
 

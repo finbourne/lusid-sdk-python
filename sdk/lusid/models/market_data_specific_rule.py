@@ -33,7 +33,7 @@ class MarketDataSpecificRule(BaseModel):
     key:  StrictStr = Field(...,alias="key", description="The market data key pattern which this is a rule for. A dot separated string (A.B.C.D.*)") 
     supplier:  StrictStr = Field(...,alias="supplier", description="The market data supplier (where the data comes from)") 
     data_scope:  StrictStr = Field(...,alias="dataScope", description="The scope in which the data should be found when using this rule.") 
-    quote_type:  StrictStr = Field(...,alias="quoteType", description="Available values: Price, Spread, Rate, LogNormalVol, NormalVol, ParSpread, IsdaSpread, Upfront, Index, Ratio, Delta, PoolFactor, InflationAssumption, DirtyPrice, PrincipalWriteOff, InterestDeferred, InterestShortfall, ConstituentWeightFactor, ForwardPrice, DiscountFactor, PrincipalDistributed, EffectiveYield, WeightedAverageCoupon, WeightedAverageMaturity, ConstantPrepaymentRate.") 
+    quote_type:  StrictStr = Field(...,alias="quoteType", description="Available values: Price, Spread, Rate, LogNormalVol, NormalVol, ParSpread, IsdaSpread, Upfront, Index, Ratio, Delta, PoolFactor, InflationAssumption, DirtyPrice, PrincipalWriteOff, InterestDeferred, InterestShortfall, ConstituentWeightFactor, ForwardPrice, DiscountFactor, PrincipalDistributed, EffectiveYield, WeightedAverageCoupon, WeightedAverageMaturity, ConstantPrepaymentRate, InterestPaid.") 
     field:  StrictStr = Field(...,alias="field", description="The conceptual qualification for the field, such as bid, mid, or ask.  The field must be one of a defined set for the given supplier, in the same way as it  is for the Quotes.QuoteSeriesId\"") 
     quote_interval:  Optional[StrictStr] = Field(None,alias="quoteInterval", description="Shorthand for the time interval used to select market data. This must be a dot-separated string              nominating a start and end date, for example '5D.0D' to look back 5 days from today (0 days ago). The syntax              is <i>int</i><i>char</i>.<i>int</i><i>char</i>, where <i>char</i> is one of D(ay), W(eek), M(onth) or Y(ear).") 
     as_at: Optional[datetime] = Field(default=None, description="Deprecated field which no longer has any effect on market data resolution.", alias="asAt")
@@ -44,7 +44,8 @@ class MarketDataSpecificRule(BaseModel):
     fall_through_on_access_denied: Optional[StrictBool] = Field(default=None, description="When a user attempts to use a rule to access data to which they are not entitled,  the rule will fail to resolve any market data.  By default, such an access denied failure will stop any further attempts to resolve market data.  This is so that differently entitled users always receive the same market data from market data resolution,  if they have sufficient entitlements to retrieve the required data.  If set to true, then an access denied failure will not stop further market data resolution,  and resolution will continue with the next specified MarketDataKeyRule.  Optional, and defaults to false.", alias="fallThroughOnAccessDenied")
     spread_curves: Optional[List[SpreadCurveReference]] = Field(default=None, description="The stored spread curves to add to the rates curve this rule selects, in order. Valuation and risk are  then computed on the sum, for the instruments this rule applies to.  Optional. It is only valid on a rule whose key selects a rates curve, i.e. a key that starts with \"Rates.\".  If given it must name at least one spread curve. A single spread curve may be of any kind. More than one  can be added together only when each is a ZeroRate spread with Continuous compounding.", alias="spreadCurves")
     quote_metadata_filters: Optional[List[QuoteMetadataFilter]] = Field(default=None, description="Optional filters on quote metadata, at most 5. When given, the rule uses the latest quote in its quote interval only  if that quote passes every filter; otherwise the rule has found no quote and the next rule is tried.  A quote with no value for a filtered field does not pass. A field that is not declared in the Quote market data  field configuration fails the rule for every dependency it would serve, and the next rule is tried.  Only valid on a rule whose Key starts with \"Quote.\" and whose SourceSystem is \"Lusid\".  When the recipe sets Market.Options.DefaultScope, the default rule LUSID adds behind the recipe's rules carries  no filters, so it can serve a quote that a filtered rule on the same series rejected. Leave DefaultScope unset  in a recipe that must never use a quote that does not pass.", alias="quoteMetadataFilters")
-    __properties = ["key", "supplier", "dataScope", "quoteType", "field", "quoteInterval", "asAt", "priceSource", "mask", "dependencySourceFilter", "sourceSystem", "fallThroughOnAccessDenied", "spreadCurves", "quoteMetadataFilters"]
+    data_scope_property_key:  Optional[StrictStr] = Field(None,alias="dataScopePropertyKey", description="Optional. The key of a Portfolio-domain property (for example \"Portfolio/Model_Office/Client_Supplied_Prices_Scope\")  whose value on the portfolio holding the instrument is read as the data scope in place of DataScope. The value  is read as it stands at the valuation's effective date and as-at. When the portfolio has no value for the  property, or the holding has no portfolio, the rule reads DataScope as written. A value that is not a valid  scope name fails the portfolio's valuation rather than falling back to DataScope or to a later rule. Only the  data scope can come from a property: every other field of the rule is literal. The property definition does  not have to exist when the recipe is upserted.") 
+    __properties = ["key", "supplier", "dataScope", "quoteType", "field", "quoteInterval", "asAt", "priceSource", "mask", "dependencySourceFilter", "sourceSystem", "fallThroughOnAccessDenied", "spreadCurves", "quoteMetadataFilters", "dataScopePropertyKey"]
 
     @validator('quote_type')
     def quote_type_validate_enum(cls, value):
@@ -57,7 +58,7 @@ class MarketDataSpecificRule(BaseModel):
         # union. We detect that shape here (single allowable value) — no
         # manual class list, no hard-coded discriminator name.
 
-        _allowed = ['Price', 'Spread', 'Rate', 'LogNormalVol', 'NormalVol', 'ParSpread', 'IsdaSpread', 'Upfront', 'Index', 'Ratio', 'Delta', 'PoolFactor', 'InflationAssumption', 'DirtyPrice', 'PrincipalWriteOff', 'InterestDeferred', 'InterestShortfall', 'ConstituentWeightFactor', 'ForwardPrice', 'DiscountFactor', 'PrincipalDistributed', 'EffectiveYield', 'WeightedAverageCoupon', 'WeightedAverageMaturity', 'ConstantPrepaymentRate']
+        _allowed = ['Price', 'Spread', 'Rate', 'LogNormalVol', 'NormalVol', 'ParSpread', 'IsdaSpread', 'Upfront', 'Index', 'Ratio', 'Delta', 'PoolFactor', 'InflationAssumption', 'DirtyPrice', 'PrincipalWriteOff', 'InterestDeferred', 'InterestShortfall', 'ConstituentWeightFactor', 'ForwardPrice', 'DiscountFactor', 'PrincipalDistributed', 'EffectiveYield', 'WeightedAverageCoupon', 'WeightedAverageMaturity', 'ConstantPrepaymentRate', 'InterestPaid']
         if len(_allowed) != 1:
             return value
         if value not in _allowed:
@@ -148,6 +149,11 @@ class MarketDataSpecificRule(BaseModel):
         if self.quote_metadata_filters is None and "quote_metadata_filters" in self.__fields_set__:
             _dict['quoteMetadataFilters'] = None
 
+        # set to None if data_scope_property_key (nullable) is None
+        # and __fields_set__ contains the field
+        if self.data_scope_property_key is None and "data_scope_property_key" in self.__fields_set__:
+            _dict['dataScopePropertyKey'] = None
+
         return _dict
 
     @classmethod
@@ -173,7 +179,8 @@ class MarketDataSpecificRule(BaseModel):
             "source_system": obj.get("sourceSystem"),
             "fall_through_on_access_denied": obj.get("fallThroughOnAccessDenied"),
             "spread_curves": [SpreadCurveReference.from_dict(_item) for _item in obj.get("spreadCurves")] if obj.get("spreadCurves") is not None else None,
-            "quote_metadata_filters": [QuoteMetadataFilter.from_dict(_item) for _item in obj.get("quoteMetadataFilters")] if obj.get("quoteMetadataFilters") is not None else None
+            "quote_metadata_filters": [QuoteMetadataFilter.from_dict(_item) for _item in obj.get("quoteMetadataFilters")] if obj.get("quoteMetadataFilters") is not None else None,
+            "data_scope_property_key": obj.get("dataScopePropertyKey")
         })
         return _obj
 

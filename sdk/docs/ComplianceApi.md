@@ -18,6 +18,7 @@ Method | HTTP request | Description
 [**get_compliance_rule_result**](ComplianceApi.md#get_compliance_rule_result) | **GET** /api/compliance/runs/summary/{runScope}/{runCode}/{ruleScope}/{ruleCode} | [EARLY ACCESS] GetComplianceRuleResult: Get detailed results for a specific rule within a compliance run.
 [**get_compliance_rule_v3**](ComplianceApi.md#get_compliance_rule_v3) | **GET** /api/compliance/v3/rules/{scope}/{code} | [EXPERIMENTAL] GetComplianceRuleV3: [EXPERIMENTAL] Get a V3 compliance rule.
 [**get_compliance_run_v3**](ComplianceApi.md#get_compliance_run_v3) | **GET** /api/compliance/v3/runs/{scope}/{code} | [EXPERIMENTAL] GetComplianceRunV3: [EXPERIMENTAL] Get a saved V3 compliance run.
+[**get_compliance_run_v3_rule_breakdown**](ComplianceApi.md#get_compliance_run_v3_rule_breakdown) | **GET** /api/compliance/v3/runs/{runScope}/{runCode}/portfolioresults/{portfolioScope}/{portfolioCode}/rules/{ruleScope}/{ruleCode}/breakdown | [EXPERIMENTAL] GetComplianceRunV3RuleBreakdown: [EXPERIMENTAL] Get the breakdown of a V3 compliance rule for a portfolio in a run.
 [**get_compliance_template**](ComplianceApi.md#get_compliance_template) | **GET** /api/compliance/templates/{scope}/{code} | [EARLY ACCESS] GetComplianceTemplate: Get the requested compliance template.
 [**get_compliance_v3_portfolio_assignment**](ComplianceApi.md#get_compliance_v3_portfolio_assignment) | **GET** /api/compliance/v3/portfolioassignments/{portfolioScope}/{portfolioCode} | [EXPERIMENTAL] GetComplianceV3PortfolioAssignment: [EXPERIMENTAL] Get the V3 compliance rules attached to a portfolio.
 [**get_decorated_compliance_run_summary**](ComplianceApi.md#get_decorated_compliance_run_summary) | **GET** /api/compliance/runs/summary/{scope}/{code}/$decorate | [EARLY ACCESS] GetDecoratedComplianceRunSummary: Get decorated summary results for a specific compliance run.
@@ -1389,6 +1390,112 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | The saved V3 compliance run. |  -  |
+**400** | The details of the input related failure |  -  |
+**0** | Error response |  -  |
+
+[Back to top](#) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to README](../README.md)
+
+# **get_compliance_run_v3_rule_breakdown**
+> ComplianceRunV3RuleBreakdown get_compliance_run_v3_rule_breakdown(run_scope, run_code, portfolio_scope, portfolio_code, rule_scope, rule_code, group_key=group_key, include_excluded=include_excluded)
+
+[EXPERIMENTAL] GetComplianceRunV3RuleBreakdown: [EXPERIMENTAL] Get the breakdown of a V3 compliance rule for a portfolio in a run.
+
+Use this endpoint to see what one rule did for one portfolio in a run: each group with its value, its limits and  the items in it, what each item contributed, and each item the rule left out and why. Every group and item has a  plain-English sentence explaining it. Supply groupKey to see one group only, and includeExcluded=false to leave  out the excluded items. A run saved before breakdowns were recorded, or a portfolio that errored, has no  breakdown. The caller must be entitled to read the portfolio, its result, the rule and the properties the rule read.
+
+### Example
+
+```python
+from lusid.exceptions import ApiException
+from lusid.extensions.configuration_options import ConfigurationOptions
+from lusid.models import *
+from pprint import pprint
+from lusid import (
+    SyncApiClientFactory,
+    ComplianceApi
+)
+
+def main():
+
+    with open("secrets.json", "w") as file:
+        file.write('''
+    {
+        "api":
+        {
+            "tokenUrl":"<your-token-url>",
+            "lusidUrl":"https://<your-domain>.lusid.com/api",
+            "username":"<your-username>",
+            "password":"<your-password>",
+            "clientId":"<your-client-id>",
+            "clientSecret":"<your-client-secret>"
+        }
+    }''')
+
+    # Use the lusid SyncApiClientFactory to build Api instances with a configured api client
+    # By default this will read config from environment variables
+    # Then from a secrets.json file found in the current working directory
+
+    # uncomment the below to use configuration overrides
+    # opts = ConfigurationOptions();
+    # opts.total_timeout_ms = 30_000
+
+    # uncomment the below to use an api client factory with overrides
+    # api_client_factory = SyncApiClientFactory(opts=opts)
+
+    api_client_factory = SyncApiClientFactory()
+
+    # Enter a context with an instance of the SyncApiClientFactory to ensure the connection pool is closed after use
+    
+    # Create an instance of the API class
+    api_instance = api_client_factory.build(ComplianceApi)
+    run_scope = 'run_scope_example' # str | The run's scope.
+    run_code = 'run_code_example' # str | The run's code.
+    portfolio_scope = 'portfolio_scope_example' # str | The portfolio's scope.
+    portfolio_code = 'portfolio_code_example' # str | The portfolio's code.
+    rule_scope = 'rule_scope_example' # str | The rule's scope.
+    rule_code = 'rule_code_example' # str | The rule's code.
+    group_key = 'group_key_example' # str | Optional. Only this group, as the portfolio result's groupKey names it. Excluded items are then left out. (optional)
+    include_excluded = True # bool | Optional. Whether to include the items the rule left out. Default: true. (optional)
+
+    try:
+        # uncomment the below to set overrides at the request level
+        # api_response =  api_instance.get_compliance_run_v3_rule_breakdown(run_scope, run_code, portfolio_scope, portfolio_code, rule_scope, rule_code, group_key=group_key, include_excluded=include_excluded, opts=opts)
+
+        # [EXPERIMENTAL] GetComplianceRunV3RuleBreakdown: [EXPERIMENTAL] Get the breakdown of a V3 compliance rule for a portfolio in a run.
+        api_response = api_instance.get_compliance_run_v3_rule_breakdown(run_scope, run_code, portfolio_scope, portfolio_code, rule_scope, rule_code, group_key=group_key, include_excluded=include_excluded)
+        pprint(api_response)
+
+    except ApiException as e:
+        print("Exception when calling ComplianceApi->get_compliance_run_v3_rule_breakdown: %s\n" % e)
+
+main()
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **run_scope** | **str**| The run&#39;s scope. | 
+ **run_code** | **str**| The run&#39;s code. | 
+ **portfolio_scope** | **str**| The portfolio&#39;s scope. | 
+ **portfolio_code** | **str**| The portfolio&#39;s code. | 
+ **rule_scope** | **str**| The rule&#39;s scope. | 
+ **rule_code** | **str**| The rule&#39;s code. | 
+ **group_key** | **str**| Optional. Only this group, as the portfolio result&#39;s groupKey names it. Excluded items are then left out. | [optional] 
+ **include_excluded** | **bool**| Optional. Whether to include the items the rule left out. Default: true. | [optional] 
+
+### Return type
+
+[**ComplianceRunV3RuleBreakdown**](ComplianceRunV3RuleBreakdown.md)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: text/plain, application/json, text/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | The breakdown of the rule for the portfolio in the run. |  -  |
 **400** | The details of the input related failure |  -  |
 **0** | Error response |  -  |
 

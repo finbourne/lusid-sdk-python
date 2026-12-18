@@ -34,7 +34,7 @@ class RecResultException(BaseModel):
     as_at_closed: Optional[datetime] = Field(default=None, description="The asAt of the transaction that closed the exception. Non-null only when status is Closed.", alias="asAtClosed")
     as_at_closure_invalidated: Optional[datetime] = Field(default=None, description="First-failure bookmark: the asAt at which a judgement closure's validity condition first failed against the latest run's data. The closure stays until a reviewer clears the decision, which dissolves the group. The run sets the review status to Required. You cannot affirm the decision while the condition fails.", alias="asAtClosureInvalidated")
     instance_next_absent: Optional[RecInstanceNextAbsent] = Field(default=None, alias="instanceNextAbsent")
-    streak_closed: StrictBool = Field(description="True while this result closes at least one earlier member of its streak as ClosedBySuccessor.", alias="streakClosed")
+    streak_closed: StrictBool = Field(description="True while this result closes at least one earlier member of its streak as ClosedBySuccessor. Filterable and sortable.", alias="streakClosed")
     closed_by: Optional[RecAgedResult] = Field(default=None, alias="closedBy")
     __properties = ["status", "closureType", "asAtClosed", "asAtClosureInvalidated", "instanceNextAbsent", "streakClosed", "closedBy"]
 

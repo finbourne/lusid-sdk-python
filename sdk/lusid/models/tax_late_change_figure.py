@@ -23,13 +23,16 @@ from typing_extensions import Annotated
 from pydantic.v1 import BaseModel, StrictStr, StrictInt, StrictBool, StrictFloat, StrictBytes, Field, validator, ValidationError, conlist, constr
 from datetime import datetime
 
-class ComplianceRuleV3DecimalBound(BaseModel):
+class TaxLateChangeFigure(BaseModel):
     """
-    A check bound value paired with whether a value landing exactly on it satisfies the check.  # noqa: E501
+    TaxLateChangeFigure
     """
-    value: Union[StrictFloat, StrictInt]
-    inclusive: StrictBool
-    __properties = ["value", "inclusive"]
+    name:  StrictStr = Field(...,alias="name", description="The name of the figure. Available values: LineA, LineD, LineLR, LedgerCapitalGainLoss.") 
+    description:  StrictStr = Field(...,alias="description", description="A description of the figure.") 
+    before: Union[StrictFloat, StrictInt] = Field(description="The figure as the return was finalised.")
+    after: Union[StrictFloat, StrictInt] = Field(description="The figure as it stands at asAt.")
+    change: Union[StrictFloat, StrictInt] = Field(description="The figure as it stands less the figure as finalised.")
+    __properties = ["name", "description", "before", "after", "change"]
 
     class Config:
         """Pydantic configuration"""
@@ -53,8 +56,8 @@ class ComplianceRuleV3DecimalBound(BaseModel):
         return json.dumps(self.to_dict())
 
     @classmethod
-    def from_json(cls, json_str: str) -> ComplianceRuleV3DecimalBound:
-        """Create an instance of ComplianceRuleV3DecimalBound from a JSON string"""
+    def from_json(cls, json_str: str) -> TaxLateChangeFigure:
+        """Create an instance of TaxLateChangeFigure from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
     def to_dict(self):
@@ -66,18 +69,21 @@ class ComplianceRuleV3DecimalBound(BaseModel):
         return _dict
 
     @classmethod
-    def from_dict(cls, obj: dict) -> ComplianceRuleV3DecimalBound:
-        """Create an instance of ComplianceRuleV3DecimalBound from a dict"""
+    def from_dict(cls, obj: dict) -> TaxLateChangeFigure:
+        """Create an instance of TaxLateChangeFigure from a dict"""
         if obj is None:
             return None
 
         if not isinstance(obj, dict):
-            return ComplianceRuleV3DecimalBound.parse_obj(obj)
+            return TaxLateChangeFigure.parse_obj(obj)
 
-        _obj = ComplianceRuleV3DecimalBound.parse_obj({
-            "value": obj.get("value"),
-            "inclusive": obj.get("inclusive")
+        _obj = TaxLateChangeFigure.parse_obj({
+            "name": obj.get("name"),
+            "description": obj.get("description"),
+            "before": obj.get("before"),
+            "after": obj.get("after"),
+            "change": obj.get("change")
         })
         return _obj
 
-ComplianceRuleV3DecimalBound.update_forward_refs()
+TaxLateChangeFigure.update_forward_refs()

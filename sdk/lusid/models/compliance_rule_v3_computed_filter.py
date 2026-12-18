@@ -22,7 +22,7 @@ from typing import List, Dict, Optional, Any, Union, TYPE_CHECKING
 from typing_extensions import Annotated
 from pydantic.v1 import BaseModel, StrictStr, StrictInt, StrictBool, StrictFloat, StrictBytes, Field, validator, ValidationError, conlist, constr
 from datetime import datetime
-from lusid.models.compliance_rule_v3_check import ComplianceRuleV3Check
+from lusid.models.compliance_rule_v3_computed_filter_check import ComplianceRuleV3ComputedFilterCheck
 from lusid.models.compliance_rule_v3_measure import ComplianceRuleV3Measure
 
 class ComplianceRuleV3ComputedFilter(BaseModel):
@@ -31,7 +31,7 @@ class ComplianceRuleV3ComputedFilter(BaseModel):
     """
     group_by: Optional[List[StrictStr]] = Field(default=None, alias="groupBy")
     measure: ComplianceRuleV3Measure
-    check: ComplianceRuleV3Check
+    check: ComplianceRuleV3ComputedFilterCheck
     select_outside_bounds: Optional[StrictBool] = Field(default=None, alias="selectOutsideBounds")
     __properties = ["groupBy", "measure", "check", "selectOutsideBounds"]
 
@@ -92,7 +92,7 @@ class ComplianceRuleV3ComputedFilter(BaseModel):
         _obj = ComplianceRuleV3ComputedFilter.parse_obj({
             "group_by": obj.get("groupBy"),
             "measure": ComplianceRuleV3Measure.from_dict(obj.get("measure")) if obj.get("measure") is not None else None,
-            "check": ComplianceRuleV3Check.from_dict(obj.get("check")) if obj.get("check") is not None else None,
+            "check": ComplianceRuleV3ComputedFilterCheck.from_dict(obj.get("check")) if obj.get("check") is not None else None,
             "select_outside_bounds": obj.get("selectOutsideBounds")
         })
         return _obj

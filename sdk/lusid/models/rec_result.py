@@ -66,7 +66,7 @@ class RecResult(BaseModel):
     aggregate_rules: List[AggregateRuleValues] = Field(description="The aggregate matching rules and their measured values.", alias="aggregateRules")
     supplemental_attributes: List[SupplementalAttributeValues] = Field(description="Additional attribute values carried on the result for context. Do not contribute to matching or the result id.", alias="supplementalAttributes")
     items: RecResultItemDetails
-    linked_results: List[RecLinkedResult] = Field(description="Results of other rec types in the same rec instance run whose items share an identifier with this result's items. Only exceptions link, and only to exceptions; symmetric. Set by the linking pass once every rec type of the run has completed, so empty until then.", alias="linkedResults")
+    linked_results: List[RecLinkedResult] = Field(description="Results of other rec types whose items share an identifier with this result's items, established by the linking pass of the instance named in linkedInInstance over that instance's own results and the open exceptions it had adopted from earlier instances. Only exceptions link, and only to exceptions; symmetric. The same pair may appear once per instance that linked it. Set at the end of each run, so empty until then.", alias="linkedResults")
     comments: List[RecUserComment] = Field(description="User-authored comments attached to the result. Carried forward across runs.")
     streak: Optional[RecResultStreak] = None
     properties: Optional[Dict[str, PerpetualProperty]] = Field(default=None, description="Properties in the RecResult domain. Filterable and sortable. Always includes the properties the matching ruleset populates, with a null value where the result holds none yet.")

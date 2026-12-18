@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **allocated** | [**OrderGraphPlacementAllocationSynopsis**](OrderGraphPlacementAllocationSynopsis.md) |  | 
 **derived_state** | **str** | A simple description of the overall state of a placement. | 
 **calculated_average_price** | **float** | Average price realised on executions for a given placement | [optional] 
+**derived_state_explanations** | **List[str]** | Why the placement&#39;s derived state is Inconsistent. Null when it is not. | [optional] 
 ## Example
 
 ```python
@@ -28,7 +29,8 @@ executed: OrderGraphPlacementExecutionSynopsis
 allocated: OrderGraphPlacementAllocationSynopsis
 derived_state: StrictStr = "example_derived_state"
 calculated_average_price: Optional[Union[StrictFloat, StrictInt]] = # Replace with your value
-order_graph_placement_instance = OrderGraphPlacement(placement=placement, block_id=block_id, ordered=ordered, placed=placed, executed=executed, allocated=allocated, derived_state=derived_state, calculated_average_price=calculated_average_price)
+derived_state_explanations: Optional[List[StrictStr]] = # Replace with your value
+order_graph_placement_instance = OrderGraphPlacement(placement=placement, block_id=block_id, ordered=ordered, placed=placed, executed=executed, allocated=allocated, derived_state=derived_state, calculated_average_price=calculated_average_price, derived_state_explanations=derived_state_explanations)
 
 ```
 

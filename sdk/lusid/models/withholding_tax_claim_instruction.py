@@ -22,6 +22,8 @@ from typing import List, Dict, Optional, Any, Union, TYPE_CHECKING
 from typing_extensions import Annotated
 from pydantic.v1 import BaseModel, StrictStr, StrictInt, StrictBool, StrictFloat, StrictBytes, Field, validator, ValidationError, conlist, constr
 from datetime import datetime
+from lusid.models.resource_id import ResourceId
+from lusid.models.withholding_tax_claim_instruction_part import WithholdingTaxClaimInstructionPart
 
 class WithholdingTaxClaimInstruction(BaseModel):
     """
@@ -36,7 +38,11 @@ class WithholdingTaxClaimInstruction(BaseModel):
     reason_code:  Optional[StrictStr] = Field(None,alias="reasonCode", description="The reason code of a write-off or of a confirmation of held cash. Null for a receipt.") 
     paid_currency:  Optional[StrictStr] = Field(None,alias="paidCurrency", description="The currency of the cash paid, for a receipt in another currency than the claim currency. Null otherwise.") 
     paid_amount: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The cash paid, in the paid currency, for a receipt in another currency than the claim currency. Null otherwise.", alias="paidAmount")
-    __properties = ["instructionId", "kind", "amount", "date", "status", "problemCode", "reasonCode", "paidCurrency", "paidAmount"]
+    custodian_account_id: Optional[ResourceId] = Field(default=None, alias="custodianAccountId")
+    applied_amount: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The amount of the instruction that LUSID applied to the claim, in the claim currency, with the sign of the claim amount. A receipt applies in full: what the claim cannot take of it is held, and is also in the held amount. A write-off applies no more than the claim owed, and a confirmation of held cash no more than the claim held. An instruction that names more than one claim shows on each claim the amount that LUSID applied to that claim. Zero when the instruction is not Applied. Null when LUSID has no record of the amount, or shared a receipt between a claim owed to the portfolio and a claim that it owes.", alias="appliedAmount")
+    held_amount: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The part of the applied amount that the claim holds beyond its amount, in the claim currency: the part of a receipt for more than the claim owed. The applied amount less the held amount is what a receipt settled of the claim. A confirmation of held cash takes cash that is already in the held amount of a receipt, and does not lower it. Zero when the claim holds none of it. Null when LUSID has no record of the amount, or shared a receipt between a claim owed to the portfolio and a claim that it owes.", alias="heldAmount")
+    parts: List[WithholdingTaxClaimInstructionPart] = Field(description="The applied and the held amount of the instruction on each part of the claim. A part on which the instruction has neither amount has no entry. Empty when the applied amount and the held amount are zero or null.")
+    __properties = ["instructionId", "kind", "amount", "date", "status", "problemCode", "reasonCode", "paidCurrency", "paidAmount", "custodianAccountId", "appliedAmount", "heldAmount", "parts"]
 
     class Config:
         """Pydantic configuration"""
@@ -70,6 +76,16 @@ class WithholdingTaxClaimInstruction(BaseModel):
                           exclude={
                           },
                           exclude_none=True)
+        # override the default output from pydantic by calling `to_dict()` of custodian_account_id
+        if self.custodian_account_id:
+            _dict['custodianAccountId'] = self.custodian_account_id.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of each item in parts (list)
+        _items = []
+        if self.parts:
+            for _item in self.parts:
+                if _item:
+                    _items.append(_item.to_dict())
+            _dict['parts'] = _items
         # set to None if amount (nullable) is None
         # and __fields_set__ contains the field
         if self.amount is None and "amount" in self.__fields_set__:
@@ -95,6 +111,16 @@ class WithholdingTaxClaimInstruction(BaseModel):
         if self.paid_amount is None and "paid_amount" in self.__fields_set__:
             _dict['paidAmount'] = None
 
+        # set to None if applied_amount (nullable) is None
+        # and __fields_set__ contains the field
+        if self.applied_amount is None and "applied_amount" in self.__fields_set__:
+            _dict['appliedAmount'] = None
+
+        # set to None if held_amount (nullable) is None
+        # and __fields_set__ contains the field
+        if self.held_amount is None and "held_amount" in self.__fields_set__:
+            _dict['heldAmount'] = None
+
         return _dict
 
     @classmethod
@@ -115,7 +141,11 @@ class WithholdingTaxClaimInstruction(BaseModel):
             "problem_code": obj.get("problemCode"),
             "reason_code": obj.get("reasonCode"),
             "paid_currency": obj.get("paidCurrency"),
-            "paid_amount": obj.get("paidAmount")
+            "paid_amount": obj.get("paidAmount"),
+            "custodian_account_id": ResourceId.from_dict(obj.get("custodianAccountId")) if obj.get("custodianAccountId") is not None else None,
+            "applied_amount": obj.get("appliedAmount"),
+            "held_amount": obj.get("heldAmount"),
+            "parts": [WithholdingTaxClaimInstructionPart.from_dict(_item) for _item in obj.get("parts")] if obj.get("parts") is not None else None
         })
         return _obj
 

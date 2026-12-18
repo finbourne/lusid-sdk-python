@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **order_ids** | [**List[ResourceId]**](ResourceId.md) |  | [optional] 
 **missing_data** | [**List[ComplianceRunV3MissingDataItem]**](ComplianceRunV3MissingDataItem.md) |  | [optional] 
 **missing_data_count** | **int** |  | [optional] 
+**breached_limit_levels** | **List[str]** |  | [optional] 
 ## Example
 
 ```python
@@ -26,7 +27,8 @@ order_ids: Optional[List[ResourceId]] = # Replace with your value
 missing_data: Optional[List[ComplianceRunV3MissingDataItem]] = # Replace with your value
 missing_data_count: Optional[StrictInt] = # Replace with your value
 missing_data_count: Optional[StrictInt] = None
-compliance_run_v3_portfolio_group_result_instance = ComplianceRunV3PortfolioGroupResult(group_key=group_key, outcome=outcome, description=description, order_ids=order_ids, missing_data=missing_data, missing_data_count=missing_data_count)
+breached_limit_levels: Optional[List[StrictStr]] = # Replace with your value
+compliance_run_v3_portfolio_group_result_instance = ComplianceRunV3PortfolioGroupResult(group_key=group_key, outcome=outcome, description=description, order_ids=order_ids, missing_data=missing_data, missing_data_count=missing_data_count, breached_limit_levels=breached_limit_levels)
 
 ```
 

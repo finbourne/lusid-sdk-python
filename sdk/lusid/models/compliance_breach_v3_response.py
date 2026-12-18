@@ -37,6 +37,7 @@ class ComplianceBreachV3Response(BaseModel):
     portfolio_id: Optional[ResourceId] = Field(default=None, alias="portfolioId")
     group:  Optional[StrictStr] = Field(None,alias="group") 
     type:  Optional[StrictStr] = Field(None,alias="type", description="Available values: Warning, Failure.") 
+    breached_limit_levels: Optional[List[StrictStr]] = Field(default=None, alias="breachedLimitLevels")
     status:  Optional[StrictStr] = Field(None,alias="status", description="Available values: Open, Resolved, Closed.") 
     effective_at: Optional[datetime] = Field(default=None, alias="effectiveAt")
     as_at: Optional[datetime] = Field(default=None, alias="asAt")
@@ -49,7 +50,7 @@ class ComplianceBreachV3Response(BaseModel):
     properties: Optional[Dict[str, PerpetualProperty]] = None
     version: Optional[Version] = None
     links: Optional[List[Link]] = None
-    __properties = ["id", "ruleId", "portfolioId", "group", "type", "status", "effectiveAt", "asAt", "runs", "closedAt", "closeReason", "description", "workflowTaskDefinitionId", "workflowTaskId", "properties", "version", "links"]
+    __properties = ["id", "ruleId", "portfolioId", "group", "type", "breachedLimitLevels", "status", "effectiveAt", "asAt", "runs", "closedAt", "closeReason", "description", "workflowTaskDefinitionId", "workflowTaskId", "properties", "version", "links"]
 
     class Config:
         """Pydantic configuration"""
@@ -129,6 +130,11 @@ class ComplianceBreachV3Response(BaseModel):
         if self.type is None and "type" in self.__fields_set__:
             _dict['type'] = None
 
+        # set to None if breached_limit_levels (nullable) is None
+        # and __fields_set__ contains the field
+        if self.breached_limit_levels is None and "breached_limit_levels" in self.__fields_set__:
+            _dict['breachedLimitLevels'] = None
+
         # set to None if status (nullable) is None
         # and __fields_set__ contains the field
         if self.status is None and "status" in self.__fields_set__:
@@ -186,6 +192,7 @@ class ComplianceBreachV3Response(BaseModel):
             "portfolio_id": ResourceId.from_dict(obj.get("portfolioId")) if obj.get("portfolioId") is not None else None,
             "group": obj.get("group"),
             "type": obj.get("type"),
+            "breached_limit_levels": obj.get("breachedLimitLevels"),
             "status": obj.get("status"),
             "effective_at": obj.get("effectiveAt"),
             "as_at": obj.get("asAt"),

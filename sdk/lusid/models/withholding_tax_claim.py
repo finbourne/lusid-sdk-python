@@ -26,6 +26,7 @@ from lusid.models.resource_id import ResourceId
 from lusid.models.withholding_tax_claim_future_booking import WithholdingTaxClaimFutureBooking
 from lusid.models.withholding_tax_claim_instruction import WithholdingTaxClaimInstruction
 from lusid.models.withholding_tax_claim_part import WithholdingTaxClaimPart
+from lusid.models.withholding_tax_claim_year_end import WithholdingTaxClaimYearEnd
 
 class WithholdingTaxClaim(BaseModel):
     """
@@ -54,11 +55,14 @@ class WithholdingTaxClaim(BaseModel):
     tax_market:  Optional[StrictStr] = Field(None,alias="taxMarket", description="The tax market of the claim: the country of the instrument that paid the dividend, as the withholding tax calculation read it. Null when it read none, or when it read different ones for the dividends of the claim.") 
     deadline: Optional[datetime] = Field(default=None, description="The last day on which the claim is in time, at midnight UTC: the claim is in time for the whole of that UTC day. It comes from the claim deadline dataset of the withholding tax configuration of the portfolio, or of its fund when the portfolio has no withholding tax parameters of its own. Null when that configuration names no claim deadline dataset, or when no deadline applies to the claim.")
     no_deadline_reason:  Optional[StrictStr] = Field(None,alias="noDeadlineReason", description="Why a claim that still owes money has no deadline although its portfolio has a claim deadline dataset: NoDeadlineRow when no claim deadline was in force on the pay date for the tax market of the claim, NoTaxMarket when the claim has no tax market, or TaxMarketsDiffer when its dividends read different tax markets. The parts of a claim owe money together. Null for any other claim. Available values: NoDeadlineRow, NoTaxMarket, TaxMarketsDiffer.") 
-    flags: Optional[List[StrictStr]] = Field(default=None, description="The reasons to look at the claim at the effective datetime of the list, in a fixed order: Expired when the claim still owes money after its deadline, NoDeadline when the claim still owes money and no claim deadline applies to it, CashHeld when a part of the claim holds cash beyond its amount, also when another part still owes money, Overreceived when a correction caused held cash, and CorrectedUp when a correction raised the claim after a write-off. A flag is for the whole claim, also when only one part raises it. Empty when the claim has none. Available values: Expired, NoDeadline, CashHeld, Overreceived, CorrectedUp.")
+    flags: Optional[List[StrictStr]] = Field(default=None, description="The reasons to look at the claim at the effective datetime of the list, in a fixed order: Expired when the claim still owes money after its deadline, NoDeadline when the claim still owes money and no claim deadline applies to it, CashHeld when a part of the claim holds cash beyond its amount, also when another part still owes money, Overreceived when a correction caused held cash, and CorrectedUp when a correction raised the claim after a write-off or a receipt. A flag is for the whole claim, also when only one part raises it. Empty when the claim has none. Available values: Expired, NoDeadline, CashHeld, Overreceived, CorrectedUp.")
     parts: List[WithholdingTaxClaimPart] = Field(description="The parts of the claim: one for each dividend of the claim and each sub-holding key that the dividend booked a reclaim leg under. A claim has at least one part.")
     future_bookings: List[WithholdingTaxClaimFutureBooking] = Field(description="The receipts, write-offs and confirmations of held cash that are booked on the claim for a datetime after the effective datetime of the list, in date order. The list shows what is booked: the amounts and the status of the claim do not count them, and a booking is not shared over the parts. A booking that names an event shows on each claim of the event that it can settle, with its whole amount, so one booking can show on more than one claim. Empty when the claim has none.", alias="futureBookings")
-    instructions: List[WithholdingTaxClaimInstruction] = Field(description="The receipts, write-offs and confirmations of held cash that name the claim, dated up to the effective datetime of the list, in date order. Each one shows what LUSID did with it. Empty when the claim has none.")
-    __properties = ["claimId", "portfolioId", "fundId", "lusidInstrumentId", "custodianAccountId", "currency", "claimAmount", "baseCurrency", "baseAmountAtCreation", "baseOutstandingAtCreation", "tradeDate", "payDate", "status", "received", "writtenOff", "outstanding", "ageInDays", "instructionIds", "held", "windfall", "taxMarket", "deadline", "noDeadlineReason", "flags", "parts", "futureBookings", "instructions"]
+    instructions: List[WithholdingTaxClaimInstruction] = Field(description="The receipts, write-offs and confirmations of held cash that LUSID applied to the claim, and those that name the claim and that LUSID applied to no claim, dated up to the effective datetime of the list, in date order. Each one shows what LUSID did with it. Empty when the claim has none.")
+    corrected_up_by: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The amount by which a correction raised the claim after a write-off or a receipt that covers all its parts, in the claim currency: the claim amount now, less the claim amount that LUSID recorded on that booking. The booking with the latest settlement date decides, so a later booking that records the corrected claim clears it. It shows while the claim owes money and owes no more than that rise. For a claim of one part it is the amount of the part. It has no value when no such booking shows a rise.", alias="correctedUpBy")
+    overreceived_by: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The part of the held cash of the claim that a correction caused, in the claim currency, with the sign of the claim amount: the amount by which the claim is now below the claim amount that LUSID recorded on a receipt that covers all its parts, up to the held cash. For a claim of one part it is the amount of the part. It has no value when no correction caused held cash.", alias="overreceivedBy")
+    year_end: Optional[WithholdingTaxClaimYearEnd] = Field(default=None, alias="yearEnd")
+    __properties = ["claimId", "portfolioId", "fundId", "lusidInstrumentId", "custodianAccountId", "currency", "claimAmount", "baseCurrency", "baseAmountAtCreation", "baseOutstandingAtCreation", "tradeDate", "payDate", "status", "received", "writtenOff", "outstanding", "ageInDays", "instructionIds", "held", "windfall", "taxMarket", "deadline", "noDeadlineReason", "flags", "parts", "futureBookings", "instructions", "correctedUpBy", "overreceivedBy", "yearEnd"]
 
     class Config:
         """Pydantic configuration"""
@@ -122,6 +126,9 @@ class WithholdingTaxClaim(BaseModel):
                 if _item:
                     _items.append(_item.to_dict())
             _dict['instructions'] = _items
+        # override the default output from pydantic by calling `to_dict()` of year_end
+        if self.year_end:
+            _dict['yearEnd'] = self.year_end.to_dict()
         # set to None if base_amount_at_creation (nullable) is None
         # and __fields_set__ contains the field
         if self.base_amount_at_creation is None and "base_amount_at_creation" in self.__fields_set__:
@@ -151,6 +158,16 @@ class WithholdingTaxClaim(BaseModel):
         # and __fields_set__ contains the field
         if self.flags is None and "flags" in self.__fields_set__:
             _dict['flags'] = None
+
+        # set to None if corrected_up_by (nullable) is None
+        # and __fields_set__ contains the field
+        if self.corrected_up_by is None and "corrected_up_by" in self.__fields_set__:
+            _dict['correctedUpBy'] = None
+
+        # set to None if overreceived_by (nullable) is None
+        # and __fields_set__ contains the field
+        if self.overreceived_by is None and "overreceived_by" in self.__fields_set__:
+            _dict['overreceivedBy'] = None
 
         return _dict
 
@@ -190,7 +207,10 @@ class WithholdingTaxClaim(BaseModel):
             "flags": obj.get("flags"),
             "parts": [WithholdingTaxClaimPart.from_dict(_item) for _item in obj.get("parts")] if obj.get("parts") is not None else None,
             "future_bookings": [WithholdingTaxClaimFutureBooking.from_dict(_item) for _item in obj.get("futureBookings")] if obj.get("futureBookings") is not None else None,
-            "instructions": [WithholdingTaxClaimInstruction.from_dict(_item) for _item in obj.get("instructions")] if obj.get("instructions") is not None else None
+            "instructions": [WithholdingTaxClaimInstruction.from_dict(_item) for _item in obj.get("instructions")] if obj.get("instructions") is not None else None,
+            "corrected_up_by": obj.get("correctedUpBy"),
+            "overreceived_by": obj.get("overreceivedBy"),
+            "year_end": WithholdingTaxClaimYearEnd.from_dict(obj.get("yearEnd")) if obj.get("yearEnd") is not None else None
         })
         return _obj
 

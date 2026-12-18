@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **type** | **str** | The type of the transaction, for example &#39;Buy&#39; or &#39;Sell&#39;. The transaction type must have been pre-configured using the System Configuration API. If not, this operation will succeed but you are not able to calculate holdings for the portfolio that include this transaction. | 
 **instrument_identifiers** | **Dict[str, Optional[str]]** | A set of instrument identifiers that can resolve the transaction to a unique instrument. | 
 **transaction_date** | **str** | The date of the transaction. | 
-**settlement_date** | **str** | The settlement date of the transaction. | 
+**settlement_date** | **str** | The settlement date of the transaction. Required, except on PreviewTransaction, which calculates a missing settlement date from the instrument&#39;s settlement cycle when the transaction type has a Txn:SettlementDate calculation. | [optional] 
 **units** | **float** | The number of units of the transacted instrument. | 
 **transaction_price** | [**TransactionPrice**](TransactionPrice.md) |  | [optional] 
 **total_consideration** | [**CurrencyAndAmount**](CurrencyAndAmount.md) |  | 
@@ -36,7 +36,7 @@ transaction_id: StrictStr = "example_transaction_id"
 type: StrictStr = "example_type"
 instrument_identifiers: Dict[str, Optional[StrictStr]] = # Replace with your value
 transaction_date: StrictStr = "example_transaction_date"
-settlement_date: StrictStr = "example_settlement_date"
+settlement_date: Optional[StrictStr] = "example_settlement_date"
 units: Union[StrictFloat, StrictInt] = # Replace with your value
 transaction_price: Optional[TransactionPrice] = # Replace with your value
 total_consideration: CurrencyAndAmount = # Replace with your value

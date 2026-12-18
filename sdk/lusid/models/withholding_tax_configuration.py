@@ -41,8 +41,9 @@ class WithholdingTaxConfiguration(BaseModel):
     claim_deadline_dataset: Optional[ResourceId] = Field(default=None, alias="claimDeadlineDataset")
     default_review_team:  Optional[StrictStr] = Field(None,alias="defaultReviewTeam", description="The team that owns a new withholding tax reclaim review. Optional. A team is a label of at most 64 characters. It starts with a letter or a digit, and after that it has only letters, digits, single spaces and the characters & . _ - ( ). A letter or a digit can carry combining marks, such as an accent written as a separate mark. A name cannot end with a space, and characters above U+FFFF are not accepted.") 
     other_review_teams: Optional[List[StrictStr]] = Field(default=None, description="The other teams that a withholding tax reclaim review can be assigned to. Optional, and at most 50. Each name keeps the rules of the default review team's name. They need a default review team, and no team may appear twice across the two, whatever the case of its letters or the form of its accents.", alias="otherReviewTeams")
+    de_minimis_cut_off_dataset: Optional[ResourceId] = Field(default=None, alias="deMinimisCutOffDataset")
     links: Optional[List[Link]] = None
-    __properties = ["href", "id", "anomalyDataset", "mainDataset", "sourcePriority", "valueSources", "version", "claimDeadlineDataset", "defaultReviewTeam", "otherReviewTeams", "links"]
+    __properties = ["href", "id", "anomalyDataset", "mainDataset", "sourcePriority", "valueSources", "version", "claimDeadlineDataset", "defaultReviewTeam", "otherReviewTeams", "deMinimisCutOffDataset", "links"]
 
     class Config:
         """Pydantic configuration"""
@@ -98,6 +99,9 @@ class WithholdingTaxConfiguration(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of claim_deadline_dataset
         if self.claim_deadline_dataset:
             _dict['claimDeadlineDataset'] = self.claim_deadline_dataset.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of de_minimis_cut_off_dataset
+        if self.de_minimis_cut_off_dataset:
+            _dict['deMinimisCutOffDataset'] = self.de_minimis_cut_off_dataset.to_dict()
         # override the default output from pydantic by calling `to_dict()` of each item in links (list)
         _items = []
         if self.links:
@@ -157,6 +161,7 @@ class WithholdingTaxConfiguration(BaseModel):
             "claim_deadline_dataset": ResourceId.from_dict(obj.get("claimDeadlineDataset")) if obj.get("claimDeadlineDataset") is not None else None,
             "default_review_team": obj.get("defaultReviewTeam"),
             "other_review_teams": obj.get("otherReviewTeams"),
+            "de_minimis_cut_off_dataset": ResourceId.from_dict(obj.get("deMinimisCutOffDataset")) if obj.get("deMinimisCutOffDataset") is not None else None,
             "links": [Link.from_dict(_item) for _item in obj.get("links")] if obj.get("links") is not None else None
         })
         return _obj

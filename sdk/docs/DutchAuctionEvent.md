@@ -19,7 +19,7 @@ Name | Type | Description | Notes
 **record_date** | **datetime** | The record date of the event. Optional and not required by AMI-SeCo for DTCH  (the event is instruction-driven via QINS, not record-date-driven). | [optional] 
 **announcement_date** | **datetime** | Public announcement date of the auction. Optional. | [optional] 
 **target_quantity** | **float** | Total quantity of securities sought by the issuer or acquirer. Optional. | [optional] 
-**proration_rate** | **float** | Proportional adjustment applied to the security and cash legs on all paths.  Must be in (0, 1]. | 
+**proration_rate** | **float** | Proportional adjustment applied to the security and cash legs on all paths.  Must be in (0, 1]. Defaults to 1. | [optional] [default to 1]
 **new_instrument** | [**NewInstrument**](NewInstrument.md) |  | [optional] 
 **fractional_units_cash_price** | **float** | Cash-in-lieu price per fractional unit on the SECU and CASE paths.  Null indicates round-down disposition of fractional remainders.  Distinct from the CASE path&#39;s main cash settlement (which lives on CashAndSecurityOfferElection). | [optional] 
 **fractional_units_cash_currency** | **str** | Currency of the cash-in-lieu paid on fractional remainders on the SECU and CASE paths.  Required when FractionalUnitsCashPrice is non-null. | [optional] 
@@ -54,7 +54,7 @@ ex_date: Optional[datetime] = # Replace with your value
 record_date: Optional[datetime] = # Replace with your value
 announcement_date: Optional[datetime] = # Replace with your value
 target_quantity: Optional[Union[StrictFloat, StrictInt]] = # Replace with your value
-proration_rate: Union[StrictFloat, StrictInt] = # Replace with your value
+proration_rate: Optional[Union[StrictFloat, StrictInt]] = # Replace with your value
 new_instrument: Optional[NewInstrument] = # Replace with your value
 fractional_units_cash_price: Optional[Union[StrictFloat, StrictInt]] = # Replace with your value
 fractional_units_cash_currency: Optional[StrictStr] = "example_fractional_units_cash_currency"

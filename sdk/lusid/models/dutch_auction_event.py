@@ -51,7 +51,7 @@ class DutchAuctionEvent(InstrumentEvent):
     record_date: Optional[datetime] = Field(default=None, description="The record date of the event. Optional and not required by AMI-SeCo for DTCH  (the event is instruction-driven via QINS, not record-date-driven).", alias="recordDate")
     announcement_date: Optional[datetime] = Field(default=None, description="Public announcement date of the auction. Optional.", alias="announcementDate")
     target_quantity: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Total quantity of securities sought by the issuer or acquirer. Optional.", alias="targetQuantity")
-    proration_rate: Union[StrictFloat, StrictInt] = Field(description="Proportional adjustment applied to the security and cash legs on all paths.  Must be in (0, 1].", alias="prorationRate")
+    proration_rate: Optional[Union[StrictFloat, StrictInt]] = Field(default=1, description="Proportional adjustment applied to the security and cash legs on all paths.  Must be in (0, 1]. Defaults to 1.", alias="prorationRate")
     new_instrument: Optional[NewInstrument] = Field(default=None, alias="newInstrument")
     fractional_units_cash_price: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Cash-in-lieu price per fractional unit on the SECU and CASE paths.  Null indicates round-down disposition of fractional remainders.  Distinct from the CASE path's main cash settlement (which lives on CashAndSecurityOfferElection).", alias="fractionalUnitsCashPrice")
     fractional_units_cash_currency:  Optional[StrictStr] = Field(None,alias="fractionalUnitsCashCurrency", description="Currency of the cash-in-lieu paid on fractional remainders on the SECU and CASE paths.  Required when FractionalUnitsCashPrice is non-null.") 
@@ -301,7 +301,7 @@ class DutchAuctionEvent(InstrumentEvent):
             "record_date": obj.get("recordDate"),
             "announcement_date": obj.get("announcementDate"),
             "target_quantity": obj.get("targetQuantity"),
-            "proration_rate": obj.get("prorationRate"),
+            "proration_rate": obj.get("prorationRate") if obj.get("prorationRate") is not None else 1,
             "new_instrument": NewInstrument.from_dict(obj.get("newInstrument")) if obj.get("newInstrument") is not None else None,
             "fractional_units_cash_price": obj.get("fractionalUnitsCashPrice"),
             "fractional_units_cash_currency": obj.get("fractionalUnitsCashCurrency"),

@@ -1,11 +1,11 @@
 # AmortisationHorizon
 
-The redemption a bond's cost is amortised towards, chosen per tax lot by whether the lot is held at a premium  (cost per unit above par) or a discount. Each value is one of Maturity, NextCall, NextPut or YieldToWorst and  defaults to Maturity. NextCall strikes a lot to its next call where the call price is below the lot's carrying  value, else to maturity until that call passes, so a discount lot is never struck to a call at or above par.  NextPut strikes to the next put at its price. YieldToWorst strikes to whichever call or the maturity gives the  lowest yield from the lot's cost.
+The redemption a bond's cost is amortised towards, chosen per tax lot by whether the lot is held at a premium  (cost per unit above par) or a discount. Each value is one of Maturity, NextCall, NextPut, YieldToWorst, YieldToBest or WeightedAverageLife and  defaults to Maturity. NextCall strikes a lot to its next call where the call price is below the lot's carrying  value, else to maturity until that call passes, so a discount lot is never struck to a call at or above par.  NextPut strikes to the next put at its price. YieldToWorst strikes to whichever call or the maturity gives the  lowest yield from the lot's cost, and YieldToBest to whichever gives the highest. WeightedAverageLife strikes a  bond that repays its principal in instalments to the date that principal is repaid on average, at par.
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**premium** | **str** | Available values: Maturity, NextCall, NextPut, YieldToWorst. | [optional] 
-**discount** | **str** | Available values: Maturity, NextCall, NextPut, YieldToWorst. | [optional] 
+**premium** | **str** | Available values: Maturity, NextCall, NextPut, YieldToWorst, YieldToBest, WeightedAverageLife. | [optional] 
+**discount** | **str** | Available values: Maturity, NextCall, NextPut, YieldToWorst, YieldToBest, WeightedAverageLife. | [optional] 
 ## Example
 
 ```python
