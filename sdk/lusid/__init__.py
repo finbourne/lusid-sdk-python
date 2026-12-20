@@ -275,10 +275,13 @@ from lusid.models.allocation_service_run_response import AllocationServiceRunRes
 from lusid.models.allocation_service_run_warning import AllocationServiceRunWarning
 from lusid.models.allocation_set_request import AllocationSetRequest
 from lusid.models.amend_commitment_event import AmendCommitmentEvent
+from lusid.models.amortisation_components import AmortisationComponents
 from lusid.models.amortisation_event import AmortisationEvent
 from lusid.models.amortisation_horizon import AmortisationHorizon
+from lusid.models.amortisation_recognition import AmortisationRecognition
 from lusid.models.amortisation_rule import AmortisationRule
 from lusid.models.amortisation_rule_set import AmortisationRuleSet
+from lusid.models.amortisation_take_on_true_up import AmortisationTakeOnTrueUp
 from lusid.models.amount import Amount
 from lusid.models.annul_quotes_response import AnnulQuotesResponse
 from lusid.models.annul_single_structured_data_response import AnnulSingleStructuredDataResponse
@@ -1698,6 +1701,7 @@ from lusid.models.reactivated_nav_types_response import ReactivatedNavTypesRespo
 from lusid.models.realised_gain_loss import RealisedGainLoss
 from lusid.models.realised_gain_loss_chargeable_gains import RealisedGainLossChargeableGains
 from lusid.models.realised_gain_loss_matched_lot import RealisedGainLossMatchedLot
+from lusid.models.realised_gain_loss_recognition import RealisedGainLossRecognition
 from lusid.models.rec_activity_since_effective_at import RecActivitySinceEffectiveAt
 from lusid.models.rec_activity_window import RecActivityWindow
 from lusid.models.rec_adopted_result_counts import RecAdoptedResultCounts
@@ -1783,6 +1787,7 @@ from lusid.models.recipe_value import RecipeValue
 from lusid.models.reclose_closed_period_request import RecloseClosedPeriodRequest
 from lusid.models.reclose_closed_period_response import RecloseClosedPeriodResponse
 from lusid.models.reclosed_closed_period import ReclosedClosedPeriod
+from lusid.models.recognised_lot_amortisation import RecognisedLotAmortisation
 from lusid.models.recombine_step import RecombineStep
 from lusid.models.recommended_sort_by import RecommendedSortBy
 from lusid.models.reconcile_date_time_rule import ReconcileDateTimeRule
@@ -2177,6 +2182,7 @@ from lusid.models.tax_return_disposal_row import TaxReturnDisposalRow
 from lusid.models.tax_return_excluded_row import TaxReturnExcludedRow
 from lusid.models.tax_return_loan_relationship_row import TaxReturnLoanRelationshipRow
 from lusid.models.tax_return_memo_row import TaxReturnMemoRow
+from lusid.models.tax_return_prior_period_line import TaxReturnPriorPeriodLine
 from lusid.models.tax_return_response import TaxReturnResponse
 from lusid.models.tax_return_spread_instalment import TaxReturnSpreadInstalment
 from lusid.models.tax_return_transition_request import TaxReturnTransitionRequest
@@ -2294,6 +2300,7 @@ from lusid.models.units_ratio import UnitsRatio
 from lusid.models.unknown_proceeds_election import UnknownProceedsElection
 from lusid.models.unmatched_breakdown import UnmatchedBreakdown
 from lusid.models.unmatched_holding_method import UnmatchedHoldingMethod
+from lusid.models.unresolved_custodian_account_type import UnresolvedCustodianAccountType
 from lusid.models.unsettled_transaction import UnsettledTransaction
 from lusid.models.unsettled_transaction_counter_leg_revaluation import UnsettledTransactionCounterLegRevaluation
 from lusid.models.unsettled_transaction_revaluation import UnsettledTransactionRevaluation
@@ -2775,10 +2782,13 @@ __all__ = [
     "AllocationServiceRunWarning",
     "AllocationSetRequest",
     "AmendCommitmentEvent",
+    "AmortisationComponents",
     "AmortisationEvent",
     "AmortisationHorizon",
+    "AmortisationRecognition",
     "AmortisationRule",
     "AmortisationRuleSet",
+    "AmortisationTakeOnTrueUp",
     "Amount",
     "AnnulQuotesResponse",
     "AnnulSingleStructuredDataResponse",
@@ -4198,6 +4208,7 @@ __all__ = [
     "RealisedGainLoss",
     "RealisedGainLossChargeableGains",
     "RealisedGainLossMatchedLot",
+    "RealisedGainLossRecognition",
     "RecActivitySinceEffectiveAt",
     "RecActivityWindow",
     "RecAdoptedResultCounts",
@@ -4283,6 +4294,7 @@ __all__ = [
     "RecloseClosedPeriodRequest",
     "RecloseClosedPeriodResponse",
     "ReclosedClosedPeriod",
+    "RecognisedLotAmortisation",
     "RecombineStep",
     "RecommendedSortBy",
     "ReconcileDateTimeRule",
@@ -4677,6 +4689,7 @@ __all__ = [
     "TaxReturnExcludedRow",
     "TaxReturnLoanRelationshipRow",
     "TaxReturnMemoRow",
+    "TaxReturnPriorPeriodLine",
     "TaxReturnResponse",
     "TaxReturnSpreadInstalment",
     "TaxReturnTransitionRequest",
@@ -4794,6 +4807,7 @@ __all__ = [
     "UnknownProceedsElection",
     "UnmatchedBreakdown",
     "UnmatchedHoldingMethod",
+    "UnresolvedCustodianAccountType",
     "UnsettledTransaction",
     "UnsettledTransactionCounterLegRevaluation",
     "UnsettledTransactionRevaluation",

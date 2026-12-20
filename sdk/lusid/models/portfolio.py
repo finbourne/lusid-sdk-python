@@ -68,11 +68,12 @@ class Portfolio(BaseModel):
     fractional_units_true_up_configuration: Optional[FractionalUnitsTrueUpConfiguration] = Field(default=None, alias="fractionalUnitsTrueUpConfiguration")
     holdings_fungibility:  Optional[StrictStr] = Field(None,alias="holdingsFungibility", description="Whether the portfolio's holdings are fungible across the currencies of a currency group. This can be: Default or Enabled. Defaults to Default if not specified, which currently means holdings fungibility is not applied. Supply Default to explicitly reset it; a reset or never-configured flag reads back as absent. Available values: Default, Enabled.") 
     chargeable_gains_regime:  Optional[StrictStr] = Field(None,alias="chargeableGainsRegime", description="The chargeable gains regime the portfolio is elected into. This can be: Default or UkChargeableGains. Defaults to Default if not specified, which means no chargeable gains pooling is applied. Under UkChargeableGains, in-scope holdings (equities, preferred shares, fund share classes and simple instruments) are depleted under the UK chargeable gains rules regardless of the accounting method on the portfolio, transaction or custodian account; other holdings use the portfolio's accounting method. Supply Default to explicitly reset it; a reset or never-configured regime reads back as absent. Available values: Default, UkChargeableGains.") 
+    loss_deferral_regime:  Optional[StrictStr] = Field(None,alias="lossDeferralRegime", description="The loss deferral regime the portfolio is elected into. This can be: Default or UsWashSales. Defaults to Default if not specified, which means no loss deferral rule is applied. UsWashSales elects the portfolio into the US wash sale rule, which applies on top of the portfolio's accounting method. It requires a USD base currency and an accounting method other than AverageCost, cannot be combined with the UkChargeableGains chargeable gains regime, and is only available to domains that have been enabled for it. Supply Default to explicitly reset it; a reset or never-configured regime reads back as absent. Available values: Default, UsWashSales.") 
     amortisation_horizon: Optional[AmortisationHorizon] = Field(default=None, alias="amortisationHorizon")
     wht_parameters: Optional[WhtParameters] = Field(default=None, alias="whtParameters")
     time_zone_conventions: Optional[PortfolioTimeZoneConventions] = Field(default=None, alias="timeZoneConventions")
     links: Optional[List[Link]] = None
-    __properties = ["href", "id", "type", "displayName", "description", "created", "enablementDate", "parentPortfolioId", "parentPortfolioIds", "version", "stagedModifications", "isDerived", "baseCurrency", "properties", "relationships", "instrumentScopes", "accountingMethod", "amortisationMethod", "transactionTypeScope", "cashGainLossCalculationDate", "instrumentEventConfiguration", "amortisationRuleSetId", "taxRuleSetScope", "settlementConfiguration", "transactionExclusionFilter", "taxLotSelectionCostBasis", "fractionalUnitsTrueUpConfiguration", "holdingsFungibility", "chargeableGainsRegime", "amortisationHorizon", "whtParameters", "timeZoneConventions", "links"]
+    __properties = ["href", "id", "type", "displayName", "description", "created", "enablementDate", "parentPortfolioId", "parentPortfolioIds", "version", "stagedModifications", "isDerived", "baseCurrency", "properties", "relationships", "instrumentScopes", "accountingMethod", "amortisationMethod", "transactionTypeScope", "cashGainLossCalculationDate", "instrumentEventConfiguration", "amortisationRuleSetId", "taxRuleSetScope", "settlementConfiguration", "transactionExclusionFilter", "taxLotSelectionCostBasis", "fractionalUnitsTrueUpConfiguration", "holdingsFungibility", "chargeableGainsRegime", "lossDeferralRegime", "amortisationHorizon", "whtParameters", "timeZoneConventions", "links"]
 
     @validator('type')
     def type_validate_enum(cls, value):
@@ -286,6 +287,11 @@ class Portfolio(BaseModel):
         if self.chargeable_gains_regime is None and "chargeable_gains_regime" in self.__fields_set__:
             _dict['chargeableGainsRegime'] = None
 
+        # set to None if loss_deferral_regime (nullable) is None
+        # and __fields_set__ contains the field
+        if self.loss_deferral_regime is None and "loss_deferral_regime" in self.__fields_set__:
+            _dict['lossDeferralRegime'] = None
+
         # set to None if links (nullable) is None
         # and __fields_set__ contains the field
         if self.links is None and "links" in self.__fields_set__:
@@ -337,6 +343,7 @@ class Portfolio(BaseModel):
             "fractional_units_true_up_configuration": FractionalUnitsTrueUpConfiguration.from_dict(obj.get("fractionalUnitsTrueUpConfiguration")) if obj.get("fractionalUnitsTrueUpConfiguration") is not None else None,
             "holdings_fungibility": obj.get("holdingsFungibility"),
             "chargeable_gains_regime": obj.get("chargeableGainsRegime"),
+            "loss_deferral_regime": obj.get("lossDeferralRegime"),
             "amortisation_horizon": AmortisationHorizon.from_dict(obj.get("amortisationHorizon")) if obj.get("amortisationHorizon") is not None else None,
             "wht_parameters": WhtParameters.from_dict(obj.get("whtParameters")) if obj.get("whtParameters") is not None else None,
             "time_zone_conventions": PortfolioTimeZoneConventions.from_dict(obj.get("timeZoneConventions")) if obj.get("timeZoneConventions") is not None else None,

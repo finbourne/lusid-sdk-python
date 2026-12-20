@@ -37,10 +37,11 @@ class CreatePortfolioDetails(BaseModel):
     fractional_units_true_up_configuration: Optional[FractionalUnitsTrueUpConfiguration] = Field(default=None, alias="fractionalUnitsTrueUpConfiguration")
     holdings_fungibility:  Optional[StrictStr] = Field(None,alias="holdingsFungibility", description="Whether the portfolio's holdings are fungible across the currencies of a currency group. This can be: Default or Enabled. If not supplied, the portfolio's current value is left unchanged; supply Default to reset it. A reset or never-configured flag reads back as absent. Available values: Default, Enabled.") 
     chargeable_gains_regime:  Optional[StrictStr] = Field(None,alias="chargeableGainsRegime", description="The chargeable gains regime the portfolio is elected into. This can be: Default or UkChargeableGains. If not supplied, the portfolio's current value is left unchanged; supply Default to reset it. A reset or never-configured regime reads back as absent. Available values: Default, UkChargeableGains.") 
+    loss_deferral_regime:  Optional[StrictStr] = Field(None,alias="lossDeferralRegime", description="The loss deferral regime the portfolio is elected into. This can be: Default or UsWashSales. If not supplied, the portfolio's current value is left unchanged; supply Default to reset it. A reset or never-configured regime reads back as absent. Available values: Default, UsWashSales.") 
     amortisation_horizon: Optional[AmortisationHorizon] = Field(default=None, alias="amortisationHorizon")
     wht_parameters: Optional[WhtParameters] = Field(default=None, alias="whtParameters")
     time_zone_conventions: Optional[PortfolioTimeZoneConventions] = Field(default=None, alias="timeZoneConventions")
-    __properties = ["corporateActionSourceId", "taxLotSelectionCostBasis", "fractionalUnitsTrueUpConfiguration", "holdingsFungibility", "chargeableGainsRegime", "amortisationHorizon", "whtParameters", "timeZoneConventions"]
+    __properties = ["corporateActionSourceId", "taxLotSelectionCostBasis", "fractionalUnitsTrueUpConfiguration", "holdingsFungibility", "chargeableGainsRegime", "lossDeferralRegime", "amortisationHorizon", "whtParameters", "timeZoneConventions"]
 
     class Config:
         """Pydantic configuration"""
@@ -104,6 +105,11 @@ class CreatePortfolioDetails(BaseModel):
         if self.chargeable_gains_regime is None and "chargeable_gains_regime" in self.__fields_set__:
             _dict['chargeableGainsRegime'] = None
 
+        # set to None if loss_deferral_regime (nullable) is None
+        # and __fields_set__ contains the field
+        if self.loss_deferral_regime is None and "loss_deferral_regime" in self.__fields_set__:
+            _dict['lossDeferralRegime'] = None
+
         return _dict
 
     @classmethod
@@ -121,6 +127,7 @@ class CreatePortfolioDetails(BaseModel):
             "fractional_units_true_up_configuration": FractionalUnitsTrueUpConfiguration.from_dict(obj.get("fractionalUnitsTrueUpConfiguration")) if obj.get("fractionalUnitsTrueUpConfiguration") is not None else None,
             "holdings_fungibility": obj.get("holdingsFungibility"),
             "chargeable_gains_regime": obj.get("chargeableGainsRegime"),
+            "loss_deferral_regime": obj.get("lossDeferralRegime"),
             "amortisation_horizon": AmortisationHorizon.from_dict(obj.get("amortisationHorizon")) if obj.get("amortisationHorizon") is not None else None,
             "wht_parameters": WhtParameters.from_dict(obj.get("whtParameters")) if obj.get("whtParameters") is not None else None,
             "time_zone_conventions": PortfolioTimeZoneConventions.from_dict(obj.get("timeZoneConventions")) if obj.get("timeZoneConventions") is not None else None

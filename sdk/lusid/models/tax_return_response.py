@@ -28,6 +28,7 @@ from lusid.models.tax_return_disposal_row import TaxReturnDisposalRow
 from lusid.models.tax_return_excluded_row import TaxReturnExcludedRow
 from lusid.models.tax_return_loan_relationship_row import TaxReturnLoanRelationshipRow
 from lusid.models.tax_return_memo_row import TaxReturnMemoRow
+from lusid.models.tax_return_prior_period_line import TaxReturnPriorPeriodLine
 from lusid.models.tax_return_spread_instalment import TaxReturnSpreadInstalment
 from lusid.models.tax_return_vintage import TaxReturnVintage
 from lusid.models.tax_return_workflow_step import TaxReturnWorkflowStep
@@ -41,16 +42,17 @@ class TaxReturnResponse(BaseModel):
     status:  Optional[StrictStr] = Field(None,alias="status", description="The workflow status of the return. Available values: Draft, Prepared, Reviewed, SignedOff, Final. Available values: Draft, Prepared, Reviewed, SignedOff, Final.") 
     steps: Optional[List[TaxReturnWorkflowStep]] = Field(default=None, description="The workflow history of the return in the order the steps were taken.")
     line_a: Optional[List[TaxReturnDisposalRow]] = Field(default=None, description="Chargeable gains and allowable losses on actual disposals in the period.", alias="lineA")
-    line_a_total: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The total of line A, in whole pounds.", alias="lineATotal")
+    line_a_total: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The total of line A, in pounds.", alias="lineATotal")
     vintages: Optional[List[TaxReturnVintage]] = Field(default=None, description="The deemed-disposal vintages, one per period, that feed line D.")
     instalments: Optional[List[TaxReturnSpreadInstalment]] = Field(default=None, description="The instalments of earlier vintages that fall into the period.")
-    line_d_total: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The total of line D, in whole pounds.", alias="lineDTotal")
+    line_d_total: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The total of line D, in pounds.", alias="lineDTotal")
     loan_relationships: Optional[List[TaxReturnLoanRelationshipRow]] = Field(default=None, description="The loan relationship and derivative holdings that make up line LR. Empty for a fund.", alias="loanRelationships")
-    line_lr_total: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The total of line LR, in whole pounds. Zero for a fund.", alias="lineLRTotal")
+    line_lr_total: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The total of line LR, in pounds. Zero for a fund.", alias="lineLRTotal")
     outside: Optional[List[TaxReturnExcludedRow]] = Field(default=None, description="The holdings excluded from the return, with the reason.")
     summary: Optional[List[TaxReturnMemoRow]] = Field(default=None, description="Memo rows such as the tax at the applicable rate and the minimum-profits trade profit.")
     sync_break_open: Optional[StrictBool] = Field(default=None, description="True when the tax records are out of sync with the ledger and the return cannot advance past Reviewed.", alias="syncBreakOpen")
-    __properties = ["fundId", "period", "status", "steps", "lineA", "lineATotal", "vintages", "instalments", "lineDTotal", "loanRelationships", "lineLRTotal", "outside", "summary", "syncBreakOpen"]
+    prior_period_lines: Optional[List[TaxReturnPriorPeriodLine]] = Field(default=None, description="One line for each earlier period whose Final return now differs from the one filed, because a transaction was booked into that period afterwards. The filed return stands and the difference is carried here. The lines are included in the chargeable gains and tax of the summary.", alias="priorPeriodLines")
+    __properties = ["fundId", "period", "status", "steps", "lineA", "lineATotal", "vintages", "instalments", "lineDTotal", "loanRelationships", "lineLRTotal", "outside", "summary", "syncBreakOpen", "priorPeriodLines"]
 
     class Config:
         """Pydantic configuration"""
@@ -139,6 +141,13 @@ class TaxReturnResponse(BaseModel):
                 if _item:
                     _items.append(_item.to_dict())
             _dict['summary'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in prior_period_lines (list)
+        _items = []
+        if self.prior_period_lines:
+            for _item in self.prior_period_lines:
+                if _item:
+                    _items.append(_item.to_dict())
+            _dict['priorPeriodLines'] = _items
         # set to None if status (nullable) is None
         # and __fields_set__ contains the field
         if self.status is None and "status" in self.__fields_set__:
@@ -179,6 +188,11 @@ class TaxReturnResponse(BaseModel):
         if self.summary is None and "summary" in self.__fields_set__:
             _dict['summary'] = None
 
+        # set to None if prior_period_lines (nullable) is None
+        # and __fields_set__ contains the field
+        if self.prior_period_lines is None and "prior_period_lines" in self.__fields_set__:
+            _dict['priorPeriodLines'] = None
+
         return _dict
 
     @classmethod
@@ -204,7 +218,8 @@ class TaxReturnResponse(BaseModel):
             "line_lr_total": obj.get("lineLRTotal"),
             "outside": [TaxReturnExcludedRow.from_dict(_item) for _item in obj.get("outside")] if obj.get("outside") is not None else None,
             "summary": [TaxReturnMemoRow.from_dict(_item) for _item in obj.get("summary")] if obj.get("summary") is not None else None,
-            "sync_break_open": obj.get("syncBreakOpen")
+            "sync_break_open": obj.get("syncBreakOpen"),
+            "prior_period_lines": [TaxReturnPriorPeriodLine.from_dict(_item) for _item in obj.get("priorPeriodLines")] if obj.get("priorPeriodLines") is not None else None
         })
         return _obj
 

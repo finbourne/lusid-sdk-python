@@ -22,6 +22,8 @@ from typing import List, Dict, Optional, Any, Union, TYPE_CHECKING
 from typing_extensions import Annotated
 from pydantic.v1 import BaseModel, StrictStr, StrictInt, StrictBool, StrictFloat, StrictBytes, Field, validator, ValidationError, conlist, constr
 from datetime import datetime
+from lusid.models.amortisation_recognition import AmortisationRecognition
+from lusid.models.amortisation_take_on_true_up import AmortisationTakeOnTrueUp
 from lusid.models.currency_and_amount import CurrencyAndAmount
 from lusid.models.custodian_account import CustodianAccount
 from lusid.models.custodian_entry import CustodianEntry
@@ -37,6 +39,7 @@ from lusid.models.transaction_entity_link import TransactionEntityLink
 from lusid.models.transaction_price import TransactionPrice
 from lusid.models.transaction_settlement_summary import TransactionSettlementSummary
 from lusid.models.transaction_type_details import TransactionTypeDetails
+from lusid.models.unresolved_custodian_account_type import UnresolvedCustodianAccountType
 from lusid.models.version import Version
 
 class OutputTransaction(BaseModel):
@@ -87,11 +90,14 @@ class OutputTransaction(BaseModel):
     custodian_entries: Optional[List[CustodianEntry]] = Field(default=None, description="Set of of Custodian Entries associated with the transaction.", alias="custodianEntries")
     resolved_custodian_accounts: Optional[List[ResolvedCustodianAccount]] = Field(default=None, description="Set of Custodian Accounts resolved from each movement on the Transaction.", alias="resolvedCustodianAccounts")
     unresolved_custodian_accounts: Optional[List[CustodianEntry]] = Field(default=None, description="Set of Custodian Entries on the Transaction that no movement was booked against, i.e. those which did not match a movement's account type and selector.", alias="unresolvedCustodianAccounts")
+    unresolved_custodian_account_types: Optional[List[UnresolvedCustodianAccountType]] = Field(default=None, description="The account type and account selector of each movement on the Transaction that has an account type and resolved no Custodian Account. Such a movement is booked under no Custodian Account.", alias="unresolvedCustodianAccountTypes")
     is_excluded: Optional[StrictBool] = Field(default=None, description="Whether the transaction was excluded from the portfolio's holdings by the portfolio's transaction exclusion filter.", alias="isExcluded")
     entity_links: Optional[List[TransactionEntityLink]] = Field(default=None, description="Links to the entities that manage this transaction.", alias="entityLinks")
     source_portfolio_id: Optional[ResourceId] = Field(default=None, alias="sourcePortfolioId")
     settled_to_portfolio_rate: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The exchange rate between the settlement and portfolio currency, on the trade date and unrounded. It is the rate LUSID applies to a transaction type side whose rate is SettledToPortfolioRate, and so can convert any settlement currency amount to the portfolio currency. It is the effective transaction to portfolio rate divided by the exchange rate, and is null when either is zero. Read only.", alias="settledToPortfolioRate")
-    __properties = ["transactionId", "type", "description", "instrumentIdentifiers", "instrumentScope", "instrumentUid", "transactionDate", "settlementDate", "units", "transactionAmount", "transactionPrice", "totalConsideration", "exchangeRate", "transactionToPortfolioRate", "transactionCurrency", "properties", "counterpartyId", "source", "transactionStatus", "entryDateTime", "cancelDateTime", "realisedGainLoss", "holdingIds", "sourceType", "sourceInstrumentEventId", "sourceHoldingEntitlementId", "custodianAccount", "transactionGroupId", "resolvedTransactionTypeDetails", "grossTransactionAmount", "otcConfirmation", "orderId", "allocationId", "accountingDate", "economics", "dataModelMembership", "sequence", "sequencePriority", "settlementSummary", "version", "stagedModifications", "custodianEntries", "resolvedCustodianAccounts", "unresolvedCustodianAccounts", "isExcluded", "entityLinks", "sourcePortfolioId", "settledToPortfolioRate"]
+    amortisation_recognition: Optional[AmortisationRecognition] = Field(default=None, alias="amortisationRecognition")
+    amortisation_take_on_true_up: Optional[AmortisationTakeOnTrueUp] = Field(default=None, alias="amortisationTakeOnTrueUp")
+    __properties = ["transactionId", "type", "description", "instrumentIdentifiers", "instrumentScope", "instrumentUid", "transactionDate", "settlementDate", "units", "transactionAmount", "transactionPrice", "totalConsideration", "exchangeRate", "transactionToPortfolioRate", "transactionCurrency", "properties", "counterpartyId", "source", "transactionStatus", "entryDateTime", "cancelDateTime", "realisedGainLoss", "holdingIds", "sourceType", "sourceInstrumentEventId", "sourceHoldingEntitlementId", "custodianAccount", "transactionGroupId", "resolvedTransactionTypeDetails", "grossTransactionAmount", "otcConfirmation", "orderId", "allocationId", "accountingDate", "economics", "dataModelMembership", "sequence", "sequencePriority", "settlementSummary", "version", "stagedModifications", "custodianEntries", "resolvedCustodianAccounts", "unresolvedCustodianAccounts", "unresolvedCustodianAccountTypes", "isExcluded", "entityLinks", "sourcePortfolioId", "settledToPortfolioRate", "amortisationRecognition", "amortisationTakeOnTrueUp"]
 
     @validator('transaction_status')
     def transaction_status_validate_enum(cls, value):
@@ -221,6 +227,13 @@ class OutputTransaction(BaseModel):
                 if _item:
                     _items.append(_item.to_dict())
             _dict['unresolvedCustodianAccounts'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in unresolved_custodian_account_types (list)
+        _items = []
+        if self.unresolved_custodian_account_types:
+            for _item in self.unresolved_custodian_account_types:
+                if _item:
+                    _items.append(_item.to_dict())
+            _dict['unresolvedCustodianAccountTypes'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in entity_links (list)
         _items = []
         if self.entity_links:
@@ -231,6 +244,12 @@ class OutputTransaction(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of source_portfolio_id
         if self.source_portfolio_id:
             _dict['sourcePortfolioId'] = self.source_portfolio_id.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of amortisation_recognition
+        if self.amortisation_recognition:
+            _dict['amortisationRecognition'] = self.amortisation_recognition.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of amortisation_take_on_true_up
+        if self.amortisation_take_on_true_up:
+            _dict['amortisationTakeOnTrueUp'] = self.amortisation_take_on_true_up.to_dict()
         # set to None if description (nullable) is None
         # and __fields_set__ contains the field
         if self.description is None and "description" in self.__fields_set__:
@@ -341,6 +360,11 @@ class OutputTransaction(BaseModel):
         if self.unresolved_custodian_accounts is None and "unresolved_custodian_accounts" in self.__fields_set__:
             _dict['unresolvedCustodianAccounts'] = None
 
+        # set to None if unresolved_custodian_account_types (nullable) is None
+        # and __fields_set__ contains the field
+        if self.unresolved_custodian_account_types is None and "unresolved_custodian_account_types" in self.__fields_set__:
+            _dict['unresolvedCustodianAccountTypes'] = None
+
         # set to None if entity_links (nullable) is None
         # and __fields_set__ contains the field
         if self.entity_links is None and "entity_links" in self.__fields_set__:
@@ -412,10 +436,13 @@ class OutputTransaction(BaseModel):
             "custodian_entries": [CustodianEntry.from_dict(_item) for _item in obj.get("custodianEntries")] if obj.get("custodianEntries") is not None else None,
             "resolved_custodian_accounts": [ResolvedCustodianAccount.from_dict(_item) for _item in obj.get("resolvedCustodianAccounts")] if obj.get("resolvedCustodianAccounts") is not None else None,
             "unresolved_custodian_accounts": [CustodianEntry.from_dict(_item) for _item in obj.get("unresolvedCustodianAccounts")] if obj.get("unresolvedCustodianAccounts") is not None else None,
+            "unresolved_custodian_account_types": [UnresolvedCustodianAccountType.from_dict(_item) for _item in obj.get("unresolvedCustodianAccountTypes")] if obj.get("unresolvedCustodianAccountTypes") is not None else None,
             "is_excluded": obj.get("isExcluded"),
             "entity_links": [TransactionEntityLink.from_dict(_item) for _item in obj.get("entityLinks")] if obj.get("entityLinks") is not None else None,
             "source_portfolio_id": ResourceId.from_dict(obj.get("sourcePortfolioId")) if obj.get("sourcePortfolioId") is not None else None,
-            "settled_to_portfolio_rate": obj.get("settledToPortfolioRate")
+            "settled_to_portfolio_rate": obj.get("settledToPortfolioRate"),
+            "amortisation_recognition": AmortisationRecognition.from_dict(obj.get("amortisationRecognition")) if obj.get("amortisationRecognition") is not None else None,
+            "amortisation_take_on_true_up": AmortisationTakeOnTrueUp.from_dict(obj.get("amortisationTakeOnTrueUp")) if obj.get("amortisationTakeOnTrueUp") is not None else None
         })
         return _obj
 
