@@ -26,6 +26,7 @@ from lusid.models.currency_and_amount import CurrencyAndAmount
 from lusid.models.custodian_account import CustodianAccount
 from lusid.models.model_property import ModelProperty
 from lusid.models.perpetual_property import PerpetualProperty
+from lusid.models.portfolio_holding_wash_sale import PortfolioHoldingWashSale
 from lusid.models.resource_id import ResourceId
 from lusid.models.settlement_schedule import SettlementSchedule
 from lusid.models.transaction import Transaction
@@ -60,7 +61,8 @@ class PortfolioHolding(BaseModel):
     custodian_account: Optional[CustodianAccount] = Field(default=None, alias="custodianAccount")
     variation_margin_accrued: Optional[CurrencyAndAmount] = Field(default=None, alias="variationMarginAccrued")
     variation_margin_accrued_portfolio_ccy: Optional[CurrencyAndAmount] = Field(default=None, alias="variationMarginAccruedPortfolioCcy")
-    __properties = ["instrumentScope", "instrumentUid", "subHoldingKeys", "properties", "holdingType", "units", "settledUnits", "cost", "costPortfolioCcy", "transaction", "currency", "holdingTypeName", "holdingId", "notionalCost", "amortisedCost", "amortisedCostPortfolioCcy", "variationMargin", "variationMarginPortfolioCcy", "settlementSchedule", "currentFace", "custodianAccountId", "unsettledUnits", "overdueUnits", "custodianAccount", "variationMarginAccrued", "variationMarginAccruedPortfolioCcy"]
+    wash_sale: Optional[PortfolioHoldingWashSale] = Field(default=None, alias="washSale")
+    __properties = ["instrumentScope", "instrumentUid", "subHoldingKeys", "properties", "holdingType", "units", "settledUnits", "cost", "costPortfolioCcy", "transaction", "currency", "holdingTypeName", "holdingId", "notionalCost", "amortisedCost", "amortisedCostPortfolioCcy", "variationMargin", "variationMarginPortfolioCcy", "settlementSchedule", "currentFace", "custodianAccountId", "unsettledUnits", "overdueUnits", "custodianAccount", "variationMarginAccrued", "variationMarginAccruedPortfolioCcy", "washSale"]
 
     class Config:
         """Pydantic configuration"""
@@ -151,6 +153,9 @@ class PortfolioHolding(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of variation_margin_accrued_portfolio_ccy
         if self.variation_margin_accrued_portfolio_ccy:
             _dict['variationMarginAccruedPortfolioCcy'] = self.variation_margin_accrued_portfolio_ccy.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of wash_sale
+        if self.wash_sale:
+            _dict['washSale'] = self.wash_sale.to_dict()
         # set to None if instrument_scope (nullable) is None
         # and __fields_set__ contains the field
         if self.instrument_scope is None and "instrument_scope" in self.__fields_set__:
@@ -238,7 +243,8 @@ class PortfolioHolding(BaseModel):
             "overdue_units": obj.get("overdueUnits"),
             "custodian_account": CustodianAccount.from_dict(obj.get("custodianAccount")) if obj.get("custodianAccount") is not None else None,
             "variation_margin_accrued": CurrencyAndAmount.from_dict(obj.get("variationMarginAccrued")) if obj.get("variationMarginAccrued") is not None else None,
-            "variation_margin_accrued_portfolio_ccy": CurrencyAndAmount.from_dict(obj.get("variationMarginAccruedPortfolioCcy")) if obj.get("variationMarginAccruedPortfolioCcy") is not None else None
+            "variation_margin_accrued_portfolio_ccy": CurrencyAndAmount.from_dict(obj.get("variationMarginAccruedPortfolioCcy")) if obj.get("variationMarginAccruedPortfolioCcy") is not None else None,
+            "wash_sale": PortfolioHoldingWashSale.from_dict(obj.get("washSale")) if obj.get("washSale") is not None else None
         })
         return _obj
 

@@ -23,6 +23,8 @@ Name | Type | Description | Notes
 **days_overdue** | **float** | The number of days the activity is overdue, calculated as the activity date minus the contractual settlement date. Zero for settled activity. | [optional] 
 **transaction** | [**OutputTransaction**](OutputTransaction.md) |  | [optional] 
 **settlement_instruction** | [**TransactionSettlementInstruction**](TransactionSettlementInstruction.md) |  | [optional] 
+**activity_status** | **str** | The status of the settlement on a fund&#39;s valuation point report, which follows the settlement and not the transaction: Active, ActiveReversal, ActiveTrueUp, Amended or Cancelled. Populated only on that report. Available values: Active, ActiveReversal, ActiveTrueUp, Amended, Cancelled. | [optional] 
+**custodian_account** | [**CustodianAccount**](CustodianAccount.md) |  | [optional] 
 ## Example
 
 ```python
@@ -52,7 +54,9 @@ direction: StrictStr = "example_direction"
 days_overdue: Optional[Union[StrictFloat, StrictInt]] = # Replace with your value
 transaction: Optional[OutputTransaction] = None
 settlement_instruction: Optional[TransactionSettlementInstruction] = # Replace with your value
-settlement_activity_instance = SettlementActivity(activity_id=activity_id, portfolio_id=portfolio_id, activity_type=activity_type, activity_basis=activity_basis, activity_date=activity_date, settlement_category=settlement_category, transaction_id=transaction_id, settlement_instruction_id=settlement_instruction_id, holding_ids=holding_ids, lusid_instrument_id=lusid_instrument_id, instrument_scope=instrument_scope, contractual_settlement_date=contractual_settlement_date, custodian_account_id=custodian_account_id, custodian_account_number=custodian_account_number, custodian_account_name=custodian_account_name, units=units, direction=direction, days_overdue=days_overdue, transaction=transaction, settlement_instruction=settlement_instruction)
+activity_status: Optional[StrictStr] = "example_activity_status"
+custodian_account: Optional[CustodianAccount] = # Replace with your value
+settlement_activity_instance = SettlementActivity(activity_id=activity_id, portfolio_id=portfolio_id, activity_type=activity_type, activity_basis=activity_basis, activity_date=activity_date, settlement_category=settlement_category, transaction_id=transaction_id, settlement_instruction_id=settlement_instruction_id, holding_ids=holding_ids, lusid_instrument_id=lusid_instrument_id, instrument_scope=instrument_scope, contractual_settlement_date=contractual_settlement_date, custodian_account_id=custodian_account_id, custodian_account_number=custodian_account_number, custodian_account_name=custodian_account_name, units=units, direction=direction, days_overdue=days_overdue, transaction=transaction, settlement_instruction=settlement_instruction, activity_status=activity_status, custodian_account=custodian_account)
 
 ```
 

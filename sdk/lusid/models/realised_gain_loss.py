@@ -26,6 +26,7 @@ from lusid.models.currency_and_amount import CurrencyAndAmount
 from lusid.models.perpetual_property import PerpetualProperty
 from lusid.models.realised_gain_loss_chargeable_gains import RealisedGainLossChargeableGains
 from lusid.models.realised_gain_loss_recognition import RealisedGainLossRecognition
+from lusid.models.realised_gain_loss_wash_sale import RealisedGainLossWashSale
 
 class RealisedGainLoss(BaseModel):
     """
@@ -50,7 +51,8 @@ class RealisedGainLoss(BaseModel):
     properties: Optional[Dict[str, PerpetualProperty]] = Field(default=None, description="The sub-holding key properties of the holding this record was realised against, identifying the allocation slice it belongs to.")
     chargeable_gains: Optional[RealisedGainLossChargeableGains] = Field(default=None, alias="chargeableGains")
     recognition: Optional[RealisedGainLossRecognition] = None
-    __properties = ["instrumentScope", "instrumentUid", "units", "purchaseTradeDate", "purchaseSettlementDate", "purchasePrice", "costTradeCcy", "costPortfolioCcy", "realisedTradeCcy", "realisedTotal", "realisedMarket", "realisedCurrency", "taxLotId", "realisedAmortisation", "tradeDateToSettlementDateRealisedCurrency", "transactionType", "properties", "chargeableGains", "recognition"]
+    wash_sale: Optional[RealisedGainLossWashSale] = Field(default=None, alias="washSale")
+    __properties = ["instrumentScope", "instrumentUid", "units", "purchaseTradeDate", "purchaseSettlementDate", "purchasePrice", "costTradeCcy", "costPortfolioCcy", "realisedTradeCcy", "realisedTotal", "realisedMarket", "realisedCurrency", "taxLotId", "realisedAmortisation", "tradeDateToSettlementDateRealisedCurrency", "transactionType", "properties", "chargeableGains", "recognition", "washSale"]
 
     class Config:
         """Pydantic configuration"""
@@ -123,6 +125,9 @@ class RealisedGainLoss(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of recognition
         if self.recognition:
             _dict['recognition'] = self.recognition.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of wash_sale
+        if self.wash_sale:
+            _dict['washSale'] = self.wash_sale.to_dict()
         # set to None if instrument_scope (nullable) is None
         # and __fields_set__ contains the field
         if self.instrument_scope is None and "instrument_scope" in self.__fields_set__:
@@ -193,7 +198,8 @@ class RealisedGainLoss(BaseModel):
             if obj.get("properties") is not None
             else None,
             "chargeable_gains": RealisedGainLossChargeableGains.from_dict(obj.get("chargeableGains")) if obj.get("chargeableGains") is not None else None,
-            "recognition": RealisedGainLossRecognition.from_dict(obj.get("recognition")) if obj.get("recognition") is not None else None
+            "recognition": RealisedGainLossRecognition.from_dict(obj.get("recognition")) if obj.get("recognition") is not None else None,
+            "wash_sale": RealisedGainLossWashSale.from_dict(obj.get("washSale")) if obj.get("washSale") is not None else None
         })
         return _obj
 

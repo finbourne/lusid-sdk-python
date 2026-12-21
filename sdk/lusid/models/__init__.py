@@ -1453,6 +1453,7 @@ from lusid.models.portfolio_holding import PortfolioHolding
 from lusid.models.portfolio_holding_dataset import PortfolioHoldingDataset
 from lusid.models.portfolio_holding_entitlement_request import PortfolioHoldingEntitlementRequest
 from lusid.models.portfolio_holding_result import PortfolioHoldingResult
+from lusid.models.portfolio_holding_wash_sale import PortfolioHoldingWashSale
 from lusid.models.portfolio_id import PortfolioId
 from lusid.models.portfolio_id_compliance_parameter import PortfolioIdComplianceParameter
 from lusid.models.portfolio_id_list import PortfolioIdList
@@ -1585,6 +1586,9 @@ from lusid.models.realised_gain_loss import RealisedGainLoss
 from lusid.models.realised_gain_loss_chargeable_gains import RealisedGainLossChargeableGains
 from lusid.models.realised_gain_loss_matched_lot import RealisedGainLossMatchedLot
 from lusid.models.realised_gain_loss_recognition import RealisedGainLossRecognition
+from lusid.models.realised_gain_loss_wash_sale import RealisedGainLossWashSale
+from lusid.models.realised_gain_loss_wash_sale_part import RealisedGainLossWashSalePart
+from lusid.models.realised_gain_loss_wash_sale_replacement import RealisedGainLossWashSaleReplacement
 from lusid.models.rec_activity_since_effective_at import RecActivitySinceEffectiveAt
 from lusid.models.rec_activity_window import RecActivityWindow
 from lusid.models.rec_adopted_result_counts import RecAdoptedResultCounts
@@ -2324,6 +2328,9 @@ from lusid.models.valuation_point_resource_list_of_fund_journal_entry_line impor
 from lusid.models.valuation_point_resource_list_of_pnl_journal_entry_line import ValuationPointResourceListOfPnlJournalEntryLine
 from lusid.models.valuation_point_resource_list_of_trial_balance import ValuationPointResourceListOfTrialBalance
 from lusid.models.valuation_point_resource_list_of_unsettled_transaction import ValuationPointResourceListOfUnsettledTransaction
+from lusid.models.valuation_point_resource_list_of_valuation_point_settlement_activity import ValuationPointResourceListOfValuationPointSettlementActivity
+from lusid.models.valuation_point_settlement_activity import ValuationPointSettlementActivity
+from lusid.models.valuation_point_settlement_activity_query_parameters import ValuationPointSettlementActivityQueryParameters
 from lusid.models.valuation_request import ValuationRequest
 from lusid.models.valuation_schedule import ValuationSchedule
 from lusid.models.valuations_reconciliation_request import ValuationsReconciliationRequest
@@ -3844,6 +3851,7 @@ __all__ = [
     "PortfolioHoldingDataset",
     "PortfolioHoldingEntitlementRequest",
     "PortfolioHoldingResult",
+    "PortfolioHoldingWashSale",
     "PortfolioId",
     "PortfolioIdComplianceParameter",
     "PortfolioIdList",
@@ -3976,6 +3984,9 @@ __all__ = [
     "RealisedGainLossChargeableGains",
     "RealisedGainLossMatchedLot",
     "RealisedGainLossRecognition",
+    "RealisedGainLossWashSale",
+    "RealisedGainLossWashSalePart",
+    "RealisedGainLossWashSaleReplacement",
     "RecActivitySinceEffectiveAt",
     "RecActivityWindow",
     "RecAdoptedResultCounts",
@@ -4715,6 +4726,9 @@ __all__ = [
     "ValuationPointResourceListOfPnlJournalEntryLine",
     "ValuationPointResourceListOfTrialBalance",
     "ValuationPointResourceListOfUnsettledTransaction",
+    "ValuationPointResourceListOfValuationPointSettlementActivity",
+    "ValuationPointSettlementActivity",
+    "ValuationPointSettlementActivityQueryParameters",
     "ValuationRequest",
     "ValuationSchedule",
     "ValuationsReconciliationRequest",

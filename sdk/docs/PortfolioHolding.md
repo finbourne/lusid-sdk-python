@@ -30,6 +30,7 @@ Name | Type | Description | Notes
 **custodian_account** | [**CustodianAccount**](CustodianAccount.md) |  | [optional] 
 **variation_margin_accrued** | [**CurrencyAndAmount**](CurrencyAndAmount.md) |  | [optional] 
 **variation_margin_accrued_portfolio_ccy** | [**CurrencyAndAmount**](CurrencyAndAmount.md) |  | [optional] 
+**wash_sale** | [**PortfolioHoldingWashSale**](PortfolioHoldingWashSale.md) |  | [optional] 
 ## Example
 
 ```python
@@ -65,7 +66,8 @@ overdue_units: Optional[Union[StrictFloat, StrictInt]] = # Replace with your val
 custodian_account: Optional[CustodianAccount] = # Replace with your value
 variation_margin_accrued: Optional[CurrencyAndAmount] = # Replace with your value
 variation_margin_accrued_portfolio_ccy: Optional[CurrencyAndAmount] = # Replace with your value
-portfolio_holding_instance = PortfolioHolding(instrument_scope=instrument_scope, instrument_uid=instrument_uid, sub_holding_keys=sub_holding_keys, properties=properties, holding_type=holding_type, units=units, settled_units=settled_units, cost=cost, cost_portfolio_ccy=cost_portfolio_ccy, transaction=transaction, currency=currency, holding_type_name=holding_type_name, holding_id=holding_id, notional_cost=notional_cost, amortised_cost=amortised_cost, amortised_cost_portfolio_ccy=amortised_cost_portfolio_ccy, variation_margin=variation_margin, variation_margin_portfolio_ccy=variation_margin_portfolio_ccy, settlement_schedule=settlement_schedule, current_face=current_face, custodian_account_id=custodian_account_id, unsettled_units=unsettled_units, overdue_units=overdue_units, custodian_account=custodian_account, variation_margin_accrued=variation_margin_accrued, variation_margin_accrued_portfolio_ccy=variation_margin_accrued_portfolio_ccy)
+wash_sale: Optional[PortfolioHoldingWashSale] = # Replace with your value
+portfolio_holding_instance = PortfolioHolding(instrument_scope=instrument_scope, instrument_uid=instrument_uid, sub_holding_keys=sub_holding_keys, properties=properties, holding_type=holding_type, units=units, settled_units=settled_units, cost=cost, cost_portfolio_ccy=cost_portfolio_ccy, transaction=transaction, currency=currency, holding_type_name=holding_type_name, holding_id=holding_id, notional_cost=notional_cost, amortised_cost=amortised_cost, amortised_cost_portfolio_ccy=amortised_cost_portfolio_ccy, variation_margin=variation_margin, variation_margin_portfolio_ccy=variation_margin_portfolio_ccy, settlement_schedule=settlement_schedule, current_face=current_face, custodian_account_id=custodian_account_id, unsettled_units=unsettled_units, overdue_units=overdue_units, custodian_account=custodian_account, variation_margin_accrued=variation_margin_accrued, variation_margin_accrued_portfolio_ccy=variation_margin_accrued_portfolio_ccy, wash_sale=wash_sale)
 
 ```
 
