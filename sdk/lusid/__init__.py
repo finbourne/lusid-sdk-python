@@ -1477,6 +1477,7 @@ from lusid.models.paged_resource_list_of_transaction_template_specification impo
 from lusid.models.paged_resource_list_of_translation_script_id import PagedResourceListOfTranslationScriptId
 from lusid.models.paged_resource_list_of_valuation_address_key_template import PagedResourceListOfValuationAddressKeyTemplate
 from lusid.models.paged_resource_list_of_valuation_point_instrument import PagedResourceListOfValuationPointInstrument
+from lusid.models.paged_resource_list_of_valuation_point_instrument_event import PagedResourceListOfValuationPointInstrumentEvent
 from lusid.models.paged_resource_list_of_valuation_point_overview import PagedResourceListOfValuationPointOverview
 from lusid.models.paged_resource_list_of_version import PagedResourceListOfVersion
 from lusid.models.paged_resource_list_of_virtual_row import PagedResourceListOfVirtualRow
@@ -2435,6 +2436,7 @@ from lusid.models.valuation_point_data_response import ValuationPointDataRespons
 from lusid.models.valuation_point_diagnostic import ValuationPointDiagnostic
 from lusid.models.valuation_point_entity import ValuationPointEntity
 from lusid.models.valuation_point_instrument import ValuationPointInstrument
+from lusid.models.valuation_point_instrument_event import ValuationPointInstrumentEvent
 from lusid.models.valuation_point_overview import ValuationPointOverview
 from lusid.models.valuation_point_resource_list_of_accounted_complex_market_data import ValuationPointResourceListOfAccountedComplexMarketData
 from lusid.models.valuation_point_resource_list_of_accounted_quote import ValuationPointResourceListOfAccountedQuote
@@ -3991,6 +3993,7 @@ __all__ = [
     "PagedResourceListOfTranslationScriptId",
     "PagedResourceListOfValuationAddressKeyTemplate",
     "PagedResourceListOfValuationPointInstrument",
+    "PagedResourceListOfValuationPointInstrumentEvent",
     "PagedResourceListOfValuationPointOverview",
     "PagedResourceListOfVersion",
     "PagedResourceListOfVirtualRow",
@@ -4949,6 +4952,7 @@ __all__ = [
     "ValuationPointDiagnostic",
     "ValuationPointEntity",
     "ValuationPointInstrument",
+    "ValuationPointInstrumentEvent",
     "ValuationPointOverview",
     "ValuationPointResourceListOfAccountedComplexMarketData",
     "ValuationPointResourceListOfAccountedQuote",
