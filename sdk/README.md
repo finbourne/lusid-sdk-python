@@ -378,6 +378,7 @@ Class | Method | HTTP request | Description
 *FundValuationTemplatesApi* | [**upsert_valuation_address_key_template**](docs/FundValuationTemplatesApi.md#upsert_valuation_address_key_template) | **PUT** /api/fundvaluationtemplates/{scope}/{code} | [EXPERIMENTAL] UpsertValuationAddressKeyTemplate: Upsert a Valuation Template.
 *FundsApi* | [**accept_estimate_valuation_point**](docs/FundsApi.md#accept_estimate_valuation_point) | **POST** /api/funds/{scope}/{code}/valuationpoints/$acceptestimate | [EARLY ACCESS] AcceptEstimateValuationPoint: Accepts an Estimate Valuation Point.
 *FundsApi* | [**accrue_carry**](docs/FundsApi.md#accrue_carry) | **POST** /api/funds/{scope}/{code}/carry/$accrue | [EARLY ACCESS] AccrueCarry: [EXPERIMENTAL] AccrueCarry: Accrue carried interest to the Fund's partners.
+*FundsApi* | [**acknowledge_tax_late_changes**](docs/FundsApi.md#acknowledge_tax_late_changes) | **POST** /api/funds/{scope}/{code}/tax/late-changes/$acknowledge | [EARLY ACCESS] AcknowledgeTaxLateChanges: [EARLY ACCESS] AcknowledgeTaxLateChanges: Acknowledge the changes made to a tax period after its tax return went Final.
 *FundsApi* | [**add_allocation_groups**](docs/FundsApi.md#add_allocation_groups) | **POST** /api/funds/{scope}/{code}/allocationgroups | [EARLY ACCESS] AddAllocationGroups: Add Allocation Groups to a Fund.
 *FundsApi* | [**add_series**](docs/FundsApi.md#add_series) | **POST** /api/funds/{scope}/{code}/series | [EARLY ACCESS] AddSeries: Add Series to a Fund.
 *FundsApi* | [**add_share_classes**](docs/FundsApi.md#add_share_classes) | **POST** /api/funds/{scope}/{code}/shareclasses | [EXPERIMENTAL] AddShareClasses: Add ShareClasses to a Fund.
@@ -2431,6 +2432,7 @@ Class | Method | HTTP request | Description
  - [PaymentDetailsReference](docs/PaymentDetailsReference.md)
  - [PaymentDetailsReferenceResponse](docs/PaymentDetailsReferenceResponse.md)
  - [PaymentDetailsSeriesIdentifiers](docs/PaymentDetailsSeriesIdentifiers.md)
+ - [PaymentDiaryFailureMode](docs/PaymentDiaryFailureMode.md)
  - [PaymentInKindEvent](docs/PaymentInKindEvent.md)
  - [PaymentInstruction](docs/PaymentInstruction.md)
  - [PaymentInstructionRequest](docs/PaymentInstructionRequest.md)
@@ -3079,6 +3081,7 @@ Class | Method | HTTP request | Description
  - [TaxFundReconciliationProxyRow](docs/TaxFundReconciliationProxyRow.md)
  - [TaxFundReconciliationResponse](docs/TaxFundReconciliationResponse.md)
  - [TaxLateChangeAcknowledgement](docs/TaxLateChangeAcknowledgement.md)
+ - [TaxLateChangeAcknowledgementRequest](docs/TaxLateChangeAcknowledgementRequest.md)
  - [TaxLateChangeCorrectionLine](docs/TaxLateChangeCorrectionLine.md)
  - [TaxLateChangeCorrections](docs/TaxLateChangeCorrections.md)
  - [TaxLateChangeFigure](docs/TaxLateChangeFigure.md)

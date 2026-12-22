@@ -25,6 +25,7 @@ from datetime import datetime
 from lusid.models.instrument_payment_diary_leg import InstrumentPaymentDiaryLeg
 from lusid.models.link import Link
 from lusid.models.version import Version
+from lusid.models.warning import Warning
 
 class InstrumentPaymentDiary(BaseModel):
     """
@@ -36,8 +37,9 @@ class InstrumentPaymentDiary(BaseModel):
     version: Optional[Version] = None
     legs: Optional[List[InstrumentPaymentDiaryLeg]] = Field(default=None, description="Aggregated sets of Cashflows.")
     href:  Optional[StrictStr] = Field(None,alias="href", description="The specific Uniform Resource Identifier (URI) for this resource at the requested effective and asAt datetime.") 
+    warnings: Optional[List[Warning]] = None
     links: Optional[List[Link]] = None
-    __properties = ["instrumentIdType", "instrumentId", "instrumentScope", "version", "legs", "href", "links"]
+    __properties = ["instrumentIdType", "instrumentId", "instrumentScope", "version", "legs", "href", "warnings", "links"]
 
     class Config:
         """Pydantic configuration"""
@@ -81,6 +83,13 @@ class InstrumentPaymentDiary(BaseModel):
                 if _item:
                     _items.append(_item.to_dict())
             _dict['legs'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in warnings (list)
+        _items = []
+        if self.warnings:
+            for _item in self.warnings:
+                if _item:
+                    _items.append(_item.to_dict())
+            _dict['warnings'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in links (list)
         _items = []
         if self.links:
@@ -113,6 +122,11 @@ class InstrumentPaymentDiary(BaseModel):
         if self.href is None and "href" in self.__fields_set__:
             _dict['href'] = None
 
+        # set to None if warnings (nullable) is None
+        # and __fields_set__ contains the field
+        if self.warnings is None and "warnings" in self.__fields_set__:
+            _dict['warnings'] = None
+
         # set to None if links (nullable) is None
         # and __fields_set__ contains the field
         if self.links is None and "links" in self.__fields_set__:
@@ -136,6 +150,7 @@ class InstrumentPaymentDiary(BaseModel):
             "version": Version.from_dict(obj.get("version")) if obj.get("version") is not None else None,
             "legs": [InstrumentPaymentDiaryLeg.from_dict(_item) for _item in obj.get("legs")] if obj.get("legs") is not None else None,
             "href": obj.get("href"),
+            "warnings": [Warning.from_dict(_item) for _item in obj.get("warnings")] if obj.get("warnings") is not None else None,
             "links": [Link.from_dict(_item) for _item in obj.get("links")] if obj.get("links") is not None else None
         })
         return _obj

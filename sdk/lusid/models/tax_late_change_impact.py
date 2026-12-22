@@ -40,7 +40,7 @@ class TaxLateChangeImpact(BaseModel):
     as_at: datetime = Field(description="The asAt the tax records as they stand were read at.", alias="asAt")
     has_late_changes: StrictBool = Field(description="Whether any item of the tax records changed, or any transaction or instrument event that can reach them was written, since the return went Final.", alias="hasLateChanges")
     impact_digest:  Optional[StrictStr] = Field(None,alias="impactDigest", description="Identifies the late changes found: two reads that find the same changed items and the same late transactions give the same digest, whatever asAt each was made at. Absent when the return is not Final.") 
-    acknowledged: StrictBool = Field(description="Whether the late changes this digest identifies have been acknowledged. Acknowledgements are not recorded yet, so this is always false.")
+    acknowledged: StrictBool = Field(description="Whether the late changes this digest identifies have been acknowledged: true when the latest acknowledgement recorded by asAt is of this digest. It goes back to false when the period's records change again.")
     figures: List[TaxLateChangeFigure] = Field(description="The headline figures of the return as it was finalised and as it stands. Empty when the return is not Final.")
     changed_item_counts: List[TaxLateChangeItemCount] = Field(description="The number of changed items at each level of the tax records. Empty when the return is not Final.", alias="changedItemCounts")
     provisions_compared: StrictBool = Field(description="Whether the provisions are among the items compared. False where the provisions of more than 12 valuation points would have to be computed again, in which case the other levels are still compared.", alias="provisionsCompared")
@@ -48,7 +48,7 @@ class TaxLateChangeImpact(BaseModel):
     late_transaction_count: StrictInt = Field(description="The number of late transactions, however many are listed.", alias="lateTransactionCount")
     instrument_events: List[TaxChangeCause] = Field(description="The instrument events on instruments the Fund holds or has traded that were created, amended or cancelled since the return went Final.", alias="instrumentEvents")
     corrections: TaxLateChangeCorrections
-    acknowledgements: List[TaxLateChangeAcknowledgement] = Field(description="The acknowledgements recorded against the return's late changes. Acknowledgements are not recorded yet, so this is always empty.")
+    acknowledgements: List[TaxLateChangeAcknowledgement] = Field(description="The acknowledgements recorded against the return's late changes by asAt, oldest first. Each is of the late changes as they stood when it was made, which its impactDigest identifies.")
     __properties = ["taxPeriod", "returnStatus", "finalAsAt", "asAt", "hasLateChanges", "impactDigest", "acknowledged", "figures", "changedItemCounts", "provisionsCompared", "lateTransactions", "lateTransactionCount", "instrumentEvents", "corrections", "acknowledgements"]
 
     class Config:

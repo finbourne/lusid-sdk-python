@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **version** | [**Version**](Version.md) |  | [optional] 
 **legs** | [**List[InstrumentPaymentDiaryLeg]**](InstrumentPaymentDiaryLeg.md) | Aggregated sets of Cashflows. | [optional] 
 **href** | **str** | The specific Uniform Resource Identifier (URI) for this resource at the requested effective and asAt datetime. | [optional] 
+**warnings** | [**List[Warning]**](Warning.md) |  | [optional] 
 **links** | [**List[Link]**](Link.md) |  | [optional] 
 ## Example
 
@@ -26,8 +27,9 @@ instrument_scope: Optional[StrictStr] = "example_instrument_scope"
 version: Optional[Version] = None
 legs: Optional[List[InstrumentPaymentDiaryLeg]] = # Replace with your value
 href: Optional[StrictStr] = "example_href"
+warnings: Optional[List[Warning]] = None
 links: Optional[List[Link]] = None
-instrument_payment_diary_instance = InstrumentPaymentDiary(instrument_id_type=instrument_id_type, instrument_id=instrument_id, instrument_scope=instrument_scope, version=version, legs=legs, href=href, links=links)
+instrument_payment_diary_instance = InstrumentPaymentDiary(instrument_id_type=instrument_id_type, instrument_id=instrument_id, instrument_scope=instrument_scope, version=version, legs=legs, href=href, warnings=warnings, links=links)
 
 ```
 

@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **as_at** | **datetime** | The asAt the tax records as they stand were read at. | 
 **has_late_changes** | **bool** | Whether any item of the tax records changed, or any transaction or instrument event that can reach them was written, since the return went Final. | 
 **impact_digest** | **str** | Identifies the late changes found: two reads that find the same changed items and the same late transactions give the same digest, whatever asAt each was made at. Absent when the return is not Final. | [optional] 
-**acknowledged** | **bool** | Whether the late changes this digest identifies have been acknowledged. Acknowledgements are not recorded yet, so this is always false. | 
+**acknowledged** | **bool** | Whether the late changes this digest identifies have been acknowledged: true when the latest acknowledgement recorded by asAt is of this digest. It goes back to false when the period&#39;s records change again. | 
 **figures** | [**List[TaxLateChangeFigure]**](TaxLateChangeFigure.md) | The headline figures of the return as it was finalised and as it stands. Empty when the return is not Final. | 
 **changed_item_counts** | [**List[TaxLateChangeItemCount]**](TaxLateChangeItemCount.md) | The number of changed items at each level of the tax records. Empty when the return is not Final. | 
 **provisions_compared** | **bool** | Whether the provisions are among the items compared. False where the provisions of more than 12 valuation points would have to be computed again, in which case the other levels are still compared. | 
@@ -17,7 +17,7 @@ Name | Type | Description | Notes
 **late_transaction_count** | **int** | The number of late transactions, however many are listed. | 
 **instrument_events** | [**List[TaxChangeCause]**](TaxChangeCause.md) | The instrument events on instruments the Fund holds or has traded that were created, amended or cancelled since the return went Final. | 
 **corrections** | [**TaxLateChangeCorrections**](TaxLateChangeCorrections.md) |  | 
-**acknowledgements** | [**List[TaxLateChangeAcknowledgement]**](TaxLateChangeAcknowledgement.md) | The acknowledgements recorded against the return&#39;s late changes. Acknowledgements are not recorded yet, so this is always empty. | 
+**acknowledgements** | [**List[TaxLateChangeAcknowledgement]**](TaxLateChangeAcknowledgement.md) | The acknowledgements recorded against the return&#39;s late changes by asAt, oldest first. Each is of the late changes as they stood when it was made, which its impactDigest identifies. | 
 ## Example
 
 ```python

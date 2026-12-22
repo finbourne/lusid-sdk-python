@@ -91,6 +91,16 @@ class InstrumentPaymentDiaryRow(BaseModel):
         if self.cash_flow_type is None and "cash_flow_type" in self.__fields_set__:
             _dict['cashFlowType'] = None
 
+        # set to None if discount_factor (nullable) is None
+        # and __fields_set__ contains the field
+        if self.discount_factor is None and "discount_factor" in self.__fields_set__:
+            _dict['discountFactor'] = None
+
+        # set to None if discounted_expected_cash_flow_amount (nullable) is None
+        # and __fields_set__ contains the field
+        if self.discounted_expected_cash_flow_amount is None and "discounted_expected_cash_flow_amount" in self.__fields_set__:
+            _dict['discountedExpectedCashFlowAmount'] = None
+
         # set to None if day_count_fraction (nullable) is None
         # and __fields_set__ contains the field
         if self.day_count_fraction is None and "day_count_fraction" in self.__fields_set__:
