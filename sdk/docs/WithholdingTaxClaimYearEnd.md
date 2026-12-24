@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **outstanding** | **float** | The amount that the claim still owed at the year-end, in the claim currency. Null when the year-end reported no dividend of the claim, or reported the dividends in another currency. | [optional] 
 **held** | **float** | The cash that the claim held beyond its amount at the year-end, in the claim currency, with the sign of the claim amount. Null when the year-end reported no dividend of the claim, or reported the dividends in another currency. | [optional] 
 **windfall** | **float** | The held cash of the claim that confirmations had taken as windfall at the year-end, in the claim currency, with the sign of the claim amount. Null when the year-end reported no dividend of the claim, or reported the dividends in another currency. | [optional] 
+**corrected_since** | **bool** | Whether the claim was corrected since the year-end: true when the claim at the year-end datetime, read at the asAt of the list, differs from what the year-end reported in claim amount, received, written off, held or windfall. A dividend that the year-end reported in the claim and that is in no claim now also counts. A booking that is dated after the year-end is in neither, so it is not a correction. | 
 ## Example
 
 ```python
@@ -30,7 +31,9 @@ written_off: Optional[Union[StrictFloat, StrictInt]] = # Replace with your value
 outstanding: Optional[Union[StrictFloat, StrictInt]] = # Replace with your value
 held: Optional[Union[StrictFloat, StrictInt]] = # Replace with your value
 windfall: Optional[Union[StrictFloat, StrictInt]] = # Replace with your value
-withholding_tax_claim_year_end_instance = WithholdingTaxClaimYearEnd(effective_at=effective_at, as_at=as_at, claim_amount=claim_amount, status=status, received=received, written_off=written_off, outstanding=outstanding, held=held, windfall=windfall)
+corrected_since: StrictBool = # Replace with your value
+corrected_since:StrictBool = True
+withholding_tax_claim_year_end_instance = WithholdingTaxClaimYearEnd(effective_at=effective_at, as_at=as_at, claim_amount=claim_amount, status=status, received=received, written_off=written_off, outstanding=outstanding, held=held, windfall=windfall, corrected_since=corrected_since)
 
 ```
 

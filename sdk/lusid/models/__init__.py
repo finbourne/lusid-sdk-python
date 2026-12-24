@@ -1068,6 +1068,7 @@ from lusid.models.life_cycle_event_value import LifeCycleEventValue
 from lusid.models.lineage_member import LineageMember
 from lusid.models.link import Link
 from lusid.models.liquidation_payment_event import LiquidationPaymentEvent
+from lusid.models.liquidity_schedule_row import LiquidityScheduleRow
 from lusid.models.list_aggregation_block import ListAggregationBlock
 from lusid.models.list_aggregation_reconciliation import ListAggregationReconciliation
 from lusid.models.list_aggregation_response import ListAggregationResponse
@@ -1326,6 +1327,7 @@ from lusid.models.paged_resource_list_of_order_graph_placement import PagedResou
 from lusid.models.paged_resource_list_of_order_instruction import PagedResourceListOfOrderInstruction
 from lusid.models.paged_resource_list_of_package import PagedResourceListOfPackage
 from lusid.models.paged_resource_list_of_participation import PagedResourceListOfParticipation
+from lusid.models.paged_resource_list_of_partner_allocation_table_summary import PagedResourceListOfPartnerAllocationTableSummary
 from lusid.models.paged_resource_list_of_payment_instruction import PagedResourceListOfPaymentInstruction
 from lusid.models.paged_resource_list_of_person import PagedResourceListOfPerson
 from lusid.models.paged_resource_list_of_placement import PagedResourceListOfPlacement
@@ -1354,6 +1356,7 @@ from lusid.models.paged_resource_list_of_staged_modifications_requested_change_i
 from lusid.models.paged_resource_list_of_staging_rule_set import PagedResourceListOfStagingRuleSet
 from lusid.models.paged_resource_list_of_tax_change import PagedResourceListOfTaxChange
 from lusid.models.paged_resource_list_of_tax_cost_record import PagedResourceListOfTaxCostRecord
+from lusid.models.paged_resource_list_of_taxpayer_scope import PagedResourceListOfTaxpayerScope
 from lusid.models.paged_resource_list_of_timeline import PagedResourceListOfTimeline
 from lusid.models.paged_resource_list_of_transaction_template import PagedResourceListOfTransactionTemplate
 from lusid.models.paged_resource_list_of_transaction_template_specification import PagedResourceListOfTransactionTemplateSpecification
@@ -1381,6 +1384,13 @@ from lusid.models.partner_allocation_pool import PartnerAllocationPool
 from lusid.models.partner_allocation_pool_sources import PartnerAllocationPoolSources
 from lusid.models.partner_allocation_run_request import PartnerAllocationRunRequest
 from lusid.models.partner_allocation_run_result import PartnerAllocationRunResult
+from lusid.models.partner_allocation_table import PartnerAllocationTable
+from lusid.models.partner_allocation_table_bucket_outcome import PartnerAllocationTableBucketOutcome
+from lusid.models.partner_allocation_table_content_request import PartnerAllocationTableContentRequest
+from lusid.models.partner_allocation_table_dry_run_result import PartnerAllocationTableDryRunResult
+from lusid.models.partner_allocation_table_request import PartnerAllocationTableRequest
+from lusid.models.partner_allocation_table_row import PartnerAllocationTableRow
+from lusid.models.partner_allocation_table_summary import PartnerAllocationTableSummary
 from lusid.models.partner_capital_account import PartnerCapitalAccount
 from lusid.models.partner_capital_account_memo import PartnerCapitalAccountMemo
 from lusid.models.partner_capital_account_row import PartnerCapitalAccountRow
@@ -1561,6 +1571,7 @@ from lusid.models.query_fund_cash_statement_parameters import QueryFundCashState
 from lusid.models.query_instrument_events_request import QueryInstrumentEventsRequest
 from lusid.models.query_relational_dataset_request import QueryRelationalDatasetRequest
 from lusid.models.query_trade_tickets_request import QueryTradeTicketsRequest
+from lusid.models.query_withholding_tax_claim_corrections_request import QueryWithholdingTaxClaimCorrectionsRequest
 from lusid.models.query_withholding_tax_claims_request import QueryWithholdingTaxClaimsRequest
 from lusid.models.queryable_key import QueryableKey
 from lusid.models.queryable_keys_for_metrics_request import QueryableKeysForMetricsRequest
@@ -1832,6 +1843,7 @@ from lusid.models.resource_list_of_transfer import ResourceListOfTransfer
 from lusid.models.resource_list_of_value_type import ResourceListOfValueType
 from lusid.models.resource_list_of_virtual_transaction_override_record import ResourceListOfVirtualTransactionOverrideRecord
 from lusid.models.resource_list_of_withholding_tax_claim import ResourceListOfWithholdingTaxClaim
+from lusid.models.resource_list_of_withholding_tax_claim_corrections import ResourceListOfWithholdingTaxClaimCorrections
 from lusid.models.resource_list_with_post_bodies_of_settlement_activity_to_settlement_activity_query import ResourceListWithPostBodiesOfSettlementActivityToSettlementActivityQuery
 from lusid.models.resource_list_with_warnings_of_fund_partner import ResourceListWithWarningsOfFundPartner
 from lusid.models.resource_list_with_warnings_of_partner_capital_account import ResourceListWithWarningsOfPartnerCapitalAccount
@@ -1880,6 +1892,7 @@ from lusid.models.run_compliance_v3_request import RunComplianceV3Request
 from lusid.models.run_standard_compliance_v3_request import RunStandardComplianceV3Request
 from lusid.models.save_allocations_request import SaveAllocationsRequest
 from lusid.models.scaling_methodology import ScalingMethodology
+from lusid.models.scenario_cash_flow_rule import ScenarioCashFlowRule
 from lusid.models.scenario_definition import ScenarioDefinition
 from lusid.models.scenario_diagnostics import ScenarioDiagnostics
 from lusid.models.scenario_preview_applied_shift import ScenarioPreviewAppliedShift
@@ -2087,6 +2100,8 @@ from lusid.models.tax_take_on_check_row import TaxTakeOnCheckRow
 from lusid.models.tax_take_on_check_summary import TaxTakeOnCheckSummary
 from lusid.models.tax_take_on_loaded_record import TaxTakeOnLoadedRecord
 from lusid.models.tax_take_on_reconciliation_response import TaxTakeOnReconciliationResponse
+from lusid.models.taxpayer_scope import TaxpayerScope
+from lusid.models.taxpayer_scope_tax_year_end import TaxpayerScopeTaxYearEnd
 from lusid.models.template_field import TemplateField
 from lusid.models.tender_event import TenderEvent
 from lusid.models.tender_offer_election import TenderOfferElection
@@ -2298,6 +2313,7 @@ from lusid.models.upsert_structured_result_data_request import UpsertStructuredR
 from lusid.models.upsert_subscription_request import UpsertSubscriptionRequest
 from lusid.models.upsert_tax_cost_records_response import UpsertTaxCostRecordsResponse
 from lusid.models.upsert_tax_treatment_override_request import UpsertTaxTreatmentOverrideRequest
+from lusid.models.upsert_taxpayer_scope_request import UpsertTaxpayerScopeRequest
 from lusid.models.upsert_transaction_properties_response import UpsertTransactionPropertiesResponse
 from lusid.models.upsert_transfer_agency_order_request import UpsertTransferAgencyOrderRequest
 from lusid.models.upsert_transfer_agency_transaction_from_order_request import UpsertTransferAgencyTransactionFromOrderRequest
@@ -2371,6 +2387,7 @@ from lusid.models.volatility_metric import VolatilityMetric
 from lusid.models.volatility_swap import VolatilitySwap
 from lusid.models.warning import Warning
 from lusid.models.warrants_exercise_event import WarrantsExerciseEvent
+from lusid.models.wash_sale_take_on import WashSaleTakeOn
 from lusid.models.weekend_mask import WeekendMask
 from lusid.models.weighted_allocation_service_run_request import WeightedAllocationServiceRunRequest
 from lusid.models.weighted_instrument import WeightedInstrument
@@ -2380,9 +2397,11 @@ from lusid.models.whole_loan_facility import WholeLoanFacility
 from lusid.models.wht_parameters import WhtParameters
 from lusid.models.withholding_tax_alternative_match import WithholdingTaxAlternativeMatch
 from lusid.models.withholding_tax_claim import WithholdingTaxClaim
+from lusid.models.withholding_tax_claim_corrections import WithholdingTaxClaimCorrections
 from lusid.models.withholding_tax_claim_deadline import WithholdingTaxClaimDeadline
 from lusid.models.withholding_tax_claim_future_booking import WithholdingTaxClaimFutureBooking
 from lusid.models.withholding_tax_claim_instruction import WithholdingTaxClaimInstruction
+from lusid.models.withholding_tax_claim_instruction_correction import WithholdingTaxClaimInstructionCorrection
 from lusid.models.withholding_tax_claim_instruction_part import WithholdingTaxClaimInstructionPart
 from lusid.models.withholding_tax_claim_part import WithholdingTaxClaimPart
 from lusid.models.withholding_tax_claim_year_end import WithholdingTaxClaimYearEnd
@@ -3470,6 +3489,7 @@ __all__ = [
     "LineageMember",
     "Link",
     "LiquidationPaymentEvent",
+    "LiquidityScheduleRow",
     "ListAggregationBlock",
     "ListAggregationReconciliation",
     "ListAggregationResponse",
@@ -3728,6 +3748,7 @@ __all__ = [
     "PagedResourceListOfOrderInstruction",
     "PagedResourceListOfPackage",
     "PagedResourceListOfParticipation",
+    "PagedResourceListOfPartnerAllocationTableSummary",
     "PagedResourceListOfPaymentInstruction",
     "PagedResourceListOfPerson",
     "PagedResourceListOfPlacement",
@@ -3756,6 +3777,7 @@ __all__ = [
     "PagedResourceListOfStagingRuleSet",
     "PagedResourceListOfTaxChange",
     "PagedResourceListOfTaxCostRecord",
+    "PagedResourceListOfTaxpayerScope",
     "PagedResourceListOfTimeline",
     "PagedResourceListOfTransactionTemplate",
     "PagedResourceListOfTransactionTemplateSpecification",
@@ -3783,6 +3805,13 @@ __all__ = [
     "PartnerAllocationPoolSources",
     "PartnerAllocationRunRequest",
     "PartnerAllocationRunResult",
+    "PartnerAllocationTable",
+    "PartnerAllocationTableBucketOutcome",
+    "PartnerAllocationTableContentRequest",
+    "PartnerAllocationTableDryRunResult",
+    "PartnerAllocationTableRequest",
+    "PartnerAllocationTableRow",
+    "PartnerAllocationTableSummary",
     "PartnerCapitalAccount",
     "PartnerCapitalAccountMemo",
     "PartnerCapitalAccountRow",
@@ -3963,6 +3992,7 @@ __all__ = [
     "QueryInstrumentEventsRequest",
     "QueryRelationalDatasetRequest",
     "QueryTradeTicketsRequest",
+    "QueryWithholdingTaxClaimCorrectionsRequest",
     "QueryWithholdingTaxClaimsRequest",
     "QueryableKey",
     "QueryableKeysForMetricsRequest",
@@ -4234,6 +4264,7 @@ __all__ = [
     "ResourceListOfValueType",
     "ResourceListOfVirtualTransactionOverrideRecord",
     "ResourceListOfWithholdingTaxClaim",
+    "ResourceListOfWithholdingTaxClaimCorrections",
     "ResourceListWithPostBodiesOfSettlementActivityToSettlementActivityQuery",
     "ResourceListWithWarningsOfFundPartner",
     "ResourceListWithWarningsOfPartnerCapitalAccount",
@@ -4282,6 +4313,7 @@ __all__ = [
     "RunStandardComplianceV3Request",
     "SaveAllocationsRequest",
     "ScalingMethodology",
+    "ScenarioCashFlowRule",
     "ScenarioDefinition",
     "ScenarioDiagnostics",
     "ScenarioPreviewAppliedShift",
@@ -4489,6 +4521,8 @@ __all__ = [
     "TaxTakeOnCheckSummary",
     "TaxTakeOnLoadedRecord",
     "TaxTakeOnReconciliationResponse",
+    "TaxpayerScope",
+    "TaxpayerScopeTaxYearEnd",
     "TemplateField",
     "TenderEvent",
     "TenderOfferElection",
@@ -4700,6 +4734,7 @@ __all__ = [
     "UpsertSubscriptionRequest",
     "UpsertTaxCostRecordsResponse",
     "UpsertTaxTreatmentOverrideRequest",
+    "UpsertTaxpayerScopeRequest",
     "UpsertTransactionPropertiesResponse",
     "UpsertTransferAgencyOrderRequest",
     "UpsertTransferAgencyTransactionFromOrderRequest",
@@ -4773,6 +4808,7 @@ __all__ = [
     "VolatilitySwap",
     "Warning",
     "WarrantsExerciseEvent",
+    "WashSaleTakeOn",
     "WeekendMask",
     "WeightedAllocationServiceRunRequest",
     "WeightedInstrument",
@@ -4782,9 +4818,11 @@ __all__ = [
     "WhtParameters",
     "WithholdingTaxAlternativeMatch",
     "WithholdingTaxClaim",
+    "WithholdingTaxClaimCorrections",
     "WithholdingTaxClaimDeadline",
     "WithholdingTaxClaimFutureBooking",
     "WithholdingTaxClaimInstruction",
+    "WithholdingTaxClaimInstructionCorrection",
     "WithholdingTaxClaimInstructionPart",
     "WithholdingTaxClaimPart",
     "WithholdingTaxClaimYearEnd",

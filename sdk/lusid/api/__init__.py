@@ -95,6 +95,7 @@ from lusid.api.subscriptions_api import SubscriptionsApi
 from lusid.api.system_configuration_api import SystemConfigurationApi
 from lusid.api.tax_classifications_api import TaxClassificationsApi
 from lusid.api.tax_rule_sets_api import TaxRuleSetsApi
+from lusid.api.taxpayer_scopes_api import TaxpayerScopesApi
 from lusid.api.timelines_api import TimelinesApi
 from lusid.api.transaction_configuration_api import TransactionConfigurationApi
 from lusid.api.transaction_fee_types_api import TransactionFeeTypesApi
@@ -202,6 +203,7 @@ __all__ = [
     "SystemConfigurationApi",
     "TaxClassificationsApi",
     "TaxRuleSetsApi",
+    "TaxpayerScopesApi",
     "TimelinesApi",
     "TransactionConfigurationApi",
     "TransactionFeeTypesApi",

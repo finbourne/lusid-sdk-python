@@ -5,7 +5,7 @@ The same result in the previous instance, and which streaks it extends.
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **result** | [**RecAgedResult**](RecAgedResult.md) |  | 
-**streak_types** | **List[str]** | Which streaks the predecessor extends: always Core, Difference if the aggregate rule differences are unchanged, and Open if the exceptions of the predecessor and of this result are open. Available values: Core, Difference, Open. | 
+**streak_types** | **List[str]** | Which streaks the predecessor extends: always Core, Difference if the difference of each aggregate rule is unchanged and each non-numeric rule with a difference above zero has the same two values, and Open if the exceptions of the predecessor and of this result are open. Available values: Core, Difference, Open. | 
 ## Example
 
 ```python

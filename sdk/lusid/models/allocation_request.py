@@ -48,7 +48,8 @@ class AllocationRequest(BaseModel):
     counterparty:  Optional[StrictStr] = Field(None,alias="counterparty", description="The counterparty for this allocation.") 
     execution_ids: Optional[List[ResourceId]] = Field(default=None, description="The executions associated with this allocation", alias="executionIds")
     custodian_account_id: Optional[ResourceId] = Field(default=None, alias="custodianAccountId")
-    __properties = ["properties", "instrumentIdentifiers", "quantity", "portfolioId", "allocatedOrderId", "id", "placementIds", "state", "side", "type", "settlementDate", "date", "price", "settlementCurrency", "settlementCurrencyFxRate", "counterparty", "executionIds", "custodianAccountId"]
+    amount: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The value allocated, in the currency of the price, excluding accrued interest and fees. When supplied it is used in place of quantity x price for the allocation's value and its booked total consideration.")
+    __properties = ["properties", "instrumentIdentifiers", "quantity", "portfolioId", "allocatedOrderId", "id", "placementIds", "state", "side", "type", "settlementDate", "date", "price", "settlementCurrency", "settlementCurrencyFxRate", "counterparty", "executionIds", "custodianAccountId", "amount"]
 
     class Config:
         """Pydantic configuration"""
@@ -168,6 +169,11 @@ class AllocationRequest(BaseModel):
         if self.execution_ids is None and "execution_ids" in self.__fields_set__:
             _dict['executionIds'] = None
 
+        # set to None if amount (nullable) is None
+        # and __fields_set__ contains the field
+        if self.amount is None and "amount" in self.__fields_set__:
+            _dict['amount'] = None
+
         return _dict
 
     @classmethod
@@ -202,7 +208,8 @@ class AllocationRequest(BaseModel):
             "settlement_currency_fx_rate": obj.get("settlementCurrencyFxRate"),
             "counterparty": obj.get("counterparty"),
             "execution_ids": [ResourceId.from_dict(_item) for _item in obj.get("executionIds")] if obj.get("executionIds") is not None else None,
-            "custodian_account_id": ResourceId.from_dict(obj.get("custodianAccountId")) if obj.get("custodianAccountId") is not None else None
+            "custodian_account_id": ResourceId.from_dict(obj.get("custodianAccountId")) if obj.get("custodianAccountId") is not None else None,
+            "amount": obj.get("amount")
         })
         return _obj
 

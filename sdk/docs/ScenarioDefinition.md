@@ -10,6 +10,8 @@ Name | Type | Description | Notes
 **short_code** | **str** | A short, memorable identifier for the scenario, for use in reporting. Optional on upsert:  when omitted, reads return a value inferred from the display name (falling back to the  code) rather than null; the inferred value is computed fresh on every read and is never  persisted. When supplied, the value is stored and returned verbatim. Independent of  scenarioType. | [optional] 
 **scenario_type** | **str** | Classifies the scenario. Required on upsert; supported string (enumeration) values are:  [Historical, Regulatory, Hypothetical]. Independent of shortCode. Available values: Historical, Regulatory, Hypothetical. | 
 **shifts** | [**List[ScenarioShiftDefinition]**](ScenarioShiftDefinition.md) |  | [optional] 
+**cash_flow_rules** | [**List[ScenarioCashFlowRule]**](ScenarioCashFlowRule.md) | What the scenario does to cash flows: a haircut, a delay of the payment date, or both. Rules are read in order and only the first rule that matches a cash flow applies to it. At most 200. Empty when not given. | [optional] 
+**liquidity_schedule** | [**List[LiquidityScheduleRow]**](LiquidityScheduleRow.md) | How fast holdings can be sold or redeemed under the scenario. Rows are read in order and only the first row that matches a holding applies to it. At most 200. Empty when not given. | [optional] 
 ## Example
 
 ```python
@@ -26,7 +28,9 @@ description: Optional[StrictStr] = "example_description"
 short_code: Optional[StrictStr] = "example_short_code"
 scenario_type: StrictStr = "example_scenario_type"
 shifts: Optional[List[ScenarioShiftDefinition]] = None
-scenario_definition_instance = ScenarioDefinition(scope=scope, code=code, display_name=display_name, description=description, short_code=short_code, scenario_type=scenario_type, shifts=shifts)
+cash_flow_rules: Optional[List[ScenarioCashFlowRule]] = # Replace with your value
+liquidity_schedule: Optional[List[LiquidityScheduleRow]] = # Replace with your value
+scenario_definition_instance = ScenarioDefinition(scope=scope, code=code, display_name=display_name, description=description, short_code=short_code, scenario_type=scenario_type, shifts=shifts, cash_flow_rules=cash_flow_rules, liquidity_schedule=liquidity_schedule)
 
 ```
 

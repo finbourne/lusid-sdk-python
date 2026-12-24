@@ -21,6 +21,7 @@ Name | Type | Description | Notes
 **starting_balance** | **str** | The balance the ladder opens with: &#39;Zero&#39; (default) or &#39;PortfolioCashBalance&#39;. &#39;PortfolioCashBalance&#39; is not supported with a CashType of &#39;TradeDate&#39;. Available values: PortfolioCashBalance, Zero. | [optional] 
 **bucketing_schedule** | [**BucketingSchedule**](BucketingSchedule.md) |  | 
 **rounding_method** | **str** | How a cash flow is allocated to a period. Only RoundUp, the default, is supported; RoundDown is refused. Which period a cash flow on a boundary falls in is decided by StartInclusive and EndInclusive. Available values: RoundUp, RoundDown. | [optional] 
+**scenario** | [**ResourceId**](ResourceId.md) |  | [optional] 
 ## Example
 
 ```python
@@ -50,7 +51,8 @@ window_start: datetime = # Replace with your value
 starting_balance: Optional[StrictStr] = "example_starting_balance"
 bucketing_schedule: BucketingSchedule = # Replace with your value
 rounding_method: Optional[StrictStr] = "example_rounding_method"
-query_bucket_cash_flow_drill_down_request_instance = QueryBucketCashFlowDrillDownRequest(as_at=as_at, bucket_start=bucket_start, bucket_end=bucket_end, start_inclusive=start_inclusive, end_inclusive=end_inclusive, portfolio_entity_ids=portfolio_entity_ids, effective_at=effective_at, recipe_id=recipe_id, report_currency=report_currency, exclude_unsettled_trades=exclude_unsettled_trades, haircut_rules=haircut_rules, cash_type=cash_type, fx_rate_type=fx_rate_type, window_start=window_start, starting_balance=starting_balance, bucketing_schedule=bucketing_schedule, rounding_method=rounding_method)
+scenario: Optional[ResourceId] = None
+query_bucket_cash_flow_drill_down_request_instance = QueryBucketCashFlowDrillDownRequest(as_at=as_at, bucket_start=bucket_start, bucket_end=bucket_end, start_inclusive=start_inclusive, end_inclusive=end_inclusive, portfolio_entity_ids=portfolio_entity_ids, effective_at=effective_at, recipe_id=recipe_id, report_currency=report_currency, exclude_unsettled_trades=exclude_unsettled_trades, haircut_rules=haircut_rules, cash_type=cash_type, fx_rate_type=fx_rate_type, window_start=window_start, starting_balance=starting_balance, bucketing_schedule=bucketing_schedule, rounding_method=rounding_method, scenario=scenario)
 
 ```
 

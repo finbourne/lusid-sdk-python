@@ -19,6 +19,7 @@ Name | Type | Description | Notes
 **settlement_currency_fx_rate** | **float** | The exectuion&#39;s settlement currency rate. | 
 **counterparty** | **str** | The market entity this placement is placed with. | 
 **average_price** | **float** | The average price of all executions for a given placement at the time of upsert | [optional] 
+**amount** | **float** | The value executed, in the currency of the price, excluding accrued interest and fees. When supplied it is used in place of quantity x price for the execution&#39;s value. | [optional] 
 ## Example
 
 ```python
@@ -43,7 +44,8 @@ settlement_currency: StrictStr = "example_settlement_currency"
 settlement_currency_fx_rate: Union[StrictFloat, StrictInt] = # Replace with your value
 counterparty: StrictStr = "example_counterparty"
 average_price: Optional[Union[StrictFloat, StrictInt]] = # Replace with your value
-execution_request_instance = ExecutionRequest(id=id, placement_id=placement_id, properties=properties, instrument_identifiers=instrument_identifiers, quantity=quantity, state=state, side=side, type=type, created_date=created_date, settlement_date=settlement_date, price=price, settlement_currency=settlement_currency, settlement_currency_fx_rate=settlement_currency_fx_rate, counterparty=counterparty, average_price=average_price)
+amount: Optional[Union[StrictFloat, StrictInt]] = # Replace with your value
+execution_request_instance = ExecutionRequest(id=id, placement_id=placement_id, properties=properties, instrument_identifiers=instrument_identifiers, quantity=quantity, state=state, side=side, type=type, created_date=created_date, settlement_date=settlement_date, price=price, settlement_currency=settlement_currency, settlement_currency_fx_rate=settlement_currency_fx_rate, counterparty=counterparty, average_price=average_price, amount=amount)
 
 ```
 

@@ -22,6 +22,8 @@ from typing import List, Dict, Optional, Any, Union, TYPE_CHECKING
 from typing_extensions import Annotated
 from pydantic.v1 import BaseModel, StrictStr, StrictInt, StrictBool, StrictFloat, StrictBytes, Field, validator, ValidationError, conlist, constr
 from datetime import datetime
+from lusid.models.liquidity_schedule_row import LiquidityScheduleRow
+from lusid.models.scenario_cash_flow_rule import ScenarioCashFlowRule
 from lusid.models.scenario_shift_definition import ScenarioShiftDefinition
 
 class ScenarioDefinition(BaseModel):
@@ -35,7 +37,9 @@ class ScenarioDefinition(BaseModel):
     short_code:  Optional[StrictStr] = Field(None,alias="shortCode", description="A short, memorable identifier for the scenario, for use in reporting. Optional on upsert:  when omitted, reads return a value inferred from the display name (falling back to the  code) rather than null; the inferred value is computed fresh on every read and is never  persisted. When supplied, the value is stored and returned verbatim. Independent of  scenarioType.") 
     scenario_type:  StrictStr = Field(...,alias="scenarioType", description="Classifies the scenario. Required on upsert; supported string (enumeration) values are:  [Historical, Regulatory, Hypothetical]. Independent of shortCode. Available values: Historical, Regulatory, Hypothetical.") 
     shifts: Optional[List[ScenarioShiftDefinition]] = None
-    __properties = ["scope", "code", "displayName", "description", "shortCode", "scenarioType", "shifts"]
+    cash_flow_rules: Optional[List[ScenarioCashFlowRule]] = Field(default=None, description="What the scenario does to cash flows: a haircut, a delay of the payment date, or both. Rules are read in order and only the first rule that matches a cash flow applies to it. At most 200. Empty when not given.", alias="cashFlowRules")
+    liquidity_schedule: Optional[List[LiquidityScheduleRow]] = Field(default=None, description="How fast holdings can be sold or redeemed under the scenario. Rows are read in order and only the first row that matches a holding applies to it. At most 200. Empty when not given.", alias="liquiditySchedule")
+    __properties = ["scope", "code", "displayName", "description", "shortCode", "scenarioType", "shifts", "cashFlowRules", "liquiditySchedule"]
 
     class Config:
         """Pydantic configuration"""
@@ -76,6 +80,20 @@ class ScenarioDefinition(BaseModel):
                 if _item:
                     _items.append(_item.to_dict())
             _dict['shifts'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in cash_flow_rules (list)
+        _items = []
+        if self.cash_flow_rules:
+            for _item in self.cash_flow_rules:
+                if _item:
+                    _items.append(_item.to_dict())
+            _dict['cashFlowRules'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in liquidity_schedule (list)
+        _items = []
+        if self.liquidity_schedule:
+            for _item in self.liquidity_schedule:
+                if _item:
+                    _items.append(_item.to_dict())
+            _dict['liquiditySchedule'] = _items
         # set to None if display_name (nullable) is None
         # and __fields_set__ contains the field
         if self.display_name is None and "display_name" in self.__fields_set__:
@@ -96,6 +114,16 @@ class ScenarioDefinition(BaseModel):
         if self.shifts is None and "shifts" in self.__fields_set__:
             _dict['shifts'] = None
 
+        # set to None if cash_flow_rules (nullable) is None
+        # and __fields_set__ contains the field
+        if self.cash_flow_rules is None and "cash_flow_rules" in self.__fields_set__:
+            _dict['cashFlowRules'] = None
+
+        # set to None if liquidity_schedule (nullable) is None
+        # and __fields_set__ contains the field
+        if self.liquidity_schedule is None and "liquidity_schedule" in self.__fields_set__:
+            _dict['liquiditySchedule'] = None
+
         return _dict
 
     @classmethod
@@ -114,7 +142,9 @@ class ScenarioDefinition(BaseModel):
             "description": obj.get("description"),
             "short_code": obj.get("shortCode"),
             "scenario_type": obj.get("scenarioType"),
-            "shifts": [ScenarioShiftDefinition.from_dict(_item) for _item in obj.get("shifts")] if obj.get("shifts") is not None else None
+            "shifts": [ScenarioShiftDefinition.from_dict(_item) for _item in obj.get("shifts")] if obj.get("shifts") is not None else None,
+            "cash_flow_rules": [ScenarioCashFlowRule.from_dict(_item) for _item in obj.get("cashFlowRules")] if obj.get("cashFlowRules") is not None else None,
+            "liquidity_schedule": [LiquidityScheduleRow.from_dict(_item) for _item in obj.get("liquiditySchedule")] if obj.get("liquiditySchedule") is not None else None
         })
         return _obj
 

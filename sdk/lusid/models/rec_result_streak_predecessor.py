@@ -29,7 +29,7 @@ class RecResultStreakPredecessor(BaseModel):
     The same result in the previous instance, and which streaks it extends.  # noqa: E501
     """
     result: RecAgedResult
-    streak_types: List[StrictStr] = Field(description="Which streaks the predecessor extends: always Core, Difference if the aggregate rule differences are unchanged, and Open if the exceptions of the predecessor and of this result are open. Available values: Core, Difference, Open.", alias="streakTypes")
+    streak_types: List[StrictStr] = Field(description="Which streaks the predecessor extends: always Core, Difference if the difference of each aggregate rule is unchanged and each non-numeric rule with a difference above zero has the same two values, and Open if the exceptions of the predecessor and of this result are open. Available values: Core, Difference, Open.", alias="streakTypes")
     __properties = ["result", "streakTypes"]
 
     class Config:

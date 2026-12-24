@@ -36,7 +36,8 @@ class WithholdingTaxClaimYearEnd(BaseModel):
     outstanding: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The amount that the claim still owed at the year-end, in the claim currency. Null when the year-end reported no dividend of the claim, or reported the dividends in another currency.")
     held: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The cash that the claim held beyond its amount at the year-end, in the claim currency, with the sign of the claim amount. Null when the year-end reported no dividend of the claim, or reported the dividends in another currency.")
     windfall: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The held cash of the claim that confirmations had taken as windfall at the year-end, in the claim currency, with the sign of the claim amount. Null when the year-end reported no dividend of the claim, or reported the dividends in another currency.")
-    __properties = ["effectiveAt", "asAt", "claimAmount", "status", "received", "writtenOff", "outstanding", "held", "windfall"]
+    corrected_since: StrictBool = Field(description="Whether the claim was corrected since the year-end: true when the claim at the year-end datetime, read at the asAt of the list, differs from what the year-end reported in claim amount, received, written off, held or windfall. A dividend that the year-end reported in the claim and that is in no claim now also counts. A booking that is dated after the year-end is in neither, so it is not a correction.", alias="correctedSince")
+    __properties = ["effectiveAt", "asAt", "claimAmount", "status", "received", "writtenOff", "outstanding", "held", "windfall", "correctedSince"]
 
     class Config:
         """Pydantic configuration"""
@@ -125,7 +126,8 @@ class WithholdingTaxClaimYearEnd(BaseModel):
             "written_off": obj.get("writtenOff"),
             "outstanding": obj.get("outstanding"),
             "held": obj.get("held"),
-            "windfall": obj.get("windfall")
+            "windfall": obj.get("windfall"),
+            "corrected_since": obj.get("correctedSince")
         })
         return _obj
 

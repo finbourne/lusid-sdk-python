@@ -22,6 +22,7 @@ Name | Type | Description | Notes
 **counterparty** | **str** | The counterparty for this allocation. | [optional] 
 **execution_ids** | [**List[ResourceId]**](ResourceId.md) | The executions associated with this allocation | [optional] 
 **custodian_account_id** | [**ResourceId**](ResourceId.md) |  | [optional] 
+**amount** | **float** | The value allocated, in the currency of the price, excluding accrued interest and fees. When supplied it is used in place of quantity x price for the allocation&#39;s value and its booked total consideration. | [optional] 
 ## Example
 
 ```python
@@ -49,7 +50,8 @@ settlement_currency_fx_rate: Optional[Union[StrictFloat, StrictInt]] = # Replace
 counterparty: Optional[StrictStr] = "example_counterparty"
 execution_ids: Optional[List[ResourceId]] = # Replace with your value
 custodian_account_id: Optional[ResourceId] = # Replace with your value
-allocation_request_instance = AllocationRequest(properties=properties, instrument_identifiers=instrument_identifiers, quantity=quantity, portfolio_id=portfolio_id, allocated_order_id=allocated_order_id, id=id, placement_ids=placement_ids, state=state, side=side, type=type, settlement_date=settlement_date, var_date=var_date, price=price, settlement_currency=settlement_currency, settlement_currency_fx_rate=settlement_currency_fx_rate, counterparty=counterparty, execution_ids=execution_ids, custodian_account_id=custodian_account_id)
+amount: Optional[Union[StrictFloat, StrictInt]] = # Replace with your value
+allocation_request_instance = AllocationRequest(properties=properties, instrument_identifiers=instrument_identifiers, quantity=quantity, portfolio_id=portfolio_id, allocated_order_id=allocated_order_id, id=id, placement_ids=placement_ids, state=state, side=side, type=type, settlement_date=settlement_date, var_date=var_date, price=price, settlement_currency=settlement_currency, settlement_currency_fx_rate=settlement_currency_fx_rate, counterparty=counterparty, execution_ids=execution_ids, custodian_account_id=custodian_account_id, amount=amount)
 
 ```
 
