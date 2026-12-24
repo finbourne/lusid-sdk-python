@@ -32,9 +32,10 @@ class LoanFacilityContractRolloverEvent(InstrumentEvent):
     var_date: Optional[datetime] = Field(default=None, description="Effective date of the event.  This is a required field, unless otherwise supplied via \"EventDateStamps\" in  the instrument event upsert request.", alias="date")
     rollover_constituents: List[RolloverConstituent] = Field(description="Source and target contracts of the rollover. That is, a set of contracts and their respective changes to balance  Expect at least one contract to as the source of the rollover and at least one target contract.", alias="rolloverConstituents")
     with_interest: StrictBool = Field(description="If set to true, then active contracts whose balance is reduced by the rollover will have their accrued interest  repaid pro rata to the balance reduction.", alias="withInterest")
+    agency_fx_rate: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Agency FX rate the contracts rolled into take, as facility currency per unit of contract currency. When set,  the rolled balance is carried at this rate and the facility's unfunded amount moves by the difference from  the rate the sources gave it up at. When absent the balance keeps the sources' rate.  The rate is read only when the recipe books rollovers by template (UseLoanFacilityRolloverTemplate), and is  ignored otherwise. Must be positive and at most 10,000,000.  This is an optional field.", alias="agencyFxRate")
     instrument_event_type:  StrictStr = Field(...,alias="instrumentEventType", description="The Type of Event. Available values: TransitionEvent, InformationalEvent, OpenEvent, CloseEvent, StockSplitEvent, BondDefaultEvent, CashDividendEvent, AmortisationEvent, CashFlowEvent, ExerciseEvent, ResetEvent, TriggerEvent, RawVendorEvent, InformationalErrorEvent, BondCouponEvent, DividendReinvestmentEvent, AccumulationEvent, BondPrincipalEvent, DividendOptionEvent, MaturityEvent, FxForwardSettlementEvent, ExpiryEvent, ScripDividendEvent, StockDividendEvent, ReverseStockSplitEvent, CapitalDistributionEvent, SpinOffEvent, MergerEvent, FutureExpiryEvent, SwapCashFlowEvent, SwapPrincipalEvent, CreditPremiumCashFlowEvent, CdsCreditEvent, CdxCreditEvent, MbsCouponEvent, MbsPrincipalEvent, BonusIssueEvent, MbsPrincipalWriteOffEvent, MbsInterestDeferralEvent, MbsInterestShortfallEvent, TenderEvent, CallOnIntermediateSecuritiesEvent, IntermediateSecuritiesDistributionEvent, OptionExercisePhysicalEvent, OptionExerciseCashEvent, ProtectionPayoutCashFlowEvent, TermDepositInterestEvent, TermDepositPrincipalEvent, EarlyRedemptionEvent, FutureMarkToMarketEvent, AdjustGlobalCommitmentEvent, ContractInitialisationEvent, DrawdownEvent, LoanInterestRepaymentEvent, UpdateDepositAmountEvent, LoanPrincipalRepaymentEvent, DepositInterestPaymentEvent, DepositCloseEvent, LoanFacilityContractRolloverEvent, RepurchaseOfferEvent, RepoPartialClosureEvent, RepoCashFlowEvent, FlexibleRepoInterestPaymentEvent, FlexibleRepoCashFlowEvent, FlexibleRepoCollateralEvent, ConversionEvent, FlexibleRepoPartialClosureEvent, FlexibleRepoFullClosureEvent, CapletFloorletCashFlowEvent, EarlyCloseOutEvent, DepositRollEvent, ConsentEvent, DrawingEvent, CapitalGainsDistributionEvent, ExchangeOfferEvent, DutchAuctionEvent, WorthlessEvent, PutRedemptionEvent, LoanFacilityDelayedCompensationPaymentEvent, InterestPaymentEvent, PriorityIssueEvent, ClassActionEvent, BankruptcyEvent, LiquidationPaymentEvent, PartialDefeasanceEvent, SecurityWriteOffEvent, WarrantsExerciseEvent, PariPassuEvent, ChangeEvent, PikBondCouponEvent, PikBondCashCouponEvent, PikBondInterestCapitalisationEvent, PikBondPrincipalEvent, DelistingEvent, PikBondInterestEvent, CommodityForwardCashSettlementEvent, PaymentInKindEvent, CommodityForwardPhysicalSettlementEvent, CancelSwapEvent, BondOptionTerminationEvent, TerminationEvent, CommodityCalendarSwapCashFlowEvent, DepositSweepEvent, BondForwardCashSettlementEvent, BondForwardTerminationEvent, AmendCommitmentEvent, CapitalCallEvent, FundDistributionEvent, NavReportEvent, DividendSuspensionEvent, LoanInterestCapitalisationEvent, TotalReturnSwapCashFlowEvent, GlobalLoanFacilityReinitialisationEvent, InvestorLoanFacilityReinitialisationEvent, CapitalCallReceiptEvent, RecallableCapitalExpiryEvent, CapitalInterestTransferEvent, FacilityDrawEvent, FacilityRepaymentEvent, FacilityInterestEvent, FacilityCommitmentFeeEvent, InstalmentCallEvent, DepositInterestCapitalisationEvent, PartialRedemptionWithoutReductionOfNominalValueEvent, StripBondCashflowEvent, CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent, InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent, FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent, FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent, MbsMaturityEvent.") 
     additional_properties: Dict[str, Any] = {}
-    __properties = ["instrumentEventType", "date", "rolloverConstituents", "withInterest"]
+    __properties = ["instrumentEventType", "date", "rolloverConstituents", "withInterest", "agencyFxRate"]
 
     @validator('instrument_event_type')
     def instrument_event_type_validate_enum(cls, value):
@@ -99,6 +100,11 @@ class LoanFacilityContractRolloverEvent(InstrumentEvent):
             for _key, _value in self.additional_properties.items():
                 _dict[_key] = _value
 
+        # set to None if agency_fx_rate (nullable) is None
+        # and __fields_set__ contains the field
+        if self.agency_fx_rate is None and "agency_fx_rate" in self.__fields_set__:
+            _dict['agencyFxRate'] = None
+
         return _dict
 
     @classmethod
@@ -114,7 +120,8 @@ class LoanFacilityContractRolloverEvent(InstrumentEvent):
             "instrument_event_type": obj.get("instrumentEventType"),
             "var_date": obj.get("date"),
             "rollover_constituents": [RolloverConstituent.from_dict(_item) for _item in obj.get("rolloverConstituents")] if obj.get("rolloverConstituents") is not None else None,
-            "with_interest": obj.get("withInterest")
+            "with_interest": obj.get("withInterest"),
+            "agency_fx_rate": obj.get("agencyFxRate")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():
