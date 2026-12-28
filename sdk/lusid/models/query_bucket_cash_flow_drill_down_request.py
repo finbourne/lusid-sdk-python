@@ -24,6 +24,7 @@ from pydantic.v1 import BaseModel, StrictStr, StrictInt, StrictBool, StrictFloat
 from datetime import datetime
 from lusid.models.bucketing_schedule import BucketingSchedule
 from lusid.models.cash_flow_haircut_rule import CashFlowHaircutRule
+from lusid.models.order_flow_configuration import OrderFlowConfiguration
 from lusid.models.portfolio_entity_id import PortfolioEntityId
 from lusid.models.resource_id import ResourceId
 
@@ -40,7 +41,7 @@ class QueryBucketCashFlowDrillDownRequest(BaseModel):
     effective_at: datetime = Field(description="The valuation (pricing) effective datetime or cut label (inclusive) at which to evaluate the cashflows.  This determines whether cashflows are evaluated in a historic or forward looking context and will, for certain models, affect where data is looked up.", alias="effectiveAt")
     recipe_id: ResourceId = Field(alias="recipeId")
     report_currency:  Optional[StrictStr] = Field(None,alias="reportCurrency", description="Optional three letter ISO currency string to convert cashflow amounts into. When supplied, each returned cashflow additionally carries ReportCurrencyAmount and TradeToReportCurrencyRate, converted from its own payment (instrument) currency. When omitted, those two fields are not present on any cashflow: Amount (always in the cashflow's own payment currency) are unaffected either way.") 
-    exclude_unsettled_trades: Optional[StrictBool] = Field(default=None, description="If set to true, unsettled trades are excluded from the result set. Set this to match the value used on the bucketed cash flow query being drilled into, so the individual cash flows reconcile with the bucket. Note that the drill-down returns the complete resolved stream including transaction-sourced cashflows; if the bucketed query used the (default) InstrumentCashFlow representation, also exclude rows with a sourceType of 'Transaction' when reconciling.", alias="excludeUnsettledTrades")
+    exclude_unsettled_trades: Optional[StrictBool] = Field(default=None, description="If set to true, unsettled trades are excluded from the result set. Set this to match the value used on the bucketed cash flow query being drilled into, so the individual cash flows reconcile with the bucket. Note that the drill-down returns the complete resolved stream including transaction-sourced cashflows; if the bucketed query used the (default) InstrumentCashFlow representation, also exclude rows with a sourceType of 'Transaction' when reconciling. It does not change the cash of the open orders and allocations IncludeOrderFlow adds: they are not booked trades.", alias="excludeUnsettledTrades")
     haircut_rules: Optional[List[CashFlowHaircutRule]] = Field(default=None, description="Optional ordered haircut rules applied to cashflow inflows; the first matching rule wins and a rule with no criteria acts as a catch-all. When supplied, each returned cashflow carries its gross amount, haircut fraction, net amount and the rule that was applied; with no rules those fields are omitted and the results are unchanged.", alias="haircutRules")
     cash_type:  Optional[StrictStr] = Field(None,alias="cashType", description="Which date basis buckets cash flows: TradeDate uses each cash flow's transaction date, SettleDate (default) uses its payment date. The response's CashFlowDetail.PaymentDate reflects whichever basis was used. Available values: TradeDate, SettleDate.") 
     fx_rate_type:  Optional[StrictStr] = Field(None,alias="fxRateType", description="Which FX rate converts each cashflow into the ReportCurrency. FxSpot (default) uses the spot rate as at the valuation (EffectiveAt) date for every cashflow, as QueryBucketedCashFlows converts them. FxSpotAtCashFlowDate uses the spot rate as at the cashflow's own date, or as at the valuation date for a cashflow dated after it. FxForward uses the forward rate for the cashflow's payment date, read from the FX forward curve the recipe resolves for the currency pair as at the valuation (EffectiveAt) date; a cashflow with no such forward rate reports an Error and has no converted amount. ForwardThenSpot uses the forward rate where the recipe resolves one and the spot rate where it does not. All but FxSpot require a ReportCurrency. A cashflow paid after the last point of the recipe's forward curve takes the last point's forward rate when the curve's back extrapolation is Flat (the default), and reports an Error when it is None. Where ForwardThenSpot falls back, the spot rate is the one FxSpot uses: as at the valuation date. The balances in the report currency are those QueryBucketedCashFlows returns for FxSpot. With any other rate type they are a running balance of the cashflows at the rates above, with a starting balance at the spot as at the window start for FxSpotAtCashFlowDate and as at the valuation date for FxForward and ForwardThenSpot; it chains across buckets, and is not QueryBucketedCashFlows' figure. The response's CashFlowDetail.FxRateTypeApplied says which rate each cashflow received. Available values: FxSpot, FxForward, ForwardThenSpot, FxSpotAtCashFlowDate.") 
@@ -49,7 +50,8 @@ class QueryBucketCashFlowDrillDownRequest(BaseModel):
     bucketing_schedule: BucketingSchedule = Field(alias="bucketingSchedule")
     rounding_method:  Optional[StrictStr] = Field(None,alias="roundingMethod", description="How a cash flow is allocated to a period. Only RoundUp, the default, is supported; RoundDown is refused. Which period a cash flow on a boundary falls in is decided by StartInclusive and EndInclusive. Available values: RoundUp, RoundDown.") 
     scenario: Optional[ResourceId] = None
-    __properties = ["asAt", "bucketStart", "bucketEnd", "startInclusive", "endInclusive", "portfolioEntityIds", "effectiveAt", "recipeId", "reportCurrency", "excludeUnsettledTrades", "haircutRules", "cashType", "fxRateType", "windowStart", "startingBalance", "bucketingSchedule", "roundingMethod", "scenario"]
+    include_order_flow: Optional[OrderFlowConfiguration] = Field(default=None, alias="includeOrderFlow")
+    __properties = ["asAt", "bucketStart", "bucketEnd", "startInclusive", "endInclusive", "portfolioEntityIds", "effectiveAt", "recipeId", "reportCurrency", "excludeUnsettledTrades", "haircutRules", "cashType", "fxRateType", "windowStart", "startingBalance", "bucketingSchedule", "roundingMethod", "scenario", "includeOrderFlow"]
 
     class Config:
         """Pydantic configuration"""
@@ -106,6 +108,9 @@ class QueryBucketCashFlowDrillDownRequest(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of scenario
         if self.scenario:
             _dict['scenario'] = self.scenario.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of include_order_flow
+        if self.include_order_flow:
+            _dict['includeOrderFlow'] = self.include_order_flow.to_dict()
         # set to None if as_at (nullable) is None
         # and __fields_set__ contains the field
         if self.as_at is None and "as_at" in self.__fields_set__:
@@ -170,7 +175,8 @@ class QueryBucketCashFlowDrillDownRequest(BaseModel):
             "starting_balance": obj.get("startingBalance"),
             "bucketing_schedule": BucketingSchedule.from_dict(obj.get("bucketingSchedule")) if obj.get("bucketingSchedule") is not None else None,
             "rounding_method": obj.get("roundingMethod"),
-            "scenario": ResourceId.from_dict(obj.get("scenario")) if obj.get("scenario") is not None else None
+            "scenario": ResourceId.from_dict(obj.get("scenario")) if obj.get("scenario") is not None else None,
+            "include_order_flow": OrderFlowConfiguration.from_dict(obj.get("includeOrderFlow")) if obj.get("includeOrderFlow") is not None else None
         })
         return _obj
 
