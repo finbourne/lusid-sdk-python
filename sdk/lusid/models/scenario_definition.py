@@ -23,6 +23,7 @@ from typing_extensions import Annotated
 from pydantic.v1 import BaseModel, StrictStr, StrictInt, StrictBool, StrictFloat, StrictBytes, Field, validator, ValidationError, conlist, constr
 from datetime import datetime
 from lusid.models.liquidity_schedule_row import LiquidityScheduleRow
+from lusid.models.scenario_cash_flow_forecast_override import ScenarioCashFlowForecastOverride
 from lusid.models.scenario_cash_flow_rule import ScenarioCashFlowRule
 from lusid.models.scenario_shift_definition import ScenarioShiftDefinition
 
@@ -39,7 +40,8 @@ class ScenarioDefinition(BaseModel):
     shifts: Optional[List[ScenarioShiftDefinition]] = None
     cash_flow_rules: Optional[List[ScenarioCashFlowRule]] = Field(default=None, description="What the scenario does to cash flows: a haircut, a delay of the payment date, or both. Rules are read in order and only the first rule that matches a cash flow applies to it. At most 200. Empty when not given.", alias="cashFlowRules")
     liquidity_schedule: Optional[List[LiquidityScheduleRow]] = Field(default=None, description="How fast holdings can be sold or redeemed under the scenario. Rows are read in order and only the first row that matches a holding applies to it. At most 200. Empty when not given.", alias="liquiditySchedule")
-    __properties = ["scope", "code", "displayName", "description", "shortCode", "scenarioType", "shifts", "cashFlowRules", "liquiditySchedule"]
+    cash_flow_forecast_overrides: Optional[List[ScenarioCashFlowForecastOverride]] = Field(default=None, description="Documents this scenario's loaded cash flows are read from on the cash ladder, in order and ahead of the document the recipe names. At most 10. Empty when not given.", alias="cashFlowForecastOverrides")
+    __properties = ["scope", "code", "displayName", "description", "shortCode", "scenarioType", "shifts", "cashFlowRules", "liquiditySchedule", "cashFlowForecastOverrides"]
 
     class Config:
         """Pydantic configuration"""
@@ -94,6 +96,13 @@ class ScenarioDefinition(BaseModel):
                 if _item:
                     _items.append(_item.to_dict())
             _dict['liquiditySchedule'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in cash_flow_forecast_overrides (list)
+        _items = []
+        if self.cash_flow_forecast_overrides:
+            for _item in self.cash_flow_forecast_overrides:
+                if _item:
+                    _items.append(_item.to_dict())
+            _dict['cashFlowForecastOverrides'] = _items
         # set to None if display_name (nullable) is None
         # and __fields_set__ contains the field
         if self.display_name is None and "display_name" in self.__fields_set__:
@@ -124,6 +133,11 @@ class ScenarioDefinition(BaseModel):
         if self.liquidity_schedule is None and "liquidity_schedule" in self.__fields_set__:
             _dict['liquiditySchedule'] = None
 
+        # set to None if cash_flow_forecast_overrides (nullable) is None
+        # and __fields_set__ contains the field
+        if self.cash_flow_forecast_overrides is None and "cash_flow_forecast_overrides" in self.__fields_set__:
+            _dict['cashFlowForecastOverrides'] = None
+
         return _dict
 
     @classmethod
@@ -144,7 +158,8 @@ class ScenarioDefinition(BaseModel):
             "scenario_type": obj.get("scenarioType"),
             "shifts": [ScenarioShiftDefinition.from_dict(_item) for _item in obj.get("shifts")] if obj.get("shifts") is not None else None,
             "cash_flow_rules": [ScenarioCashFlowRule.from_dict(_item) for _item in obj.get("cashFlowRules")] if obj.get("cashFlowRules") is not None else None,
-            "liquidity_schedule": [LiquidityScheduleRow.from_dict(_item) for _item in obj.get("liquiditySchedule")] if obj.get("liquiditySchedule") is not None else None
+            "liquidity_schedule": [LiquidityScheduleRow.from_dict(_item) for _item in obj.get("liquiditySchedule")] if obj.get("liquiditySchedule") is not None else None,
+            "cash_flow_forecast_overrides": [ScenarioCashFlowForecastOverride.from_dict(_item) for _item in obj.get("cashFlowForecastOverrides")] if obj.get("cashFlowForecastOverrides") is not None else None
         })
         return _obj
 

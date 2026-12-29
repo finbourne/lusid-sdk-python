@@ -33,6 +33,9 @@ class NavType(BaseModel):
     """
     status:  StrictStr = Field(...,alias="status", description="The Status of the Nav Type: Active, Inactive or InFlux. A follower added to a leader that already has finalised valuation points is InFlux until those points have been back-filled for it; it cannot be reported on while InFlux. Available values: Active, Inactive, InFlux.") 
     reporting_from_valuation_point_code:  Optional[StrictStr] = Field(None,alias="reportingFromValuationPointCode", description="The code of the earliest of the leader's finalised valuation points a back-filled follower Nav Type can be reported from. That point carries the true-up of every earlier period the back-fill could not value and is reported with the status Initialising. Read-only; not set on a leader, on a follower that needed no back-fill, or while the follower is InFlux.") 
+    tax_lot_selection_cost_basis_effective_from: Optional[datetime] = Field(default=None, description="The effective date the Nav Type's tax lot selection cost basis is in force from. Absent when the current basis has been in force since the Nav Type was created. Read-only.", alias="taxLotSelectionCostBasisEffectiveFrom")
+    accounting_method_effective_from: Optional[datetime] = Field(default=None, description="The effective date the Nav Type's accounting method is in force from. Absent when the current method has been in force since the Nav Type was created. Read-only.", alias="accountingMethodEffectiveFrom")
+    amortisation_method_effective_from: Optional[datetime] = Field(default=None, description="The effective date the Nav Type's amortisation method is in force from. Absent when the current method has been in force since the Nav Type was created. Read-only.", alias="amortisationMethodEffectiveFrom")
     code:  Optional[StrictStr] = Field(None,alias="code", description="The Code for the Nav Type. Must be unique within the Fund.") 
     display_name:  Optional[StrictStr] = Field(None,alias="displayName", description="The Display Name for the Nav Type. Must be unique within the Fund.") 
     description:  Optional[StrictStr] = Field(None,alias="description", description="The Description for the Nav Type.") 
@@ -42,9 +45,9 @@ class NavType(BaseModel):
     settlement_configuration: NavSettlementConfiguration = Field(alias="settlementConfiguration")
     valuation_recipe_id: ResourceId = Field(alias="valuationRecipeId")
     holding_recipe_id: ResourceId = Field(alias="holdingRecipeId")
-    accounting_method:  StrictStr = Field(...,alias="accountingMethod", description="Determines the accounting treatment given to the simple position portfolio's tax lots. A non-default value is required. Available values: AverageCost, FirstInFirstOut, LastInFirstOut, HighestCostFirst, LowestCostFirst, ProRateByUnits, ProRateByCost, ProRateByCostPortfolioCurrency, IntraDayThenFirstInFirstOut, LongTermHighestCostFirst, LongTermHighestCostFirstPortfolioCurrency, HighestCostFirstPortfolioCurrency, LowestCostFirstPortfolioCurrency, MaximumLossMinimumGain, MaximumLossMinimumGainPortfolioCurrency.") 
+    accounting_method:  StrictStr = Field(...,alias="accountingMethod", description="Determines the accounting treatment given to the simple position portfolio's tax lots. A non-default value is required. Once the Nav Type has a finalised valuation point it is changed only from an effective date, by patching the Nav Type with an effectiveAt: disposals before that date keep the lots they relieved. A finalised valuation point on or after that date keeps its figures, and the difference is trued up in the next open valuation point. A change to or from AverageCost cannot be made from an effective date. Available values: AverageCost, FirstInFirstOut, LastInFirstOut, HighestCostFirst, LowestCostFirst, ProRateByUnits, ProRateByCost, ProRateByCostPortfolioCurrency, IntraDayThenFirstInFirstOut, LongTermHighestCostFirst, LongTermHighestCostFirstPortfolioCurrency, HighestCostFirstPortfolioCurrency, LowestCostFirstPortfolioCurrency, MaximumLossMinimumGain, MaximumLossMinimumGainPortfolioCurrency.") 
     sub_holding_keys: Optional[List[StrictStr]] = Field(default=None, description="A set of unique transaction properties to group the derived transaction portfolio's holdings by, perhaps for strategy tagging. Each property must be from the 'Transaction' domain and identified by a key in the format {domain}/{scope}/{code}, for example 'Transaction/strategies/quantsignal'. See https://support.lusid.com/docs/how-do-i-register-sub-holding-keys-shks-with-a-portfolio for more information.", alias="subHoldingKeys")
-    amortisation_method:  StrictStr = Field(...,alias="amortisationMethod", description="The amortisation method used by the portfolio for the calculation. Available values: NoAmortisation, StraightLine, EffectiveYield, StraightLineSettlementDate, EffectiveYieldSettlementDate.") 
+    amortisation_method:  StrictStr = Field(...,alias="amortisationMethod", description="The amortisation method used by the portfolio for the calculation. Once the Nav Type has a finalised valuation point it is changed only from an effective date, by patching the Nav Type with an effectiveAt: amortisation booked to that date is kept and the new method applies from it. A finalised valuation point on or after that date keeps its figures, and the difference is trued up in the next open valuation point. Available values: NoAmortisation, StraightLine, EffectiveYield, StraightLineSettlementDate, EffectiveYieldSettlementDate.") 
     amortisation_horizon: Optional[AmortisationHorizon] = Field(default=None, alias="amortisationHorizon")
     transaction_type_scope:  StrictStr = Field(...,alias="transactionTypeScope", description="The scope of the transaction types.") 
     cash_gain_loss_calculation_date:  StrictStr = Field(...,alias="cashGainLossCalculationDate", description="The option when the Cash Gain Loss to be calulated, TransactionDate/SettlementDate. A non-default value is required. Available values: SettlementDate, TransactionDate.") 
@@ -60,7 +63,8 @@ class NavType(BaseModel):
     loss_deferral_regime:  Optional[StrictStr] = Field(None,alias="lossDeferralRegime", description="The loss deferral regime the Nav Type's derived portfolio is elected into. This can be: Default or UsWashSales. Omit it, or supply Default, to leave the derived portfolio inheriting its parent portfolio's regime. UsWashSales elects the derived portfolio into the US wash sale rule, on top of the Nav Type's accounting method; it requires the Fund's base currency to be USD and an accounting method other than AverageCost, cannot be combined with the UkChargeableGains chargeable gains regime on the same Nav Type, and is only available to domains that have been enabled for it. Available values: Default, UsWashSales.") 
     cash_cost_relief_method:  Optional[StrictStr] = Field(None,alias="cashCostReliefMethod", description="How this Nav Type relieves base cost when a cash position's local balance reduces towards zero. This can be: AverageCost or SettlementAmount. Omit it, or supply AverageCost, and a cash disposal releases the position's average base cost and posts the difference to the contra leg as realised FX on the settlement date. Under SettlementAmount, a cash disposal releases the base amount at which the contra leg of the same transaction is posted, so the settlement nets to nil in base currency and no realised FX is posted on the cash leg; the cash position then carries the unrecognised FX in its base cost until the deemed exposure event recognises it. It cannot be combined with calculateTradeDateToSettlementFxPnL, whether set on the Nav Type's settlement configuration or inherited from a portfolio's; a valuation point on the Nav Type fails while a transaction type in its scope turns calculateTradeDateToSettlementFxPnL on for a movement; and it can be changed on an existing Nav Type only while the Nav Type has no positions. Available values: AverageCost, SettlementAmount.") 
     share_class_closure_residual_account:  Optional[StrictStr] = Field(None,alias="shareClassClosureResidualAccount", description="The code of the account in this Nav Type's chart of accounts that a share class's residual NAV is written off into when the class is redeemed to zero units in issue with a residual within the Fund's share class closure tolerance: a fund-level P&L account, so the residual is apportioned to the remaining classes like any other fund P&L. System journal entry lines book the residual on it twice, under the class's key and at fund level, so the class gives it up and the fund takes it with dealing untouched; they appear in the journal entry lines and trial balance from the valuation point that wrote it off onwards. Omit it to leave such a class keeping its residual, which the valuation point reports.") 
-    __properties = ["status", "reportingFromValuationPointCode", "code", "displayName", "description", "chartOfAccountsId", "postingModuleCodes", "cleardownModuleCodes", "settlementConfiguration", "valuationRecipeId", "holdingRecipeId", "accountingMethod", "subHoldingKeys", "amortisationMethod", "amortisationHorizon", "transactionTypeScope", "cashGainLossCalculationDate", "amortisationRuleSetId", "leaderNavTypeCode", "transactionTemplateScope", "transactionExclusionFilter", "pricingBasis", "swingPricing", "notionalDealingCostTableId", "valuationTemplateId", "chargeableGainsRegime", "lossDeferralRegime", "cashCostReliefMethod", "shareClassClosureResidualAccount"]
+    tax_lot_selection_cost_basis:  Optional[StrictStr] = Field(None,alias="taxLotSelectionCostBasis", description="The cost a cost-ranking accounting method (such as HighestCostFirst) ranks tax lots on in the Nav Type's derived portfolios. This can be: Cost or AmortisedCost. Omit it, or supply Default, and the Nav Type follows the tax lot selection cost basis of its portfolio. Until the Nav Type has a finalised valuation point a change applies to its whole history. After that it is changed only from an effective date, by patching the Nav Type with an effectiveAt: disposals before that date keep the lots they relieved, and only disposals on or after it use the new basis. A finalised valuation point on or after the effective date keeps its figures, and the difference is trued up in the next open valuation point. Replacing a whole Nav Type in a Fund patch without this field, or with Default, leaves its basis as it is: to have the Nav Type follow its portfolio again, patch this field of the Nav Type. A Nav Type created before this field existed shows the basis its portfolio had when the Nav Type was created. Available values: Default, Cost, AmortisedCost.") 
+    __properties = ["status", "reportingFromValuationPointCode", "taxLotSelectionCostBasisEffectiveFrom", "accountingMethodEffectiveFrom", "amortisationMethodEffectiveFrom", "code", "displayName", "description", "chartOfAccountsId", "postingModuleCodes", "cleardownModuleCodes", "settlementConfiguration", "valuationRecipeId", "holdingRecipeId", "accountingMethod", "subHoldingKeys", "amortisationMethod", "amortisationHorizon", "transactionTypeScope", "cashGainLossCalculationDate", "amortisationRuleSetId", "leaderNavTypeCode", "transactionTemplateScope", "transactionExclusionFilter", "pricingBasis", "swingPricing", "notionalDealingCostTableId", "valuationTemplateId", "chargeableGainsRegime", "lossDeferralRegime", "cashCostReliefMethod", "shareClassClosureResidualAccount", "taxLotSelectionCostBasis"]
 
     class Config:
         """Pydantic configuration"""
@@ -125,6 +129,21 @@ class NavType(BaseModel):
         # and __fields_set__ contains the field
         if self.reporting_from_valuation_point_code is None and "reporting_from_valuation_point_code" in self.__fields_set__:
             _dict['reportingFromValuationPointCode'] = None
+
+        # set to None if tax_lot_selection_cost_basis_effective_from (nullable) is None
+        # and __fields_set__ contains the field
+        if self.tax_lot_selection_cost_basis_effective_from is None and "tax_lot_selection_cost_basis_effective_from" in self.__fields_set__:
+            _dict['taxLotSelectionCostBasisEffectiveFrom'] = None
+
+        # set to None if accounting_method_effective_from (nullable) is None
+        # and __fields_set__ contains the field
+        if self.accounting_method_effective_from is None and "accounting_method_effective_from" in self.__fields_set__:
+            _dict['accountingMethodEffectiveFrom'] = None
+
+        # set to None if amortisation_method_effective_from (nullable) is None
+        # and __fields_set__ contains the field
+        if self.amortisation_method_effective_from is None and "amortisation_method_effective_from" in self.__fields_set__:
+            _dict['amortisationMethodEffectiveFrom'] = None
 
         # set to None if code (nullable) is None
         # and __fields_set__ contains the field
@@ -191,6 +210,11 @@ class NavType(BaseModel):
         if self.share_class_closure_residual_account is None and "share_class_closure_residual_account" in self.__fields_set__:
             _dict['shareClassClosureResidualAccount'] = None
 
+        # set to None if tax_lot_selection_cost_basis (nullable) is None
+        # and __fields_set__ contains the field
+        if self.tax_lot_selection_cost_basis is None and "tax_lot_selection_cost_basis" in self.__fields_set__:
+            _dict['taxLotSelectionCostBasis'] = None
+
         return _dict
 
     @classmethod
@@ -205,6 +229,9 @@ class NavType(BaseModel):
         _obj = NavType.parse_obj({
             "status": obj.get("status"),
             "reporting_from_valuation_point_code": obj.get("reportingFromValuationPointCode"),
+            "tax_lot_selection_cost_basis_effective_from": obj.get("taxLotSelectionCostBasisEffectiveFrom"),
+            "accounting_method_effective_from": obj.get("accountingMethodEffectiveFrom"),
+            "amortisation_method_effective_from": obj.get("amortisationMethodEffectiveFrom"),
             "code": obj.get("code"),
             "display_name": obj.get("displayName"),
             "description": obj.get("description"),
@@ -231,7 +258,8 @@ class NavType(BaseModel):
             "chargeable_gains_regime": obj.get("chargeableGainsRegime"),
             "loss_deferral_regime": obj.get("lossDeferralRegime"),
             "cash_cost_relief_method": obj.get("cashCostReliefMethod"),
-            "share_class_closure_residual_account": obj.get("shareClassClosureResidualAccount")
+            "share_class_closure_residual_account": obj.get("shareClassClosureResidualAccount"),
+            "tax_lot_selection_cost_basis": obj.get("taxLotSelectionCostBasis")
         })
         return _obj
 
