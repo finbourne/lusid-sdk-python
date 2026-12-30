@@ -17,7 +17,6 @@ Name | Type | Description | Notes
 **trading_conventions** | [**TradingConventions**](TradingConventions.md) |  | [optional] 
 **rounding_conventions_price** | [**List[ShareClassRoundingConvention]**](ShareClassRoundingConvention.md) | Rounding conventions used for the ShareClass quotes. | [optional] 
 **rounding_conventions_units** | [**List[SimpleRoundingConvention]**](SimpleRoundingConvention.md) | Rounding conventions used for the ShareClass units. | [optional] 
-**time_zone_conventions** | [**TimeZoneConventions**](TimeZoneConventions.md) |  | [optional] 
 **distribution_payment_type** | **str** | The tax treatment applied to distributions. Available values: Invalid, Gross, Net. | [optional] 
 **hedging** | **str** | Indicates whether the ShareClass applies currency hedging. Available values: Invalid, None, ApplyHedging. | [optional] 
 **wht_parameters** | [**WhtParameters**](WhtParameters.md) |  | [optional] 
@@ -44,11 +43,10 @@ dom_ccy: StrictStr = "example_dom_ccy"
 trading_conventions: Optional[TradingConventions] = # Replace with your value
 rounding_conventions_price: Optional[List[ShareClassRoundingConvention]] = # Replace with your value
 rounding_conventions_units: Optional[List[SimpleRoundingConvention]] = # Replace with your value
-time_zone_conventions: Optional[TimeZoneConventions] = # Replace with your value
 distribution_payment_type: Optional[StrictStr] = "example_distribution_payment_type"
 hedging: Optional[StrictStr] = "example_hedging"
 wht_parameters: Optional[WhtParameters] = # Replace with your value
-share_class_instance = ShareClass(instrument_identifiers=instrument_identifiers, series=series, name=name, description=description, share_class_short_code=share_class_short_code, launch_price=launch_price, launch_date=launch_date, properties=properties, investor_type=investor_type, distribution_type=distribution_type, dom_ccy=dom_ccy, trading_conventions=trading_conventions, rounding_conventions_price=rounding_conventions_price, rounding_conventions_units=rounding_conventions_units, time_zone_conventions=time_zone_conventions, distribution_payment_type=distribution_payment_type, hedging=hedging, wht_parameters=wht_parameters)
+share_class_instance = ShareClass(instrument_identifiers=instrument_identifiers, series=series, name=name, description=description, share_class_short_code=share_class_short_code, launch_price=launch_price, launch_date=launch_date, properties=properties, investor_type=investor_type, distribution_type=distribution_type, dom_ccy=dom_ccy, trading_conventions=trading_conventions, rounding_conventions_price=rounding_conventions_price, rounding_conventions_units=rounding_conventions_units, distribution_payment_type=distribution_payment_type, hedging=hedging, wht_parameters=wht_parameters)
 
 ```
 

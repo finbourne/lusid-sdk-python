@@ -34,9 +34,10 @@ class InflationIndexationEvent(InstrumentEvent):
     index_ratio_before: Union[StrictFloat, StrictInt] = Field(description="The bond's un-floored inflation index ratio on the day before the event date.", alias="indexRatioBefore")
     indexed_face_change_per_unit: Union[StrictFloat, StrictInt] = Field(description="The day's change in indexed face per unit: the un-indexed face per unit multiplied by  (index ratio after minus index ratio before).", alias="indexedFaceChangePerUnit")
     settlement_date: Optional[datetime] = Field(default=None, description="The date the indexation settles. LUSID sets it on the events it generates when the recipe's bond lookup pricer  reads the index ratio a number of business days after the valuation date  (InflationIndexRatioBusinessDayOffset): it is then the date whose ratio the event books. When not set, the  indexation settles on the event date. An upserted event may give it with any offset; it is normalised to UTC  when stored.", alias="settlementDate")
+    fx_rate_date: Optional[datetime] = Field(default=None, description="The date whose FX quotes the rates of the transaction the event books are looked up at. LUSID sets it on the  events it generates when the recipe's bond lookup pricer reads the index ratio a number of business days after  the valuation date (InflationIndexRatioBusinessDayOffset): it is then the event date moved back that number of  business days on the bond's payment calendar. When not set, the rates are looked up at the event date. An  upserted event may give it with any offset, on or before the event date; it is normalised to UTC when stored.", alias="fxRateDate")
     instrument_event_type:  StrictStr = Field(...,alias="instrumentEventType", description="The Type of Event. Available values: TransitionEvent, InformationalEvent, OpenEvent, CloseEvent, StockSplitEvent, BondDefaultEvent, CashDividendEvent, AmortisationEvent, CashFlowEvent, ExerciseEvent, ResetEvent, TriggerEvent, RawVendorEvent, InformationalErrorEvent, BondCouponEvent, DividendReinvestmentEvent, AccumulationEvent, BondPrincipalEvent, DividendOptionEvent, MaturityEvent, FxForwardSettlementEvent, ExpiryEvent, ScripDividendEvent, StockDividendEvent, ReverseStockSplitEvent, CapitalDistributionEvent, SpinOffEvent, MergerEvent, FutureExpiryEvent, SwapCashFlowEvent, SwapPrincipalEvent, CreditPremiumCashFlowEvent, CdsCreditEvent, CdxCreditEvent, MbsCouponEvent, MbsPrincipalEvent, BonusIssueEvent, MbsPrincipalWriteOffEvent, MbsInterestDeferralEvent, MbsInterestShortfallEvent, TenderEvent, CallOnIntermediateSecuritiesEvent, IntermediateSecuritiesDistributionEvent, OptionExercisePhysicalEvent, OptionExerciseCashEvent, ProtectionPayoutCashFlowEvent, TermDepositInterestEvent, TermDepositPrincipalEvent, EarlyRedemptionEvent, FutureMarkToMarketEvent, AdjustGlobalCommitmentEvent, ContractInitialisationEvent, DrawdownEvent, LoanInterestRepaymentEvent, UpdateDepositAmountEvent, LoanPrincipalRepaymentEvent, DepositInterestPaymentEvent, DepositCloseEvent, LoanFacilityContractRolloverEvent, RepurchaseOfferEvent, RepoPartialClosureEvent, RepoCashFlowEvent, FlexibleRepoInterestPaymentEvent, FlexibleRepoCashFlowEvent, FlexibleRepoCollateralEvent, ConversionEvent, FlexibleRepoPartialClosureEvent, FlexibleRepoFullClosureEvent, CapletFloorletCashFlowEvent, EarlyCloseOutEvent, DepositRollEvent, ConsentEvent, DrawingEvent, CapitalGainsDistributionEvent, ExchangeOfferEvent, DutchAuctionEvent, WorthlessEvent, PutRedemptionEvent, LoanFacilityDelayedCompensationPaymentEvent, InterestPaymentEvent, PriorityIssueEvent, ClassActionEvent, BankruptcyEvent, LiquidationPaymentEvent, PartialDefeasanceEvent, SecurityWriteOffEvent, WarrantsExerciseEvent, PariPassuEvent, ChangeEvent, PikBondCouponEvent, PikBondCashCouponEvent, PikBondInterestCapitalisationEvent, PikBondPrincipalEvent, DelistingEvent, PikBondInterestEvent, CommodityForwardCashSettlementEvent, PaymentInKindEvent, CommodityForwardPhysicalSettlementEvent, CancelSwapEvent, BondOptionTerminationEvent, TerminationEvent, CommodityCalendarSwapCashFlowEvent, DepositSweepEvent, BondForwardCashSettlementEvent, BondForwardTerminationEvent, AmendCommitmentEvent, CapitalCallEvent, FundDistributionEvent, NavReportEvent, DividendSuspensionEvent, LoanInterestCapitalisationEvent, TotalReturnSwapCashFlowEvent, GlobalLoanFacilityReinitialisationEvent, InvestorLoanFacilityReinitialisationEvent, CapitalCallReceiptEvent, RecallableCapitalExpiryEvent, CapitalInterestTransferEvent, FacilityDrawEvent, FacilityRepaymentEvent, FacilityInterestEvent, FacilityCommitmentFeeEvent, InstalmentCallEvent, DepositInterestCapitalisationEvent, PartialRedemptionWithoutReductionOfNominalValueEvent, StripBondCashflowEvent, CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent, InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent, FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent, FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent, MbsMaturityEvent.") 
     additional_properties: Dict[str, Any] = {}
-    __properties = ["instrumentEventType", "currency", "eventDate", "indexRatioAfter", "indexRatioBefore", "indexedFaceChangePerUnit", "settlementDate"]
+    __properties = ["instrumentEventType", "currency", "eventDate", "indexRatioAfter", "indexRatioBefore", "indexedFaceChangePerUnit", "settlementDate", "fxRateDate"]
 
     @validator('instrument_event_type')
     def instrument_event_type_validate_enum(cls, value):
@@ -99,6 +100,11 @@ class InflationIndexationEvent(InstrumentEvent):
         if self.settlement_date is None and "settlement_date" in self.__fields_set__:
             _dict['settlementDate'] = None
 
+        # set to None if fx_rate_date (nullable) is None
+        # and __fields_set__ contains the field
+        if self.fx_rate_date is None and "fx_rate_date" in self.__fields_set__:
+            _dict['fxRateDate'] = None
+
         return _dict
 
     @classmethod
@@ -117,7 +123,8 @@ class InflationIndexationEvent(InstrumentEvent):
             "index_ratio_after": obj.get("indexRatioAfter"),
             "index_ratio_before": obj.get("indexRatioBefore"),
             "indexed_face_change_per_unit": obj.get("indexedFaceChangePerUnit"),
-            "settlement_date": obj.get("settlementDate")
+            "settlement_date": obj.get("settlementDate"),
+            "fx_rate_date": obj.get("fxRateDate")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():
