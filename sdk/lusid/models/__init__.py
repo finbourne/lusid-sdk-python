@@ -162,6 +162,7 @@ from lusid.models.amortisation_components import AmortisationComponents
 from lusid.models.amortisation_event import AmortisationEvent
 from lusid.models.amortisation_horizon import AmortisationHorizon
 from lusid.models.amortisation_recognition import AmortisationRecognition
+from lusid.models.amortisation_recognition_schedule import AmortisationRecognitionSchedule
 from lusid.models.amortisation_rule import AmortisationRule
 from lusid.models.amortisation_rule_set import AmortisationRuleSet
 from lusid.models.amortisation_take_on_true_up import AmortisationTakeOnTrueUp
@@ -2584,6 +2585,7 @@ __all__ = [
     "AmortisationEvent",
     "AmortisationHorizon",
     "AmortisationRecognition",
+    "AmortisationRecognitionSchedule",
     "AmortisationRule",
     "AmortisationRuleSet",
     "AmortisationTakeOnTrueUp",

@@ -23,6 +23,7 @@ from typing_extensions import Annotated
 from pydantic.v1 import BaseModel, StrictStr, StrictInt, StrictBool, StrictFloat, StrictBytes, Field, validator, ValidationError, conlist, constr
 from datetime import datetime
 from lusid.models.amortisation_horizon import AmortisationHorizon
+from lusid.models.amortisation_recognition_schedule import AmortisationRecognitionSchedule
 from lusid.models.fractional_units_true_up_configuration import FractionalUnitsTrueUpConfiguration
 from lusid.models.instrument_event_configuration import InstrumentEventConfiguration
 from lusid.models.portfolio_settlement_configuration import PortfolioSettlementConfiguration
@@ -56,8 +57,9 @@ class CreateDerivedTransactionPortfolioRequest(BaseModel):
     chargeable_gains_regime:  Optional[StrictStr] = Field(None,alias="chargeableGainsRegime", description="The chargeable gains regime the portfolio is elected into. This can be: Default or UkChargeableGains. Defaults to Default if not specified, which means no chargeable gains pooling is applied. Under UkChargeableGains, in-scope holdings (equities, preferred shares, fund share classes and simple instruments) are depleted under the UK chargeable gains rules regardless of the accounting method on the portfolio, transaction or custodian account; other holdings use the portfolio's accounting method. Supply Default to explicitly reset it; a reset or never-configured regime reads back as absent. Available values: Default, UkChargeableGains.") 
     loss_deferral_regime:  Optional[StrictStr] = Field(None,alias="lossDeferralRegime", description="The loss deferral regime the portfolio is elected into. This can be: Default or UsWashSales. Defaults to Default if not specified, which means no loss deferral rule is applied. UsWashSales elects the portfolio into the US wash sale rule, which applies on top of the portfolio's accounting method. It requires a USD base currency and an accounting method other than AverageCost, cannot be combined with the UkChargeableGains chargeable gains regime, and is only available to domains that have been enabled for it. Supply Default to explicitly reset it; a reset or never-configured regime reads back as absent. Available values: Default, UsWashSales.") 
     amortisation_horizon: Optional[AmortisationHorizon] = Field(default=None, alias="amortisationHorizon")
+    amortisation_recognition_schedule: Optional[AmortisationRecognitionSchedule] = Field(default=None, alias="amortisationRecognitionSchedule")
     time_zone_conventions: Optional[PortfolioTimeZoneConventions] = Field(default=None, alias="timeZoneConventions")
-    __properties = ["displayName", "description", "code", "parentPortfolioId", "created", "enablementDate", "corporateActionSourceId", "accountingMethod", "subHoldingKeys", "instrumentScopes", "amortisationMethod", "transactionTypeScope", "cashGainLossCalculationDate", "amortisationRuleSetId", "instrumentEventConfiguration", "settlementConfiguration", "transactionExclusionFilter", "taxLotSelectionCostBasis", "fractionalUnitsTrueUpConfiguration", "holdingsFungibility", "chargeableGainsRegime", "lossDeferralRegime", "amortisationHorizon", "timeZoneConventions"]
+    __properties = ["displayName", "description", "code", "parentPortfolioId", "created", "enablementDate", "corporateActionSourceId", "accountingMethod", "subHoldingKeys", "instrumentScopes", "amortisationMethod", "transactionTypeScope", "cashGainLossCalculationDate", "amortisationRuleSetId", "instrumentEventConfiguration", "settlementConfiguration", "transactionExclusionFilter", "taxLotSelectionCostBasis", "fractionalUnitsTrueUpConfiguration", "holdingsFungibility", "chargeableGainsRegime", "lossDeferralRegime", "amortisationHorizon", "amortisationRecognitionSchedule", "timeZoneConventions"]
 
     @validator('accounting_method')
     def accounting_method_validate_enum(cls, value):
@@ -133,6 +135,9 @@ class CreateDerivedTransactionPortfolioRequest(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of amortisation_horizon
         if self.amortisation_horizon:
             _dict['amortisationHorizon'] = self.amortisation_horizon.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of amortisation_recognition_schedule
+        if self.amortisation_recognition_schedule:
+            _dict['amortisationRecognitionSchedule'] = self.amortisation_recognition_schedule.to_dict()
         # override the default output from pydantic by calling `to_dict()` of time_zone_conventions
         if self.time_zone_conventions:
             _dict['timeZoneConventions'] = self.time_zone_conventions.to_dict()
@@ -236,6 +241,7 @@ class CreateDerivedTransactionPortfolioRequest(BaseModel):
             "chargeable_gains_regime": obj.get("chargeableGainsRegime"),
             "loss_deferral_regime": obj.get("lossDeferralRegime"),
             "amortisation_horizon": AmortisationHorizon.from_dict(obj.get("amortisationHorizon")) if obj.get("amortisationHorizon") is not None else None,
+            "amortisation_recognition_schedule": AmortisationRecognitionSchedule.from_dict(obj.get("amortisationRecognitionSchedule")) if obj.get("amortisationRecognitionSchedule") is not None else None,
             "time_zone_conventions": PortfolioTimeZoneConventions.from_dict(obj.get("timeZoneConventions")) if obj.get("timeZoneConventions") is not None else None
         })
         return _obj

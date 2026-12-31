@@ -1200,6 +1200,7 @@ Class | Method | HTTP request | Description
  - [AmortisationEvent](docs/AmortisationEvent.md)
  - [AmortisationHorizon](docs/AmortisationHorizon.md)
  - [AmortisationRecognition](docs/AmortisationRecognition.md)
+ - [AmortisationRecognitionSchedule](docs/AmortisationRecognitionSchedule.md)
  - [AmortisationRule](docs/AmortisationRule.md)
  - [AmortisationRuleSet](docs/AmortisationRuleSet.md)
  - [AmortisationTakeOnTrueUp](docs/AmortisationTakeOnTrueUp.md)
