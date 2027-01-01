@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **cash_flow_rules** | [**List[ScenarioCashFlowRule]**](ScenarioCashFlowRule.md) | What the scenario does to cash flows: a haircut, a delay of the payment date, or both. Rules are read in order and only the first rule that matches a cash flow applies to it. At most 200. Empty when not given. | [optional] 
 **liquidity_schedule** | [**List[LiquidityScheduleRow]**](LiquidityScheduleRow.md) | How fast holdings can be sold or redeemed under the scenario. Rows are read in order and only the first row that matches a holding applies to it. At most 200. Empty when not given. | [optional] 
 **cash_flow_forecast_overrides** | [**List[ScenarioCashFlowForecastOverride]**](ScenarioCashFlowForecastOverride.md) | Documents this scenario&#39;s loaded cash flows are read from on the cash ladder, in order and ahead of the document the recipe names. At most 10. Empty when not given. | [optional] 
+**factor_series** | **List[str]** | Series of the pacing factor dataset default/PacingFactors read before series default, in order. At most 10. Empty when not given. | [optional] 
 ## Example
 
 ```python
@@ -32,7 +33,8 @@ shifts: Optional[List[ScenarioShiftDefinition]] = None
 cash_flow_rules: Optional[List[ScenarioCashFlowRule]] = # Replace with your value
 liquidity_schedule: Optional[List[LiquidityScheduleRow]] = # Replace with your value
 cash_flow_forecast_overrides: Optional[List[ScenarioCashFlowForecastOverride]] = # Replace with your value
-scenario_definition_instance = ScenarioDefinition(scope=scope, code=code, display_name=display_name, description=description, short_code=short_code, scenario_type=scenario_type, shifts=shifts, cash_flow_rules=cash_flow_rules, liquidity_schedule=liquidity_schedule, cash_flow_forecast_overrides=cash_flow_forecast_overrides)
+factor_series: Optional[List[StrictStr]] = # Replace with your value
+scenario_definition_instance = ScenarioDefinition(scope=scope, code=code, display_name=display_name, description=description, short_code=short_code, scenario_type=scenario_type, shifts=shifts, cash_flow_rules=cash_flow_rules, liquidity_schedule=liquidity_schedule, cash_flow_forecast_overrides=cash_flow_forecast_overrides, factor_series=factor_series)
 
 ```
 

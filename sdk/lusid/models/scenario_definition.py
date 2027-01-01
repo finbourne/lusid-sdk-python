@@ -41,7 +41,8 @@ class ScenarioDefinition(BaseModel):
     cash_flow_rules: Optional[List[ScenarioCashFlowRule]] = Field(default=None, description="What the scenario does to cash flows: a haircut, a delay of the payment date, or both. Rules are read in order and only the first rule that matches a cash flow applies to it. At most 200. Empty when not given.", alias="cashFlowRules")
     liquidity_schedule: Optional[List[LiquidityScheduleRow]] = Field(default=None, description="How fast holdings can be sold or redeemed under the scenario. Rows are read in order and only the first row that matches a holding applies to it. At most 200. Empty when not given.", alias="liquiditySchedule")
     cash_flow_forecast_overrides: Optional[List[ScenarioCashFlowForecastOverride]] = Field(default=None, description="Documents this scenario's loaded cash flows are read from on the cash ladder, in order and ahead of the document the recipe names. At most 10. Empty when not given.", alias="cashFlowForecastOverrides")
-    __properties = ["scope", "code", "displayName", "description", "shortCode", "scenarioType", "shifts", "cashFlowRules", "liquiditySchedule", "cashFlowForecastOverrides"]
+    factor_series: Optional[List[StrictStr]] = Field(default=None, description="Series of the pacing factor dataset default/PacingFactors read before series default, in order. At most 10. Empty when not given.", alias="factorSeries")
+    __properties = ["scope", "code", "displayName", "description", "shortCode", "scenarioType", "shifts", "cashFlowRules", "liquiditySchedule", "cashFlowForecastOverrides", "factorSeries"]
 
     class Config:
         """Pydantic configuration"""
@@ -138,6 +139,11 @@ class ScenarioDefinition(BaseModel):
         if self.cash_flow_forecast_overrides is None and "cash_flow_forecast_overrides" in self.__fields_set__:
             _dict['cashFlowForecastOverrides'] = None
 
+        # set to None if factor_series (nullable) is None
+        # and __fields_set__ contains the field
+        if self.factor_series is None and "factor_series" in self.__fields_set__:
+            _dict['factorSeries'] = None
+
         return _dict
 
     @classmethod
@@ -159,7 +165,8 @@ class ScenarioDefinition(BaseModel):
             "shifts": [ScenarioShiftDefinition.from_dict(_item) for _item in obj.get("shifts")] if obj.get("shifts") is not None else None,
             "cash_flow_rules": [ScenarioCashFlowRule.from_dict(_item) for _item in obj.get("cashFlowRules")] if obj.get("cashFlowRules") is not None else None,
             "liquidity_schedule": [LiquidityScheduleRow.from_dict(_item) for _item in obj.get("liquiditySchedule")] if obj.get("liquiditySchedule") is not None else None,
-            "cash_flow_forecast_overrides": [ScenarioCashFlowForecastOverride.from_dict(_item) for _item in obj.get("cashFlowForecastOverrides")] if obj.get("cashFlowForecastOverrides") is not None else None
+            "cash_flow_forecast_overrides": [ScenarioCashFlowForecastOverride.from_dict(_item) for _item in obj.get("cashFlowForecastOverrides")] if obj.get("cashFlowForecastOverrides") is not None else None,
+            "factor_series": obj.get("factorSeries")
         })
         return _obj
 
