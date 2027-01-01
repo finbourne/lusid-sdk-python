@@ -2100,8 +2100,13 @@ from lusid.models.tax_take_on_check_record_row import TaxTakeOnCheckRecordRow
 from lusid.models.tax_take_on_check_response import TaxTakeOnCheckResponse
 from lusid.models.tax_take_on_check_row import TaxTakeOnCheckRow
 from lusid.models.tax_take_on_check_summary import TaxTakeOnCheckSummary
+from lusid.models.tax_take_on_history_entry import TaxTakeOnHistoryEntry
 from lusid.models.tax_take_on_loaded_record import TaxTakeOnLoadedRecord
 from lusid.models.tax_take_on_reconciliation_response import TaxTakeOnReconciliationResponse
+from lusid.models.tax_take_on_reopen_request import TaxTakeOnReopenRequest
+from lusid.models.tax_take_on_sign_off_details import TaxTakeOnSignOffDetails
+from lusid.models.tax_take_on_sign_off_request import TaxTakeOnSignOffRequest
+from lusid.models.tax_take_on_status_response import TaxTakeOnStatusResponse
 from lusid.models.taxpayer_scope import TaxpayerScope
 from lusid.models.taxpayer_scope_tax_year_end import TaxpayerScopeTaxYearEnd
 from lusid.models.template_field import TemplateField
@@ -4523,8 +4528,13 @@ __all__ = [
     "TaxTakeOnCheckResponse",
     "TaxTakeOnCheckRow",
     "TaxTakeOnCheckSummary",
+    "TaxTakeOnHistoryEntry",
     "TaxTakeOnLoadedRecord",
     "TaxTakeOnReconciliationResponse",
+    "TaxTakeOnReopenRequest",
+    "TaxTakeOnSignOffDetails",
+    "TaxTakeOnSignOffRequest",
+    "TaxTakeOnStatusResponse",
     "TaxpayerScope",
     "TaxpayerScopeTaxYearEnd",
     "TemplateField",
